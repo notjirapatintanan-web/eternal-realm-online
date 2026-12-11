@@ -60,6 +60,9 @@ jobs:
       - name: Unit tests
         run: ~/godot/godot --headless --path . res://tests/run_tests.tscn
 
+      - name: Strict GDScript warnings
+        run: GODOT=~/godot/godot tools/ci/strict_gdscript.sh
+
       - name: Export Web (single-thread)
         run: |
           mkdir -p build/web

@@ -229,9 +229,9 @@ func _build_left() -> Control:
 		ui.fps.editable = not on
 		renderer.set_fps_override(0.0 if on else ui.fps.value)
 		_refresh_playback_label())
-	_labeled_slider(s, "fps", "FPS", 1, 30, 0.5, 9, func(v):
+	_labeled_slider(s, "fps", "FPS", 1, 30, 0.5, 9, func(fps_value):
 		if not ui.manifest_fps.button_pressed:
-			renderer.set_fps_override(v)
+			renderer.set_fps_override(fps_value)
 		_refresh_playback_label())
 	ui.fps.editable = false
 	_button(s, "Run transition test: Idle -> Walk -> Idle", _start_transition_test)
@@ -360,13 +360,13 @@ func _build_right() -> Control:
 	v.add_child(lo)
 	ui.layers = lo
 	v.add_child(ErTheme.header("Log", 15))
-	var log := RichTextLabel.new()
-	log.scroll_following = true
-	log.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log.size_flags_stretch_ratio = 0.9
-	log.add_theme_font_size_override("normal_font_size", 11)
-	v.add_child(log)
-	ui.log = log
+	var log_box := RichTextLabel.new()
+	log_box.scroll_following = true
+	log_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_box.size_flags_stretch_ratio = 0.9
+	log_box.add_theme_font_size_override("normal_font_size", 11)
+	v.add_child(log_box)
+	ui.log = log_box
 	return panel
 
 
@@ -497,7 +497,7 @@ func _refresh_playback_label() -> void:
 ## Runtime validation of the selected manifest. Returns {lines, errors, warnings, delivered, frames}.
 func validate(m: CharacterManifest) -> Dictionary:
 	var out := {"errors": [], "warnings": [], "delivered": 0, "combos": 0, "frames": 0, "target_frames": 0, "cells": {}}
-	var size := m.frame_size()
+	var fsize := m.frame_size()
 	for a in _all_anim_names():
 		var target := int(states_def.get("states", {}).get(a, {}).get("target_frames", 0))
 		for d in Direction8.ALL:
@@ -523,20 +523,20 @@ func validate(m: CharacterManifest) -> Dictionary:
 						out.errors.append("%s/%s: cannot load %s" % [a, d, p.get_file()])
 						cell.state = "error"
 						continue
-					if Vector2i(t.get_size()) != size:
-						out.errors.append("%s/%s: %s is %dx%d, manifest says %dx%d" % [a, d, p.get_file(), t.get_width(), t.get_height(), size.x, size.y])
+					if Vector2i(t.get_size()) != fsize:
+						out.errors.append("%s/%s: %s is %dx%d, manifest says %dx%d" % [a, d, p.get_file(), t.get_width(), t.get_height(), fsize.x, fsize.y])
 						cell.state = "error"
 					if FrameLoader.alpha_mode(p) == Image.ALPHA_BIT:
 						bit += 1
 				for t in tex_list:
-					if Vector2i(t.get_size()) != size:
-						out.warnings.append("%s/%s: sheet cell %dx%d differs from frame size %dx%d" % [a, d, t.get_width(), t.get_height(), size.x, size.y])
+					if Vector2i(t.get_size()) != fsize:
+						out.warnings.append("%s/%s: sheet cell %dx%d differs from frame size %dx%d" % [a, d, t.get_width(), t.get_height(), fsize.x, fsize.y])
 						break
 				if bit > 0:
 					out.warnings.append("%s/%s: %d/%d frames have 1-bit alpha (jagged edges) — request 8-bit alpha PNG" % [a, d, bit, n])
 				var pv := m.pivot(a, d)
-				if pv.x < 0 or pv.y < 0 or pv.x > size.x or pv.y > size.y:
-					out.errors.append("%s/%s: pivot %s outside the %dx%d canvas" % [a, d, pv, size.x, size.y])
+				if pv.x < 0 or pv.y < 0 or pv.x > fsize.x or pv.y > fsize.y:
+					out.errors.append("%s/%s: pivot %s outside the %dx%d canvas" % [a, d, pv, fsize.x, fsize.y])
 					cell.state = "error"
 				if target > 0 and n != target and cell.state == "ok":
 					cell.state = "count"
@@ -696,7 +696,7 @@ func import_sheet(path: String) -> void:
 	_fill_anim_options()
 	_apply()
 	_refresh_validation()
-	var cell := Vector2(tex.get_width() / cols, tex.get_height() / rows)
+	var cell := Vector2(float(tex.get_width()) / cols, float(tex.get_height()) / rows)
 	_log("Imported sheet %s as %s_%s: %d frames of %dx%d" % [path.get_file(), anim, dir, dd.sheet.count, cell.x, cell.y])
 
 

@@ -19,6 +19,9 @@ var _missing_text := ""
 var _route_active := false
 var _route_start := Vector2.ZERO
 var _step_events := 0
+var _perf_frames := 0
+var _perf_time := 0.0
+var _perf_worst := 0.0
 
 
 func _ready() -> void:
@@ -217,7 +220,16 @@ func _on_asset_missing(requested: String, shown: String, reason: String) -> void
 	_missing_text = "MISSING ASSET: %s  ->  showing %s (no mirroring)\n%s" % [requested, shown, reason]
 
 
-func _process(_delta: float) -> void:
+func _exit_tree() -> void:
+	# One console line per visit, so web builds can report performance too.
+	if _perf_time > 0.0:
+		print("[perf] iso_test_scene: %d frames in %.1fs, avg %.1f fps, worst frame %.1f ms, renderer %s" % [_perf_frames, _perf_time, _perf_frames / _perf_time, _perf_worst * 1000.0, RenderingServer.get_video_adapter_name()])
+
+
+func _process(delta: float) -> void:
+	_perf_frames += 1
+	_perf_time += delta
+	_perf_worst = maxf(_perf_worst, delta)
 	var r := player.renderer
 	var wp := iso.screen_to_world(player.global_position)
 	hud_info.text = "State: %s   Facing: %s\nShown: %s   frame %d/%d   %.1f fps\nSpeed: %.0f px/s (%.2f tiles/s)   anim x%.2f\nTile: (%.2f, %.2f)   Zoom: %.2f   FPS: %d\nFootstep events: %d" % [

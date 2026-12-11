@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.2-verify — 2026-12-11
+Phase 01 + W0 verification pass (no new phase started)
+
+### Fixed
+- Studio validation compared frame textures with the window size instead of the manifest frame size.
+- One-frame redraw of the previous state in a new facing when starting to move (false missing-asset warning).
+- Test runner: frame-waiting (async) tests now awaited; test names printed correctly.
+- 12 GDScript warnings (integer division, shadowed variables, built-in name `log`).
+
+### Added
+- Integration tests in the real scenes: idle/walk frame coverage and looping, SE route (speed, line, transitions, footsteps), collision with props and map edges, Y-sort/occlusion, missing directions never mirrored, Studio controls (FPS/scale/zoom/backgrounds/toggles/step), Idle→Walk→Idle transition, scene-switch leak probe. 27 tests / 185 checks.
+- `tools/ci/strict_gdscript.sh` (warnings as errors) — also in CI.
+- `tests/perf/perf_probe.tscn` (1/10/50 characters); test scene prints an FPS summary to the console on exit (works in web builds).
+- Web smoke test also checks the Thai menu.
+
 ## 0.1.1-w0 — 2026-12-11
 W0 Web foundation (platform changed to browser game by owner directive)
 

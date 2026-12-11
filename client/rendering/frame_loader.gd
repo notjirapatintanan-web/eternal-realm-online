@@ -49,13 +49,16 @@ static func slice_sheet(path: String, columns: int, rows: int, count: int = -1) 
 	var sheet := load_texture(path)
 	if sheet == null or columns <= 0 or rows <= 0:
 		return out
-	var fw := sheet.get_width() / columns
-	var fh := sheet.get_height() / rows
+	# Cells are whole pixels; a sheet whose size is not a multiple is reported by validation.
+	@warning_ignore("integer_division")
+	var fw: int = sheet.get_width() / columns
+	@warning_ignore("integer_division")
+	var fh: int = sheet.get_height() / rows
 	var total: int = columns * rows if count < 0 else mini(count, columns * rows)
 	for i in total:
 		var at := AtlasTexture.new()
 		at.atlas = sheet
-		at.region = Rect2((i % columns) * fw, (i / columns) * fh, fw, fh)
+		at.region = Rect2((i % columns) * fw, floori(float(i) / columns) * fh, fw, fh)
 		out.append(at)
 	return out
 

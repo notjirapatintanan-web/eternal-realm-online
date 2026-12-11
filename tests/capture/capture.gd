@@ -21,11 +21,11 @@ func _wait(frames: int) -> void:
 		await get_tree().process_frame
 
 
-func _shot(name: String) -> void:
+func _shot(shot_name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
-	img.save_png(out_dir.path_join(name + ".png"))
-	print("saved ", name)
+	img.save_png(out_dir.path_join(shot_name + ".png"))
+	print("saved ", shot_name)
 
 
 func _run() -> void:

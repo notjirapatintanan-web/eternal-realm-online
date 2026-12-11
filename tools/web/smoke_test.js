@@ -31,6 +31,11 @@ const out = process.argv[2], url = process.argv[3];
   await page.mouse.click(800, 410); // Studio
   await page.waitForTimeout(8000);
   await page.screenshot({ path: `${out}/web_studio.png` });
+  await page.keyboard.press('Escape'); // back to menu
+  await page.waitForTimeout(2000);
+  await page.mouse.click(800, 522); // Language toggle -> Thai (bundled Noto Sans Thai)
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${out}/web_menu_th.png` });
   const errors = logs.filter(l => /\[(error|pageerror)\]|SCRIPT ERROR/.test(l));
   logs.push(`[test] errors: ${errors.length}`);
   require('fs').writeFileSync(`${out}/web_console.txt`, logs.join('\n'));

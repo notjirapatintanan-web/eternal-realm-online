@@ -78,8 +78,10 @@ func _physics_process(delta: float) -> void:
 			mover.stop()
 	fsm.update(delta)
 	if mover.is_moving():
-		fsm.set_facing(Direction8.from_world_vector(mover.velocity, fsm.facing))
+		# State first, then facing: otherwise the old state is redrawn once in the
+		# new facing (one frame of idle in a direction that may not exist).
 		fsm.set_locomotion("run" if mover.running else "walk")
+		fsm.set_facing(Direction8.from_world_vector(mover.velocity, fsm.facing))
 		# Playback follows real ground speed so feet do not slide. A delivered run
 		# animation is authored for run_speed; the walk fallback is authored for walk.
 		var ref := walk_reference_world * (mover.run_speed / mover.walk_speed if renderer.shown_anim == "run" else 1.0)

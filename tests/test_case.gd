@@ -24,3 +24,16 @@ func near(a: float, b: float, tol: float, msg: String = "") -> void:
 	checks += 1
 	if absf(a - b) > tol:
 		failures.append("%s expected %.4f±%.4f got %.4f" % [msg, b, tol, a])
+
+
+func tree() -> SceneTree:
+	return Engine.get_main_loop() as SceneTree
+
+
+func wait_seconds(t: float) -> void:
+	await tree().create_timer(t).timeout
+
+
+func wait_frames(n: int) -> void:
+	for i in n:
+		await tree().process_frame

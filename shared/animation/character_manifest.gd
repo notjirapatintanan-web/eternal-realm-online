@@ -51,7 +51,7 @@ func set_data(raw: Dictionary) -> void:
 static func convert_legacy(raw: Dictionary) -> Dictionary:
 	var dir := str(raw.get("direction", "SE")).to_upper()
 	var size: Array = raw.get("frame_size", [512, 512])
-	var pivot: Array = raw.get("pivot_suggested", [size[0] / 2, size[1]])
+	var legacy_pivot: Array = raw.get("pivot_suggested", [float(size[0]) * 0.5, size[1]])
 	var out := {
 		"schema_version": SCHEMA_VERSION,
 		"character_id": raw.get("character", "unknown"),
@@ -59,20 +59,20 @@ static func convert_legacy(raw: Dictionary) -> Dictionary:
 		"status": raw.get("status", "prototype"),
 		"frame_width": int(size[0]),
 		"frame_height": int(size[1]),
-		"default_pivot": pivot,
+		"default_pivot": legacy_pivot,
 		"render": {"default_scale": 0.36},
 		"animations": {},
 	}
 	for anim_name in raw.get("animations", {}).keys():
 		var a: Dictionary = raw["animations"][anim_name]
-		var fps := float(a.get("fps", 0.0))
-		if fps <= 0.0 and float(a.get("frame_duration_ms", 0)) > 0:
-			fps = 1000.0 / float(a["frame_duration_ms"])
-		var d := {"status": raw.get("status", "prototype"), "pivot": pivot, "frames": a.get("frames", [])}
+		var anim_fps := float(a.get("fps", 0.0))
+		if anim_fps <= 0.0 and float(a.get("frame_duration_ms", 0)) > 0:
+			anim_fps = 1000.0 / float(a["frame_duration_ms"])
+		var d := {"status": raw.get("status", "prototype"), "pivot": legacy_pivot, "frames": a.get("frames", [])}
 		if a.has("sheet"):
 			d["sheet"] = {"path": a["sheet"], "columns": int(a.get("columns", 1)), "rows": int(a.get("rows", 1))}
 		out["animations"][anim_name] = {
-			"fps": fps if fps > 0.0 else 8.0,
+			"fps": anim_fps if anim_fps > 0.0 else 8.0,
 			"loop": bool(a.get("loop", true)),
 			"directions": {dir: d},
 			"events": [],
@@ -169,7 +169,7 @@ func frame_count(anim: String, dir: String) -> int:
 
 ## Pivot in source-frame pixels (ground-level centre between the feet).
 func pivot(anim: String, dir: String) -> Vector2:
-	var p: Array = direction_data(anim, dir).get("pivot", data.get("default_pivot", [frame_size().x / 2, frame_size().y]))
+	var p: Array = direction_data(anim, dir).get("pivot", data.get("default_pivot", [frame_size().x * 0.5, frame_size().y]))
 	return Vector2(float(p[0]), float(p[1]))
 
 

@@ -13,7 +13,22 @@ godot --headless --path . res://tests/run_tests.tscn
 | test_movement_renderer | click-to-move arrival, walk speed = config, missing-asset resolution without mirroring, per-animation pivot, fps override, uniform scale |
 | test_studio | validation matrix, sprite-sheet import, legacy manifest import |
 
-Last run 2026-12-11: **19 tests, 138 checks, 0 failed.**
+| test_scene_acceptance | real iso scene: idle 6 frames + loop, SE route (8 walk frames, loop, constant pivot, 135 px/s, straight line, idle→walk→idle, footsteps), collision with props and map edge, Y-sort + occlusion fade, missing direction shown unmirrored with HUD banner |
+| test_studio_acceptance | Studio FPS/scale/zoom/backgrounds/toggles/frame step, Idle→Walk→Idle transition test, 30-scene-load leak probe |
+
+Last run 2026-12-11: **27 tests, 185 checks, 0 failed.** Leak probe: +0 nodes, +0 objects, +0.0 KB.
+
+## Strict lint
+```bash
+GODOT=godot tools/ci/strict_gdscript.sh
+```
+Raises the default GDScript warnings to errors in a temp copy and loads every scene. Last run: passed.
+
+## Performance probe
+```bash
+godot --path . res://tests/perf/perf_probe.tscn
+```
+Prints FPS, frame time avg/p95/max, draw calls and memory for 1/10/50 characters plus the GPU name. The test scene also prints `[perf] iso_test_scene: …` to the console when you leave it (also in the browser console). Last run (software rendering only): 43.3 / 37.4 / 24.8 FPS — see PROJECT_STATUS.md.
 
 ## Asset audit
 ```bash
@@ -47,4 +62,4 @@ CI also runs `tools/ci/check_secrets.sh` (✅ verified to fail on a planted fake
 9. Note FPS shown in the HUD and your CPU/GPU (P1).
 
 ## Performance (P1 — open)
-Target 60 FPS. Not yet measured on real hardware; container had only software rendering.
+Target 60 FPS on the owner's PC, desktop and browser. Not yet measured on real hardware (container had only software rendering). Owner: run `tests/perf/perf_probe.tscn` from the editor (F6 on that scene) and send the `[perf]` lines from the Output panel; in the browser, open DevTools → Console, enter and leave the test scene, and send the `[perf]` line.

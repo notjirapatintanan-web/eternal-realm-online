@@ -1,5 +1,15 @@
 # Known Issues
 
+Last verified: 2026-12-11 (all issues below re-checked with the audit tool and the integration tests).
+
+## Fixed in the verification pass
+| ID | Issue |
+|---|---|
+| F1 | Studio frame-size validation compared against the window size |
+| F2 | One-frame redraw of the old state in a new facing (false `idle_N` warning) when starting to move |
+| F3 | Test runner did not await async tests / printed wrong names |
+| F4 | 12 GDScript warnings |
+
 ## Art assets (owner action needed)
 | ID | Severity | Asset | Issue | Evidence | Request |
 |---|---|---|---|---|---|
@@ -15,6 +25,9 @@
 ## Engineering
 | ID | Issue | Plan |
 |---|---|---|
+| V1 | Performance only measured with software rendering (llvmpipe 43 FPS with 1 character, 25 FPS with 50; SwiftShader browser 13.7 FPS). 60 FPS target unverified | owner PC run (TEST_PLAN P1) |
+| V2 | Ground speed is uniform in world space, so screen speed depends on direction (SE/NW 135 px/s, E/W 170 px/s, N/S 85 px/s). Walk art for each direction must match its screen speed or feet will slide | documented in ASSET_REQUIREMENTS B; playback speed already scales with real speed |
+| V3 | Running uses the walk frames at up to 1.6× speed (run art missing) → feet slide when running | run animation (ASSET_REQUIREMENTS B) |
 | W1 | Full 8-direction set at 512 px would use ~368 MB of GPU memory per character type, too much for a browser | 256 px trimmed atlases (WEB_PLATFORM_PLAN §2) |
 | W2 | Web download is ~35 MB wasm (~9 MB gzip) | custom export template without unused modules (later) |
 | W3 | Thai typing in LineEdit not yet tested in browsers | test in W1 (character names) |

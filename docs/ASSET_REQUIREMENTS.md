@@ -1,5 +1,7 @@
 # Asset Requirements & Missing Asset List
 
+Status re-checked 2026-12-11 (asset audit + integration tests). Delivered: **14 / 368** core frames (idle SE 6, walk SE 8). Nothing new received since the first pack.
+
 Specs for every request: see ASSET_SPECIFICATION.md (512×512 master, transparent 8-bit-alpha PNG, pivot = ground centre between feet at the same pixel in every frame of an animation, same scale/lighting as the reference sheet, sword in RIGHT hand, pauldron on LEFT shoulder).
 Directions are screen directions; **each must be drawn** — no mirroring (asymmetric outfit).
 
@@ -24,6 +26,10 @@ Delivered: ✅ idle SE (6), ✅ walk SE (8) → **14 / 368**
 
 Suggested order (most visible first): idle+walk **S, E, SW** → **N, NE, NW, W** → run → attack → hit → death.
 For each attack also state the **impact frame** (for the hit event) and for walk/run the **foot-contact frames**.
+
+**Stride per direction (so feet do not slide).** The character moves at the same ground speed in every direction, which on the 2:1 iso screen is: SE/NW/NE/SW **135 px/s**, E/W **170 px/s**, N/S **85 px/s** (at render scale 0.36, walk at 9.09 fps). In 512 px master pixels per frame, the planted foot should travel about: diagonals **41 px along the 2:1 diagonal** (≈37 px across, 18 px up/down), E/W **52 px horizontally**, N/S **26 px vertically**. Run: double these. The current walk SE travels 37 px across but 0 px vertically (A5).
+
+**Delivery format (browser build).** Keep delivering 512×512 masters; the project will generate 256 px trimmed atlases for the game (browser memory budget, WEB_PLATFORM_PLAN §2). No special export needed from the artist.
 
 ## C. Male Novice — later states (Phase 04+, frame counts are targets in data/animation/animation_states.json)
 attack_heavy 12, attack_skill 12, casting 6, dodge 6, respawn 8, sit 4, emote 8 — × 8 directions.
