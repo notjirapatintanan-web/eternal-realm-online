@@ -166,8 +166,8 @@ func _build_left() -> Control:
 	v.add_child(title)
 	var back := HBoxContainer.new()
 	v.add_child(back)
-	_button(back, "← Menu", func(): get_tree().change_scene_to_file(MENU))
-	_button(back, "Import Manifest…", func(): _open_file("manifest"))
+	_button(back, "<- Menu", func(): get_tree().change_scene_to_file(MENU))
+	ui.import_manifest_btn = _button(back, "Import Manifest...", func(): _open_file("manifest"))
 
 	var s := _section(v, "Character")
 	var co := OptionButton.new()
@@ -200,7 +200,7 @@ func _build_left() -> Control:
 	for d in ["NW", "N", "NE", "W", "", "E", "SW", "S", "SE"]:
 		if d == "":
 			var c := Label.new()
-			c.text = "◆"
+			c.text = "+"
 			c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			grid.add_child(c)
@@ -217,9 +217,9 @@ func _build_left() -> Control:
 	s = _section(v, "Playback")
 	var pb := HBoxContainer.new()
 	s.add_child(pb)
-	_button(pb, "|◀", func(): renderer.step_frame(-1); _refresh_playback_label())
+	_button(pb, "|<", func(): renderer.step_frame(-1); _refresh_playback_label())
 	ui.play = _button(pb, "Pause", _toggle_play)
-	_button(pb, "▶|", func(): renderer.step_frame(1); _refresh_playback_label())
+	_button(pb, ">|", func(): renderer.step_frame(1); _refresh_playback_label())
 	var fl := Label.new()
 	fl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -234,7 +234,7 @@ func _build_left() -> Control:
 			renderer.set_fps_override(v)
 		_refresh_playback_label())
 	ui.fps.editable = false
-	_button(s, "Run transition test: Idle → Walk → Idle", _start_transition_test)
+	_button(s, "Run transition test: Idle -> Walk -> Idle", _start_transition_test)
 
 	s = _section(v, "View")
 	_labeled_slider(s, "scale", "Scale", 0.1, 1.5, 0.01, 0.36, func(val): renderer.character_scale = val)
@@ -295,13 +295,20 @@ func _build_left() -> Control:
 	ui.sheet_fps = _spin(g2, "FPS", 1, 60, 8)
 	ui.sheet_px = _spin(g2, "Pivot X", 0, 4096, 256)
 	ui.sheet_py = _spin(g2, "Pivot Y", 0, 4096, 490)
-	_button(s, "Import Sprite Sheet…", func(): _open_file("sheet"))
+	ui.import_sheet_btn = _button(s, "Import Sprite Sheet...", func(): _open_file("sheet"))
 	var note := Label.new()
 	note.text = "Imported sheets are added to the selected character in memory for preview only (files are not copied or modified)."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size", 11)
 	note.add_theme_color_override("font_color", ErTheme.STEEL)
 	s.add_child(note)
+	if OS.has_feature("web"):
+		# The browser build has no access to the local file system.
+		for k in ["import_manifest_btn", "import_sheet_btn"]:
+			ui[k].disabled = true
+			ui[k].tooltip_text = "Desktop only: the web build cannot read local files."
+		note.text = "File import is desktop-only (open the project in Godot). The web build previews the assets shipped with the game."
+		note.add_theme_color_override("font_color", ErTheme.WARN)
 	return panel
 
 
@@ -451,7 +458,7 @@ func _apply() -> void:
 	for d in dir_buttons:
 		var b: Button = dir_buttons[d]
 		var has := manifest.has_direction(current_state, d)
-		b.text = d if has else "%s ✕" % d
+		b.text = d if has else "%s x" % d
 		b.add_theme_color_override("font_color", ErTheme.BEIGE if has else ErTheme.BAD)
 		b.add_theme_color_override("font_pressed_color", Color.WHITE if has else ErTheme.BAD)
 		b.button_pressed = d == current_dir
@@ -551,11 +558,11 @@ func _refresh_validation() -> void:
 		for d in Direction8.ALL:
 			var c: Dictionary = r.cells["%s/%s" % [a, d]]
 			match c.state:
-				"ok": t += "[cell][color=#7fb069]✓%d[/color] [/cell]" % c.n
+				"ok": t += "[cell][color=#7fb069]ok%d[/color] [/cell]" % c.n
 				"count": t += "[cell][color=#e0a040]%d/%d[/color] [/cell]" % [c.n, c.target]
-				"error": t += "[cell][color=#d0504a]✗[/color] [/cell]"
+				"error": t += "[cell][color=#d0504a]X[/color] [/cell]"
 				_: t += "[cell][color=#5a5048]·[/color] [/cell]"
-	t += "[/table]\n[color=#7fb069]✓n[/color] delivered  [color=#e0a040]n/t[/color] wrong count  [color=#d0504a]✗[/color] error  [color=#5a5048]·[/color] missing\n\n"
+	t += "[/table]\n[color=#7fb069]okn[/color] delivered  [color=#e0a040]n/t[/color] wrong count  [color=#d0504a]X[/color] error  [color=#5a5048]·[/color] missing\n\n"
 	if r.errors.is_empty() and r.warnings.is_empty():
 		t += "[color=#7fb069]No errors or warnings in delivered sets.[/color]\n"
 	for e in r.errors:
@@ -569,11 +576,11 @@ func _refresh_validation() -> void:
 func _refresh_layers() -> void:
 	var lo: Dictionary = GameData.layer_order
 	var order: Array = lo.get("per_direction", {}).get(current_dir, lo.get("layers", []))
-	var t := "Direction [b]%s[/b], back → front:\n" % current_dir
+	var t := "Direction [b]%s[/b], back -> front:\n" % current_dir
 	var parts: PackedStringArray = []
 	for l in order:
 		if str(l) == "full_body":
-			parts.append("[color=#7fb069]full_body ✓[/color]")
+			parts.append("[color=#7fb069]full_body ok[/color]")
 		else:
 			parts.append("[color=#5a5048]%s[/color]" % l)
 	t += " › ".join(parts)
@@ -618,7 +625,7 @@ func _process(delta: float) -> void:
 					current_state = phases[i][1]
 					renderer.play(current_state, current_dir, true)
 					var pv := manifest.pivot(renderer.shown_anim, renderer.shown_dir)
-					_log("t=%.2fs → %s (shown %s, pivot %s, sprite offset %s)" % [_transition_t, current_state, renderer.current_key(), pv, renderer.sprite.offset])
+					_log("t=%.2fs -> %s (shown %s, pivot %s, sprite offset %s)" % [_transition_t, current_state, renderer.current_key(), pv, renderer.sprite.offset])
 					_fill_anim_options()
 					_apply()
 			break

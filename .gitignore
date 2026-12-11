@@ -3,3 +3,6 @@
 /export/
 __pycache__/
 *.tmp
+.env
+.env.*
+!.env.example

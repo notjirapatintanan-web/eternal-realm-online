@@ -1,4 +1,6 @@
-# Server Architecture (plan — Phase 03, not implemented)
+# Server Architecture (plan, not implemented)
+
+> Superseded in detail by WEB_PLATFORM_PLAN.md §3–4 (browser client, Supabase, WebSocket/wss, Godot headless zone servers). Kept below as the original outline.
 
 - **Authoritative server:** Godot 4 headless build reusing `shared/` (movement rules, combat formulas, state machine). The client sends intents; the server validates and broadcasts state.
 - **Transport:** ENet (Godot high-level multiplayer) or WebSocket; fixed server tick (target 20 Hz), snapshot + delta, client interpolation (~100 ms), optional prediction for own movement.

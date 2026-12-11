@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1-w0 — 2026-12-11
+W0 Web foundation (platform changed to browser game by owner directive)
+
+### Added
+- Web export preset (single-thread, WebGL 2), `tools/web/` export, serve and Chromium smoke-test scripts.
+- GitHub Actions: secret check, unit tests, Web export, GitHub Pages deploy.
+- `tools/ci/check_secrets.sh`, `.env.example`, docs/WEB_PLATFORM_PLAN.md (compatibility audit, Supabase/RLS design, server design, revised roadmap).
+
+### Changed
+- UI glyphs the web build cannot draw replaced with ASCII; Studio file import disabled on web; 1/2/3 aliases for F1–F3.
+- CLAUDE.md, architecture, security, test plan and status docs updated for the browser platform.
+
 ## 0.1.0-phase01 — 2026-12-11
 Phase 01 — Character & Visual Vertical Slice (awaiting owner review)
 

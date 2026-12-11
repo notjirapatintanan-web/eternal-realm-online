@@ -15,6 +15,10 @@
 ## Engineering
 | ID | Issue | Plan |
 |---|---|---|
+| W1 | Full 8-direction set at 512 px would use ~368 MB of GPU memory per character type, too much for a browser | 256 px trimmed atlases (WEB_PLATFORM_PLAN §2) |
+| W2 | Web download is ~35 MB wasm (~9 MB gzip) | custom export template without unused modules (later) |
+| W3 | Thai typing in LineEdit not yet tested in browsers | test in W1 (character names) |
+| W4 | GitHub Actions workflow written but not yet run on GitHub | needs repository |
 | E1 | Missing directions/animations fall back to SE / the fallback chain, with an on-screen warning. Intentional until art exists. | Remove when art is delivered |
 | E2 | Y-sort uses footprint centre; large multi-tile props may sort wrongly at their corners | Split big props into tile-sized pieces or add custom sort in Phase 02 |
 | E3 | Occlusion = fade the prop; no character silhouette shader yet | Phase 02 polish |

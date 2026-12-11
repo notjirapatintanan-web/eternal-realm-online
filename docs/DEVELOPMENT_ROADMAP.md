@@ -2,6 +2,8 @@
 
 Each phase ends with an owner review; the next phase starts only after approval.
 
+> **2026-12-11 — platform changed to a browser game.** The proposed online-first order (W0 ✅ → W1 accounts/characters → W2 multiplayer → W3 server-side core gameplay) in WEB_PLATFORM_PLAN.md §5 replaces Phases 02–03 below once the owner approves it. Phases 04+ keep their content.
+
 | Phase | Goal | Status |
 |---|---|---|
 | 01 | Character & visual vertical slice (Male Novice SE idle/walk, Preview Studio, iso test scene) | **Done — awaiting approval** |

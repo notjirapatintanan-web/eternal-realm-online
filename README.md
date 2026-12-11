@@ -1,6 +1,6 @@
 # Eternal Realm Online
 
-Classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-direction sprites, real-time combat, Thai/English).
+Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-direction sprites, real-time combat, Thai/English). Plays in a web browser (Godot Web export, WebGL 2) — architecture: [docs/WEB_PLATFORM_PLAN.md](docs/WEB_PLATFORM_PLAN.md).
 **Current milestone: Phase 01 — Character & Visual Vertical Slice** (prototype art, single-player, no networking yet).
 
 ![SE route](docs/screenshots/scene_se_route.gif)
@@ -47,6 +47,31 @@ godot --path .
 | Space | Play / pause |
 | ← / → | Step one frame |
 | Wheel | Zoom; right/middle drag pans |
+
+## Web build / เวอร์ชันเว็บ
+
+Needs the Godot 4.3 export templates (Editor → Manage Export Templates → Download). The "Web" preset is single-thread, so no special server headers are needed.
+
+```bash
+GODOT=/path/to/godot tools/web/export_web.sh
+```
+
+```bash
+python3 tools/web/serve.py
+```
+
+Open http://localhost:8060. Browser smoke test (needs Node + Playwright with Chromium):
+
+```bash
+node tools/web/smoke_test.js /tmp/er_web http://127.0.0.1:8060/index.html
+```
+
+### Deploy to GitHub Pages
+1. Push this repository to GitHub (`main` branch).
+2. Repository **Settings → Pages → Source: GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/web.yml`: secret check → import → unit tests → Web export → deploy. The URL appears in the workflow summary (`https://<user>.github.io/<repo>/`).
+
+Supabase and the game server are not connected yet (milestones W1/W2). Server settings template: `.env.example` — never commit a real `.env` or any secret key.
 
 ## Tests
 

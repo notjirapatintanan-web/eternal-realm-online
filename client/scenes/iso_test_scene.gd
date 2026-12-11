@@ -146,16 +146,16 @@ func _build_hud() -> void:
 	root.add_child(help_panel)
 	var help := Label.new()
 	help.add_theme_font_size_override("font_size", 13)
-	help.text = "Left click: move   •   WASD / arrows: move   •   Shift: run (no run frames yet)\nMouse wheel or +/-: zoom   •   F1: pivot/hitbox/collision   •   F2: shadow\nF3: SE route test   •   R: reset position   •   Esc: menu\nGrey blocks and ground are PLACEHOLDER art for depth/collision testing only."
+	help.text = "Left click: move   •   WASD / arrows: move   •   Shift: run (no run frames yet)\nMouse wheel or +/-: zoom   •   1/F1: pivot/hitbox/collision   •   2/F2: shadow\n3/F3: SE route test   •   R: reset position   •   Esc: menu\nGrey blocks and ground are PLACEHOLDER art for depth/collision testing only."
 	help_panel.add_child(help)
 
 	var bar := HBoxContainer.new()
 	bar.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	bar.position = Vector2(-470, 12)
 	root.add_child(bar)
-	_hud_button(bar, "SE route (F3)", _start_route)
-	_hud_button(bar, "Debug (F1)", _toggle_debug)
-	_hud_button(bar, "Shadow (F2)", _toggle_shadow)
+	_hud_button(bar, "SE route (3)", _start_route)
+	_hud_button(bar, "Debug (1)", _toggle_debug)
+	_hud_button(bar, "Shadow (2)", _toggle_shadow)
 	_hud_button(bar, "Menu", func(): get_tree().change_scene_to_file(MENU))
 
 
@@ -195,9 +195,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_zoom(1.0 / 1.1)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
-			KEY_F1: _toggle_debug()
-			KEY_F2: _toggle_shadow()
-			KEY_F3: _start_route()
+			# F-keys can be taken by the browser, so 1/2/3 work as well.
+			KEY_F1, KEY_1: _toggle_debug()
+			KEY_F2, KEY_2: _toggle_shadow()
+			KEY_F3, KEY_3: _start_route()
 			KEY_R: player.teleport(iso.world_to_screen(Vector2(3.5, 3.5)))
 			KEY_EQUAL, KEY_KP_ADD: _zoom(1.1)
 			KEY_MINUS, KEY_KP_SUBTRACT: _zoom(1.0 / 1.1)
@@ -213,7 +214,7 @@ func _on_clicked(p: Vector2) -> void:
 
 
 func _on_asset_missing(requested: String, shown: String, reason: String) -> void:
-	_missing_text = "MISSING ASSET: %s  →  showing %s (no mirroring)\n%s" % [requested, shown, reason]
+	_missing_text = "MISSING ASSET: %s  ->  showing %s (no mirroring)\n%s" % [requested, shown, reason]
 
 
 func _process(_delta: float) -> void:

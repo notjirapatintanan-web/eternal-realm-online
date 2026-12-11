@@ -1,7 +1,10 @@
 # Technical Architecture
 
 ## Stack
-Godot 4.3 (GDScript, GL Compatibility renderer for wide PC support) · JSON configuration · Git. Planned: Godot headless dedicated server + PostgreSQL (Phase 03, see SERVER_ARCHITECTURE.md).
+Browser game: Godot 4.3 stable · GDScript · Compatibility renderer → **Web export, single-thread, WebGL 2** · GitHub Pages · Supabase PostgreSQL + Auth · WebSocket (wss) to authoritative Godot headless zone servers. Full design: WEB_PLATFORM_PLAN.md.
+
+### Web constraints for all code
+No `Thread` in the client; no ENet/UDP; no local file system (FileDialog is desktop-only); only bundled fonts render (keep UI glyphs inside them); avoid browser-reserved keys or give alternatives; keep texture memory small (256 px game frames in atlases for the full 8-direction set); JSON data must match the export `include_filter`.
 
 ## Layers
 ```

@@ -1,7 +1,8 @@
 # Project Status
 
-**Current phase:** Phase 01 — Character & Visual Vertical Slice — *implementation done, waiting for owner review/approval.*
-**Phase 02 has NOT started** (needs owner approval).
+**Platform:** browser-based MMORPG (owner directive 2026-12-11) — see WEB_PLATFORM_PLAN.md.
+**Current milestone:** Phase 01 (character vertical slice) + **W0 Web foundation** — *done, waiting for owner review/approval of the plan.*
+**Next (proposed, not started):** W1 Accounts & characters (Supabase) → W2 Multiplayer foundation → W3 Core gameplay on the server.
 Last updated: 2026-12-11
 
 ## Completed
@@ -13,6 +14,13 @@ Last updated: 2026-12-11
 - Isometric test scene with SE walking, depth sorting, occlusion, collision, shadow.
 - Asset audit tool + report (`docs/reports/asset_audit_novice_male.md`).
 - 19 automated tests; visual capture screenshots in `docs/screenshots/`.
+
+## W0 Web foundation (2026-12-11)
+- Web export preset "Web" (single-thread, WebGL 2) — exported and run in headless Chromium: boot ~0.7 s from localhost, menu / test scene / click-to-move / Studio work, **0 console errors**.
+- Fixed for web: symbol glyphs (no system fonts in browsers), Studio file import disabled on web, 1/2/3 shortcut aliases for F1–F3.
+- `.github/workflows/web.yml`: secret check → import → unit tests → export → GitHub Pages deploy. **Not run on GitHub yet** (no repository connected).
+- `tools/ci/check_secrets.sh` (tested: passes on the repo, fails on a planted fake key), `.env.example`, `tools/web/{export_web.sh,serve.py,smoke_test.js}`.
+- Plan, Supabase schema/RLS design, server design: WEB_PLATFORM_PLAN.md.
 
 ## In progress
 - Nothing. Stopped at the milestone as required.
@@ -66,6 +74,14 @@ Full list: KNOWN_ISSUES.md.
 | 18 | How to open/test documented | ✅ README.md, TEST_PLAN.md |
 
 8-direction animation is **not** complete — only SE exists.
+
+## Web test results (2026-12-11)
+| Check | Result |
+|---|---|
+| Web export (Godot 4.3, web_nothreads) | ✅ index.wasm 35.4 MB, index.pck 5.1 MB |
+| Chromium smoke test (`tools/web/smoke_test.js`) | ✅ booted, 0 errors; screenshots of menu, scene, walking, Studio |
+| GitHub Actions run / Pages URL | ⏳ not possible yet — needs the GitHub repo |
+| Supabase, auth, server, multiplayer | ⏳ not started (W1/W2) |
 
 ## Next recommended step
 1. Owner opens the project on their PC (README), plays both scenes, and reviews the findings.

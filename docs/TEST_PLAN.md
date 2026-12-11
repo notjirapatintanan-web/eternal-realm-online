@@ -27,6 +27,14 @@ xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3
 ```
 Produces Studio and scene screenshots plus `route/route_NNN.png` (SE walk). Copies are in `docs/screenshots/`.
 
+## Web export (run after every major system)
+```bash
+GODOT=godot tools/web/export_web.sh && python3 tools/web/serve.py &
+node tools/web/smoke_test.js /tmp/er_web http://127.0.0.1:8060/index.html
+```
+Passes when the engine boots and the console has no errors. Last run 2026-12-11: ✅ booted in 723 ms, 0 errors.
+CI also runs `tools/ci/check_secrets.sh` (✅ verified to fail on a planted fake key).
+
 ## Manual checklist for the owner (Phase 01 sign-off)
 1. Main menu opens; language toggles EN/TH and Thai text renders.
 2. Studio: idle SE plays 6 frames, walk SE 8 frames, loop; Pause/step; FPS slider (untick "Use manifest FPS"); scale; zoom; every background; grid/pivot/hitbox/collision/bounds/shadow/onion toggles.
