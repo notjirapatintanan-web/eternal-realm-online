@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "notes": "Draw order (back to front) of modular character layers per facing. Phase 01 uses a single full_body layer; the other layers are declared so the renderer and Preview Studio can report which ones have assets. The character holds the sword in the RIGHT hand and wears the pauldron on the LEFT shoulder (reference sheet).",
+  "layers": ["cape", "off_hand_weapon", "base_body", "pants", "boots", "chest", "lower_arm", "upper_arm", "hand", "shoulder", "head", "eyes", "hair", "main_hand_weapon", "full_body"],
+  "per_direction": {
+    "S":  ["cape", "base_body", "pants", "boots", "chest", "shoulder", "head", "eyes", "hair", "lower_arm", "upper_arm", "hand", "main_hand_weapon", "off_hand_weapon", "full_body"],
+    "SE": ["main_hand_weapon", "cape", "base_body", "pants", "boots", "chest", "head", "eyes", "hair", "lower_arm", "upper_arm", "hand", "shoulder", "off_hand_weapon", "full_body"],
+    "E":  ["main_hand_weapon", "cape", "base_body", "pants", "boots", "chest", "head", "eyes", "hair", "lower_arm", "upper_arm", "hand", "shoulder", "off_hand_weapon", "full_body"],
+    "NE": ["main_hand_weapon", "base_body", "pants", "boots", "chest", "head", "eyes", "hair", "lower_arm", "upper_arm", "hand", "shoulder", "off_hand_weapon", "cape", "full_body"],
+    "N":  ["main_hand_weapon", "off_hand_weapon", "base_body", "pants", "boots", "chest", "head", "eyes", "hair", "lower_arm", "upper_arm", "hand", "shoulder", "cape", "full_body"],
+    "NW": ["off_hand_weapon", "base_body", "pants", "boots", "chest", "head", "eyes", "hair", "shoulder", "lower_arm", "upper_arm", "hand", "main_hand_weapon", "cape", "full_body"],
+    "W":  ["off_hand_weapon", "cape", "base_body", "pants", "boots", "chest", "shoulder", "head", "eyes", "hair", "lower_arm", "upper_arm", "hand", "main_hand_weapon", "full_body"],
+    "SW": ["off_hand_weapon", "cape", "base_body", "pants", "boots", "chest", "shoulder", "head", "eyes", "hair", "lower_arm", "upper_arm", "hand", "main_hand_weapon", "full_body"]
+  }
+}

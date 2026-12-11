@@ -1,0 +1,52 @@
+{
+  "character": "novice_male",
+  "direction": "SE",
+  "status": "prototype",
+  "frame_size": [
+    512,
+    512
+  ],
+  "pivot_suggested": [
+    256,
+    490
+  ],
+  "notes": "Draft art. Approximate shared scale and ground alignment; verify equipment handedness, direction, foot contact and loop in engine. Source GIFs have indexed color and binary transparency.",
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle/idle_SE_01.png",
+        "idle/idle_SE_02.png",
+        "idle/idle_SE_03.png",
+        "idle/idle_SE_04.png",
+        "idle/idle_SE_05.png",
+        "idle/idle_SE_06.png"
+      ],
+      "frame_duration_ms": 140,
+      "fps": 7.142857142857143,
+      "loop": true,
+      "sheet": "idle_SE_sheet.png",
+      "columns": 3,
+      "rows": 2,
+      "preview": "idle_SE_preview.gif"
+    },
+    "walk": {
+      "frames": [
+        "walk/walk_SE_01.png",
+        "walk/walk_SE_02.png",
+        "walk/walk_SE_03.png",
+        "walk/walk_SE_04.png",
+        "walk/walk_SE_05.png",
+        "walk/walk_SE_06.png",
+        "walk/walk_SE_07.png",
+        "walk/walk_SE_08.png"
+      ],
+      "frame_duration_ms": 110,
+      "fps": 9.090909090909092,
+      "loop": true,
+      "sheet": "walk_SE_sheet.png",
+      "columns": 4,
+      "rows": 2,
+      "preview": "walk_SE_preview.gif"
+    }
+  }
+}

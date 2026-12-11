@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.0-phase01 — 2026-12-11
+Phase 01 — Character & Visual Vertical Slice (awaiting owner review)
+
+### Added
+- Godot 4.3 project (GL Compatibility), main menu with English/Thai toggle (Noto Sans Thai, OFL).
+- Official Male Novice asset import: 6 idle + 8 walk SE frames renamed to the naming convention; original pack kept untouched in `_source/`; reference/concept images archived.
+- Character manifest schema v1 + in-memory conversion of the owner's pack manifest.
+- `CharacterRenderer`: per-animation ground pivot, uniform scale, mipmapped filtering, ground shadow, hitbox/collision/pivot/bounds overlays, onion skin, animation events, explicit missing-asset fallback (never mirrored).
+- `AnimationStateMachine` (13 states, priorities/interrupts from `data/animation/animation_states.json`).
+- `MovementModel` (world-space, click-to-move + WASD, accel/decel, arrival); walk speed calibrated to the delivered walk cycle (135 px/s).
+- Isometric test scene: placeholder ground + props, Y-sort depth, occlusion fade, collision, camera follow/zoom, HUD with live asset status, SE route test.
+- Character Preview Studio: character/animation/8-direction selection, play/pause/step, FPS, scale, zoom, 10 backgrounds, grid, pivot, hitbox, collision, bounds, shadow, onion skin, ground-motion foot-slide check, Idle→Walk→Idle transition test, manifest import, sprite-sheet import, validation matrix, layer-order panel, log.
+- Python asset audit tool (`tools/asset_audit/audit_character.py`) and report.
+- Headless test runner (19 tests) and Xvfb visual capture script.
+- Project documentation set.

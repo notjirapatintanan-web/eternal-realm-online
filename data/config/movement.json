@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "notes": "Screen-space speeds in px/s at zoom 1, measured along the iso SE diagonal. walk_reference_speed is the speed at which the walk frames play at their authored fps. 135 was measured from the delivered walk_SE frames: the planted boot moves ~37 source px/frame horizontally at 9.09 fps and render scale 0.36 (=121 px/s horizontal => 135 px/s along the 2:1 diagonal). Animation playback scales with actual speed / reference speed, clamped.",
+  "walk_speed": 135.0,
+  "run_speed": 270.0,
+  "walk_reference_speed": 135.0,
+  "anim_speed_scale_min": 0.6,
+  "anim_speed_scale_max": 1.6,
+  "arrive_distance": 4.0,
+  "acceleration": 1400.0,
+  "deceleration": 1800.0,
+  "min_moving_speed": 8.0
+}

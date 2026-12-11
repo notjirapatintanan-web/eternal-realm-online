@@ -1,0 +1,60 @@
+extends TestCase
+
+
+func test_click_to_move_arrives() -> void:
+	var iso := GameData.iso
+	var m := MovementModel.from_config(GameData.movement, iso)
+	var pos := Vector2(1, 1)
+	m.move_to(Vector2(4, 1))
+	var t := 0.0
+	while t < 10.0 and (m.has_target or m.is_moving()):
+		pos += m.step(pos, 1.0 / 60.0) / 60.0
+		t += 1.0 / 60.0
+	near(pos.x, 4.0, 0.1, "arrived x")
+	near(pos.y, 1.0, 0.01, "stayed on line")
+	check(t < 5.0, "arrived in reasonable time (%.2fs)" % t)
+	eq(Direction8.from_world_vector(Vector2(3, 0)), "SE", "path is SE")
+
+
+func test_walk_speed_matches_config() -> void:
+	var iso := GameData.iso
+	var m := MovementModel.from_config(GameData.movement, iso)
+	m.set_input(Vector2(1, 0))
+	var v := Vector2.ZERO
+	for i in 120:
+		v = m.step(Vector2.ZERO, 1.0 / 60.0)
+	near(iso.world_to_screen_vector(v).length(), float(GameData.movement.walk_speed), 0.5, "SE screen speed px/s")
+
+
+func test_renderer_resolves_missing_without_mirroring() -> void:
+	var r := CharacterRenderer.new()
+	r.setup(CharacterManifest.load_from_file("res://assets/characters/novice_male/manifest.json"), GameData.animation_states)
+	var a := r.resolve("walk", "SE")
+	check(not a.missing, "walk SE delivered")
+	var b := r.resolve("walk", "NW")
+	check(b.missing, "walk NW flagged missing")
+	eq(b.dir, "SE", "shows real SE frames")
+	var c := r.resolve("run", "SE")
+	check(c.missing and c.anim == "walk", "run falls back to walk (flagged)")
+	var d := r.resolve("attack_heavy", "N")
+	check(d.missing and d.anim == "idle", "attack_heavy -> attack_normal -> idle chain: %s" % str(d))
+	r.free()
+
+
+func test_pivot_applied_per_animation() -> void:
+	var r := CharacterRenderer.new()
+	r.setup(CharacterManifest.load_from_file("res://assets/characters/novice_male/manifest.json"), GameData.animation_states)
+	r.play("idle", "SE")
+	eq(r.sprite.offset, -Vector2(256, 490), "idle offset")
+	eq(r.sprite.sprite_frames.get_frame_count("idle_SE"), 6, "idle frames in SpriteFrames")
+	r.play("walk", "SE")
+	eq(r.sprite.offset, -Vector2(266, 488), "walk offset")
+	eq(r.frame_count(), 8, "walk frames")
+	eq(r.position, Vector2.ZERO, "node origin unchanged by animation switch")
+	r.set_fps_override(20.0)
+	near(r.effective_fps(), 20.0, 0.01, "fps override")
+	r.set_fps_override(0.0)
+	near(r.effective_fps(), 9.0909, 0.01, "manifest fps")
+	r.character_scale = 0.5
+	eq(r.sprite.scale, Vector2(0.5, 0.5), "uniform scale, no stretching")
+	r.free()

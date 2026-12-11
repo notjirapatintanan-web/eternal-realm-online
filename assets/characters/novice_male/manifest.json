@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "character_id": "novice_male",
+  "display_name": "Male Novice",
+  "status": "prototype",
+  "source": {
+    "pack": "_source/Eternal_Realm_Novice_SE_Animation_Pack.zip",
+    "original_manifest": "_source/Eternal_Realm_Novice_SE_Animation_Pack/manifest.json",
+    "note": "Converted from the owner's v0 pack manifest. Frames renamed to the project naming convention; pixels are untouched."
+  },
+  "frame_width": 512,
+  "frame_height": 512,
+  "default_pivot": [
+    256,
+    490
+  ],
+  "render": {
+    "default_scale": 0.36,
+    "shadow": {
+      "radius_x": 70,
+      "radius_y": 22,
+      "opacity": 0.45,
+      "offset_y": 0
+    }
+  },
+  "hitbox": {
+    "x": -70,
+    "y": -470,
+    "w": 140,
+    "h": 470
+  },
+  "collision": {
+    "radius_x": 55,
+    "radius_y": 28
+  },
+  "animations": {
+    "idle": {
+      "fps": 7.142857,
+      "loop": true,
+      "directions": {
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/novice_male_idle_se_001.png",
+            "idle/novice_male_idle_se_002.png",
+            "idle/novice_male_idle_se_003.png",
+            "idle/novice_male_idle_se_004.png",
+            "idle/novice_male_idle_se_005.png",
+            "idle/novice_male_idle_se_006.png"
+          ],
+          "sheet": {
+            "path": "sprites/novice_male_idle_se_sheet.png",
+            "columns": 3,
+            "rows": 2
+          },
+          "pivot_note": "x aligned to body axis (head centre 261), y = ground line from audit"
+        }
+      },
+      "events": []
+    },
+    "walk": {
+      "fps": 9.090909,
+      "loop": true,
+      "directions": {
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            266,
+            488
+          ],
+          "frames": [
+            "walk/novice_male_walk_se_001.png",
+            "walk/novice_male_walk_se_002.png",
+            "walk/novice_male_walk_se_003.png",
+            "walk/novice_male_walk_se_004.png",
+            "walk/novice_male_walk_se_005.png",
+            "walk/novice_male_walk_se_006.png",
+            "walk/novice_male_walk_se_007.png",
+            "walk/novice_male_walk_se_008.png"
+          ],
+          "sheet": {
+            "path": "sprites/novice_male_walk_se_sheet.png",
+            "columns": 4,
+            "rows": 2
+          },
+          "pivot_note": "x shifted +10 so the body axis matches idle (audit head-x delta +10.2); y = walk ground line 488"
+        }
+      },
+      "events": [
+        {
+          "frame": 0,
+          "type": "footstep",
+          "data": {
+            "foot": "front"
+          }
+        },
+        {
+          "frame": 4,
+          "type": "footstep",
+          "data": {
+            "foot": "back"
+          }
+        }
+      ]
+    }
+  }
+}

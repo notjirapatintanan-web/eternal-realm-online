@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "notes": "2:1 dimetric 'isometric' projection. World units are tiles; screen = ((x - y) * tile_w/2, (x + y) * tile_h/2). Direction names (N, NE, ... NW) always mean SCREEN direction, which is how artists draw sprites: SE = toward the bottom-right of the monitor = world +X.",
+  "tile_width": 128,
+  "tile_height": 64
+}
