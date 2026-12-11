@@ -1,5 +1,4 @@
 .godot/
-*.translation
 /build/
 /export/
 __pycache__/
