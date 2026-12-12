@@ -96,7 +96,7 @@ MSG_SAVED,Game saved.,บันทึกเกมแล้ว
 MSG_SAVE_FAILED,Save failed: %s,บันทึกไม่สำเร็จ: %s
 MSG_WELCOME_NEW,"A new Novice arrives in Greenwood Village. Talk to Old Bram, then head east.",โนวิสคนใหม่มาถึงหมู่บ้านกรีนวูด ลองคุยกับบรัมผู้เฒ่า แล้วมุ่งหน้าไปทางตะวันออก
 MSG_WELCOME_BACK,Welcome back. Progress loaded from this browser/computer.,ยินดีต้อนรับกลับ โหลดความคืบหน้าจากเบราว์เซอร์/เครื่องนี้แล้ว
-MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Environment, NPC and icon art are PLACEHOLDERS (Corrupted Slime uses its official art).",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ภาพฉาก NPC และไอคอนยังเป็นภาพชั่วคราว (สไลม์ใช้ภาพจริงแล้ว)
+MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Environment and NPC art are PLACEHOLDERS (Corrupted Slime and item icons use official art).",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ภาพฉากและ NPC ยังเป็นภาพชั่วคราว (สไลม์และไอคอนไอเทมใช้ภาพจริงแล้ว)
 MSG_LANGUAGE_NEXT,Language changed. Some panels update when reopened.,เปลี่ยนภาษาแล้ว บางหน้าต่างจะอัปเดตเมื่อเปิดใหม่
 LEVEL_UP,LEVEL UP!,เลเวลอัป!
 MISS,MISS,พลาด

@@ -67,6 +67,11 @@ Planned: skills (Phase 04), quests (Phase 06), shops (Phase 05).
 | `attack_motion_time`, `attack_hit_delay` | optional per-monster swing timing matching its attack frames (slime 0.72 / 0.36 = impact frame 4 of 8 × 90 ms); default from `balance.combat` | 0 < delay < motion |
 | `level` | 1–999 | checked |
 
+### Registries (2026-12-12)
+- `data/content/monster_registry.json`: `{id, asset_id, name{en,th}, status: in_game|concept_only, concept, sprite_manifest}`. Only `in_game` IDs exist in `monsters.json`.
+- `assets/icons/items/icon_registry.json`: `{icon_id, path, items[], note}`.
+- `data/animation/equipment_layers.json`: `slots{equip_slot: {layer, attach}}`, `attachment_points[]`. Items: `visual_asset` = `built_in_full_body` | null (a path once layer art exists).
+
 ### GM audit log — `data/gm_audit_log.jsonl` (local GM Studio)
 One JSON object per changed value: `{"file", "path", "old", "new", "time" (UTC), "editor"}`. Not exported to the web build. Moves to the `admin_logs` table in Phase 03.
 

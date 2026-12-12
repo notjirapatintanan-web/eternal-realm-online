@@ -64,7 +64,7 @@ Footsteps (dirt, stone; 4 variations each), UI click/hover, ambient village loop
 - **Old Bram** — village guide (`npc_village_guide`): idle 6 frames, facing SE and SW at least; 256×256 portrait for the dialogue window.
 - **Sister Maren** — healer (`npc_healer`): idle 6 frames (SE, SW); portrait; a short heal effect (6–8 frames).
 
-## L. Phase 02 — item icons (now "PH" boxes)
+## L. Phase 02 — item icons (24 delivered 2026-12-12, World & Equipment pack; still missing: Worn Leather Coat, Padded Leather Gloves, a distinct Sturdy Iron Sword; transparent frameless versions wanted — KNOWN_ISSUES WE1/WE2)
 64×64 hand-painted, transparent, readable at 48 px: red potion, tainted slime gel, novice iron sword, worn leather coat, sturdy iron sword, padded leather gloves, traveler boots. Rarity is shown by the frame colour, so icons must not include a frame.
 
 ## M. Phase 02 — world, effects, UI, audio

@@ -1,0 +1,199 @@
+{
+ "schema_version": 1,
+ "source": "Eternal_Realm_World_Equipment_Asset_Pack_v01.zip (sha256 9c33e6c819b7576e72338243dc94986c2fea40fdd96b74ade96de79792e34b9e), equipment/icons/individual",
+ "status": "prototype_ui_icon",
+ "format": "192x192 RGB PNG, painted frame, opaque (no alpha) - used as-is for inventory cells",
+ "icons": [
+  {
+   "icon_id": "hp_potion",
+   "path": "res://assets/icons/items/hp_potion.png",
+   "items": [
+    "itm_red_potion"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "mp_potion",
+   "path": "res://assets/icons/items/mp_potion.png",
+   "items": [
+    "itm_blue_potion"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "bomb",
+   "path": "res://assets/icons/items/bomb.png",
+   "items": [],
+   "note": "No item yet: throwable bombs need the skill/AoE system (Phase 04)."
+  },
+  {
+   "icon_id": "iron_ore",
+   "path": "res://assets/icons/items/iron_ore.png",
+   "items": [
+    "itm_iron_ore"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "amethyst",
+   "path": "res://assets/icons/items/amethyst.png",
+   "items": [
+    "itm_amethyst"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "herbs",
+   "path": "res://assets/icons/items/herbs.png",
+   "items": [
+    "itm_herbs"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "mushroom",
+   "path": "res://assets/icons/items/mushroom.png",
+   "items": [
+    "itm_forest_mushroom"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "spider_silk",
+   "path": "res://assets/icons/items/spider_silk.png",
+   "items": [
+    "itm_spider_silk"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "fang",
+   "path": "res://assets/icons/items/fang.png",
+   "items": [
+    "itm_wolf_fang"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "slime_gel",
+   "path": "res://assets/icons/items/slime_gel.png",
+   "items": [
+    "itm_slime_gel"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "bone",
+   "path": "res://assets/icons/items/bone.png",
+   "items": [
+    "itm_old_bone"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "dagger",
+   "path": "res://assets/icons/items/dagger.png",
+   "items": [
+    "itm_rusty_dagger"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "key",
+   "path": "res://assets/icons/items/key.png",
+   "items": [
+    "itm_rusty_key"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "scroll",
+   "path": "res://assets/icons/items/scroll.png",
+   "items": [
+    "itm_old_scroll"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "ruby_ring",
+   "path": "res://assets/icons/items/ruby_ring.png",
+   "items": [
+    "itm_ruby_ring"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "pendant",
+   "path": "res://assets/icons/items/pendant.png",
+   "items": [
+    "itm_star_pendant"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "leather_boots",
+   "path": "res://assets/icons/items/leather_boots.png",
+   "items": [
+    "itm_traveler_boots"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "iron_helmet",
+   "path": "res://assets/icons/items/iron_helmet.png",
+   "items": [
+    "itm_iron_helmet"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "iron_sword",
+   "path": "res://assets/icons/items/iron_sword.png",
+   "items": [
+    "itm_novice_iron_sword",
+    "itm_sturdy_iron_sword"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "kite_shield",
+   "path": "res://assets/icons/items/kite_shield.png",
+   "items": [
+    "itm_kite_shield"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "bread",
+   "path": "res://assets/icons/items/bread.png",
+   "items": [
+    "itm_bread"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "gold_pouch",
+   "path": "res://assets/icons/items/gold_pouch.png",
+   "items": [
+    "itm_coin_pouch"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "treasure_chest",
+   "path": "res://assets/icons/items/treasure_chest.png",
+   "items": [
+    "itm_locked_chest"
+   ],
+   "note": ""
+  },
+  {
+   "icon_id": "monster_card",
+   "path": "res://assets/icons/items/monster_card.png",
+   "items": [
+    "itm_card_dark_wolf"
+   ],
+   "note": ""
+  }
+ ]
+}

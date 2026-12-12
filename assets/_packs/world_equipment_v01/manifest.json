@@ -1,0 +1,326 @@
+{
+  "project": "Eternal Realm Online",
+  "version": "0.1.0",
+  "status": "prototype_reference_pack",
+  "art_direction": "Hand-Drawn Isometric Dark Fantasy",
+  "assets": [
+    {
+      "path": "monsters/concepts/corrupted_slime.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/forest_rat.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/dark_wolf.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/rotten_skeleton.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/goblin_scout.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/cursed_spider.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/fallen_knight.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/demon_hound.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/ancient_golem.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "monsters/concepts/shadow_beast.png",
+      "status": "concept_only",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGB"
+    },
+    {
+      "path": "maps/greenwood_village/concept.png",
+      "status": "concept_only",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "maps/greenwood_village/environment_reference_sheet.png",
+      "status": "concept_only",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA"
+    },
+    {
+      "path": "equipment/concepts/weapons.png",
+      "status": "concept_only",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/concepts/armor.png",
+      "status": "concept_only",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/source_sheet.png",
+      "status": "source_sheet",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/hp_potion.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/mp_potion.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/bomb.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/iron_ore.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/amethyst.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/herbs.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/mushroom.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/spider_silk.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/fang.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/slime_gel.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/bone.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/dagger.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/key.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/scroll.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/ruby_ring.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/pendant.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/leather_boots.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/iron_helmet.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/iron_sword.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/kite_shield.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/bread.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/gold_pouch.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/treasure_chest.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    {
+      "path": "equipment/icons/individual/monster_card.png",
+      "status": "prototype_ui_icon",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    }
+  ],
+  "monster_ids": [
+    "corrupted_slime",
+    "forest_rat",
+    "dark_wolf",
+    "rotten_skeleton",
+    "goblin_scout",
+    "cursed_spider",
+    "fallen_knight",
+    "demon_hound",
+    "ancient_golem",
+    "shadow_beast"
+  ],
+  "icon_ids": [
+    "hp_potion",
+    "mp_potion",
+    "bomb",
+    "iron_ore",
+    "amethyst",
+    "herbs",
+    "mushroom",
+    "spider_silk",
+    "fang",
+    "slime_gel",
+    "bone",
+    "dagger",
+    "key",
+    "scroll",
+    "ruby_ring",
+    "pendant",
+    "leather_boots",
+    "iron_helmet",
+    "iron_sword",
+    "kite_shield",
+    "bread",
+    "gold_pouch",
+    "treasure_chest",
+    "monster_card"
+  ],
+  "limitations": [
+    "Monster concepts are not transparent in-game sprites or animations.",
+    "Map concept and environment sheet are references, not a navigable tilemap or separate transparent props.",
+    "Weapon and armor sheets are not rigged or aligned equipment overlays.",
+    "Individual icons retain their decorative frames and opaque backgrounds.",
+    "No game engine integration or gameplay validation has been performed."
+  ]
+}

@@ -4,7 +4,7 @@
 **Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
 **Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.2.2-slime (Phase 02 + Novice SE action pack + Corrupted Slime pack + GM Studio monster editor)
+Last updated: 2026-12-12 · version 0.2.3-icons (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons)
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:
@@ -35,6 +35,14 @@ Everything lives in data: `data/content/` (balance, class, EXP table 1–99, mon
 - **Monster Database:** `data/content/monsters.json` (new fields `detect_time`, `hit_stun`, `attack_motion_time`, `attack_hit_delay`, validated by ContentDB); collision radius 0.3 → 0.4 tiles to match the art.
 - **Game Master Studio — Monster Editor** (`tools/gm_studio/`, local owner tool): edit Level, Max HP, ATK, DEF, Base/Job EXP, Gold, drop rates (per item + equipment roll), respawn time, aggro/chase range, move speed, AI type; 8-direction animation preview; **Validate** with the game's ContentDB rules, **Publish** to the JSON files with an audit log (`data/gm_audit_log.jsonl`: who, when, old, new), **Revert**. Access: only from the project source in the Godot editor on a desktop (`GmAccess`); the menu button is hidden and the studio files are **excluded from the web export** (verified: not in `index.pck`). Server roles/RBAC come with Phase 03 accounts.
 - Tests: new suite `test_corrupted_slime` (14 tests: manifest, 288 source PNGs, 256 px import + pivot, controller flows in 8 directions, AI states, GM editor publish/audit/reject/revert, access gate). Captures: `tests/capture/capture_slime.tscn` (8-direction ring + real combat), `tests/capture/capture_gm.tscn`.
+
+## World & Equipment Asset Pack v0.1 (2026-12-12, owner approved as the next task)
+README, CLAUDE_IMPORT_PROMPT_TH.txt and manifest.json read first. What was done with each part:
+- **24 item icons** → `assets/icons/items/<icon_id>.png` (unchanged 192×192 RGB with painted frame), bound to item IDs in `data/content/items.json` (`assets/icons/items/icon_registry.json`). 5 existing items now use them (Red Potion, Slime Gel, both iron swords share `iron_sword`, Traveler's Boots); **18 new item records** use the rest (Blue Potion restores MP, Bread restores HP, 8 materials, dagger, helmet, kite shield, ruby ring, star pendant, 3 quest items, Dark Wolf Card). `bomb` has no item yet (needs throw/AoE skills). New items are in the database but **not obtainable yet** (no drop table / shop uses them); the inventory/hotbar/equipment UI shows the icons for every item that has one (seen in the game capture).
+- **10 monster IDs** registered in `data/content/monster_registry.json` (`mon_<id>`, EN/TH names). Only the slime is `in_game`; the other 9 are `concept_only` — their concepts (opaque background) are archived in `assets/monsters/<id>/concept/` (not imported, not exported) and are **not used as sprites**.
+- **Weapon / armor concept sheets** archived as the visual standard; `data/animation/equipment_layers.json` prepares slot → layer → attachment point. **Equipment still changes stats only** — no layer art exists, so nothing claims a visual change (test enforces `visual_asset` is null or built-in).
+- **Village concept + environment reference sheet** archived in `assets/_packs/world_equipment_v01/`. The village concept is byte-identical to `01_Concept_Art.png` of the Greenwood Village Complete Pack, which supersedes this part (see the Greenwood section).
+- Tests: `test_world_equipment_pack` (4 tests). Full suite 83 tests, 871 checks, 0 failed.
 
 ## Phase 02 test results (all run for real, 2026-12-12, this container)
 | Check | Result |

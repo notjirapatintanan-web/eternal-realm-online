@@ -22,6 +22,15 @@ Last verified: 2026-12-12 (Phase 02 test pass + action pack integration).
 | A7 | Info | 2.gif (8-frame idle variant, 443 px) | Not in the pack; archived as `reference/novice_male_idle_se_alt_draft_8f.gif` and unused | — | Say if it should replace the 6-frame idle |
 | A8 | Info | pack status | Pack README calls the art an "animation draft, not approved production asset" | README.txt | Treat everything as prototype until approved |
 
+## World & Equipment pack v0.1 (received 2026-12-12)
+| ID | Severity | Issue | Request |
+|---|---|---|---|
+| WE1 | Low | Icons are opaque RGB with a painted frame baked in; fine for inventory cells, but cannot be used on the ground, in tooltips on other backgrounds, or with rarity frames without double borders | Transparent (RGBA) icon versions without frame |
+| WE2 | Low | No icon for Worn Leather Coat (chest) or Padded Leather Gloves; Sturdy and Novice iron swords share one icon | 3 icons |
+| WE3 | Info | 9 of 10 monsters are concept art only (opaque background, single pose) — not usable in game | Sprite packs like the slime's |
+| WE4 | Info | Weapon/armor sheets are concepts, not aligned layers — equipment visuals stay off | Direction-specific layer frames + attachment points |
+| WE5 | Info | 18 new items are not obtainable yet (no shop/drop uses them) | Owner/GM decides drops & prices (GM Studio item editor is Phase 10) |
+
 ## Corrupted Slime pack v01 (received 2026-12-12)
 Checked with frame measurements over all 288 frames and in the game (8-direction ring capture + real combat capture, `docs/screenshots/slime_8dir_ring.gif`, `game_slime_combat.gif`).
 

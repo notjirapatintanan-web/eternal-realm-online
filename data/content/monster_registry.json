@@ -1,0 +1,116 @@
+{
+ "schema_version": 1,
+ "notes": "Registered monster IDs (owner World & Equipment pack v0.1, master spec section 17). status: in_game = record in monsters.json with sprite manifest; concept_only = reference art only, NOT usable as a sprite (opaque background, no animation). Stats are defined only when a monster is implemented.",
+ "monsters": [
+  {
+   "id": "mon_corrupted_slime",
+   "asset_id": "corrupted_slime",
+   "name": {
+    "en": "Corrupted Slime",
+    "th": "สไลม์ต้องคำสาป"
+   },
+   "status": "in_game",
+   "concept": "res://assets/monsters/corrupted_slime/concept/corrupted_slime_concept.png",
+   "sprite_manifest": "res://assets/monsters/corrupted_slime/manifest.json"
+  },
+  {
+   "id": "mon_forest_rat",
+   "asset_id": "forest_rat",
+   "name": {
+    "en": "Forest Rat",
+    "th": "หนูป่า"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/forest_rat/concept/forest_rat_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_dark_wolf",
+   "asset_id": "dark_wolf",
+   "name": {
+    "en": "Dark Wolf",
+    "th": "หมาป่าทมิฬ"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/dark_wolf/concept/dark_wolf_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_rotten_skeleton",
+   "asset_id": "rotten_skeleton",
+   "name": {
+    "en": "Rotten Skeleton",
+    "th": "โครงกระดูกเน่า"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/rotten_skeleton/concept/rotten_skeleton_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_goblin_scout",
+   "asset_id": "goblin_scout",
+   "name": {
+    "en": "Goblin Scout",
+    "th": "ก็อบลินสอดแนม"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/goblin_scout/concept/goblin_scout_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_cursed_spider",
+   "asset_id": "cursed_spider",
+   "name": {
+    "en": "Cursed Spider",
+    "th": "แมงมุมต้องคำสาป"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/cursed_spider/concept/cursed_spider_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_fallen_knight",
+   "asset_id": "fallen_knight",
+   "name": {
+    "en": "Fallen Knight",
+    "th": "อัศวินผู้ล่มสลาย"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/fallen_knight/concept/fallen_knight_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_demon_hound",
+   "asset_id": "demon_hound",
+   "name": {
+    "en": "Demon Hound",
+    "th": "สุนัขปีศาจ"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/demon_hound/concept/demon_hound_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_ancient_golem",
+   "asset_id": "ancient_golem",
+   "name": {
+    "en": "Ancient Golem",
+    "th": "โกเลมโบราณ"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/ancient_golem/concept/ancient_golem_concept.png",
+   "sprite_manifest": null
+  },
+  {
+   "id": "mon_shadow_beast",
+   "asset_id": "shadow_beast",
+   "name": {
+    "en": "Shadow Beast",
+    "th": "อสูรเงา"
+   },
+   "status": "concept_only",
+   "concept": "res://assets/monsters/shadow_beast/concept/shadow_beast_concept.png",
+   "sprite_manifest": null
+  }
+ ]
+}

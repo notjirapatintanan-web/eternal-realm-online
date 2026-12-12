@@ -1,0 +1,7 @@
+ให้ตรวจสอบโปรเจกต์ Eternal Realm Online เดิมก่อน แล้วอ่าน README.md และ manifest.json ใน Asset Pack นี้
+1. ลงทะเบียน Monster ID ทั้ง 10 ชนิด ใช้ Concept Art เป็นภาพอ้างอิงเท่านั้น อย่าใช้ภาพที่มีพื้นหลังเป็นตัวละครในฉากจริง
+2. สร้างโครงสร้าง Greenwood Village ตามภาพต้นแบบ โดยแยกพื้น วัตถุ Collision Navigation Portal และ Depth Sorting; แจ้งรายการ Tileset และ Sprite ที่ยังขาด
+3. นำ Item Icon แยก 24 ไฟล์เข้า Inventory UI และผูกกับ Item ID ที่สอดคล้องกัน
+4. ใช้ Weapon และ Armor Concept เป็นมาตรฐานงานภาพ เตรียม Equipment Layer/Attachment Point แต่ห้ามอ้างว่าระบบเปลี่ยนรูปลักษณ์สมบูรณ์จนกว่าจะมี Sprite ที่รองรับ
+5. รักษาระบบเดิมและ Art Direction ห้ามสร้างภาพทดแทนด้วย SVG หรือรูปทรงง่ายแล้วอ้างเป็น Final Asset
+6. ทดสอบสิ่งที่ทำได้จริง อัปเดต ASSET_REQUIREMENTS.md และ PROJECT_STATUS.md ระบุ Asset ที่ขาดและข้อจำกัดก่อนเริ่มขั้นถัดไป

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "prepared, no layer art yet",
+  "notes": "Equipment slot -> character layer (layer_order.json) and the attachment point each layer follows. Attachment points are per animation/direction/frame in the character manifest ('attachment_points': {anim: {dir: {point: [[x,y,rot_deg], ...per frame]}}}). Nothing is drawn until an item has a visual_asset with direction-specific layer frames; the Male Novice is one full-body sprite (sword, coat, boots are part of it). Weapon/armor concept sheets in assets/_packs/world_equipment_v01/equipment/concepts are the visual standard for future layers.",
+  "slots": {
+    "main_hand": { "layer": "main_hand_weapon", "attach": "hand_r" },
+    "off_hand":  { "layer": "off_hand_weapon",  "attach": "hand_l" },
+    "helmet":    { "layer": "head",             "attach": "head" },
+    "chest":     { "layer": "chest",            "attach": "torso" },
+    "shoulder":  { "layer": "shoulder",         "attach": "shoulder_l" },
+    "gloves":    { "layer": "hand",             "attach": "hand_r" },
+    "pants":     { "layer": "pants",            "attach": "hips" },
+    "boots":     { "layer": "boots",            "attach": "feet" },
+    "cape":      { "layer": "cape",             "attach": "neck" },
+    "necklace":  { "layer": null,               "attach": "neck" },
+    "ring_1":    { "layer": null,               "attach": null },
+    "ring_2":    { "layer": null,               "attach": null }
+  },
+  "attachment_points": ["hand_r", "hand_l", "head", "torso", "shoulder_l", "hips", "feet", "neck"]
+}
