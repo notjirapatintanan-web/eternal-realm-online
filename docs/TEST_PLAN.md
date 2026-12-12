@@ -84,5 +84,15 @@ CI also runs `tools/ci/check_secrets.sh` (✅ verified to fail on a planted fake
 11b. Action animations (facing SE looks right; other directions show SE frames + banner): hold Shift while moving → run loops; attack a slime → one swing, damage number appears on the downward slash, then idle; stand still and let a slime hit you → hit reaction; die → the Novice falls and stays down, the respawn panel appears below him after ~1.5 s.
 12. Note FPS in the field with several slimes on screen and your CPU/GPU/browser.
 
+## Manual checklist — Corrupted Slime + GM Studio (2026-12-12)
+1. Browser build → Start/Continue → walk east into Greenwood Outskirts. Slimes idle (gentle wobble) and wander (hopping) in all directions.
+2. Walk next to a slime: it ignores you (passive starter monster). Click it: a yellow "!" appears, it turns to you, then fights back. (GM Studio → Aggro: set the slime to aggressive to make it notice you within 3 tiles.)
+3. Let it reach you: attack lunges toward you; your damage number appears at the lunge's peak.
+4. Click it: it plays the hit reaction when struck (not in the middle of its own wind-up), dies, the puddle stays until it respawns ~12 s later in its area; you get EXP/Gold and can pick up the drop.
+5. Run far away while it chases: it gives up, returns home and heals.
+6. Press G: pivot (cross), hitbox (red) and collision (green) on you and on every slime.
+7. Desktop only (Godot editor, project opened from source): main menu → *GM Studio — Monster Editor*. Change HP / ATK / drop rate → Validate → Publish; check `data/content/monsters.json` and `data/gm_audit_log.jsonl`; set Aggro > Chase → Validate shows the error and Publish refuses; Revert. The button does not exist in the browser build.
+Automated: `test_corrupted_slime` (in `tests/run_tests.tscn`), captures `tests/capture/capture_slime.tscn` and `capture_gm.tscn` (Xvfb).
+
 ## Performance (P1 — open)
 Target 60 FPS on the owner's PC, desktop and browser. Not yet measured on real hardware (container had only software rendering). Owner: run `tests/perf/perf_probe.tscn` from the editor (F6 on that scene) and send the `[perf]` lines from the Output panel; in the browser, open DevTools → Console, enter and leave the test scene, and send the `[perf]` line.

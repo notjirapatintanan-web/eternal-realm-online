@@ -196,6 +196,7 @@ func _add_entity_view(e: SimEntity) -> void:
 		v.add_to_group(PlaceholderProp.OCCLUDABLE_GROUP)
 	world.add_child(v)
 	views[e.id] = v
+	_apply_debug(v)
 
 
 func _add_loot_view(l: Dictionary) -> void:
@@ -215,8 +216,6 @@ func _place_views(alpha: float) -> void:
 		var e: SimEntity = sim.entity(id)
 		if e != null:
 			(views[id] as Node2D).position = iso.world_to_screen(e.prev_pos.lerp(e.pos, alpha))
-			if views[id] is WorldViews.MonsterView:
-				(views[id] as WorldViews.MonsterView).set_facing_world(e.facing)
 
 
 # ---------------------------------------------------------------- frame
@@ -239,6 +238,11 @@ func _process(delta: float) -> void:
 		hud.on_event(ev)
 	_place_views(alpha)
 	player_view.sync(sim.player, delta)
+	for id in views:
+		if views[id] is WorldViews.MonsterView:
+			var me: SimEntity = sim.entity(id)
+			if me != null:
+				(views[id] as WorldViews.MonsterView).sync(me, delta)
 	_update_hover()
 	for id in views:
 		views[id].selected = id == _selected
@@ -277,9 +281,17 @@ func _handle_event(ev: Dictionary) -> void:
 					player_view.add_child(WorldViews.SwingFx.new(dir))
 			elif views.has(src) and dst != null:
 				var a: SimEntity = sim.entity(src)
-				(views[src] as WorldViews.MonsterView).lunge(iso.world_to_screen_vector(dst.pos - a.pos))
+				var amv := views[src] as WorldViews.MonsterView
+				if amv.has_real_art():
+					amv.play_attack(str(ev.facing), float(ev.motion))
+				else:
+					amv.lunge(iso.world_to_screen_vector(dst.pos - a.pos))
 		"damage":
 			_on_damage(ev)
+		"ai":
+			if str(ev.state) == "detect" and views.has(int(ev.entity)):
+				var e_ai: SimEntity = sim.entity(int(ev.entity))
+				(views[int(ev.entity)] as WorldViews.MonsterView).alert(float(db.monster(e_ai.def_id).get("detect_time", 0.6)) if e_ai else 0.6)
 		"heal":
 			if views.has(int(ev.entity)):
 				(views[int(ev.entity)] as WorldViews.MonsterView).set_hp(int(ev.hp), int(ev.max_hp))
@@ -341,7 +353,10 @@ func _on_damage(ev: Dictionary) -> void:
 		_float_at(target, str(amount), Color("e0574f"), 18, -110)
 	else:
 		var mv := target as WorldViews.MonsterView
-		mv.flash()
+		if amount > 0:
+			mv.play_hit()
+		else:
+			mv.flash()
 		mv.set_hp(int(ev.hp), int(ev.max_hp))
 		if result == "crit":
 			_float_at(target, "%d!" % amount, Color("ffd36a"), 26, -95, 1.3)
@@ -452,6 +467,17 @@ func _toggle_debug() -> void:
 	r.show_pivot = debug_overlay
 	r.show_hitbox = debug_overlay
 	r.show_collision = debug_overlay
+	for id in views:
+		_apply_debug(views[id])
+
+
+## Pivot / hitbox / collision overlays on monsters with real art (G key).
+func _apply_debug(v: Node) -> void:
+	if v is WorldViews.MonsterView and (v as WorldViews.MonsterView).renderer != null:
+		var mr := (v as WorldViews.MonsterView).renderer
+		mr.show_pivot = debug_overlay
+		mr.show_hitbox = debug_overlay
+		mr.show_collision = debug_overlay
 
 
 # ---------------------------------------------------------------- save / exit

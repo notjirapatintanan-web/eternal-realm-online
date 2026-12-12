@@ -169,7 +169,12 @@ class PlayerView extends EntityView:
 		draw_selection_ring(34, 15)
 
 
-## Monster: real sprite if its manifest exists, otherwise a labelled placeholder.
+## Monster: the Monster Animation Controller. With a manifest (official art)
+## it drives a CharacterRenderer through an AnimationStateMachine built from
+## data/animation/monster_animation_states.json: idle/move loop, attack and hit
+## play once, death holds its last frame until the simulation respawns the
+## monster. Without a manifest it draws a labelled PLACEHOLDER.
+## Display only: every state change comes from WorldSim entities and events.
 class MonsterView extends EntityView:
 	var def: Dictionary = {}
 	var display_name := ""
@@ -178,14 +183,19 @@ class MonsterView extends EntityView:
 	var max_hp := 1
 	var alive := true
 	var renderer: CharacterRenderer
+	var fsm: AnimationStateMachine
 	var _t := 0.0
 	var _flash := 0.0
 	var _lunge := Vector2.ZERO
 	var _lunge_t := 0.0
 	var _death_t := 0.0
+	var _spawn_t := 1.0
+	var _alert_t := 0.0
+	var _action_left := 0.0
 	var _show_bar_until := -1.0
 	var _clock := 0.0
 	var _facing_vec := Vector2(1, 0.5)
+	var _move_ref := 1.0
 	var radius_px := 30.0
 
 	func _init() -> void:
@@ -196,15 +206,35 @@ class MonsterView extends EntityView:
 		display_name = ContentDB.text(def.get("name", def.get("id", "?")))
 		level = int(def.get("level", 1))
 		radius_px = float(def.get("radius", 0.3)) * GameData.iso.tile_w * 0.5 * 1.5
+		_move_ref = maxf(0.05, float(def.get("move_speed", 1.0)))
 		var mp := str(def.get("animation_asset", ""))
 		if mp != "" and FileAccess.file_exists(mp):
-			renderer = CharacterRenderer.new()
-			add_child(renderer)
-			renderer.setup(CharacterManifest.load_from_file(mp), GameData.animation_states)
+			var m := CharacterManifest.load_from_file(mp)
+			if m != null and m.is_valid():
+				fsm = AnimationStateMachine.new(GameData.monster_animation_states)
+				renderer = CharacterRenderer.new()
+				renderer.name = "Renderer"
+				add_child(renderer)
+				renderer.setup(m, GameData.monster_animation_states)
+				renderer.animation_finished.connect(func(st: String) -> void:
+					if renderer.shown_anim == fsm.current_state:
+						fsm.notify_finished(st))
+				fsm.state_changed.connect(func(_o: String, _n: String) -> void: renderer.play(fsm.current_state, fsm.facing))
+				fsm.facing_changed.connect(func(_o: String, _n: String) -> void: renderer.play(fsm.current_state, fsm.facing))
+				renderer.play(fsm.current_state, fsm.facing)
 		_t = randf() * 10.0
 
+	func has_real_art() -> bool:
+		return renderer != null
+
 	func hit_rect() -> Rect2:
+		if renderer != null:
+			var h := renderer.manifest.hitbox()
+			return Rect2(h.position * renderer.character_scale, h.size * renderer.character_scale)
 		return Rect2(-radius_px - 6, -radius_px * 1.6 - 8, (radius_px + 6) * 2, radius_px * 1.6 + 16)
+
+	func _bar_top() -> float:
+		return (hit_rect().position.y - 10.0) if renderer != null else -radius_px * 1.9 - 14
 
 	func set_hp(v: int, m: int) -> void:
 		hp = v
@@ -216,6 +246,74 @@ class MonsterView extends EntityView:
 		_flash = 1.0
 		_show_bar_until = _clock + 6.0
 
+	## Detect: a short "!" above the monster while it notices the player.
+	func alert(duration: float) -> void:
+		_alert_t = maxf(0.4, duration)
+
+	## Called every frame with the simulation entity (velocity in world tiles/s).
+	func sync(e: SimEntity, delta: float) -> void:
+		set_facing_world(e.facing)
+		if fsm == null:
+			return
+		fsm.update(delta)
+		if _action_left > 0.0:
+			_action_left -= delta
+			if _action_left <= 0.0 and renderer.shown_anim != fsm.current_state:
+				fsm.notify_finished(fsm.current_state)
+		if not e.alive:
+			return
+		var speed := e.velocity.length()
+		var moving := speed >= 0.05
+		fsm.set_locomotion("move" if moving else "idle")
+		fsm.set_facing(e.facing)
+		if fsm.is_locomotion(fsm.current_state):
+			# The hop cycle follows the real ground speed (returning home is faster).
+			renderer.set_speed_scale(clampf(speed / _move_ref, 0.7, 1.6) if moving else 1.0)
+
+	## Attack lasting `motion` seconds (simulation timing): the 8 frames are fitted
+	## so the manifest's attack_impact frame lands on the simulation's hit moment.
+	func play_attack(facing: String, motion: float) -> void:
+		if fsm == null:
+			return
+		fsm.set_facing(facing)
+		var ok := fsm.request("attack")
+		if not ok and fsm.current_state == "attack":
+			fsm.force(fsm.locomotion_state)
+			ok = fsm.request("attack")
+		if not ok:
+			return
+		_action_left = motion
+		renderer.play("attack", fsm.facing, true)
+		var length := _length("attack")
+		renderer.set_speed_scale(length / motion if length > 0.0 and motion > 0.0 else 1.0)
+
+	## Take damage: hit reaction once, unless the attack's impact is still to come
+	## (then only the flash, so a monster's swing is never cancelled visually).
+	func play_hit() -> void:
+		flash()
+		if fsm == null or not alive:
+			return
+		var cur := fsm.current_state
+		if cur == "death":
+			return
+		if cur == "attack" and renderer.shown_anim == "attack" and renderer.sprite.frame <= renderer.manifest.event_frame("attack", "attack_impact"):
+			return
+		if fsm.request("hit") or (cur == "hit" and _restart("hit")):
+			_action_left = _length("hit")
+			renderer.play("hit", fsm.facing, true)
+			renderer.set_speed_scale(1.0)
+
+	func _restart(st: String) -> bool:
+		fsm.force(fsm.locomotion_state)
+		return fsm.request(st)
+
+	func _length(st: String) -> float:
+		var m := renderer.manifest
+		if not m.has_animation(st):
+			return 0.0
+		var dirs := m.directions_for(st)
+		return float(m.frame_count(st, dirs[0])) / maxf(0.01, m.fps(st)) if not dirs.is_empty() else 0.0
+
 	func lunge(dir_screen: Vector2) -> void:
 		_lunge = dir_screen.normalized() * 14.0
 		_lunge_t = 0.25
@@ -223,40 +321,66 @@ class MonsterView extends EntityView:
 	func set_facing_world(f: String) -> void:
 		_facing_vec = GameData.iso.world_to_screen_vector(Direction8.to_world_vector(f)).normalized()
 
+	func current_state() -> String:
+		return fsm.current_state if fsm != null else ("death" if not alive else "idle")
+
 	func die() -> void:
 		alive = false
 		_death_t = 0.0
+		_alert_t = 0.0
+		_action_left = 0.0
+		_flash = 0.0
+		if fsm != null:
+			fsm.force("death")      # holds the last frame until revive()
+			renderer.set_speed_scale(1.0)
+			renderer.modulate = Color.WHITE
 
 	func revive() -> void:
 		alive = true
 		modulate = Color.WHITE
 		scale = Vector2.ONE
+		_spawn_t = 0.0
+		if fsm != null:
+			fsm.force("idle")
+			fsm.set_locomotion("idle")
+			renderer.set_speed_scale(1.0)
+			renderer.play("idle", fsm.facing, true)
 
 	func _process(delta: float) -> void:
 		_clock += delta
 		_t += delta
 		_flash = maxf(0.0, _flash - delta * 5.0)
+		_alert_t = maxf(0.0, _alert_t - delta)
 		if _lunge_t > 0.0:
 			_lunge_t -= delta
-		if not alive:
+		if renderer != null:
+			renderer.modulate = Color(1, 1, 1).lerp(Color(1.9, 1.6, 1.6), _flash)
+			if _spawn_t < 1.0:
+				_spawn_t = minf(1.0, _spawn_t + delta / 0.5)   # respawn fade-in
+				modulate.a = _spawn_t
+		elif not alive:
 			_death_t += delta
 			modulate.a = clampf(1.0 - _death_t / 0.8, 0.0, 1.0)
 			scale = Vector2(1.0 + _death_t * 0.6, maxf(0.05, 1.0 - _death_t * 1.2))
 		queue_redraw()
 
 	func _draw() -> void:
-		draw_selection_ring(radius_px + 8, (radius_px + 8) * 0.45)
+		if alive:
+			var rr := radius_px + 8 if renderer == null else renderer.manifest.collision_radii().x * renderer.character_scale + 6
+			draw_selection_ring(rr, rr * 0.42)
 		var off := _lunge * (sin(clampf(_lunge_t / 0.25, 0.0, 1.0) * PI))
 		if renderer == null:
 			_draw_placeholder_slime(off)
 		var show_bar := alive and (selected or hovered or _clock < _show_bar_until or hp < max_hp)
-		var top := -radius_px * 1.9 - 14
+		var top := _bar_top()
 		if show_bar:
 			var w := 56.0
 			draw_rect(Rect2(-w * 0.5 - 1, top - 1, w + 2, 7), Color(0.05, 0.03, 0.02, 0.85))
 			draw_rect(Rect2(-w * 0.5, top, w * float(hp) / max_hp, 5), Color("b8322c"))
 		if alive and (hovered or selected):
 			ErTheme.draw_outlined(self, Vector2(0, top - 8), "%s  Lv %d" % [display_name, level], 13, ErTheme.BEIGE)
+		if alive and _alert_t > 0.0:
+			ErTheme.draw_outlined(self, Vector2(0, top - 26 - sin(_alert_t * 12.0) * 2.0), "!", 26, Color("f0c24a"))
 
 	## PLACEHOLDER: shaded gel blob so the gameplay is testable. Not final art.
 	func _draw_placeholder_slime(off: Vector2) -> void:

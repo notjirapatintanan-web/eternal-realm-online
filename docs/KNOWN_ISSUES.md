@@ -22,6 +22,20 @@ Last verified: 2026-12-12 (Phase 02 test pass + action pack integration).
 | A7 | Info | 2.gif (8-frame idle variant, 443 px) | Not in the pack; archived as `reference/novice_male_idle_se_alt_draft_8f.gif` and unused | — | Say if it should replace the 6-frame idle |
 | A8 | Info | pack status | Pack README calls the art an "animation draft, not approved production asset" | README.txt | Treat everything as prototype until approved |
 
+## Corrupted Slime pack v01 (received 2026-12-12)
+Checked with frame measurements over all 288 frames and in the game (8-direction ring capture + real combat capture, `docs/screenshots/slime_8dir_ring.gif`, `game_slime_combat.gif`).
+
+| ID | Severity | Issue | Handled in engine? | Request |
+|---|---|---|---|---|
+| SL1 | Medium | The pack's own notes say all motion frames are **derived by squash/stretch, shear, lunge, hop and collapse** of one illustration per direction — no hand-drawn animation poses. Reads well at game size, but is not the hand-drawn animation standard of ART_DIRECTION.md | No (art) | Hand-drawn key poses for attack and death at least (later revision) |
+| SL2 | Low | **Size differs by direction:** body height N ≈ 270 px vs W/E ≈ 225 px (≈ 20 %); turning N↔W visibly changes the blob's height | Not corrected (scaling one direction would distort its drawing) | Same silhouette height for all 8 directions in the next revision |
+| SL3 | Info | Move frames hop up to 34 px above the ground (intended, as README says); attack lunge frames for S/SE/SW reach 10–13 px below the ground line | Kept as drawn (visual lunge) | — |
+| SL4 | Low | No portrait for the target frame; no hit/impact effect art (flash only) | Target frame shows name/HP only | Portrait 128×128, small gel-splash effect |
+| SL5 | Info | Web cost: +4.3 MB download (frames imported at 256 px, lossy WebP 0.9); all 288 textures stay loaded (≈ 100 MB GPU memory incl. mipmaps) once the first slime appears | Import capped at 256 px (on-screen size ≈ 200 px for the full 512 frame) | Atlas packing / per-direction streaming when more monsters arrive (W1 plan) |
+| SL6 | Info | The dead slime stays on the ground (last death frame) until it respawns (12 s) as requested; its puddle can partly cover a dropped loot bag | Loot label stays readable and clickable | — |
+| SL7 | Info | Pack README: directions were mapped by eye. **Verified in the game camera:** with 8 slimes around the Novice, every one faces and lunges at him (N, NE, E, SE, S, SW, W, NW correct) | — | — |
+Edge halos: none visible at game scale or in the 2× GM Studio preview (visual check only, no automated halo metric).
+
 ## Action pack v0.1 (run / attack / hit / death SE, received 2026-12-12)
 Measured with `tools/asset_audit` and frame analysis; seen in the game captures (`docs/screenshots/game_novice_actions_se.gif`). Corrections that could be made without touching pixels are in the manifest (pivot, `frame_offsets`, `scale_correction`); the rest needs redrawn art.
 

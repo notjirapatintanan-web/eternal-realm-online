@@ -3,6 +3,7 @@ APP_TITLE,Eternal Realm Online,Eternal Realm Online
 MENU_STUDIO,Character Preview Studio,สตูดิโอพรีวิวตัวละคร
 MENU_TEST_SCENE,Isometric Test Scene (Phase 01),ฉากทดสอบไอโซเมตริก (เฟส 01)
 MENU_QUIT,Quit,ออก
+MENU_GM_STUDIO,GM Studio — Monster Editor (local),GM Studio — แก้ไขมอนสเตอร์ (เฉพาะเครื่องผู้พัฒนา)
 MENU_LANGUAGE,Language: English,ภาษา: ไทย
 MENU_PHASE,"Phase 02 — Core Gameplay (local prototype, placeholder environment art)",เฟส 02 — ระบบเกมหลัก (ต้นแบบออฟไลน์ ฉากยังเป็นภาพชั่วคราว)
 MENU_PLAY_CONTINUE,Continue — Greenwood,เล่นต่อ — กรีนวูด
@@ -95,7 +96,7 @@ MSG_SAVED,Game saved.,บันทึกเกมแล้ว
 MSG_SAVE_FAILED,Save failed: %s,บันทึกไม่สำเร็จ: %s
 MSG_WELCOME_NEW,"A new Novice arrives in Greenwood Village. Talk to Old Bram, then head east.",โนวิสคนใหม่มาถึงหมู่บ้านกรีนวูด ลองคุยกับบรัมผู้เฒ่า แล้วมุ่งหน้าไปทางตะวันออก
 MSG_WELCOME_BACK,Welcome back. Progress loaded from this browser/computer.,ยินดีต้อนรับกลับ โหลดความคืบหน้าจากเบราว์เซอร์/เครื่องนี้แล้ว
-MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Environment, monster, NPC and icon art are PLACEHOLDERS.",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ภาพฉาก มอนสเตอร์ NPC และไอคอนยังเป็นภาพชั่วคราว
+MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Environment, NPC and icon art are PLACEHOLDERS (Corrupted Slime uses its official art).",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ภาพฉาก NPC และไอคอนยังเป็นภาพชั่วคราว (สไลม์ใช้ภาพจริงแล้ว)
 MSG_LANGUAGE_NEXT,Language changed. Some panels update when reopened.,เปลี่ยนภาษาแล้ว บางหน้าต่างจะอัปเดตเมื่อเปิดใหม่
 LEVEL_UP,LEVEL UP!,เลเวลอัป!
 MISS,MISS,พลาด

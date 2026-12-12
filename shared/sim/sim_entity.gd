@@ -39,7 +39,8 @@ var last_combat := -1000.0
 var last_regen := 0.0
 
 # Monster AI
-var ai_state := "idle"     ## idle | wander | chase | return | dead
+var ai_state := "idle"     ## idle | wander | detect | chase | return | dead
+var stun_until := 0.0       ## monsters: no movement until this time (hit reaction)
 var ai_timer := 0.0
 var home := Vector2.ZERO
 var area := Rect2()

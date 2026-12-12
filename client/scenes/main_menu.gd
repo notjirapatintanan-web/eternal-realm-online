@@ -51,6 +51,9 @@ func _ready() -> void:
 	v.add_child(HSeparator.new())
 	_add_button(v, "studio", func(): get_tree().change_scene_to_file(STUDIO))
 	_add_button(v, "test", func(): get_tree().change_scene_to_file(TEST_SCENE))
+	if GmAccess.available():
+		# Local owner tool only: not shown (and not exported) in the web build.
+		_add_button(v, "gm", func(): get_tree().change_scene_to_file(GmAccess.SCENE))
 	_add_button(v, "lang", func():
 		GameData.toggle_language()
 		_refresh_text())
@@ -98,5 +101,7 @@ func _refresh_text() -> void:
 	_confirm_new.dialog_text = tr("MENU_CONFIRM_NEW")
 	_buttons.studio.text = tr("MENU_STUDIO")
 	_buttons.test.text = tr("MENU_TEST_SCENE")
+	if _buttons.has("gm"):
+		_buttons.gm.text = tr("MENU_GM_STUDIO")
 	_buttons.lang.text = tr("MENU_LANGUAGE")
 	_buttons.quit.text = tr("MENU_QUIT")

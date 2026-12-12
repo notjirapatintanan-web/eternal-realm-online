@@ -2,12 +2,14 @@ extends Node
 ## Autoload "GameData": loads shared configuration once. Pure data, no rendering.
 
 const STATES_PATH := "res://data/animation/animation_states.json"
+const MONSTER_STATES_PATH := "res://data/animation/monster_animation_states.json"
 const LAYER_ORDER_PATH := "res://data/animation/layer_order.json"
 const MOVEMENT_PATH := "res://data/config/movement.json"
 const ISO_PATH := "res://data/config/iso.json"
 const CHARACTERS_DIR := "res://assets/characters"
 
 var animation_states: Dictionary = {}
+var monster_animation_states: Dictionary = {}
 var layer_order: Dictionary = {}
 var movement: Dictionary = {}
 var iso: IsoProjection
@@ -22,6 +24,7 @@ func _init() -> void:
 func reload() -> void:
 	load_errors.clear()
 	animation_states = JsonUtil.read_dict(STATES_PATH, load_errors)
+	monster_animation_states = JsonUtil.read_dict(MONSTER_STATES_PATH, load_errors)
 	layer_order = JsonUtil.read_dict(LAYER_ORDER_PATH, load_errors)
 	movement = JsonUtil.read_dict(MOVEMENT_PATH, load_errors)
 	iso = IsoProjection.from_config(JsonUtil.read_dict(ISO_PATH, load_errors))

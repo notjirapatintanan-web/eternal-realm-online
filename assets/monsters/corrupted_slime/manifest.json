@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "character_id": "corrupted_slime",
+  "display_name": "Corrupted Slime",
+  "kind": "monster",
+  "status": "prototype",
+  "source": {
+    "packs": [
+      {
+        "pack": "Eternal_Realm_Corrupted_Slime_Asset_Pack_v01.zip (owner upload, not stored in git: 82.7 MB; sha256 e489590770adb393a8e386defbe3964909dd2412a563932ab8aa5b215c206edd)",
+        "original_manifest": "_source/pack/manifest.json",
+        "animations": [
+          "idle",
+          "move",
+          "attack",
+          "hit",
+          "death"
+        ],
+        "received": "2026-12-12"
+      }
+    ],
+    "art_method": "8 generated directional illustrations; all motion frames derived by squash/stretch, shear, lunge, hop and collapse. No hand-drawn unique animation poses.",
+    "note": "Converted by tools/assets/convert_slime_pack.py. Pixels untouched; frames renamed only. Pivot from the pack manifest. Frames are imported at 256 px (process/size_limit) to save web download and GPU memory; the renderer keeps pivots in 512 px manifest units."
+  },
+  "frame_width": 512,
+  "frame_height": 512,
+  "default_pivot": [
+    256,
+    490
+  ],
+  "render": {
+    "default_scale": 0.3,
+    "shadow": {
+      "radius_x": 120,
+      "radius_y": 36,
+      "opacity": 0.42,
+      "offset_y": -2
+    }
+  },
+  "hitbox": {
+    "x": -150,
+    "y": -255,
+    "w": 300,
+    "h": 262
+  },
+  "collision": {
+    "radius_x": 128,
+    "radius_y": 52
+  },
+  "animations": {
+    "idle": {
+      "fps": 7.142857,
+      "loop": true,
+      "directions": {
+        "N": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_n_001.png",
+            "idle/corrupted_slime_idle_n_002.png",
+            "idle/corrupted_slime_idle_n_003.png",
+            "idle/corrupted_slime_idle_n_004.png",
+            "idle/corrupted_slime_idle_n_005.png",
+            "idle/corrupted_slime_idle_n_006.png"
+          ]
+        },
+        "NE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_ne_001.png",
+            "idle/corrupted_slime_idle_ne_002.png",
+            "idle/corrupted_slime_idle_ne_003.png",
+            "idle/corrupted_slime_idle_ne_004.png",
+            "idle/corrupted_slime_idle_ne_005.png",
+            "idle/corrupted_slime_idle_ne_006.png"
+          ]
+        },
+        "E": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_e_001.png",
+            "idle/corrupted_slime_idle_e_002.png",
+            "idle/corrupted_slime_idle_e_003.png",
+            "idle/corrupted_slime_idle_e_004.png",
+            "idle/corrupted_slime_idle_e_005.png",
+            "idle/corrupted_slime_idle_e_006.png"
+          ]
+        },
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_se_001.png",
+            "idle/corrupted_slime_idle_se_002.png",
+            "idle/corrupted_slime_idle_se_003.png",
+            "idle/corrupted_slime_idle_se_004.png",
+            "idle/corrupted_slime_idle_se_005.png",
+            "idle/corrupted_slime_idle_se_006.png"
+          ]
+        },
+        "S": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_s_001.png",
+            "idle/corrupted_slime_idle_s_002.png",
+            "idle/corrupted_slime_idle_s_003.png",
+            "idle/corrupted_slime_idle_s_004.png",
+            "idle/corrupted_slime_idle_s_005.png",
+            "idle/corrupted_slime_idle_s_006.png"
+          ]
+        },
+        "SW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_sw_001.png",
+            "idle/corrupted_slime_idle_sw_002.png",
+            "idle/corrupted_slime_idle_sw_003.png",
+            "idle/corrupted_slime_idle_sw_004.png",
+            "idle/corrupted_slime_idle_sw_005.png",
+            "idle/corrupted_slime_idle_sw_006.png"
+          ]
+        },
+        "W": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_w_001.png",
+            "idle/corrupted_slime_idle_w_002.png",
+            "idle/corrupted_slime_idle_w_003.png",
+            "idle/corrupted_slime_idle_w_004.png",
+            "idle/corrupted_slime_idle_w_005.png",
+            "idle/corrupted_slime_idle_w_006.png"
+          ]
+        },
+        "NW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "idle/corrupted_slime_idle_nw_001.png",
+            "idle/corrupted_slime_idle_nw_002.png",
+            "idle/corrupted_slime_idle_nw_003.png",
+            "idle/corrupted_slime_idle_nw_004.png",
+            "idle/corrupted_slime_idle_nw_005.png",
+            "idle/corrupted_slime_idle_nw_006.png"
+          ]
+        }
+      }
+    },
+    "move": {
+      "fps": 10.0,
+      "loop": true,
+      "directions": {
+        "N": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_n_001.png",
+            "move/corrupted_slime_move_n_002.png",
+            "move/corrupted_slime_move_n_003.png",
+            "move/corrupted_slime_move_n_004.png",
+            "move/corrupted_slime_move_n_005.png",
+            "move/corrupted_slime_move_n_006.png",
+            "move/corrupted_slime_move_n_007.png",
+            "move/corrupted_slime_move_n_008.png"
+          ]
+        },
+        "NE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_ne_001.png",
+            "move/corrupted_slime_move_ne_002.png",
+            "move/corrupted_slime_move_ne_003.png",
+            "move/corrupted_slime_move_ne_004.png",
+            "move/corrupted_slime_move_ne_005.png",
+            "move/corrupted_slime_move_ne_006.png",
+            "move/corrupted_slime_move_ne_007.png",
+            "move/corrupted_slime_move_ne_008.png"
+          ]
+        },
+        "E": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_e_001.png",
+            "move/corrupted_slime_move_e_002.png",
+            "move/corrupted_slime_move_e_003.png",
+            "move/corrupted_slime_move_e_004.png",
+            "move/corrupted_slime_move_e_005.png",
+            "move/corrupted_slime_move_e_006.png",
+            "move/corrupted_slime_move_e_007.png",
+            "move/corrupted_slime_move_e_008.png"
+          ]
+        },
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_se_001.png",
+            "move/corrupted_slime_move_se_002.png",
+            "move/corrupted_slime_move_se_003.png",
+            "move/corrupted_slime_move_se_004.png",
+            "move/corrupted_slime_move_se_005.png",
+            "move/corrupted_slime_move_se_006.png",
+            "move/corrupted_slime_move_se_007.png",
+            "move/corrupted_slime_move_se_008.png"
+          ]
+        },
+        "S": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_s_001.png",
+            "move/corrupted_slime_move_s_002.png",
+            "move/corrupted_slime_move_s_003.png",
+            "move/corrupted_slime_move_s_004.png",
+            "move/corrupted_slime_move_s_005.png",
+            "move/corrupted_slime_move_s_006.png",
+            "move/corrupted_slime_move_s_007.png",
+            "move/corrupted_slime_move_s_008.png"
+          ]
+        },
+        "SW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_sw_001.png",
+            "move/corrupted_slime_move_sw_002.png",
+            "move/corrupted_slime_move_sw_003.png",
+            "move/corrupted_slime_move_sw_004.png",
+            "move/corrupted_slime_move_sw_005.png",
+            "move/corrupted_slime_move_sw_006.png",
+            "move/corrupted_slime_move_sw_007.png",
+            "move/corrupted_slime_move_sw_008.png"
+          ]
+        },
+        "W": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_w_001.png",
+            "move/corrupted_slime_move_w_002.png",
+            "move/corrupted_slime_move_w_003.png",
+            "move/corrupted_slime_move_w_004.png",
+            "move/corrupted_slime_move_w_005.png",
+            "move/corrupted_slime_move_w_006.png",
+            "move/corrupted_slime_move_w_007.png",
+            "move/corrupted_slime_move_w_008.png"
+          ]
+        },
+        "NW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "move/corrupted_slime_move_nw_001.png",
+            "move/corrupted_slime_move_nw_002.png",
+            "move/corrupted_slime_move_nw_003.png",
+            "move/corrupted_slime_move_nw_004.png",
+            "move/corrupted_slime_move_nw_005.png",
+            "move/corrupted_slime_move_nw_006.png",
+            "move/corrupted_slime_move_nw_007.png",
+            "move/corrupted_slime_move_nw_008.png"
+          ]
+        }
+      }
+    },
+    "attack": {
+      "fps": 11.111111,
+      "loop": false,
+      "directions": {
+        "N": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_n_001.png",
+            "attack/corrupted_slime_attack_n_002.png",
+            "attack/corrupted_slime_attack_n_003.png",
+            "attack/corrupted_slime_attack_n_004.png",
+            "attack/corrupted_slime_attack_n_005.png",
+            "attack/corrupted_slime_attack_n_006.png",
+            "attack/corrupted_slime_attack_n_007.png",
+            "attack/corrupted_slime_attack_n_008.png"
+          ]
+        },
+        "NE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_ne_001.png",
+            "attack/corrupted_slime_attack_ne_002.png",
+            "attack/corrupted_slime_attack_ne_003.png",
+            "attack/corrupted_slime_attack_ne_004.png",
+            "attack/corrupted_slime_attack_ne_005.png",
+            "attack/corrupted_slime_attack_ne_006.png",
+            "attack/corrupted_slime_attack_ne_007.png",
+            "attack/corrupted_slime_attack_ne_008.png"
+          ]
+        },
+        "E": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_e_001.png",
+            "attack/corrupted_slime_attack_e_002.png",
+            "attack/corrupted_slime_attack_e_003.png",
+            "attack/corrupted_slime_attack_e_004.png",
+            "attack/corrupted_slime_attack_e_005.png",
+            "attack/corrupted_slime_attack_e_006.png",
+            "attack/corrupted_slime_attack_e_007.png",
+            "attack/corrupted_slime_attack_e_008.png"
+          ]
+        },
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_se_001.png",
+            "attack/corrupted_slime_attack_se_002.png",
+            "attack/corrupted_slime_attack_se_003.png",
+            "attack/corrupted_slime_attack_se_004.png",
+            "attack/corrupted_slime_attack_se_005.png",
+            "attack/corrupted_slime_attack_se_006.png",
+            "attack/corrupted_slime_attack_se_007.png",
+            "attack/corrupted_slime_attack_se_008.png"
+          ]
+        },
+        "S": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_s_001.png",
+            "attack/corrupted_slime_attack_s_002.png",
+            "attack/corrupted_slime_attack_s_003.png",
+            "attack/corrupted_slime_attack_s_004.png",
+            "attack/corrupted_slime_attack_s_005.png",
+            "attack/corrupted_slime_attack_s_006.png",
+            "attack/corrupted_slime_attack_s_007.png",
+            "attack/corrupted_slime_attack_s_008.png"
+          ]
+        },
+        "SW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_sw_001.png",
+            "attack/corrupted_slime_attack_sw_002.png",
+            "attack/corrupted_slime_attack_sw_003.png",
+            "attack/corrupted_slime_attack_sw_004.png",
+            "attack/corrupted_slime_attack_sw_005.png",
+            "attack/corrupted_slime_attack_sw_006.png",
+            "attack/corrupted_slime_attack_sw_007.png",
+            "attack/corrupted_slime_attack_sw_008.png"
+          ]
+        },
+        "W": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_w_001.png",
+            "attack/corrupted_slime_attack_w_002.png",
+            "attack/corrupted_slime_attack_w_003.png",
+            "attack/corrupted_slime_attack_w_004.png",
+            "attack/corrupted_slime_attack_w_005.png",
+            "attack/corrupted_slime_attack_w_006.png",
+            "attack/corrupted_slime_attack_w_007.png",
+            "attack/corrupted_slime_attack_w_008.png"
+          ]
+        },
+        "NW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "attack/corrupted_slime_attack_nw_001.png",
+            "attack/corrupted_slime_attack_nw_002.png",
+            "attack/corrupted_slime_attack_nw_003.png",
+            "attack/corrupted_slime_attack_nw_004.png",
+            "attack/corrupted_slime_attack_nw_005.png",
+            "attack/corrupted_slime_attack_nw_006.png",
+            "attack/corrupted_slime_attack_nw_007.png",
+            "attack/corrupted_slime_attack_nw_008.png"
+          ]
+        }
+      },
+      "hold_last_frame": false,
+      "events": [
+        {
+          "frame": 4,
+          "type": "attack_impact",
+          "data": {
+            "note": "visual sync only; server validates damage"
+          }
+        }
+      ]
+    },
+    "hit": {
+      "fps": 11.764706,
+      "loop": false,
+      "directions": {
+        "N": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_n_001.png",
+            "hit/corrupted_slime_hit_n_002.png",
+            "hit/corrupted_slime_hit_n_003.png",
+            "hit/corrupted_slime_hit_n_004.png"
+          ]
+        },
+        "NE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_ne_001.png",
+            "hit/corrupted_slime_hit_ne_002.png",
+            "hit/corrupted_slime_hit_ne_003.png",
+            "hit/corrupted_slime_hit_ne_004.png"
+          ]
+        },
+        "E": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_e_001.png",
+            "hit/corrupted_slime_hit_e_002.png",
+            "hit/corrupted_slime_hit_e_003.png",
+            "hit/corrupted_slime_hit_e_004.png"
+          ]
+        },
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_se_001.png",
+            "hit/corrupted_slime_hit_se_002.png",
+            "hit/corrupted_slime_hit_se_003.png",
+            "hit/corrupted_slime_hit_se_004.png"
+          ]
+        },
+        "S": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_s_001.png",
+            "hit/corrupted_slime_hit_s_002.png",
+            "hit/corrupted_slime_hit_s_003.png",
+            "hit/corrupted_slime_hit_s_004.png"
+          ]
+        },
+        "SW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_sw_001.png",
+            "hit/corrupted_slime_hit_sw_002.png",
+            "hit/corrupted_slime_hit_sw_003.png",
+            "hit/corrupted_slime_hit_sw_004.png"
+          ]
+        },
+        "W": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_w_001.png",
+            "hit/corrupted_slime_hit_w_002.png",
+            "hit/corrupted_slime_hit_w_003.png",
+            "hit/corrupted_slime_hit_w_004.png"
+          ]
+        },
+        "NW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "hit/corrupted_slime_hit_nw_001.png",
+            "hit/corrupted_slime_hit_nw_002.png",
+            "hit/corrupted_slime_hit_nw_003.png",
+            "hit/corrupted_slime_hit_nw_004.png"
+          ]
+        }
+      },
+      "hold_last_frame": false
+    },
+    "death": {
+      "fps": 8.695652,
+      "loop": false,
+      "directions": {
+        "N": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_n_001.png",
+            "death/corrupted_slime_death_n_002.png",
+            "death/corrupted_slime_death_n_003.png",
+            "death/corrupted_slime_death_n_004.png",
+            "death/corrupted_slime_death_n_005.png",
+            "death/corrupted_slime_death_n_006.png",
+            "death/corrupted_slime_death_n_007.png",
+            "death/corrupted_slime_death_n_008.png",
+            "death/corrupted_slime_death_n_009.png",
+            "death/corrupted_slime_death_n_010.png"
+          ]
+        },
+        "NE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_ne_001.png",
+            "death/corrupted_slime_death_ne_002.png",
+            "death/corrupted_slime_death_ne_003.png",
+            "death/corrupted_slime_death_ne_004.png",
+            "death/corrupted_slime_death_ne_005.png",
+            "death/corrupted_slime_death_ne_006.png",
+            "death/corrupted_slime_death_ne_007.png",
+            "death/corrupted_slime_death_ne_008.png",
+            "death/corrupted_slime_death_ne_009.png",
+            "death/corrupted_slime_death_ne_010.png"
+          ]
+        },
+        "E": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_e_001.png",
+            "death/corrupted_slime_death_e_002.png",
+            "death/corrupted_slime_death_e_003.png",
+            "death/corrupted_slime_death_e_004.png",
+            "death/corrupted_slime_death_e_005.png",
+            "death/corrupted_slime_death_e_006.png",
+            "death/corrupted_slime_death_e_007.png",
+            "death/corrupted_slime_death_e_008.png",
+            "death/corrupted_slime_death_e_009.png",
+            "death/corrupted_slime_death_e_010.png"
+          ]
+        },
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_se_001.png",
+            "death/corrupted_slime_death_se_002.png",
+            "death/corrupted_slime_death_se_003.png",
+            "death/corrupted_slime_death_se_004.png",
+            "death/corrupted_slime_death_se_005.png",
+            "death/corrupted_slime_death_se_006.png",
+            "death/corrupted_slime_death_se_007.png",
+            "death/corrupted_slime_death_se_008.png",
+            "death/corrupted_slime_death_se_009.png",
+            "death/corrupted_slime_death_se_010.png"
+          ]
+        },
+        "S": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_s_001.png",
+            "death/corrupted_slime_death_s_002.png",
+            "death/corrupted_slime_death_s_003.png",
+            "death/corrupted_slime_death_s_004.png",
+            "death/corrupted_slime_death_s_005.png",
+            "death/corrupted_slime_death_s_006.png",
+            "death/corrupted_slime_death_s_007.png",
+            "death/corrupted_slime_death_s_008.png",
+            "death/corrupted_slime_death_s_009.png",
+            "death/corrupted_slime_death_s_010.png"
+          ]
+        },
+        "SW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_sw_001.png",
+            "death/corrupted_slime_death_sw_002.png",
+            "death/corrupted_slime_death_sw_003.png",
+            "death/corrupted_slime_death_sw_004.png",
+            "death/corrupted_slime_death_sw_005.png",
+            "death/corrupted_slime_death_sw_006.png",
+            "death/corrupted_slime_death_sw_007.png",
+            "death/corrupted_slime_death_sw_008.png",
+            "death/corrupted_slime_death_sw_009.png",
+            "death/corrupted_slime_death_sw_010.png"
+          ]
+        },
+        "W": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_w_001.png",
+            "death/corrupted_slime_death_w_002.png",
+            "death/corrupted_slime_death_w_003.png",
+            "death/corrupted_slime_death_w_004.png",
+            "death/corrupted_slime_death_w_005.png",
+            "death/corrupted_slime_death_w_006.png",
+            "death/corrupted_slime_death_w_007.png",
+            "death/corrupted_slime_death_w_008.png",
+            "death/corrupted_slime_death_w_009.png",
+            "death/corrupted_slime_death_w_010.png"
+          ]
+        },
+        "NW": {
+          "status": "prototype",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "death/corrupted_slime_death_nw_001.png",
+            "death/corrupted_slime_death_nw_002.png",
+            "death/corrupted_slime_death_nw_003.png",
+            "death/corrupted_slime_death_nw_004.png",
+            "death/corrupted_slime_death_nw_005.png",
+            "death/corrupted_slime_death_nw_006.png",
+            "death/corrupted_slime_death_nw_007.png",
+            "death/corrupted_slime_death_nw_008.png",
+            "death/corrupted_slime_death_nw_009.png",
+            "death/corrupted_slime_death_nw_010.png"
+          ]
+        }
+      },
+      "hold_last_frame": true
+    }
+  }
+}

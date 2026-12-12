@@ -57,8 +57,8 @@ Dark leather panel 9-slice, antique-gold frame/border 9-slice, buttons (normal/h
 ## H. Audio (Phase 02)
 Footsteps (dirt, stone; 4 variations each), UI click/hover, ambient village loop, test-area music. Licensed or original only.
 
-## J. Phase 02 gameplay — monster (now placeholder)
-**Corrupted Slime** (`mon_corrupted_slime`, `assets/monsters/corrupted_slime/` + manifest v1, same spec as the Novice; slime is roughly symmetric but please still draw 8 directions or state which may be shared): idle 6, move 8, attack 8 (mark the impact frame), hit 4, death 8. Portrait for the target frame (128×128). Size on screen ≈ 0.45× the Novice's height.
+## J. Phase 02 gameplay — monster
+**Corrupted Slime — DELIVERED 2026-12-12** (pack v01): 8 directions × idle 6, move 8, attack 8 (impact frame 4), hit 4, death 10 = 288 / 288 frames, in game. Still needed: portrait for the target frame (128×128), a gel-splash hit effect, and in a later revision hand-drawn attack/death key poses and equal height across directions (KNOWN_ISSUES SL1, SL2, SL4).
 
 ## K. Phase 02 — NPCs (now placeholder)
 - **Old Bram** — village guide (`npc_village_guide`): idle 6 frames, facing SE and SW at least; 256×256 portrait for the dialogue window.

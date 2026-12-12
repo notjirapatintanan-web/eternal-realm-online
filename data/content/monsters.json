@@ -1,14 +1,15 @@
 {
  "schema_version": 1,
- "notes": "Monster database. move_speed tiles/s, ranges in tiles, times in seconds. ai: passive (fights back when hit) | aggressive (attacks players inside aggro_range). chase_range: max distance from home before giving up and returning (anti-kiting/anti-pulling). animation_asset: manifest path; when missing the client shows a labelled PLACEHOLDER.",
+ "notes": "Monster database. move_speed tiles/s, ranges in tiles, times in seconds. ai: passive (detects its attacker when hit, waits detect_time, then fights back) | aggressive (also detects players inside aggro_range outside safe zones). hit_stun: seconds a hit stops the monster moving. attack_motion_time / attack_hit_delay: optional per-monster swing timing (overrides balance.json combat) matched to the monster's attack frames. chase_range: max distance from home before giving up and returning (anti-kiting/anti-pulling). animation_asset: manifest path; when missing the client shows a labelled PLACEHOLDER.",
  "monsters": [
   {
    "id": "mon_corrupted_slime",
    "name": { "en": "Corrupted Slime", "th": "สไลม์ต้องคำสาป" },
    "level": 2, "type": "normal", "race": "amorphous", "element": "neutral", "size": "small",
    "stats": { "max_hp": 52, "max_mp": 0, "atk": 7, "def": 1, "hit": 6, "flee": 2, "crit": 0, "crit_damage": 1.5, "aspd": 0.55, "attack_range": 0.95 },
-   "move_speed": 0.75, "radius": 0.3,
-   "ai": "passive", "aggro_range": 4.0, "chase_range": 9.0,
+   "move_speed": 0.75, "radius": 0.4,
+   "ai": "passive", "aggro_range": 3.0, "chase_range": 9.0,
+      "detect_time": 0.6, "hit_stun": 0.3, "attack_motion_time": 0.72, "attack_hit_delay": 0.36,
    "wander": { "interval": [2.5, 6.0], "distance": 2.5 },
    "exp": 14, "job_exp": 9, "gold": [2, 6],
    "drop_table": "drop_corrupted_slime",

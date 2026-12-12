@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "monster_id": "corrupted_slime",
+  "name": "Corrupted Slime",
+  "status": "prototype",
+  "frame_size": [
+    512,
+    512
+  ],
+  "pivot": [
+    256,
+    490
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.95703125
+  ],
+  "direction_space": "screen x right, y down; N=up; NE=up-right; E=right; SE=down-right; S=down; SW=down-left; W=left; NW=up-left",
+  "direction_order": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+  ],
+  "base_sprite_sheet": "sprites/slime_8directions.png",
+  "base_sprite_grid": [
+    4,
+    2
+  ],
+  "art_method": "8 generated directional illustrations; all motion frames derived by squash/stretch, shear, lunge, hop and collapse. No hand-drawn unique animation poses.",
+  "animations": {
+    "idle": {
+      "frame_count": 6,
+      "frame_duration_ms": 140,
+      "fps": 7.142857142857143,
+      "loop": true,
+      "hold_last_frame": false,
+      "directions": {
+        "N": {
+          "frames": [
+            "animations/idle/N/slime_idle_N_01.png",
+            "animations/idle/N/slime_idle_N_02.png",
+            "animations/idle/N/slime_idle_N_03.png",
+            "animations/idle/N/slime_idle_N_04.png",
+            "animations/idle/N/slime_idle_N_05.png",
+            "animations/idle/N/slime_idle_N_06.png"
+          ],
+          "sheet": "animations/idle/N/idle_N_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_N.gif"
+        },
+        "NE": {
+          "frames": [
+            "animations/idle/NE/slime_idle_NE_01.png",
+            "animations/idle/NE/slime_idle_NE_02.png",
+            "animations/idle/NE/slime_idle_NE_03.png",
+            "animations/idle/NE/slime_idle_NE_04.png",
+            "animations/idle/NE/slime_idle_NE_05.png",
+            "animations/idle/NE/slime_idle_NE_06.png"
+          ],
+          "sheet": "animations/idle/NE/idle_NE_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_NE.gif"
+        },
+        "E": {
+          "frames": [
+            "animations/idle/E/slime_idle_E_01.png",
+            "animations/idle/E/slime_idle_E_02.png",
+            "animations/idle/E/slime_idle_E_03.png",
+            "animations/idle/E/slime_idle_E_04.png",
+            "animations/idle/E/slime_idle_E_05.png",
+            "animations/idle/E/slime_idle_E_06.png"
+          ],
+          "sheet": "animations/idle/E/idle_E_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_E.gif"
+        },
+        "SE": {
+          "frames": [
+            "animations/idle/SE/slime_idle_SE_01.png",
+            "animations/idle/SE/slime_idle_SE_02.png",
+            "animations/idle/SE/slime_idle_SE_03.png",
+            "animations/idle/SE/slime_idle_SE_04.png",
+            "animations/idle/SE/slime_idle_SE_05.png",
+            "animations/idle/SE/slime_idle_SE_06.png"
+          ],
+          "sheet": "animations/idle/SE/idle_SE_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_SE.gif"
+        },
+        "S": {
+          "frames": [
+            "animations/idle/S/slime_idle_S_01.png",
+            "animations/idle/S/slime_idle_S_02.png",
+            "animations/idle/S/slime_idle_S_03.png",
+            "animations/idle/S/slime_idle_S_04.png",
+            "animations/idle/S/slime_idle_S_05.png",
+            "animations/idle/S/slime_idle_S_06.png"
+          ],
+          "sheet": "animations/idle/S/idle_S_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_S.gif"
+        },
+        "SW": {
+          "frames": [
+            "animations/idle/SW/slime_idle_SW_01.png",
+            "animations/idle/SW/slime_idle_SW_02.png",
+            "animations/idle/SW/slime_idle_SW_03.png",
+            "animations/idle/SW/slime_idle_SW_04.png",
+            "animations/idle/SW/slime_idle_SW_05.png",
+            "animations/idle/SW/slime_idle_SW_06.png"
+          ],
+          "sheet": "animations/idle/SW/idle_SW_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_SW.gif"
+        },
+        "W": {
+          "frames": [
+            "animations/idle/W/slime_idle_W_01.png",
+            "animations/idle/W/slime_idle_W_02.png",
+            "animations/idle/W/slime_idle_W_03.png",
+            "animations/idle/W/slime_idle_W_04.png",
+            "animations/idle/W/slime_idle_W_05.png",
+            "animations/idle/W/slime_idle_W_06.png"
+          ],
+          "sheet": "animations/idle/W/idle_W_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_W.gif"
+        },
+        "NW": {
+          "frames": [
+            "animations/idle/NW/slime_idle_NW_01.png",
+            "animations/idle/NW/slime_idle_NW_02.png",
+            "animations/idle/NW/slime_idle_NW_03.png",
+            "animations/idle/NW/slime_idle_NW_04.png",
+            "animations/idle/NW/slime_idle_NW_05.png",
+            "animations/idle/NW/slime_idle_NW_06.png"
+          ],
+          "sheet": "animations/idle/NW/idle_NW_sheet.png",
+          "columns": 3,
+          "rows": 2,
+          "preview": "previews/idle_NW.gif"
+        }
+      }
+    },
+    "move": {
+      "frame_count": 8,
+      "frame_duration_ms": 100,
+      "fps": 10.0,
+      "loop": true,
+      "hold_last_frame": false,
+      "directions": {
+        "N": {
+          "frames": [
+            "animations/move/N/slime_move_N_01.png",
+            "animations/move/N/slime_move_N_02.png",
+            "animations/move/N/slime_move_N_03.png",
+            "animations/move/N/slime_move_N_04.png",
+            "animations/move/N/slime_move_N_05.png",
+            "animations/move/N/slime_move_N_06.png",
+            "animations/move/N/slime_move_N_07.png",
+            "animations/move/N/slime_move_N_08.png"
+          ],
+          "sheet": "animations/move/N/move_N_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_N.gif"
+        },
+        "NE": {
+          "frames": [
+            "animations/move/NE/slime_move_NE_01.png",
+            "animations/move/NE/slime_move_NE_02.png",
+            "animations/move/NE/slime_move_NE_03.png",
+            "animations/move/NE/slime_move_NE_04.png",
+            "animations/move/NE/slime_move_NE_05.png",
+            "animations/move/NE/slime_move_NE_06.png",
+            "animations/move/NE/slime_move_NE_07.png",
+            "animations/move/NE/slime_move_NE_08.png"
+          ],
+          "sheet": "animations/move/NE/move_NE_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_NE.gif"
+        },
+        "E": {
+          "frames": [
+            "animations/move/E/slime_move_E_01.png",
+            "animations/move/E/slime_move_E_02.png",
+            "animations/move/E/slime_move_E_03.png",
+            "animations/move/E/slime_move_E_04.png",
+            "animations/move/E/slime_move_E_05.png",
+            "animations/move/E/slime_move_E_06.png",
+            "animations/move/E/slime_move_E_07.png",
+            "animations/move/E/slime_move_E_08.png"
+          ],
+          "sheet": "animations/move/E/move_E_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_E.gif"
+        },
+        "SE": {
+          "frames": [
+            "animations/move/SE/slime_move_SE_01.png",
+            "animations/move/SE/slime_move_SE_02.png",
+            "animations/move/SE/slime_move_SE_03.png",
+            "animations/move/SE/slime_move_SE_04.png",
+            "animations/move/SE/slime_move_SE_05.png",
+            "animations/move/SE/slime_move_SE_06.png",
+            "animations/move/SE/slime_move_SE_07.png",
+            "animations/move/SE/slime_move_SE_08.png"
+          ],
+          "sheet": "animations/move/SE/move_SE_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_SE.gif"
+        },
+        "S": {
+          "frames": [
+            "animations/move/S/slime_move_S_01.png",
+            "animations/move/S/slime_move_S_02.png",
+            "animations/move/S/slime_move_S_03.png",
+            "animations/move/S/slime_move_S_04.png",
+            "animations/move/S/slime_move_S_05.png",
+            "animations/move/S/slime_move_S_06.png",
+            "animations/move/S/slime_move_S_07.png",
+            "animations/move/S/slime_move_S_08.png"
+          ],
+          "sheet": "animations/move/S/move_S_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_S.gif"
+        },
+        "SW": {
+          "frames": [
+            "animations/move/SW/slime_move_SW_01.png",
+            "animations/move/SW/slime_move_SW_02.png",
+            "animations/move/SW/slime_move_SW_03.png",
+            "animations/move/SW/slime_move_SW_04.png",
+            "animations/move/SW/slime_move_SW_05.png",
+            "animations/move/SW/slime_move_SW_06.png",
+            "animations/move/SW/slime_move_SW_07.png",
+            "animations/move/SW/slime_move_SW_08.png"
+          ],
+          "sheet": "animations/move/SW/move_SW_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_SW.gif"
+        },
+        "W": {
+          "frames": [
+            "animations/move/W/slime_move_W_01.png",
+            "animations/move/W/slime_move_W_02.png",
+            "animations/move/W/slime_move_W_03.png",
+            "animations/move/W/slime_move_W_04.png",
+            "animations/move/W/slime_move_W_05.png",
+            "animations/move/W/slime_move_W_06.png",
+            "animations/move/W/slime_move_W_07.png",
+            "animations/move/W/slime_move_W_08.png"
+          ],
+          "sheet": "animations/move/W/move_W_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_W.gif"
+        },
+        "NW": {
+          "frames": [
+            "animations/move/NW/slime_move_NW_01.png",
+            "animations/move/NW/slime_move_NW_02.png",
+            "animations/move/NW/slime_move_NW_03.png",
+            "animations/move/NW/slime_move_NW_04.png",
+            "animations/move/NW/slime_move_NW_05.png",
+            "animations/move/NW/slime_move_NW_06.png",
+            "animations/move/NW/slime_move_NW_07.png",
+            "animations/move/NW/slime_move_NW_08.png"
+          ],
+          "sheet": "animations/move/NW/move_NW_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/move_NW.gif"
+        }
+      }
+    },
+    "attack": {
+      "frame_count": 8,
+      "frame_duration_ms": 90,
+      "fps": 11.11111111111111,
+      "loop": false,
+      "hold_last_frame": false,
+      "directions": {
+        "N": {
+          "frames": [
+            "animations/attack/N/slime_attack_N_01.png",
+            "animations/attack/N/slime_attack_N_02.png",
+            "animations/attack/N/slime_attack_N_03.png",
+            "animations/attack/N/slime_attack_N_04.png",
+            "animations/attack/N/slime_attack_N_05.png",
+            "animations/attack/N/slime_attack_N_06.png",
+            "animations/attack/N/slime_attack_N_07.png",
+            "animations/attack/N/slime_attack_N_08.png"
+          ],
+          "sheet": "animations/attack/N/attack_N_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_N.gif"
+        },
+        "NE": {
+          "frames": [
+            "animations/attack/NE/slime_attack_NE_01.png",
+            "animations/attack/NE/slime_attack_NE_02.png",
+            "animations/attack/NE/slime_attack_NE_03.png",
+            "animations/attack/NE/slime_attack_NE_04.png",
+            "animations/attack/NE/slime_attack_NE_05.png",
+            "animations/attack/NE/slime_attack_NE_06.png",
+            "animations/attack/NE/slime_attack_NE_07.png",
+            "animations/attack/NE/slime_attack_NE_08.png"
+          ],
+          "sheet": "animations/attack/NE/attack_NE_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_NE.gif"
+        },
+        "E": {
+          "frames": [
+            "animations/attack/E/slime_attack_E_01.png",
+            "animations/attack/E/slime_attack_E_02.png",
+            "animations/attack/E/slime_attack_E_03.png",
+            "animations/attack/E/slime_attack_E_04.png",
+            "animations/attack/E/slime_attack_E_05.png",
+            "animations/attack/E/slime_attack_E_06.png",
+            "animations/attack/E/slime_attack_E_07.png",
+            "animations/attack/E/slime_attack_E_08.png"
+          ],
+          "sheet": "animations/attack/E/attack_E_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_E.gif"
+        },
+        "SE": {
+          "frames": [
+            "animations/attack/SE/slime_attack_SE_01.png",
+            "animations/attack/SE/slime_attack_SE_02.png",
+            "animations/attack/SE/slime_attack_SE_03.png",
+            "animations/attack/SE/slime_attack_SE_04.png",
+            "animations/attack/SE/slime_attack_SE_05.png",
+            "animations/attack/SE/slime_attack_SE_06.png",
+            "animations/attack/SE/slime_attack_SE_07.png",
+            "animations/attack/SE/slime_attack_SE_08.png"
+          ],
+          "sheet": "animations/attack/SE/attack_SE_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_SE.gif"
+        },
+        "S": {
+          "frames": [
+            "animations/attack/S/slime_attack_S_01.png",
+            "animations/attack/S/slime_attack_S_02.png",
+            "animations/attack/S/slime_attack_S_03.png",
+            "animations/attack/S/slime_attack_S_04.png",
+            "animations/attack/S/slime_attack_S_05.png",
+            "animations/attack/S/slime_attack_S_06.png",
+            "animations/attack/S/slime_attack_S_07.png",
+            "animations/attack/S/slime_attack_S_08.png"
+          ],
+          "sheet": "animations/attack/S/attack_S_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_S.gif"
+        },
+        "SW": {
+          "frames": [
+            "animations/attack/SW/slime_attack_SW_01.png",
+            "animations/attack/SW/slime_attack_SW_02.png",
+            "animations/attack/SW/slime_attack_SW_03.png",
+            "animations/attack/SW/slime_attack_SW_04.png",
+            "animations/attack/SW/slime_attack_SW_05.png",
+            "animations/attack/SW/slime_attack_SW_06.png",
+            "animations/attack/SW/slime_attack_SW_07.png",
+            "animations/attack/SW/slime_attack_SW_08.png"
+          ],
+          "sheet": "animations/attack/SW/attack_SW_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_SW.gif"
+        },
+        "W": {
+          "frames": [
+            "animations/attack/W/slime_attack_W_01.png",
+            "animations/attack/W/slime_attack_W_02.png",
+            "animations/attack/W/slime_attack_W_03.png",
+            "animations/attack/W/slime_attack_W_04.png",
+            "animations/attack/W/slime_attack_W_05.png",
+            "animations/attack/W/slime_attack_W_06.png",
+            "animations/attack/W/slime_attack_W_07.png",
+            "animations/attack/W/slime_attack_W_08.png"
+          ],
+          "sheet": "animations/attack/W/attack_W_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_W.gif"
+        },
+        "NW": {
+          "frames": [
+            "animations/attack/NW/slime_attack_NW_01.png",
+            "animations/attack/NW/slime_attack_NW_02.png",
+            "animations/attack/NW/slime_attack_NW_03.png",
+            "animations/attack/NW/slime_attack_NW_04.png",
+            "animations/attack/NW/slime_attack_NW_05.png",
+            "animations/attack/NW/slime_attack_NW_06.png",
+            "animations/attack/NW/slime_attack_NW_07.png",
+            "animations/attack/NW/slime_attack_NW_08.png"
+          ],
+          "sheet": "animations/attack/NW/attack_NW_sheet.png",
+          "columns": 4,
+          "rows": 2,
+          "preview": "previews/attack_NW.gif"
+        }
+      },
+      "events": [
+        {
+          "frame_index": 4,
+          "name": "impact_visual",
+          "note": "visual sync only; server validates damage"
+        }
+      ]
+    },
+    "hit": {
+      "frame_count": 4,
+      "frame_duration_ms": 85,
+      "fps": 11.764705882352942,
+      "loop": false,
+      "hold_last_frame": false,
+      "directions": {
+        "N": {
+          "frames": [
+            "animations/hit/N/slime_hit_N_01.png",
+            "animations/hit/N/slime_hit_N_02.png",
+            "animations/hit/N/slime_hit_N_03.png",
+            "animations/hit/N/slime_hit_N_04.png"
+          ],
+          "sheet": "animations/hit/N/hit_N_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_N.gif"
+        },
+        "NE": {
+          "frames": [
+            "animations/hit/NE/slime_hit_NE_01.png",
+            "animations/hit/NE/slime_hit_NE_02.png",
+            "animations/hit/NE/slime_hit_NE_03.png",
+            "animations/hit/NE/slime_hit_NE_04.png"
+          ],
+          "sheet": "animations/hit/NE/hit_NE_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_NE.gif"
+        },
+        "E": {
+          "frames": [
+            "animations/hit/E/slime_hit_E_01.png",
+            "animations/hit/E/slime_hit_E_02.png",
+            "animations/hit/E/slime_hit_E_03.png",
+            "animations/hit/E/slime_hit_E_04.png"
+          ],
+          "sheet": "animations/hit/E/hit_E_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_E.gif"
+        },
+        "SE": {
+          "frames": [
+            "animations/hit/SE/slime_hit_SE_01.png",
+            "animations/hit/SE/slime_hit_SE_02.png",
+            "animations/hit/SE/slime_hit_SE_03.png",
+            "animations/hit/SE/slime_hit_SE_04.png"
+          ],
+          "sheet": "animations/hit/SE/hit_SE_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_SE.gif"
+        },
+        "S": {
+          "frames": [
+            "animations/hit/S/slime_hit_S_01.png",
+            "animations/hit/S/slime_hit_S_02.png",
+            "animations/hit/S/slime_hit_S_03.png",
+            "animations/hit/S/slime_hit_S_04.png"
+          ],
+          "sheet": "animations/hit/S/hit_S_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_S.gif"
+        },
+        "SW": {
+          "frames": [
+            "animations/hit/SW/slime_hit_SW_01.png",
+            "animations/hit/SW/slime_hit_SW_02.png",
+            "animations/hit/SW/slime_hit_SW_03.png",
+            "animations/hit/SW/slime_hit_SW_04.png"
+          ],
+          "sheet": "animations/hit/SW/hit_SW_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_SW.gif"
+        },
+        "W": {
+          "frames": [
+            "animations/hit/W/slime_hit_W_01.png",
+            "animations/hit/W/slime_hit_W_02.png",
+            "animations/hit/W/slime_hit_W_03.png",
+            "animations/hit/W/slime_hit_W_04.png"
+          ],
+          "sheet": "animations/hit/W/hit_W_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_W.gif"
+        },
+        "NW": {
+          "frames": [
+            "animations/hit/NW/slime_hit_NW_01.png",
+            "animations/hit/NW/slime_hit_NW_02.png",
+            "animations/hit/NW/slime_hit_NW_03.png",
+            "animations/hit/NW/slime_hit_NW_04.png"
+          ],
+          "sheet": "animations/hit/NW/hit_NW_sheet.png",
+          "columns": 2,
+          "rows": 2,
+          "preview": "previews/hit_NW.gif"
+        }
+      }
+    },
+    "death": {
+      "frame_count": 10,
+      "frame_duration_ms": 115,
+      "fps": 8.695652173913043,
+      "loop": false,
+      "hold_last_frame": true,
+      "directions": {
+        "N": {
+          "frames": [
+            "animations/death/N/slime_death_N_01.png",
+            "animations/death/N/slime_death_N_02.png",
+            "animations/death/N/slime_death_N_03.png",
+            "animations/death/N/slime_death_N_04.png",
+            "animations/death/N/slime_death_N_05.png",
+            "animations/death/N/slime_death_N_06.png",
+            "animations/death/N/slime_death_N_07.png",
+            "animations/death/N/slime_death_N_08.png",
+            "animations/death/N/slime_death_N_09.png",
+            "animations/death/N/slime_death_N_10.png"
+          ],
+          "sheet": "animations/death/N/death_N_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_N.gif"
+        },
+        "NE": {
+          "frames": [
+            "animations/death/NE/slime_death_NE_01.png",
+            "animations/death/NE/slime_death_NE_02.png",
+            "animations/death/NE/slime_death_NE_03.png",
+            "animations/death/NE/slime_death_NE_04.png",
+            "animations/death/NE/slime_death_NE_05.png",
+            "animations/death/NE/slime_death_NE_06.png",
+            "animations/death/NE/slime_death_NE_07.png",
+            "animations/death/NE/slime_death_NE_08.png",
+            "animations/death/NE/slime_death_NE_09.png",
+            "animations/death/NE/slime_death_NE_10.png"
+          ],
+          "sheet": "animations/death/NE/death_NE_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_NE.gif"
+        },
+        "E": {
+          "frames": [
+            "animations/death/E/slime_death_E_01.png",
+            "animations/death/E/slime_death_E_02.png",
+            "animations/death/E/slime_death_E_03.png",
+            "animations/death/E/slime_death_E_04.png",
+            "animations/death/E/slime_death_E_05.png",
+            "animations/death/E/slime_death_E_06.png",
+            "animations/death/E/slime_death_E_07.png",
+            "animations/death/E/slime_death_E_08.png",
+            "animations/death/E/slime_death_E_09.png",
+            "animations/death/E/slime_death_E_10.png"
+          ],
+          "sheet": "animations/death/E/death_E_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_E.gif"
+        },
+        "SE": {
+          "frames": [
+            "animations/death/SE/slime_death_SE_01.png",
+            "animations/death/SE/slime_death_SE_02.png",
+            "animations/death/SE/slime_death_SE_03.png",
+            "animations/death/SE/slime_death_SE_04.png",
+            "animations/death/SE/slime_death_SE_05.png",
+            "animations/death/SE/slime_death_SE_06.png",
+            "animations/death/SE/slime_death_SE_07.png",
+            "animations/death/SE/slime_death_SE_08.png",
+            "animations/death/SE/slime_death_SE_09.png",
+            "animations/death/SE/slime_death_SE_10.png"
+          ],
+          "sheet": "animations/death/SE/death_SE_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_SE.gif"
+        },
+        "S": {
+          "frames": [
+            "animations/death/S/slime_death_S_01.png",
+            "animations/death/S/slime_death_S_02.png",
+            "animations/death/S/slime_death_S_03.png",
+            "animations/death/S/slime_death_S_04.png",
+            "animations/death/S/slime_death_S_05.png",
+            "animations/death/S/slime_death_S_06.png",
+            "animations/death/S/slime_death_S_07.png",
+            "animations/death/S/slime_death_S_08.png",
+            "animations/death/S/slime_death_S_09.png",
+            "animations/death/S/slime_death_S_10.png"
+          ],
+          "sheet": "animations/death/S/death_S_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_S.gif"
+        },
+        "SW": {
+          "frames": [
+            "animations/death/SW/slime_death_SW_01.png",
+            "animations/death/SW/slime_death_SW_02.png",
+            "animations/death/SW/slime_death_SW_03.png",
+            "animations/death/SW/slime_death_SW_04.png",
+            "animations/death/SW/slime_death_SW_05.png",
+            "animations/death/SW/slime_death_SW_06.png",
+            "animations/death/SW/slime_death_SW_07.png",
+            "animations/death/SW/slime_death_SW_08.png",
+            "animations/death/SW/slime_death_SW_09.png",
+            "animations/death/SW/slime_death_SW_10.png"
+          ],
+          "sheet": "animations/death/SW/death_SW_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_SW.gif"
+        },
+        "W": {
+          "frames": [
+            "animations/death/W/slime_death_W_01.png",
+            "animations/death/W/slime_death_W_02.png",
+            "animations/death/W/slime_death_W_03.png",
+            "animations/death/W/slime_death_W_04.png",
+            "animations/death/W/slime_death_W_05.png",
+            "animations/death/W/slime_death_W_06.png",
+            "animations/death/W/slime_death_W_07.png",
+            "animations/death/W/slime_death_W_08.png",
+            "animations/death/W/slime_death_W_09.png",
+            "animations/death/W/slime_death_W_10.png"
+          ],
+          "sheet": "animations/death/W/death_W_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_W.gif"
+        },
+        "NW": {
+          "frames": [
+            "animations/death/NW/slime_death_NW_01.png",
+            "animations/death/NW/slime_death_NW_02.png",
+            "animations/death/NW/slime_death_NW_03.png",
+            "animations/death/NW/slime_death_NW_04.png",
+            "animations/death/NW/slime_death_NW_05.png",
+            "animations/death/NW/slime_death_NW_06.png",
+            "animations/death/NW/slime_death_NW_07.png",
+            "animations/death/NW/slime_death_NW_08.png",
+            "animations/death/NW/slime_death_NW_09.png",
+            "animations/death/NW/slime_death_NW_10.png"
+          ],
+          "sheet": "animations/death/NW/death_NW_sheet.png",
+          "columns": 5,
+          "rows": 2,
+          "preview": "previews/death_NW.gif"
+        }
+      }
+    }
+  },
+  "gameplay_suggestions": {
+    "level": 1,
+    "max_hp": 35,
+    "attack": 6,
+    "defense": 1,
+    "exp_reward": 5,
+    "move_speed_px_s": 55,
+    "attack_range_px": 44,
+    "attack_cooldown_s": 1.5,
+    "respawn_s": 12,
+    "status": "unbalanced example only"
+  }
+}

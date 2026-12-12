@@ -4,7 +4,7 @@
 **Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
 **Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.2.1-actions (Phase 02 + Novice SE action pack)
+Last updated: 2026-12-12 · version 0.2.2-slime (Phase 02 + Novice SE action pack + Corrupted Slime pack + GM Studio monster editor)
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:
@@ -27,6 +27,15 @@ Everything lives in data: `data/content/` (balance, class, EXP table 1–99, mon
 - **Art problems found** (need redraws, see KNOWN_ISSUES AP1–AP8): run floats with no ground contact; pauldron on the opposite shoulder from walk/reference; hit/death are upscaled with a halo/blur; idle's chibi style pops against the rest.
 - Tests: new suite `test_action_animations` (8 tests) + in-scene test (damage on impact frame, death hold, respawn); capture `tests/capture/capture_actions.tscn` → `docs/screenshots/game_novice_actions_se.gif`.
 
+## Corrupted Slime pack + Monster Animation Controller + GM Studio (2026-12-12, owner request within Phase 02)
+`Eternal_Realm_Corrupted_Slime_Asset_Pack_v01.zip` (README.md, CLAUDE_IMPORT_TH.md and manifest.json read first) imported into `assets/monsters/corrupted_slime/`: **8 directions × idle 6 / move 8 / attack 8 / hit 4 / death 10 = 288 frames**, 512×512 transparent PNG, pivot (256, 490) from the pack manifest. Pixels untouched (frames renamed to the project convention; pack README/manifest/reference/sprites kept in `_source/pack/`; the 82.7 MB zip itself is not stored in git, its sha256 is in the manifest). Manifest converted by `tools/assets/convert_slime_pack.py`. The placeholder slime drawing is no longer used.
+- **Monster Animation Controller** (`WorldViews.MonsterView` + `data/animation/monster_animation_states.json`): idle/move loop (hop speed follows ground speed), attack once with its impact frame (index 4) on the simulation's damage moment, hit once (never cancels an attack before impact), death once and **holds the last frame until the simulation respawns the monster**, then idle with a short fade-in. Facing from the simulation in 8 directions — **never mirrored** (all 8 are real art).
+- **Monster AI (WorldSim, server-ready):** Idle ↔ Wander → **Detect** (stops, turns to the player, "!" for `detect_time` 0.6 s) → Chase → Attack (per-monster timing 0.72 s / hit at 0.36 s) → **Take damage** (`hit_stun` 0.3 s, no movement) → Return to spawn past `chase_range` (heals) → Death → Item drop (drop table) → Respawn after `respawn_time` in its spawn area. The starter slime stays **passive**: it detects whoever hits it, then fights back. Set to `aggressive` (GM editor) it also detects players within `aggro_range` (3 tiles), never inside safe zones.
+- **Bug found by the browser smoke test and fixed (B5):** while the slime was briefly `aggressive`, two slimes ganged up on the Lv 1 Novice and killed him before the first kill. Reverted to passive (Phase 02 balance) and routed every aggro through Detect instead; smoke test re-run twice: PASS.
+- **Monster Database:** `data/content/monsters.json` (new fields `detect_time`, `hit_stun`, `attack_motion_time`, `attack_hit_delay`, validated by ContentDB); collision radius 0.3 → 0.4 tiles to match the art.
+- **Game Master Studio — Monster Editor** (`tools/gm_studio/`, local owner tool): edit Level, Max HP, ATK, DEF, Base/Job EXP, Gold, drop rates (per item + equipment roll), respawn time, aggro/chase range, move speed, AI type; 8-direction animation preview; **Validate** with the game's ContentDB rules, **Publish** to the JSON files with an audit log (`data/gm_audit_log.jsonl`: who, when, old, new), **Revert**. Access: only from the project source in the Godot editor on a desktop (`GmAccess`); the menu button is hidden and the studio files are **excluded from the web export** (verified: not in `index.pck`). Server roles/RBAC come with Phase 03 accounts.
+- Tests: new suite `test_corrupted_slime` (14 tests: manifest, 288 source PNGs, 256 px import + pivot, controller flows in 8 directions, AI states, GM editor publish/audit/reject/revert, access gate). Captures: `tests/capture/capture_slime.tscn` (8-direction ring + real combat), `tests/capture/capture_gm.tscn`.
+
 ## Phase 02 test results (all run for real, 2026-12-12, this container)
 | Check | Result |
 |---|---|
@@ -38,6 +47,7 @@ Everything lives in data: `data/content/` (balance, class, EXP table 1–99, mon
 | Desktop capture (Xvfb, llvmpipe) Phase 02 | 10 screenshots, no errors (docs/screenshots/game_*.jpg) |
 | Desktop capture Phase 01 (regression) | 57 screenshots, no errors |
 | Action capture in the real game (Xvfb) | run / attack / hit / death / respawn sequence, no errors; damage numbers on attack frame 6 |
+| Corrupted Slime (2026-12-12) | full suite **79 tests, 681 checks, 0 failed**; strict lint + secret scan passed; real-scene capture: player attacks → slime `detect` ("!") → attacks back → hit reactions → killed → death held → **+14 EXP + Gold**, loot picked up when it dropped (drops are random: 1 of 3 runs dropped), respawned → idle; slime states recorded idle/attack/hit/death (move is covered by the ring capture and unit tests); 8-direction ring: every slime faces and lunges at the Novice in the centre (direction mapping correct); web export `index.pck` 19.2 MB (+4.3 MB), smoke test all PASS (twice), 0 console errors, slime art visible in Chromium |
 | Web export (single-thread) + Chromium smoke test | **all checks PASS, 0 console errors** (re-run twice with the action pack, `index.pck` 14.9 MB; now also requires EXP from combat): boots, walks through the portal, fights (level 2 reached), saves on return to menu, **reload → save restored**, Continue, Phase 01 test scene, Studio, Thai menu |
 
 Performance: in this container there is no GPU (software rendering: llvmpipe ≈28 FPS, SwiftShader browser ≈10 FPS) — **not representative**. Please measure on your PC as you did for Phase 01.
@@ -56,7 +66,7 @@ Performance: in this container there is no GPU (software rendering: llvmpipe ≈
 | 8-direction movement when art exists | ✅ movement is 8-direction; **art only SE** → other directions show idle/walk SE with the MISSING ASSET banner (never mirrored) |
 | Pathfinding, collision, map portal | ✅ |
 | 1 town + 1 levelling map | ✅ Greenwood Village + Greenwood Outskirts |
-| Monster AI (1 monster) | ✅ Corrupted Slime — **placeholder art** |
+| Monster AI (1 monster) | ✅ Corrupted Slime — **official 8-direction art** (pack v01, prototype quality: SL1–SL6) |
 | Normal attack, HP/MP, damage, EXP, level up | ✅ (MP exists; no MP skills until Phase 04) |
 | Item drop, inventory, basic equipment | ✅ (equipment changes stats, **not visuals** — needs layer art) |
 | Basic NPC | ✅ dialogue + healer (placeholder art) |
@@ -70,13 +80,13 @@ Performance: in this container there is no GPU (software rendering: llvmpipe ≈
 - Verification pass (this update): integration/leak/performance probes, strict lint, 5 bug fixes.
 
 ## In progress
-Nothing — stopped for owner review of Phase 02.
+World Equipment Asset Pack import (owner approved 2026-12-12) — next task after the slime commit.
 
 ## Pending (needs approval)
 Phase 03 = W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WEB_PLATFORM_PLAN.md §5) and the owner decisions in §6 (GitHub repo, Supabase project, server hosting, slots/name rules).
 
 ## Missing assets (summary — full list in ASSET_REQUIREMENTS.md)
-46 of 368 core frames delivered (SE: idle, walk, run, attack, hit, death). Corrections needed for the delivered idle/walk (A1–A5). Phase 02 adds: Corrupted Slime sprites, 2 NPCs, 7 item icons, village/field ground + props, portal, hit/slash effects, portrait, UI frames, audio — all currently labelled placeholders.
+46 of 368 core frames delivered (SE: idle, walk, run, attack, hit, death). Corrections needed for the delivered idle/walk (A1–A5). Corrupted Slime delivered (288 frames, 8 directions; portrait still missing). Phase 02 still needs: 2 NPCs, 7 item icons, village/field ground + props, portal, hit/slash effects, portrait, UI frames, audio — all currently labelled placeholders.
 
 ## How to check it yourself (owner)
 **Browser build (Option B, same as Phase 01):**

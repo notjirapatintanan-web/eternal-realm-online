@@ -33,6 +33,9 @@
 ```
 Legacy (owner pack, "v0"): top-level `character`, `direction`, `frame_size`, `pivot_suggested`, `animations.<name>.{frames, fps|frame_duration_ms, loop, sheet, columns, rows}` — converted by `CharacterManifest.convert_legacy()`.
 
+### Monster manifests — `assets/monsters/<id>/manifest.json`
+Same schema v1 as characters (plus `"kind": "monster"`). Animation names follow `data/animation/monster_animation_states.json` (idle, move, attack, hit, death). One-shots carry an explicit `hold_last_frame` (death true; attack/hit false). Frames may be imported smaller than `frame_width` (e.g. `process/size_limit=256`); pivots, offsets, hitbox and collision stay in manifest (512 px) units.
+
 ## Config files — `data/`
 | File | Content |
 |---|---|
@@ -55,6 +58,17 @@ Every record has a unique `id` with a type prefix; text fields are `{"en": "..."
 | `maps/<map_id>.json` | id, name, size, safe_zone, spawns, props (tile, size, height, kind, blocking), blocked rects, portals (rect, to_map, to_spawn), npcs (id, pos), monster_spawns (monster, count, area) |
 
 Planned: skills (Phase 04), quests (Phase 06), shops (Phase 05).
+
+### Monster fields added 2026-12-12 (`monsters.json`)
+| Field | Meaning | Validation |
+|---|---|---|
+| `detect_time` | seconds a monster stands and faces the player before chasing (Detect state: on being hit, or by proximity when `ai` is aggressive) | 0–5 |
+| `hit_stun` | seconds a damaging hit stops the monster moving (Take damage) | 0–5 |
+| `attack_motion_time`, `attack_hit_delay` | optional per-monster swing timing matching its attack frames (slime 0.72 / 0.36 = impact frame 4 of 8 × 90 ms); default from `balance.combat` | 0 < delay < motion |
+| `level` | 1–999 | checked |
+
+### GM audit log — `data/gm_audit_log.jsonl` (local GM Studio)
+One JSON object per changed value: `{"file", "path", "old", "new", "time" (UTC), "editor"}`. Not exported to the web build. Moves to the `admin_logs` table in Phase 03.
 
 ## Local save (Phase 02 prototype) — `user://saves/character_1.json`
 `{format: "eternal_realm_character", version: 1, saved_at, character: {name, class_id, level, exp, gold, hp, mp, map, pos, facing}, inventory: {slots, equipment}, client: {hotbar}}`. On load every field is validated and clamped (unknown class/items dropped, duplicate item uids removed, level/HP clamped, a save made while dead respawns in the village). Items are instances `{uid, id, qty, rarity, bound}` with unique uids. In the browser a copy is also stored in localStorage (`eternal_realm:<path>`); the newest copy wins. Phase 03 replaces this with server-side persistence in Supabase.

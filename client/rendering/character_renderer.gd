@@ -56,6 +56,10 @@ var shown_dir := ""
 var is_missing := false
 var missing_reason := ""
 var _overlay_flags := {}
+## Manifest pixels per texture pixel. 1.0 for full-size frames; 2.0 when the
+## importer capped a 512 px master at 256 px (process/size_limit) to save
+## download size and GPU memory. Pivots/offsets stay in manifest pixels.
+var tex_ratio := 1.0
 
 
 func _init() -> void:
@@ -178,6 +182,7 @@ func play(state: String, dir: String, force_restart: bool = false) -> void:
 		shown_dir = r.dir
 		sprite.play(key)
 		sprite.frame = 0
+		tex_ratio = _texture_ratio(key)
 		_apply_scale()
 	_apply_speed()
 
@@ -245,7 +250,7 @@ func set_character_scale(v: float) -> void:
 func _apply_scale() -> void:
 	if sprite == null:
 		return
-	sprite.scale = Vector2.ONE * character_scale * _scale_correction()
+	sprite.scale = Vector2.ONE * character_scale * _scale_correction() * tex_ratio
 	onion.scale = sprite.scale
 	if manifest:
 		var sc := manifest.shadow_config()
@@ -255,6 +260,15 @@ func _apply_scale() -> void:
 		shadow.modulate.a = float(sc.get("opacity", 0.45))
 	_apply_offset()
 	overlay.queue_redraw()
+
+
+func _texture_ratio(key: String) -> float:
+	if manifest == null or sprite.sprite_frames == null or sprite.sprite_frames.get_frame_count(key) == 0:
+		return 1.0
+	var t := sprite.sprite_frames.get_frame_texture(key, 0)
+	if t == null or t.get_width() <= 0 or manifest.frame_size().x <= 0:
+		return 1.0
+	return float(manifest.frame_size().x) / float(t.get_width())
 
 
 func _scale_correction() -> float:
@@ -271,7 +285,7 @@ func _apply_offset() -> void:
 	var fo := manifest.frame_offsets(shown_anim, shown_dir)
 	if sprite.frame < fo.size():
 		off = Vector2(float(fo[sprite.frame][0]), float(fo[sprite.frame][1]))
-	sprite.offset = -pv + off
+	sprite.offset = (-pv + off) / tex_ratio
 	onion.offset = sprite.offset
 	overlay.queue_redraw()
 

@@ -212,6 +212,7 @@ func _reset_monster(e: SimEntity) -> void:
 	e.ai_timer = time + rng.randf_range(0.5, 3.0)
 	e.target_id = -1
 	e.pending_hit = {}
+	e.stun_until = 0.0
 	e.clear_path()
 	e.facing = Direction8.ALL[rng.randi_range(0, 7)]
 
@@ -368,10 +369,13 @@ func _start_attack(a: SimEntity, t: SimEntity) -> void:
 	# The swing never lasts longer than the attack interval; when attack speed
 	# rises the whole motion (and its impact moment) is compressed together, so
 	# the client's impact frame stays on the moment damage is resolved here.
+	# Monsters may override the swing timing to match their own attack frames
+	# (data/content/monsters.json attack_motion_time / attack_hit_delay).
+	var rec: Dictionary = db.monster(a.def_id) if a.kind == SimEntity.MONSTER else {}
 	var interval := CombatRules.attack_interval(a.stats)
-	var full_motion := maxf(0.05, float(_c.get("attack_motion_time", 0.9)))
+	var full_motion := maxf(0.05, float(rec.get("attack_motion_time", _c.get("attack_motion_time", 0.9))))
 	var motion := minf(full_motion, interval)
-	var hit_delay := float(_c.get("attack_hit_delay", 0.45)) * motion / full_motion
+	var hit_delay := float(rec.get("attack_hit_delay", _c.get("attack_hit_delay", 0.45))) * motion / full_motion
 	a.pending_hit = {"target": t.id, "at": time + hit_delay}
 	a.attack_ready_at = time + interval
 	a.last_combat = time
@@ -396,6 +400,9 @@ func _tick_hits() -> void:
 		_emit({"type": "damage", "src": a.id, "dst": t.id, "amount": dmg, "result": r.result, "hp": t.hp, "max_hp": t.max_hp()})
 		if t.kind == SimEntity.MONSTER:
 			_monster_aggro(t, a)
+			if dmg > 0 and t.hp > 0:
+				# Take damage: a short stagger (no movement) sized by the monster's data.
+				t.stun_until = time + float(db.monster(t.def_id).get("hit_stun", 0.0))
 		if t.hp <= 0:
 			_kill(t, a)
 
@@ -458,7 +465,8 @@ func _set_level(level: int) -> void:
 
 
 # =========================================================================
-# Monster AI: idle -> wander -> (detect) chase -> attack -> return -> dead -> respawn
+# Monster AI: idle <-> wander -> detect -> chase -> attack -> (take damage)
+#             -> return to spawn | death -> item drop -> respawn
 # =========================================================================
 
 func _set_ai(m: SimEntity, s: String) -> void:
@@ -477,7 +485,20 @@ func _monster_aggro(m: SimEntity, attacker: SimEntity) -> void:
 	if m.ai_state == "return" and m.pos.distance_to(m.home) > float(db.monster(m.def_id).get("chase_range", 8.0)):
 		return
 	m.target_id = attacker.id
-	_set_ai(m, "chase")
+	if m.ai_state in ["idle", "wander"]:
+		_begin_detect(m, attacker)   # an unaware monster first notices its attacker
+	elif m.ai_state != "detect":
+		_set_ai(m, "chase")
+
+
+## Detect: stop, turn to the target and wait detect_time before chasing.
+func _begin_detect(m: SimEntity, t: SimEntity) -> void:
+	m.target_id = t.id
+	m.clear_path()
+	m.velocity = Vector2.ZERO
+	m.facing = Direction8.from_world_vector(t.pos - m.pos, m.facing)
+	m.ai_timer = time + float(db.monster(m.def_id).get("detect_time", 0.0))
+	_set_ai(m, "detect")
 
 
 func _tick_monster(m: SimEntity, dt: float) -> void:
@@ -489,9 +510,8 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 	var rec := db.monster(m.def_id)
 	match m.ai_state:
 		"idle", "wander":
-			if str(rec.get("ai", "passive")) == "aggressive" and player.alive and m.pos.distance_to(player.pos) <= float(rec.get("aggro_range", 0.0)):
-				m.target_id = player.id
-				_set_ai(m, "chase")
+			if str(rec.get("ai", "passive")) == "aggressive" and player.alive and not map.safe_zone and m.pos.distance_to(player.pos) <= float(rec.get("aggro_range", 0.0)):
+				_begin_detect(m, player)
 			elif m.ai_state == "idle" and time >= m.ai_timer:
 				var w: Dictionary = rec.get("wander", {})
 				var dist := float(w.get("distance", 2.0))
@@ -507,6 +527,20 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 					var iv: Array = rec.get("wander", {}).get("interval", [2.0, 5.0])
 					m.ai_state = "idle"
 					m.ai_timer = time + rng.randf_range(float(iv[0]), float(iv[1]))
+		"detect":
+			var dt_target: SimEntity = entities.get(m.target_id, null)
+			m.velocity = Vector2.ZERO
+			# Noticed by proximity: lose interest if the player walks off. Noticed by a
+			# hit (passive monsters): always retaliate after detect_time.
+			var lost := str(rec.get("ai", "passive")) == "aggressive" and m.hp >= m.max_hp() and m.pos.distance_to(dt_target.pos) > float(rec.get("aggro_range", 0.0)) * 1.5 if dt_target != null else true
+			if dt_target == null or not dt_target.alive or lost:
+				m.target_id = -1
+				m.ai_timer = time + 1.0
+				_set_ai(m, "idle")
+			else:
+				m.facing = Direction8.from_world_vector(dt_target.pos - m.pos, m.facing)
+				if time >= m.ai_timer:
+					_set_ai(m, "chase")
 		"chase":
 			var t: SimEntity = entities.get(m.target_id, null)
 			if t == null or not t.alive:
@@ -521,6 +555,8 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 				m.facing = Direction8.from_world_vector(t.pos - m.pos, m.facing)
 				if time >= m.attack_ready_at and m.pending_hit.is_empty():
 					_start_attack(m, t)
+			elif time < m.stun_until:
+				m.velocity = Vector2.ZERO   # staggered by a hit
 			else:
 				if not m.has_path() or time >= m.repath_at:
 					_set_path(m, t.pos)

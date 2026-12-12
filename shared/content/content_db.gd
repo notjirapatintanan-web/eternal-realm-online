@@ -232,6 +232,16 @@ func _validate_monster(id: String, r: Dictionary) -> void:
 	var g: Array = r.get("gold", [0, 0])
 	if g.size() != 2 or int(g[0]) < 0 or int(g[1]) < int(g[0]):
 		_err("monster %s: gold must be [min, max]" % id)
+	if int(r.get("level", 1)) < 1 or int(r.get("level", 1)) > 999:
+		_err("monster %s: level must be 1..999" % id)
+	for k in ["detect_time", "hit_stun"]:
+		if float(r.get(k, 0.0)) < 0.0 or float(r.get(k, 0.0)) > 5.0:
+			_err("monster %s: %s must be 0..5 s" % [id, k])
+	if r.has("attack_motion_time") or r.has("attack_hit_delay"):
+		var mt := float(r.get("attack_motion_time", 0.0))
+		var hd := float(r.get("attack_hit_delay", 0.0))
+		if mt <= 0.0 or hd <= 0.0 or hd >= mt:
+			_err("monster %s: needs 0 < attack_hit_delay < attack_motion_time" % id)
 
 
 func _validate_drop_table(id: String, r: Dictionary) -> void:
