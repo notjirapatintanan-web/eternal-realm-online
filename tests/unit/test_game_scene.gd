@@ -181,6 +181,9 @@ func test_action_animations_in_scene() -> void:
 	for e: SimEntity in g.sim.entities.values():
 		if e.kind == SimEntity.MONSTER and (target == null or e.pos.distance_to(g.sim.player.pos) < target.pos.distance_to(g.sim.player.pos)):
 			target = e
+	# Target to the SE: the only direction with real attack frames (others show the placeholder still).
+	target.pos = g.sim.player.pos + Direction8.to_world_vector("SE") * 1.2
+	target.home = target.pos
 	g._send("attack", [target.id])
 	var r := g.player_view.renderer
 	var saw_attack := await _until(func() -> bool: return r.shown_anim == "attack_normal", 15.0)
@@ -210,6 +213,7 @@ func test_action_animations_in_scene() -> void:
 	check(g.hud._death_panel.visible, "death panel shown")
 	g.sim.cmd_respawn()
 	await wait_frames(3)
-	eq(r.shown_anim, "idle", "respawn returns to idle")
+	eq(r.requested_state, "idle", "respawn returns to idle")
+	check(r.shown_anim == "idle" or r.is_placeholder, "idle frames (SE) or the facing's placeholder still: %s" % r.current_key())
 	await _close(g)
 	LocalSave.delete()

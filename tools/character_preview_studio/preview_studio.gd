@@ -499,6 +499,8 @@ func validate(m: CharacterManifest) -> Dictionary:
 	var out := {"errors": [], "warnings": [], "delivered": 0, "combos": 0, "frames": 0, "target_frames": 0, "cells": {}}
 	var fsize := m.frame_size()
 	for a in _all_anim_names():
+		if m.is_placeholder(a):
+			continue   # placeholder stills are previewable but never count as delivered art
 		var target := int(states_def.get("states", {}).get(a, {}).get("target_frames", 0))
 		for d in Direction8.ALL:
 			out.combos += 1
@@ -556,13 +558,16 @@ func _refresh_validation() -> void:
 	for a in _all_anim_names():
 		t += "[cell]%s  [/cell]" % a
 		for d in Direction8.ALL:
+			if manifest.is_placeholder(a):
+				t += ("[cell][color=#6fa8dc]PH[/color] [/cell]" if manifest.has_direction(a, d) else "[cell][color=#5a5048]·[/color] [/cell]")
+				continue
 			var c: Dictionary = r.cells["%s/%s" % [a, d]]
 			match c.state:
 				"ok": t += "[cell][color=#7fb069]ok%d[/color] [/cell]" % c.n
 				"count": t += "[cell][color=#e0a040]%d/%d[/color] [/cell]" % [c.n, c.target]
 				"error": t += "[cell][color=#d0504a]X[/color] [/cell]"
 				_: t += "[cell][color=#5a5048]·[/color] [/cell]"
-	t += "[/table]\n[color=#7fb069]okn[/color] delivered  [color=#e0a040]n/t[/color] wrong count  [color=#d0504a]X[/color] error  [color=#5a5048]·[/color] missing\n\n"
+	t += "[/table]\n[color=#7fb069]okn[/color] delivered  [color=#e0a040]n/t[/color] wrong count  [color=#d0504a]X[/color] error  [color=#5a5048]·[/color] missing  [color=#6fa8dc]PH[/color] placeholder still (not counted)\n\n"
 	if r.errors.is_empty() and r.warnings.is_empty():
 		t += "[color=#7fb069]No errors or warnings in delivered sets.[/color]\n"
 	for e in r.errors:

@@ -176,3 +176,7 @@ Owner checklist (server running on your PC, two browser windows — one normal, 
 ## 8-direction facing (2026-12-12)
 Automated: `ER_TEST_FILTER=player_facing godot --headless --path . res://tests/run_tests.tscn` (7 tests) + `test_state_machine` facing-lock tests. Capture: `DISPLAY=:99 godot --path . --rendering-driver opengl3 --resolution 1600x900 res://tests/capture/capture_facing.tscn -- <out>` (8 crops). Last run: full suite 136 tests / 2692 checks / 0 failed; web smoke 6/6, 0 console errors.
 Owner checklist: walk with W, A, S, D and diagonals → the gold arrow under the feet points where you go and the HUD names the missing direction (SE: no arrow, no notice); stop → arrow keeps the last direction; walk into a wall → arrow turns to the key; attack a slime behind you → arrow points at it.
+
+## Placeholder direction stills (0.7.2, 2026-12-12)
+Automated: `test_player_facing_8dir` (8 tests / 126 checks: every direction shows its still in the real scene with the PH label and HUD notice; stills 512×512, transparent, feet on the pivot line; death never uses a still; without stills the SE fallback remains). Full suite 137 tests / 2752 checks / 0 failed; strict lint; web smoke 6/6, 0 console errors. Capture: `capture_facing.tscn` → docs/screenshots/novice_direction_stills.jpg.
+Owner checklist: walk in all 8 directions → the Novice faces the way he walks ("PLACEHOLDER (still)" under the feet except SE, which animates); stop → keeps facing; attack a slime on another side → he faces it; die → death animation (SE).

@@ -154,7 +154,7 @@ func test_missing_direction_never_mirrored() -> void:
 	var r: CharacterRenderer = s.player.renderer
 	eq(s.player.fsm.facing, "N", "facing N")
 	check(r.is_missing, "flagged missing")
-	eq(r.current_key(), "walk_SE", "shows real SE walk frames")
+	eq(r.current_key(), "still_N", "shows the N placeholder still (owner-approved), never a mirrored frame")
 	check(not r.sprite.flip_h and not r.sprite.flip_v and r.sprite.scale.x > 0.0, "not mirrored")
 	check(missing.size() > 0 and missing[0][0] == "walk_N", "asset_missing signal: %s" % str(missing))
 	check(s.hud_warn_panel.visible, "HUD warning banner visible")

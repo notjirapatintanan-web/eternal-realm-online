@@ -65,7 +65,9 @@ class PlayerView extends EntityView:
 		_hint_overlay.name = "FacingHint"
 		_hint_overlay.draw.connect(func() -> void:
 			if not facing_hint.is_empty():
-				_draw_facing_arrow(_hint_overlay, facing_hint))
+				_draw_facing_arrow(_hint_overlay, facing_hint)
+			if _still_shown:
+				ErTheme.draw_outlined(_hint_overlay, Vector2(0, 30), "PLACEHOLDER (still)", 11, Color(1, 1, 1, 0.75)))
 		add_child(_hint_overlay)   # drawn after the sprite, so N/NE stay visible over the legs
 		var m := CharacterManifest.load_from_file(manifest_path)
 		renderer.setup(m, GameData.animation_states)
@@ -190,9 +192,14 @@ class PlayerView extends EntityView:
 				if _hint_overlay:
 					_hint_overlay.queue_redraw()
 
+	var _still_shown := false
+
 	func update_facing_hint() -> void:
 		var missing_dir := renderer.manifest != null and renderer.shown_dir != renderer.requested_dir
 		facing_hint = renderer.requested_dir if missing_dir and not dead else ""
+		if renderer.is_placeholder != _still_shown:
+			_still_shown = renderer.is_placeholder
+			_hint_overlay.queue_redraw()
 
 	func _draw() -> void:
 		draw_selection_ring(34, 15)

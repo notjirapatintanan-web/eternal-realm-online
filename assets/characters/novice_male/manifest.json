@@ -373,6 +373,85 @@
         }
       },
       "events": []
+    },
+    "still": {
+      "placeholder": true,
+      "note": "PLACEHOLDER (owner approval 2026-12-12): one still per direction cut from reference/novice_male_8dir_turnaround_draft.webp by tools/assets/make_direction_stills.py (crop + scale to the idle SE height, ground pivot; draft pixels otherwise untouched). Shown for directions whose animation is not delivered; never mirrored. Replace with animated frames.",
+      "fps": 1.0,
+      "loop": true,
+      "directions": {
+        "N": {
+          "status": "placeholder",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "still/novice_male_still_n_001.png"
+          ]
+        },
+        "NE": {
+          "status": "placeholder",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "still/novice_male_still_ne_001.png"
+          ]
+        },
+        "E": {
+          "status": "placeholder",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "still/novice_male_still_e_001.png"
+          ]
+        },
+        "S": {
+          "status": "placeholder",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "still/novice_male_still_s_001.png"
+          ]
+        },
+        "SW": {
+          "status": "placeholder",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "still/novice_male_still_sw_001.png"
+          ]
+        },
+        "W": {
+          "status": "placeholder",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "still/novice_male_still_w_001.png"
+          ]
+        },
+        "NW": {
+          "status": "placeholder",
+          "pivot": [
+            256,
+            490
+          ],
+          "frames": [
+            "still/novice_male_still_nw_001.png"
+          ]
+        }
+      },
+      "events": []
     }
   }
 }

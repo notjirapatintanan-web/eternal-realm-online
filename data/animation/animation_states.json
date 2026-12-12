@@ -1,20 +1,21 @@
 {
   "schema_version": 1,
-  "notes": "Animation state machine definition. priority: higher interrupts lower. interruptible: whether a state can be cut by an equal/lower priority request before it finishes. lock_facing: facing changes wait until the state ends (no mid-swing turn/restart). fallback: animation used for RENDERING when this state's frames are missing (never a rotated/flipped substitute). target_frames: production target per direction (master spec section 08).",
+  "notes": "Animation state machine definition. priority: higher interrupts lower. interruptible: whether a state can be cut by an equal/lower priority request before it finishes. lock_facing: facing changes wait until the state ends (no mid-swing turn/restart). fallback: animation used for RENDERING when this state's frames are missing (never a rotated/flipped substitute). target_frames: production target per direction (master spec section 08). use_direction_still: when this state has no frames for the facing, show the placeholder still of that facing (manifest animation named by direction_still_animation) instead of another direction.",
   "default_state": "idle",
+  "direction_still_animation": "still",
   "states": {
-    "idle":          { "priority": 0,  "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": null },
-    "walk":          { "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 8,  "fallback": "idle" },
-    "run":           { "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 8,  "fallback": "walk" },
-    "sit":           { "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 4,  "fallback": "idle" },
-    "emote":         { "priority": 2,  "loop": false, "interruptible": true,  "target_frames": 8,  "fallback": "idle", "next": "idle" },
-    "casting":       { "priority": 4,  "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": "idle" },
-    "attack_normal": { "priority": 5,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 10, "fallback": "idle", "next": "idle" },
-    "attack_heavy":  { "priority": 5,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
-    "attack_skill":  { "priority": 6,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
-    "dodge":         { "priority": 7,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 6,  "fallback": "walk", "next": "idle" },
-    "hit":           { "priority": 8,  "loop": false, "interruptible": true,  "target_frames": 4,  "fallback": "idle", "next": "idle" },
+    "idle":          { "use_direction_still": true, "priority": 0,  "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": null },
+    "walk":          { "use_direction_still": true, "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 8,  "fallback": "idle" },
+    "run":           { "use_direction_still": true, "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 8,  "fallback": "walk" },
+    "sit":           { "use_direction_still": true, "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 4,  "fallback": "idle" },
+    "emote":         { "use_direction_still": true, "priority": 2,  "loop": false, "interruptible": true,  "target_frames": 8,  "fallback": "idle", "next": "idle" },
+    "casting":       { "use_direction_still": true, "priority": 4,  "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": "idle" },
+    "attack_normal": { "use_direction_still": true, "priority": 5,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 10, "fallback": "idle", "next": "idle" },
+    "attack_heavy":  { "use_direction_still": true, "priority": 5,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
+    "attack_skill":  { "use_direction_still": true, "priority": 6,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
+    "dodge":         { "use_direction_still": true, "priority": 7,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 6,  "fallback": "walk", "next": "idle" },
+    "hit":           { "use_direction_still": true, "priority": 8,  "loop": false, "interruptible": true,  "target_frames": 4,  "fallback": "idle", "next": "idle" },
     "death":         { "priority": 100,"loop": false, "interruptible": false, "target_frames": 10, "fallback": "idle", "next": null },
-    "respawn":       { "priority": 90, "loop": false, "interruptible": false, "target_frames": 8,  "fallback": "idle", "next": "idle" }
+    "respawn":       { "use_direction_still": true, "priority": 90, "loop": false, "interruptible": false, "target_frames": 8,  "fallback": "idle", "next": "idle" }
   }
 }

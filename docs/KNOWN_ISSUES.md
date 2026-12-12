@@ -143,7 +143,9 @@ Measured with `tools/asset_audit` and frame analysis; seen in the game captures 
 ## 8-direction check (2026-12-12, owner report)
 | ID | Severity | Issue | Status |
 |---|---|---|---|
-| D1 | High (art) | Male Novice faces SE in every direction on screen | **Cause: only SE frames delivered (322 frames missing, ASSET_REQUIREMENTS B).** Code verified for all 8 directions; ground arrow + HUD show the real facing until art arrives |
+| D1 | High (art) | Male Novice faced SE in every direction on screen | **Cause: only SE frames delivered (322 frames missing, ASSET_REQUIREMENTS B).** Code verified for all 8 directions. Since 0.7.2 the 7 missing directions show a labelled **still** from the 8-direction draft (faces correctly, no walk/attack motion in those directions) |
 | D2 | Fixed | Attack could restart in a new direction if the target crossed a sector boundary mid-swing | facing lock (`lock_facing`) |
 | D3 | Fixed | Holding a direction into a wall kept the old facing | turns toward the input |
-| D4 | Info | The 8-direction turnaround (`reference/novice_male_8dir_turnaround_draft.webp`) is a single still per direction on a white background (draft for direction checks, master prompt §08) — not used as game frames | owner may approve it as a labelled still placeholder, otherwise wait for animated frames |
+| D4 | Info | The 8-direction draft is used as labelled stills (owner approval 2026-12-12) | replaced automatically when animated frames arrive |
+| D5 | Low (art) | Draft quirks visible in game: **SW** head turned toward the viewer's right while the body faces down-left; **NW** feet point NW but head and torso are turned toward NE; stills are a little slimmer / lighter than the SE frames (same mismatch as A3) | fix in the animated frames |
+| D6 | Low | In the 7 placeholder directions the character slides without leg motion, and attacks show the still + the placeholder swing arc (damage timing unchanged, server-decided) | needs animated frames |

@@ -348,7 +348,12 @@ func _process(delta: float) -> void:
 	var rr := player_view.renderer
 	var miss_text := ""
 	if rr.is_missing:
-		miss_text = tr("GAME_MISSING_DIR") % [rr.requested_dir, rr.current_key()] if rr.shown_dir != rr.requested_dir else "MISSING ASSET: " + rr.missing_reason
+		if rr.is_placeholder:
+			miss_text = tr("GAME_STILL_DIR") % [rr.requested_dir, rr.requested_state]
+		elif rr.shown_dir != rr.requested_dir:
+			miss_text = tr("GAME_MISSING_DIR") % [rr.requested_dir, rr.current_key()]
+		else:
+			miss_text = "MISSING ASSET: " + rr.missing_reason
 	hud.set_missing_asset(miss_text)
 	hud.update_frame()
 	_autosave_t += delta

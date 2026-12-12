@@ -127,6 +127,12 @@ func animations() -> Array[String]:
 	return out
 
 
+## Placeholder animations (e.g. the direction stills) are shown in game but
+## never counted as delivered art.
+func is_placeholder(anim: String) -> bool:
+	return bool(data.get("animations", {}).get(anim, {}).get("placeholder", false))
+
+
 func has_animation(anim: String) -> bool:
 	return data.get("animations", {}).has(anim)
 

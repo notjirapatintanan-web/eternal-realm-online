@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2] - 2026-12-12
+### Added (owner approval: use the 8-direction draft for now)
+- **Placeholder stills for the 7 missing directions** of the Male Novice (N, NE, E, S, SW, W, NW), cut from the owner's `reference/novice_male_8dir_turnaround_draft.webp` (already transparent) by `tools/assets/make_direction_stills.py`: crop, scale to the idle SE height (474 px), ground pivot (256, 490); 512×512 PNG in `assets/characters/novice_male/still/`. The draft file is untouched. Manifest animation `still` with `"placeholder": true`.
+- The renderer shows the still of the real facing when a state has no frames for it (data: `use_direction_still` per state, `direction_still_animation` in `animation_states.json`); **death** keeps the real SE death frames (a standing still is never used for death). SE keeps all real animations. Never mirrored.
+- On screen: "PLACEHOLDER (still)" under the feet; HUD notice EN/TH (`GAME_STILL_DIR`). Character Preview Studio lists the stills as a PH row and does not count them as delivered.
+### Changed
+- Tests that expected the SE fallback now expect the still; the in-scene attack-timing test attacks a slime to the SE (the only direction with real attack frames).
+
 ## [0.7.1] - 2026-12-12
 ### Fixed / investigated (owner report: "the Novice always faces the same way")
 - **Root cause:** not code — the 8-direction logic works in every layer (simulation → animation state machine → renderer, offline and online), but only **SE** frames exist for the Male Novice, so every direction is drawn with the SE frames (by rule: never mirror). Proven by the new test suite `test_player_facing_8dir` (WASD 8 directions, idle keeps last facing, click path turns per segment, attack turns to a target behind, new manifest directions are used without code change, delivered-directions report).

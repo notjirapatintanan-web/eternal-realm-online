@@ -1,0 +1,72 @@
+{
+  "S": {
+    "file": "still/novice_male_still_s_001.png",
+    "scale": 0.9442,
+    "source_box": [
+      110,
+      12,
+      332,
+      520
+    ]
+  },
+  "SW": {
+    "file": "still/novice_male_still_sw_001.png",
+    "scale": 0.9461,
+    "source_box": [
+      450,
+      12,
+      686,
+      520
+    ]
+  },
+  "W": {
+    "file": "still/novice_male_still_w_001.png",
+    "scale": 0.9499,
+    "source_box": [
+      808,
+      12,
+      1005,
+      520
+    ]
+  },
+  "NW": {
+    "file": "still/novice_male_still_nw_001.png",
+    "scale": 0.9537,
+    "source_box": [
+      1138,
+      12,
+      1346,
+      520
+    ]
+  },
+  "N": {
+    "file": "still/novice_male_still_n_001.png",
+    "scale": 0.9258,
+    "source_box": [
+      107,
+      551,
+      323,
+      1070
+    ]
+  },
+  "NE": {
+    "file": "still/novice_male_still_ne_001.png",
+    "scale": 0.9294,
+    "source_box": [
+      455,
+      551,
+      661,
+      1070
+    ]
+  },
+  "E": {
+    "file": "still/novice_male_still_e_001.png",
+    "scale": 0.9276,
+    "source_box": [
+      797,
+      551,
+      947,
+      1070
+    ]
+  }
+}

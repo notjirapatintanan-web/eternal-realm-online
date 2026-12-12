@@ -115,8 +115,19 @@ func test_new_direction_in_manifest_is_used_without_code_change() -> void:
 	eq(r.current_key(), "idle_NW", "idle_NW shown once the manifest has it")
 	check(not r.is_missing, "not flagged missing")
 	r.play("walk", "NW")
-	eq(r.current_key(), "walk_SE", "walk_NW not delivered -> SE frames shown (never mirrored)")
-	check(r.is_missing and r.missing_reason.contains("NW"), "flagged missing: %s" % r.missing_reason)
+	eq(r.current_key(), "still_NW", "walk_NW not delivered -> PLACEHOLDER still of NW (never mirrored)")
+	check(r.is_missing and r.is_placeholder and r.missing_reason.contains("NW"), "flagged missing + placeholder: %s" % r.missing_reason)
+	r.play("death", "NW")
+	eq(r.current_key(), "death_SE", "death never uses a standing still: SE death frames")
+	check(r.is_missing and not r.is_placeholder, "death flagged missing, not placeholder")
+	var raw2: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	(raw2.animations as Dictionary).erase("still")
+	var r2 := CharacterRenderer.new()
+	tree().root.add_child(r2)
+	r2.setup(CharacterManifest.from_dict(raw2, path.get_base_dir()), GameData.animation_states)
+	r2.play("walk", "NW")
+	eq(r2.current_key(), "walk_SE", "without stills in the manifest -> SE frames (never mirrored)")
+	r2.queue_free()
 	for d: String in Direction8.ALL:
 		r.play("idle", d)
 		eq(r.requested_dir, d, "requested %s" % d)
@@ -134,18 +145,45 @@ func test_delivered_directions_report() -> void:
 
 func test_missing_direction_is_visible_in_game() -> void:
 	var g := await _open()
-	g.sim.player.pos = Vector2(24.5, 34.5)
-	g.sim.cmd_set_input(g.iso.screen_to_world_vector(Vector2(0, -1)).normalized())
-	await wait_seconds(0.25)
-	eq(g.player_view.facing_hint, "N", "ground arrow shows the real facing (N)")
-	check(g.hud._missing_label.text.contains("N") and g.hud._missing_label.text.contains("walk_SE"), "HUD names the missing direction: %s" % g.hud._missing_label.text)
+	var want := {"N": Vector2(0, -1), "NE": Vector2(1, -1), "E": Vector2(1, 0), "S": Vector2(0, 1),
+		"SW": Vector2(-1, 1), "W": Vector2(-1, 0), "NW": Vector2(-1, -1)}
+	for d: String in want:
+		g.sim.player.pos = Vector2(24.5, 34.5)
+		g.sim.cmd_set_input(g.iso.screen_to_world_vector(want[d]).normalized())
+		await wait_seconds(0.25)
+		eq(g.player_view.renderer.current_key(), "still_%s" % d, "walking %s shows the %s placeholder still" % [d, d])
+		eq(g.player_view.facing_hint, "", "no arrow needed: the still faces %s" % d)
+		check(g.player_view._still_shown, "PLACEHOLDER label on screen (%s)" % d)
+		check(g.hud._missing_label.text.contains(d), "HUD says still for %s: %s" % [d, g.hud._missing_label.text])
 	g.sim.cmd_set_input(g.iso.screen_to_world_vector(Vector2(1, 1)).normalized())
 	await wait_seconds(0.25)
+	eq(g.player_view.renderer.current_key(), "walk_SE", "SE uses the real walk frames")
 	g.sim.cmd_set_input(Vector2.ZERO)
 	await wait_seconds(0.25)
-	eq(g.player_view.facing_hint, "", "no arrow when the direction has real art (SE)")
+	eq(g.player_view.renderer.current_key(), "idle_SE", "SE idle real frames")
+	check(not g.player_view._still_shown, "no placeholder label for SE")
 	eq(g.hud._missing_label.text, "", "no HUD warning for SE")
 	await _close(g)
+
+
+func test_stills_are_clean_frames() -> void:
+	var m := CharacterManifest.load_from_file("res://assets/characters/novice_male/manifest.json")
+	check(m.is_placeholder("still"), "stills are marked placeholder")
+	eq(m.directions_for("still").size(), 7, "7 stills (SE has real frames)")
+	check(not m.has_direction("still", "SE"), "no SE still")
+	for d: String in m.directions_for("still"):
+		var img := Image.load_from_file(m.frame_paths("still", d)[0])
+		eq(img.get_size(), Vector2i(512, 512), "%s still is 512x512" % d)
+		eq(img.get_pixel(0, 0).a, 0.0, "%s still has a transparent background" % d)
+		var lowest := -1
+		for y in range(511, 300, -1):
+			for x in range(150, 362, 2):
+				if img.get_pixel(x, y).a > 0.5:
+					lowest = y
+					break
+			if lowest >= 0:
+				break
+		near(float(lowest), 490.0, 3.0, "%s feet on the ground pivot line" % d)
 
 
 func test_pressing_into_a_wall_still_turns() -> void:

@@ -55,6 +55,7 @@ var shown_anim := ""
 var shown_dir := ""
 var is_missing := false
 var missing_reason := ""
+var is_placeholder := false   ## a PLACEHOLDER still stands in for the requested direction
 var _overlay_flags := {}
 ## Manifest pixels per texture pixel. 1.0 for full-size frames; 2.0 when the
 ## importer capped a 512 px master at 256 px (process/size_limit) to save
@@ -130,7 +131,7 @@ static func anim_key(anim: String, dir: String) -> String:
 
 ## Resolves what can really be shown for (state, dir). Pure function of the manifest.
 func resolve(state: String, dir: String) -> Dictionary:
-	var res := {"anim": state, "dir": dir, "missing": false, "reason": ""}
+	var res := {"anim": state, "dir": dir, "missing": false, "reason": "", "placeholder": false}
 	if manifest == null:
 		res.missing = true
 		res.reason = "no manifest"
@@ -158,6 +159,13 @@ func resolve(state: String, dir: String) -> Dictionary:
 		res.missing = true
 		var why := "direction %s of '%s' not delivered" % [dir, anim]
 		res.reason = why if res.reason == "" else res.reason + "; " + why
+		var still := str(states_def.get("direction_still_animation", ""))
+		var use_still := bool(states_def.get("states", {}).get(state, {}).get("use_direction_still", false))
+		if use_still and still != "" and manifest.has_direction(still, dir):
+			res.anim = still          # PLACEHOLDER still drawn for this facing (never mirrored)
+			res.dir = dir
+			res.placeholder = true
+			return res
 		var dirs := manifest.directions_for(anim)
 		res.dir = PREFERRED_FALLBACK_DIRECTION if dirs.has(PREFERRED_FALLBACK_DIRECTION) else (dirs[0] if not dirs.is_empty() else dir)
 	return res
@@ -173,6 +181,7 @@ func play(state: String, dir: String, force_restart: bool = false) -> void:
 	var changed: bool = key != anim_key(shown_anim, shown_dir)
 	is_missing = r.missing
 	missing_reason = r.reason
+	is_placeholder = r.placeholder
 	if r.missing:
 		asset_missing.emit(anim_key(state, dir), key, r.reason)
 	if not sprite.sprite_frames or not sprite.sprite_frames.has_animation(key):
