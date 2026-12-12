@@ -388,6 +388,18 @@ def main() -> int:
     if errors:
         print("\n".join(errors))
         return 1
+    # G05: once the owner edits the map in World Builder Studio, the runtime file
+    # is the source of truth. Regenerating from the layout would discard those
+    # edits, so it needs --force (the studio keeps every published version in
+    # maps/_world_builder/<map>/history/ for rollback).
+    if OUT_MAP.exists() and "--force" not in sys.argv:
+        try:
+            live = json.loads(OUT_MAP.read_text())
+        except json.JSONDecodeError:
+            live = {}
+        if live.get("edited_by_world_builder"):
+            print(f"REFUSED: {OUT_MAP.name} was edited in World Builder Studio; not overwriting. Re-run with --force to regenerate from the layout (edits are lost; history keeps old versions).")
+            return 3
     OUT_MAP.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 
     # ---------------------------------------------------------------- manifest

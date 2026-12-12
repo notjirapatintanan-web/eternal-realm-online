@@ -14,6 +14,10 @@ const SAVE_SLOT := 1
 
 ## Set by the main menu before changing scene: "continue" or "new".
 static var start_mode := "continue"
+## World Builder playtest: when set, a throw-away character starts on this map
+## (the builder put the draft into GameData.content) and nothing is saved.
+static var playtest_map := ""
+static var playtest_return := ""
 
 var db: ContentDB
 var sim: WorldSim
@@ -57,11 +61,14 @@ func _ready() -> void:
 		return
 	sim = WorldSim.new(db)
 	var data: Dictionary = {}
-	if start_mode != "new":
+	if start_mode != "new" and playtest_map.is_empty():
 		data = LocalSave.load_data(SAVE_SLOT)
 	var fresh := data.is_empty()
 	if fresh:
 		data = WorldSim.new_character_data(db, tr("DEFAULT_NAME"))
+	if not playtest_map.is_empty():
+		data.character["map"] = playtest_map
+		data.character["spawn"] = "default"
 	load_problems = sim.load_character(data)
 	_autosave_interval = float(db.b("save", "autosave_interval", 30.0))
 
@@ -127,6 +134,8 @@ func _ready() -> void:
 	hud.log_msg(tr("MSG_WELCOME_NEW") if fresh else tr("MSG_WELCOME_BACK"), ErTheme.GOLD_BRIGHT)
 	hud.log_msg(tr("MSG_PROTOTYPE_NOTE"), ErTheme.STEEL)
 	hud.log_msg(tr("MSG_CONTROLS"), ErTheme.BEIGE)
+	if not playtest_map.is_empty():
+		hud.log_msg("WORLD BUILDER PLAYTEST — %s (draft). Progress is NOT saved. Esc -> back to the builder." % playtest_map, ErTheme.WARN)
 	for p in load_problems:
 		hud.log_msg("Save check: " + str(p), ErTheme.WARN)
 		push_warning("Save check: " + str(p))
@@ -575,7 +584,7 @@ var _exit_saved := false
 
 
 func save_game(manual: bool) -> void:
-	if sim == null or sim.player == null:
+	if sim == null or sim.player == null or not playtest_map.is_empty():
 		return
 	_autosave_t = 0.0
 	var data := sim.to_save()
@@ -589,6 +598,13 @@ func save_game(manual: bool) -> void:
 func _back_to_menu() -> void:
 	save_game(false)
 	_exit_saved = true
+	if not playtest_map.is_empty():
+		var back := playtest_return if not playtest_return.is_empty() else MENU
+		playtest_map = ""
+		playtest_return = ""
+		GameData.reload()   # drop the draft from memory
+		get_tree().change_scene_to_file(back)
+		return
 	get_tree().change_scene_to_file(MENU)
 
 

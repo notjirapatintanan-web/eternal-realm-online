@@ -54,4 +54,4 @@ animation, the World Builder Studio. See WORLD_BUILDER_PLAN.md and the project r
 Training Ground: 6 Corrupted Slimes (3 spawns × 2), territory-locked; both layout portals closed with a reason; South Entrance prototype link kept. Map revision 3.
 
 ## G04 — atmosphere (built 2026-12-12)
-Lantern/window/forge light, chimney smoke, falling leaves (cut from the tree sprites), dust, ground mist, wind sway, contact shadows; Day/Dusk/Night presets; Effects Off/Low/High. Data: `maps/greenwood_village/effects.json`, `data/config/lighting.json`, `data/config/camera.json`. G05 (World Builder Studio) not started.
+Lantern/window/forge light, chimney smoke, falling leaves (cut from the tree sprites), dust, ground mist, wind sway, contact shadows; Day/Dusk/Night presets; Effects Off/Low/High. Data: `maps/greenwood_village/effects.json`, `data/config/lighting.json`, `data/config/camera.json`. G05 World Builder Studio built (2026-12-12): see WORLD_BUILDER_PLAN.md.

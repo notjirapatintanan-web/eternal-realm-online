@@ -4,8 +4,12 @@
 **Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
 **Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.5.0-greenwood-g04 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + Greenwood Village G01/G02 + **G03 + engine-side asset fixes**)
-**Greenwood Village G04 (effects, lighting presets, camera, performance) built and tested 2026-12-12 — waiting for owner review. G05 (World Builder Studio) and Phase 03 NOT started. Phase 03 decisions answered (WEB_PLATFORM_PLAN.md §6): Supabase via connector, local game server first, 3 characters, name rules.** Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
+Last updated: 2026-12-12 · version 0.6.0-greenwood-g05 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + Greenwood Village G01/G02 + **G03 + engine-side asset fixes**)
+**Greenwood Village G05 (World Builder Studio) built and tested 2026-12-12 (the owner approved G05 and then Phase 03 in one message). Phase 03 (multiplayer foundation) is next and approved; the repository stays private (no GitHub Pages, option ค). Phase 03 decisions answered (WEB_PLATFORM_PLAN.md §6): Supabase via connector, local game server first, 3 characters, name rules.** Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
+
+## Greenwood G05 — World Builder Studio (2026-12-12)
+Local owner tool (main menu → *World Builder Studio (local)*; Godot editor binary on desktop only; excluded from the web export). Edits the same map file the game loads; drafts never touch the live map until **Publish** (validate → archive in history → write → audit log); **Rollback** to any archived version; **Playtest** runs the draft in the real game without saving. Full checklist: docs/greenwood/WORLD_BUILDER_PLAN.md.
+Tested: full suite **115 tests / 2214 checks, 0 failed** (new `test_world_builder_g05`: 7 tests / 151 checks), strict lint, secret check, web export + Chromium smoke 6/6 with 0 console errors (studio not in the package), generator guard (refuses an edited map, exit 3, file unchanged), real-window capture `docs/screenshots/greenwood_g05_*.jpg`. Not tried by a person yet: owner checklist in TEST_PLAN "Greenwood G05".
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:

@@ -79,6 +79,12 @@ One JSON object per changed value: `{"file", "path", "old", "new", "time" (UTC),
 ### Map fields added for Greenwood (revision 2, `data/content/maps/map_greenwood_village.json`, generated)
 `revision`, `layout_id`, `terrain_rows`, `collision_rows` (48 strings, `#` blocked), `ground` / `ground_layer` (tile per cell + atlas info), `objects` (env props: `id, kind, asset, texture, size, pivot, scale, flip_h, footprint, blocks, sort point|footprint|ground, occlude, offset, status`), `zones` (safe rects; `is_safe_at(pos)`), `npc_markers` / `monster_spawn_markers` / `portal_markers` (metadata only), `training_ground`, `portals` (only enabled, tested ones). Source of truth is the layout + `maps/greenwood_village/*.json`; rebuild with `tools/world_builder/build_greenwood.py`. Saves add `map_rev`.
 
+## World Builder fields (G05) — `data/content/maps/<id>.json`
+- `lights`: `[{id, type, pos: [x, y] (tiles), scale}]` — standalone lights; `type` must be an `effect_types` entry with `layer: "light"`.
+- `edited_by_world_builder`: `true` after a studio publish (the layout generator then needs `--force`).
+- Objects placed in the studio carry `placed_by: "world_builder"`; ids are `<asset without gv_>_<nn>`.
+- Drafts: `maps/_world_builder/<id>/draft.json`; history: `maps/_world_builder/<id>/history/<seq>_<UTC>_r<revision>.json`; audit: `data/gm_audit_log.jsonl` lines with `tool: "world_builder"`, `action`, `summary`, `old_hash`, `new_hash`, `old_revision`, `new_revision`.
+
 ## Local save (Phase 02 prototype) — `user://saves/character_1.json`
 `{format: "eternal_realm_character", version: 1, saved_at, character: {name, class_id, level, exp, gold, hp, mp, map, pos, facing}, inventory: {slots, equipment}, client: {hotbar}}`. On load every field is validated and clamped (unknown class/items dropped, duplicate item uids removed, level/HP clamped, a save made while dead respawns in the village). Items are instances `{uid, id, qty, rarity, bound}` with unique uids. In the browser a copy is also stored in localStorage (`eternal_realm:<path>`); the newest copy wins. Phase 03 replaces this with server-side persistence in Supabase.
 

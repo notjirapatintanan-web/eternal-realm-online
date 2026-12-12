@@ -1,7 +1,7 @@
 # Eternal Realm Online
 
 Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-direction sprites, real-time combat, Thai/English). Plays in a web browser (Godot Web export, WebGL 2) — architecture: [docs/WEB_PLATFORM_PLAN.md](docs/WEB_PLATFORM_PLAN.md).
-**Current state (v0.5.0, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)):** Phase 02 local prototype + **Greenwood Village G01–G04** — the 48×48 starting town built from the owner's hand-painted pack (NPCs with shops/heal/teleport, Training Ground with Corrupted Slimes, river and bridge, lantern/window light, smoke, leaves, mist, Day/Dusk/Night preview). Real-time combat, EXP/levels, loot, inventory/equipment, local save. Single-player; accounts and multiplayer start in Phase 03. NPC figures and the Outskirts field are still labelled placeholders.
+**Current state (v0.6.0, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)):** Phase 02 local prototype + **Greenwood Village G01–G05** (G05 = World Builder Studio, a local owner map editor) — the 48×48 starting town built from the owner's hand-painted pack (NPCs with shops/heal/teleport, Training Ground with Corrupted Slimes, river and bridge, lantern/window light, smoke, leaves, mist, Day/Dusk/Night preview). Real-time combat, EXP/levels, loot, inventory/equipment, local save. Single-player; accounts and multiplayer start in Phase 03. NPC figures and the Outskirts field are still labelled placeholders.
 
 **Repository:** https://github.com/notjirapatintanan-web/eternal-realm-online (private, branch `main`).
 
@@ -21,6 +21,7 @@ Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-
    - **New character** — deletes the local save (asks first)
    - **Character Preview Studio** — inspect Male Novice animations
    - **Isometric Test Scene** — walk the Novice on a test map
+   - **GM Studio — Monster Editor (local)** and **World Builder Studio (local)** — owner tools, shown only when running from the source in the Godot editor on a desktop; not part of the web build
    - **Language** — English / ไทย
 
 Command line (no editor):

@@ -54,6 +54,8 @@ func _ready() -> void:
 	if GmAccess.available():
 		# Local owner tool only: not shown (and not exported) in the web build.
 		_add_button(v, "gm", func(): get_tree().change_scene_to_file(GmAccess.SCENE))
+	if GmAccess.world_builder_available():
+		_add_button(v, "wb", func(): get_tree().change_scene_to_file(GmAccess.WORLD_BUILDER_SCENE))
 	_add_button(v, "lang", func():
 		GameData.toggle_language()
 		_refresh_text())
@@ -103,5 +105,7 @@ func _refresh_text() -> void:
 	_buttons.test.text = tr("MENU_TEST_SCENE")
 	if _buttons.has("gm"):
 		_buttons.gm.text = tr("MENU_GM_STUDIO")
+	if _buttons.has("wb"):
+		_buttons.wb.text = tr("MENU_WORLD_BUILDER")
 	_buttons.lang.text = tr("MENU_LANGUAGE")
 	_buttons.quit.text = tr("MENU_QUIT")

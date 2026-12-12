@@ -28,6 +28,8 @@ var _ambient: Dictionary = {}
 var _tint_layer: CanvasLayer
 var _tint_rect: ColorRect
 var _light_layer: CanvasLayer
+## Size of a World Builder standalone light relative to the type radius (prop lights use the sprite scale; ~2 is a typical village prop scale).
+const STANDALONE_LIGHT_SCALE := 2.0
 var _lights: Array[Dictionary] = []      ## {node, base, night, flicker, speed, phase, color}
 var _owned: Array[Node] = []             ## nodes added under props (removed on rebuild)
 var _fog: Polygon2D
@@ -98,6 +100,14 @@ func setup(map: MapDef, props: Array[EnvProp], camera: Camera2D) -> void:
 						_add_smoke(p, e, td)
 					elif str(e.type) == "leaf_fall":
 						_add_leaves(p, e, td)
+	# Standalone lights placed in the World Builder (map "lights": {id, type, pos, scale}).
+	for l: Dictionary in map_raw.get("lights", []):
+		var ltd: Dictionary = _types.get(str(l.get("type", "")), {})
+		if str(ltd.get("layer", "")) != "light" or not UserSettings.quality_allows(str(ltd.get("min_quality", "low"))):
+			continue
+		var at := _iso.world_to_screen(MapDef._v2(l.get("pos", [0, 0])))
+		var lr := float(ltd.get("radius", 16)) * float(l.get("scale", 1.0)) * STANDALONE_LIGHT_SCALE
+		_add_light_at(at, lr, ltd, float(hash(str(l.get("id", ""))) % 1000) * 0.0137 + at.x * 0.01, 10.0 * STANDALONE_LIGHT_SCALE)
 	var fog: Dictionary = _ambient.get("fog", {})
 	if not fog.is_empty() and UserSettings.quality_allows(str(fog.get("min_quality", "low"))):
 		_add_fog(float(map.width), float(map.height), fog)
@@ -151,20 +161,24 @@ func _process(delta: float) -> void:
 # ---------------------------------------------------------------- builders
 
 func _add_light(p: EnvProp, e: Dictionary, td: Dictionary) -> void:
+	var at := p.sprite_px_to_map(MapDef._v2(e.px))
+	var r := float(td.get("radius", 16)) * float(e.get("scale", 1.0)) * p.sprite_scale()
+	_add_light_at(at, r, td, float(hash(str(p.rec.get("id", ""))) % 1000) * 0.0137 + at.x * 0.01, 10.0 * p.sprite_scale())
+
+
+func _add_light_at(at: Vector2, r: float, td: Dictionary, phase: float, ember_radius: float) -> void:
 	var s := Sprite2D.new()
 	s.texture = glow_texture()
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	s.material = mat
-	s.position = p.sprite_px_to_map(MapDef._v2(e.px))
-	var r := float(td.get("radius", 16)) * float(e.get("scale", 1.0)) * p.sprite_scale()
+	s.position = at
 	s.scale = Vector2.ONE * (r * 2.0 / float(s.texture.get_width()))
 	s.set_meta("fx", "light")
 	_light_layer.add_child(s)
 	_lights.append({"node": s, "base": float(td.get("energy", 0.5)), "night": float(td.get("night_energy", td.get("energy", 0.5))),
 		"flicker": float(td.get("flicker", 0.0)), "speed": float(td.get("flicker_speed", 3.0)),
-		"phase": float(hash(str(p.rec.get("id", ""))) % 1000) * 0.0137 + s.position.x * 0.01,
-		"color": Color(str(td.get("color", "#ffb45a")))})
+		"phase": phase, "color": Color(str(td.get("color", "#ffb45a")))})
 	var em: Dictionary = td.get("embers", {})
 	if not em.is_empty() and UserSettings.quality_allows(str(em.get("min_quality", "high"))):
 		var c := CPUParticles2D.new()
@@ -176,7 +190,7 @@ func _add_light(p: EnvProp, e: Dictionary, td: Dictionary) -> void:
 		c.preprocess = c.lifetime
 		c.local_coords = false
 		c.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-		c.emission_sphere_radius = 10.0 * p.sprite_scale()
+		c.emission_sphere_radius = ember_radius
 		c.direction = Vector2(0, -1)
 		c.spread = float(em.get("spread", 30))
 		var sp: Array = em.get("speed", [20, 40])

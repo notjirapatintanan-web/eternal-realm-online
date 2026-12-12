@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.0-greenwood-g05] - 2026-12-12
+### Added (Greenwood G05 — World Builder Studio, 06 prompt section 17)
+- **World Builder Studio** (`tools/world_builder_studio/`, main menu → *World Builder Studio (local)*, desktop editor binary only, not in the web build): create/open/duplicate/resize maps; paint/erase ground tiles from the owner's atlas; paint collision; place/move/scale/flip/duplicate/delete objects from the searchable asset library; NPCs, monster spawns, portals, safe/PvP zones, standalone lights and spawn points; layer toggles; undo/redo (50 steps); import/export JSON; **Playtest** of the draft in the real game (nothing saved); **Validate** (content rules + reachability) → **Publish** with version history, **Rollback** and audit log. Rotation is disabled with the reason shown (single-view painted art). See docs/greenwood/WORLD_BUILDER_PLAN.md.
+- Map field `lights` (standalone lights, rendered by `EnvEffects`) and `edited_by_world_builder`; the layout generator refuses to overwrite a studio-edited map without `--force`.
+- Tests: `test_world_builder_g05` (7 tests, 151 checks, all file writes in a user:// sandbox); capture `tests/capture/capture_world_builder.tscn`.
+
 ## [0.5.0-greenwood-g04] - 2026-12-12
 ### Added (Greenwood G04 — visual enhancement, 06 prompt section 14/15)
 - **Environment effects** (`client/world/env_effects.gd`, data in `maps/greenwood_village/effects.json` → map `effect_types` / `objects[].effects` / `ambient`): warm lantern light (6 posts + tavern lamp), window light (25 windows), blacksmith forge fire with flicker and embers, potion-shop glow, chimney smoke on all 10 buildings, falling leaves from the 12 trees, floating dust motes, drifting ground mist (denser at the map edge), wind sway of trees/ferns/grass (shader, the ground pivot never moves), soft contact shadows. Emitters are authored in each sprite's own pixel space, so they follow scale/offset.

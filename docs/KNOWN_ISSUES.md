@@ -41,6 +41,13 @@ Last verified: 2026-12-12 (Phase 02 test pass + action pack + Greenwood G01/G02)
 | GV14 | Effects use engine gradients (glow, smoke, mist, dust) | readable, subtle; leaves use owner pixels | painted VFX sheets (smoke, fire, embers, glow) for final art |
 | GV15 | Effects cost FPS on weak GPUs (llvmpipe 19.6 → 17.5 FPS) | Effects Low/Off setting | owner FPS measurement on real hardware |
 
+## Greenwood G05 — World Builder Studio (engineering notes)
+- WB1: terrain-type rows (grass/road/water metadata) and the river surface are not editable in the studio yet (kept; cropped on resize).
+- WB2: object footprint/pivot come from ASSET_MANIFEST; the studio does not edit them.
+- WB3: local single-user tool; server-side roles (RBAC) and multi-editor locking come with Phase 03.
+- WB4: the studio has been exercised by automated tests and a scripted real-window capture, not yet by a person.
+- WB5: once a map is published from the studio, `build_greenwood.py` refuses to regenerate it without `--force` (by design, protects edits).
+
 ## Greenwood Village G01/G02 — engineering notes
 - G03 fixed: mirrored ground tiles were culled (black holes) → mirrored transform; item stack counts drawn outside the slot → fixed.
 - Training Ground slimes are passive (Phase 02 balance); aggro never crosses into the safe zone.

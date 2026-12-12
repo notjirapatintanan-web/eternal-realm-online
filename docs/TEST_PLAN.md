@@ -140,3 +140,16 @@ Manual checklist for the owner:
 4. Mouse wheel: zoom is smooth and stops at the limits; the view never leaves the map.
 5. Slimes look exactly as before (size, feet on the ground).
 6. Report FPS with Effects High and with Low.
+
+## Greenwood G05 — World Builder Studio (2026-12-12)
+Automated: `ER_TEST_FILTER=world_builder godot --headless --path . res://tests/run_tests.tscn` (7 tests / 151 checks, sandboxed in user://). Capture: `DISPLAY=:99 godot --path . --rendering-driver opengl3 --resolution 1600x900 res://tests/capture/capture_world_builder.tscn -- <out>`.
+Owner checklist (Godot 4.3 editor → F5 → main menu → **World Builder Studio (local)**):
+1. The village opens with buildings, trees, water and grid; wheel zooms, right-drag pans.
+2. Paint tile / Erase / Collision block / clear with brush 1–9; Ctrl+Z / Ctrl+Y undo a whole drag.
+3. Search "tree" in the asset library, place one, select it, drag it, Scale ±, Flip, Duplicate, Delete. Rotate shows why it is disabled.
+4. Place an NPC, drag a monster spawn, a portal (target map/spawn), a safe zone and a PvP zone, a light; edit fields in the inspector.
+5. Untick layers to hide them.
+6. Validate: wall an NPC in with collision → error "cannot be reached"; fix it → VALID.
+7. Playtest → walk around the draft → Esc → back in the builder with the draft.
+8. Publish (type your name) → the game shows the change; History lists the old version; Roll back restores it. `data/gm_audit_log.jsonl` has the entries.
+9. New… / Duplicate… / Resize… a map; Export / Import JSON.

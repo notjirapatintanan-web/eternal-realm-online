@@ -4,6 +4,7 @@ MENU_STUDIO,Character Preview Studio,สตูดิโอพรีวิวต�
 MENU_TEST_SCENE,Isometric Test Scene (Phase 01),ฉากทดสอบไอโซเมตริก (เฟส 01)
 MENU_QUIT,Quit,ออก
 MENU_GM_STUDIO,GM Studio — Monster Editor (local),GM Studio — แก้ไขมอนสเตอร์ (เฉพาะเครื่องผู้พัฒนา)
+MENU_WORLD_BUILDER,World Builder Studio (local),World Builder Studio — สร้าง/แก้แผนที่ (เฉพาะเครื่องผู้พัฒนา)
 MENU_LANGUAGE,Language: English,ภาษา: ไทย
 MENU_PHASE,"Phase 02 — Core Gameplay (local prototype, placeholder environment art)",เฟส 02 — ระบบเกมหลัก (ต้นแบบออฟไลน์ ฉากยังเป็นภาพชั่วคราว)
 MENU_PLAY_CONTINUE,Continue — Greenwood,เล่นต่อ — กรีนวูด
