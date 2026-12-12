@@ -9,7 +9,8 @@ Last updated: 2026-12-12 · version 0.6.0-greenwood-g05 (Phase 02 + Novice actio
 
 ## Greenwood G05 — World Builder Studio (2026-12-12)
 Local owner tool (main menu → *World Builder Studio (local)*; Godot editor binary on desktop only; excluded from the web export). Edits the same map file the game loads; drafts never touch the live map until **Publish** (validate → archive in history → write → audit log); **Rollback** to any archived version; **Playtest** runs the draft in the real game without saving. Full checklist: docs/greenwood/WORLD_BUILDER_PLAN.md.
-Tested: full suite **115 tests / 2214 checks, 0 failed** (new `test_world_builder_g05`: 7 tests / 151 checks), strict lint, secret check, web export + Chromium smoke 6/6 with 0 console errors (studio not in the package), generator guard (refuses an edited map, exit 3, file unchanged), real-window capture `docs/screenshots/greenwood_g05_*.jpg`. Not tried by a person yet: owner checklist in TEST_PLAN "Greenwood G05".
+Art for NPCs / dirt tiles / VFX: brief in docs/ART_BRIEF_G05.md; NPC sprites + portraits are drop-in (`assets/npcs/<npc_id>/`).
+Tested: full suite **115 tests / 2214 checks, 0 failed** (new `test_world_builder_g05`: 8 tests / 179 checks incl. NPC art drop-in), strict lint, secret check, web export + Chromium smoke 6/6 with 0 console errors (studio not in the package), generator guard (refuses an edited map, exit 3, file unchanged), real-window capture `docs/screenshots/greenwood_g05_*.jpg`. Not tried by a person yet: owner checklist in TEST_PLAN "Greenwood G05".
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:

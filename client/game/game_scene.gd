@@ -252,7 +252,7 @@ func _add_entity_view(e: SimEntity) -> void:
 		v = mv
 	else:
 		var nv := WorldViews.NpcView.new()
-		nv.setup(db.npcs.get(e.def_id, {}))
+		nv.setup(db.npcs.get(e.def_id, {}), str(e.facing))
 		v = nv
 	v.entity_id = e.id
 	if e.kind == SimEntity.MONSTER:

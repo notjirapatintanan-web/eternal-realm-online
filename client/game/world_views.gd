@@ -420,21 +420,36 @@ class MonsterView extends EntityView:
 		ErTheme.draw_outlined(self, c + Vector2(0, 14), "PLACEHOLDER", 9, Color(1, 1, 1, 0.55))
 
 
-## NPC: labelled placeholder figure until NPC art exists.
+## NPC: the owner's sprite when assets/npcs/<id>/manifest.json exists (NpcArt),
+## otherwise a labelled placeholder figure.
 class NpcView extends EntityView:
 	var display_name := ""
 	var _t := 0.0
+	var renderer: CharacterRenderer
 
 	func _init() -> void:
 		kind = "npc"
 
 	var services: Array = []
 
-	func setup(def: Dictionary) -> void:
+	func setup(def: Dictionary, facing: String = "SE") -> void:
 		display_name = ContentDB.text(def.get("name", def.get("id", "?")))
 		services = def.get("services", [])
+		var m := NpcArt.load_manifest(str(def.get("id", "")), def)
+		if m != null:
+			renderer = CharacterRenderer.new()
+			renderer.name = "Renderer"
+			add_child(renderer)
+			renderer.setup(m, GameData.animation_states)
+			renderer.play("idle", facing)
+
+	func has_real_art() -> bool:
+		return renderer != null
 
 	func hit_rect() -> Rect2:
+		if renderer != null:
+			var h := renderer.manifest.hitbox()
+			return Rect2(h.position * renderer.character_scale, h.size * renderer.character_scale)
 		return Rect2(-26, -150, 52, 160)
 
 	func _process(delta: float) -> void:
@@ -443,6 +458,13 @@ class NpcView extends EntityView:
 
 	func _draw() -> void:
 		draw_selection_ring(30, 13)
+		var bob := sin(_t * 2.0) * 2.0
+		if renderer != null:
+			var top := hit_rect().position.y - 14.0
+			ErTheme.draw_outlined(self, Vector2(0, top + bob), display_name, 14, ErTheme.GOLD_BRIGHT)
+			if hovered:
+				ErTheme.draw_outlined(self, Vector2(0, top - 18 + bob), tr("HINT_TALK"), 12, ErTheme.BEIGE)
+			return
 		var sh := PackedVector2Array()
 		for i in 20:
 			var a := TAU * i / 20.0
@@ -455,7 +477,6 @@ class NpcView extends EntityView:
 		draw_circle(Vector2(0, -116), 14, Color("3a2f26"))
 		draw_arc(Vector2(0, -116), 14, 0, TAU, 24, Color(0.08, 0.05, 0.04), 1.5)
 		draw_circle(Vector2(0, -113), 7, Color("b89a7a"))
-		var bob := sin(_t * 2.0) * 2.0
 		ErTheme.draw_outlined(self, Vector2(0, -150 + bob), display_name, 14, ErTheme.GOLD_BRIGHT)
 		ErTheme.draw_outlined(self, Vector2(0, -40), "NPC (PH)", 9, Color(1, 1, 1, 0.5))
 		if hovered:

@@ -167,5 +167,5 @@ class Overlay:
 			_outline(Rect2(canvas.drag_rect), WorldBuilderCanvas.C_HOVER, 3.0)
 		elif canvas.hover.x >= 0:
 			var b := canvas.brush
-			var o2 := canvas.hover - Vector2i(b / 2, b / 2)
+			var o2 := canvas.hover - Vector2i((b - 1) >> 1, (b - 1) >> 1)
 			_outline(Rect2(Vector2(o2), Vector2(b, b)), WorldBuilderCanvas.C_HOVER, 2.0)

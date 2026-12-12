@@ -443,8 +443,8 @@ func _after_edit(changed: bool, full: bool) -> void:
 # ------------------------------------------------------------------ canvas input
 
 func _canvas_local(pos: Vector2) -> Vector2:
-	var scale := Vector2(_vp.size) / _vpc.size if _vpc.size.x > 0 else Vector2.ONE
-	return _vp.get_canvas_transform().affine_inverse() * (pos * scale)
+	var k := Vector2(_vp.size) / _vpc.size if _vpc.size.x > 0 else Vector2.ONE
+	return _vp.get_canvas_transform().affine_inverse() * (pos * k)
 
 
 func _on_canvas_input(ev: InputEvent) -> void:
@@ -492,7 +492,8 @@ static func _rect_from(a: Vector2i, b: Vector2i) -> Rect2i:
 
 func _brush_rect(c: Vector2i) -> Rect2i:
 	var b := canvas.brush
-	return Rect2i(c - Vector2i(b / 2, b / 2), Vector2i(b, b))
+	var half := (b - 1) >> 1
+	return Rect2i(c - Vector2i(half, half), Vector2i(b, b))
 
 
 func _press(cell: Vector2i, wpos: Vector2) -> void:
@@ -576,8 +577,8 @@ func _release(cell: Vector2i) -> void:
 				var fp: Array = model._obj(int(sel[1])).footprint
 				ok = model.move_object(int(sel[1]), Vector2i(int(fp[0]), int(fp[1])) + cell - _drag_start)
 			else:
-				var r := WorldBuilderModel.marker_rect(str(sel[0]), model.markers(str(sel[0]))[int(sel[1])])
-				ok = model.move_marker(str(sel[0]), int(sel[1]), Vector2i(r.position) + cell - _drag_start)
+				var mr := WorldBuilderModel.marker_rect(str(sel[0]), model.markers(str(sel[0]))[int(sel[1])])
+				ok = model.move_marker(str(sel[0]), int(sel[1]), Vector2i(mr.position) + cell - _drag_start)
 			_after_edit(ok, true)
 		_drag_start = Vector2i(-1, -1)
 		return
@@ -685,9 +686,9 @@ func _refresh_inspector() -> void:
 			h.add_child(cb)
 		elif key in ["count", "respawn", "scale"]:
 			var sp := SpinBox.new()
-			sp.min_value = 0.25 if key == "scale" else (1 if key == "count" else 0.5)
-			sp.max_value = 4.0 if key == "scale" else (50 if key == "count" else 86400)
-			sp.step = 0.25 if key == "scale" else (1 if key == "count" else 0.5)
+			sp.min_value = 0.25 if key == "scale" else (1.0 if key == "count" else 0.5)
+			sp.max_value = 4.0 if key == "scale" else (50.0 if key == "count" else 86400.0)
+			sp.step = 0.25 if key == "scale" else (1.0 if key == "count" else 0.5)
 			sp.value = float(v)
 			sp.value_changed.connect(func(x: float) -> void: _after_edit(model.set_marker_field(kind, int(sel[1]), key, x), true))
 			h.add_child(sp)

@@ -4,7 +4,8 @@
 ### Added (Greenwood G05 — World Builder Studio, 06 prompt section 17)
 - **World Builder Studio** (`tools/world_builder_studio/`, main menu → *World Builder Studio (local)*, desktop editor binary only, not in the web build): create/open/duplicate/resize maps; paint/erase ground tiles from the owner's atlas; paint collision; place/move/scale/flip/duplicate/delete objects from the searchable asset library; NPCs, monster spawns, portals, safe/PvP zones, standalone lights and spawn points; layer toggles; undo/redo (50 steps); import/export JSON; **Playtest** of the draft in the real game (nothing saved); **Validate** (content rules + reachability) → **Publish** with version history, **Rollback** and audit log. Rotation is disabled with the reason shown (single-view painted art). See docs/greenwood/WORLD_BUILDER_PLAN.md.
 - Map field `lights` (standalone lights, rendered by `EnvEffects`) and `edited_by_world_builder`; the layout generator refuses to overwrite a studio-edited map without `--force`.
-- Tests: `test_world_builder_g05` (7 tests, 151 checks, all file writes in a user:// sandbox); capture `tests/capture/capture_world_builder.tscn`.
+- **Art brief** `docs/ART_BRIEF_G05.md` (11 NPCs, dirt tiles, painted VFX: sizes, pivots, folders, suggested looks, prompt template) and **NPC art drop-in**: `assets/npcs/<npc_id>/manifest.json` + `portrait.png` are used automatically (`NpcArt`); the dialogue window now has a portrait frame ("PORTRAIT (PH)" until art exists).
+- Tests: `test_world_builder_g05` (8 tests, 179 checks, all file writes in a user:// sandbox); capture `tests/capture/capture_world_builder.tscn`.
 
 ## [0.5.0-greenwood-g04] - 2026-12-12
 ### Added (Greenwood G04 — visual enhancement, 06 prompt section 14/15)

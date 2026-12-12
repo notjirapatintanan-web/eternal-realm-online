@@ -62,6 +62,7 @@ Footsteps (dirt, stone; 4 variations each), UI click/hover, ambient village loop
 **Corrupted Slime — DELIVERED 2026-12-12** (pack v01): 8 directions × idle 6, move 8, attack 8 (impact frame 4), hit 4, death 10 = 288 / 288 frames, in game. Still needed: portrait for the target frame (128×128), a gel-splash hit effect, and in a later revision hand-drawn attack/death key poses and equal height across directions (KNOWN_ISSUES SL1, SL2, SL4).
 
 ## K. NPCs (Greenwood G03: 11 NPCs in the game as labelled "NPC (PH)" figures — priority 1 for the town)
+**Full brief with specs, suggested looks and prompts: docs/ART_BRIEF_G05.md. Drop-in folder `assets/npcs/<npc_id>/` (manifest.json + idle frames + portrait.png) is read automatically by the game since 0.6.0.**
 All: idle 6 frames, at least SE + SW (8 directions later), 512×512 master, transparent, ground pivot; 256×256 dialogue portrait. Ids from `data/content/npcs.json`:
 `npc_village_guide` (Old Bram, elder), `npc_healer` (Sister Maren), `npc_blacksmith` (Garrick), `npc_general_merchant` (Odda), `npc_potion_merchant` (Lysa), `npc_warehouse_keeper`, `npc_class_trainer`, `npc_innkeeper`, `npc_village_guard`, `npc_teleport_master` (Seren), `npc_guild_officer`.
 Greenwood environment still wanted for final art (docs/greenwood/MISSING_ASSETS.md): open-water + bank tile set (engine water is derived from the river pixels), 3+ dirt tiles, 2:1 tiles, higher-resolution buildings, dedicated Merchant/Warehouse/Trainer/Inn buildings, separate bridge railing layer (optional).

@@ -43,6 +43,8 @@ var _eq_slots: Dictionary = {}
 var _stats_label: RichTextLabel
 var _dlg_window: GameWindow
 var _dlg_text: Label
+var _dlg_portrait: TextureRect
+var _dlg_portrait_ph: Label
 var _dlg_buttons: HFlowContainer
 var _dlg_npc_entity := -1
 var _dlg_lines: Array = []
@@ -375,10 +377,34 @@ func _build_dialogue() -> void:
 	_dlg_window.position = Vector2(560, 560)
 	_dlg_window.custom_minimum_size = Vector2(520, 0)
 	add_child(_dlg_window)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	_dlg_window.body.add_child(row)
+	# Portrait: the owner's assets/npcs/<id>/portrait.png when present (NpcArt).
+	var frame := PanelContainer.new()
+	frame.custom_minimum_size = Vector2(96, 96)
+	var fbg := StyleBoxFlat.new()
+	fbg.bg_color = Color("1b1512")
+	fbg.border_color = ErTheme.GOLD
+	fbg.set_border_width_all(1)
+	frame.add_theme_stylebox_override("panel", fbg)
+	row.add_child(frame)
+	_dlg_portrait = TextureRect.new()
+	_dlg_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_dlg_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_dlg_portrait.custom_minimum_size = Vector2(94, 94)
+	frame.add_child(_dlg_portrait)
+	_dlg_portrait_ph = Label.new()
+	_dlg_portrait_ph.text = "PORTRAIT\n(PH)"
+	_dlg_portrait_ph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_dlg_portrait_ph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_dlg_portrait_ph.add_theme_font_size_override("font_size", 10)
+	_dlg_portrait_ph.add_theme_color_override("font_color", Color(ErTheme.STEEL, 0.6))
+	frame.add_child(_dlg_portrait_ph)
 	_dlg_text = Label.new()
 	_dlg_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_dlg_text.custom_minimum_size = Vector2(490, 60)
-	_dlg_window.body.add_child(_dlg_text)
+	_dlg_text.custom_minimum_size = Vector2(390, 60)
+	row.add_child(_dlg_text)
 	_dlg_buttons = HFlowContainer.new()
 	_dlg_buttons.alignment = FlowContainer.ALIGNMENT_END
 	_dlg_window.body.add_child(_dlg_buttons)
@@ -666,6 +692,8 @@ func show_dialogue(entity_id: int, npc_id: String) -> void:
 	_dlg_lines = rec.get("dialogue", [])
 	_dlg_i = 0
 	_dlg_window.set_title(ContentDB.text(rec.get("name", npc_id)))
+	_dlg_portrait.texture = NpcArt.load_portrait(npc_id, rec)
+	_dlg_portrait_ph.visible = _dlg_portrait.texture == null
 	_dlg_window.visible = true
 	_show_dialogue_line(rec)
 

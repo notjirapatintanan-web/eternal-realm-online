@@ -297,3 +297,29 @@ func test_studio_ui_gated_and_working() -> void:
 	check(not model.is_cell_blocked(Vector2i(44, 44)), "back to the published state")
 	ui.queue_free()
 	await wait_frames(2)
+
+
+func test_npc_art_drop_in() -> void:
+	# No owner NPC art yet: every village NPC uses the labelled placeholder.
+	for id in GameData.content.npcs:
+		check(NpcArt.load_manifest(str(id), GameData.content.npcs[id]) == null, "%s has no art yet (placeholder)" % id)
+		check(NpcArt.load_portrait(str(id), GameData.content.npcs[id]) == null, "%s portrait placeholder" % id)
+	eq(NpcArt.manifest_path("npc_healer"), "res://assets/npcs/npc_healer/manifest.json", "drop-in path convention")
+	eq(NpcArt.portrait_path("npc_healer"), "res://assets/npcs/npc_healer/portrait.png", "portrait path convention")
+	# A record pointing at a real manifest/portrait switches the view to real art
+	# (uses existing project files only to exercise the code path).
+	var rec := {"id": "npc_test", "name": {"en": "Test"}, "visual": "res://assets/characters/novice_male/manifest.json",
+		"portrait": "res://assets/environments/greenwood_village/buildings/gv_bld_tavern.png"}
+	var v := WorldViews.NpcView.new()
+	tree().root.add_child(v)
+	v.setup(rec, "SE")
+	check(v.has_real_art(), "NpcView uses the manifest when it exists")
+	check(v.hit_rect().size.y > 50.0, "hitbox from the manifest")
+	v.queue_free()
+	var v2 := WorldViews.NpcView.new()
+	tree().root.add_child(v2)
+	v2.setup(GameData.content.npcs["npc_healer"], "SE")
+	check(not v2.has_real_art(), "missing art keeps the placeholder figure")
+	v2.queue_free()
+	check(NpcArt.load_portrait("npc_test", rec) != null, "portrait loads when present")
+	await wait_frames(1)
