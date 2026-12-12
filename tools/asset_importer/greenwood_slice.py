@@ -330,6 +330,111 @@ def contact_sheet(items: list[tuple[str, Image.Image]], bg, cols: int, cell: tup
     return sheet
 
 
+# ---------------------------------------------------------------- derived assets
+# The tileset has no seamless open-water tile (MISSING_ASSETS W1). To show a
+# continuous river we synthesise a tileable water surface ONLY from the water
+# pixels of the owner's riverbank tiles (image quilting with minimum-error
+# seams, then a wrap-around feather so it tiles). No new colours/shapes are
+# painted; status stays Prototype and the owner can replace the file 1:1.
+WATER_REGION = (440, 800, 1140, 945)   # row 7 of 03_Ground_Tileset.png (riverbank/water tiles)
+WATER_BLOCK, WATER_OVERLAP, WATER_SIZE, WATER_SEED = 20, 6, 256, 4801
+
+
+def _min_cut_cols(err: np.ndarray) -> np.ndarray:
+    """Vertical minimum-error boundary through an HxO overlap; True = take new block."""
+    h, w = err.shape
+    e = err.copy()
+    for i in range(1, h):
+        for j in range(w):
+            e[i, j] += e[i - 1, max(j - 1, 0):min(j + 2, w)].min()
+    m = np.zeros((h, w), bool)
+    j = int(e[-1].argmin())
+    for i in range(h - 1, -1, -1):
+        m[i, j:] = True
+        if i > 0:
+            lo = max(j - 1, 0)
+            j = lo + int(e[i - 1, lo:min(j + 2, w)].argmin())
+    return m
+
+
+def water_surface(tile_sheet: np.ndarray, out_dir: Path) -> dict:
+    x0, y0, x1, y1 = WATER_REGION
+    px = tile_sheet.astype(int)
+    r, g, b, a = px[..., 0], px[..., 1], px[..., 2], px[..., 3]
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+    water = np.zeros(a.shape, bool)
+    sub = (a > 240) & (g >= r - 3) & (b >= g - 12) & (mx - mn < 34)   # low-saturation blue-grey = water
+    water[y0:y1, x0:x1] = sub[y0:y1, x0:x1]
+    bsz, ov = WATER_BLOCK, WATER_OVERLAP
+    step = bsz - ov
+    src = tile_sheet[..., :3].astype(float)
+    pool = np.stack([src[y:y + bsz, x:x + bsz] for y in range(y0, y1 - bsz, 3) for x in range(x0, x1 - bsz, 3)
+                     if water[y:y + bsz, x:x + bsz].mean() > 0.93])
+    rng = np.random.default_rng(WATER_SEED)
+    n = WATER_SIZE // step + 2
+    out = np.zeros((step * n + ov, step * n + ov, 3))
+    for by in range(n):
+        for bx in range(n):
+            y, x = by * step, bx * step
+            if bx == 0 and by == 0:
+                out[y:y + bsz, x:x + bsz] = pool[rng.integers(len(pool))]
+                continue
+            cost = np.zeros(len(pool))
+            if bx > 0:
+                cost += ((pool[:, :, :ov] - out[y:y + bsz, x:x + ov]) ** 2).sum((1, 2, 3))
+            if by > 0:
+                cost += ((pool[:, :ov, :] - out[y:y + ov, x:x + bsz]) ** 2).sum((1, 2, 3))
+            blk = pool[rng.choice(np.where(cost <= cost.min() * 1.15 + 1e-6)[0])]
+            mask = np.ones((bsz, bsz), bool)
+            if bx > 0:
+                mask[:, :ov] &= _min_cut_cols(((blk[:, :ov] - out[y:y + bsz, x:x + ov]) ** 2).sum(2))
+            if by > 0:
+                mask[:ov, :] &= _min_cut_cols(((blk[:ov, :] - out[y:y + ov, x:x + bsz]) ** 2).sum(2).T).T
+            reg = out[y:y + bsz, x:x + bsz]
+            reg[mask] = blk[mask]
+    t = out[:WATER_SIZE, :WATER_SIZE]
+    t2 = np.roll(t, (WATER_SIZE // 2, WATER_SIZE // 2), (0, 1))
+    yy, xx = np.mgrid[0:WATER_SIZE, 0:WATER_SIZE]
+    d = np.minimum(np.minimum(xx, WATER_SIZE - 1 - xx), np.minimum(yy, WATER_SIZE - 1 - yy)).astype(float)
+    w = np.clip(d / 28.0, 0, 1)[..., None]
+    final = (t * w + t2 * (1 - w)).clip(0, 255).astype(np.uint8)
+    path = out_dir / "greenwood_water_surface.png"
+    Image.fromarray(final, "RGB").save(path, optimize=True)
+    return {"asset_id": "gv_tex_water_surface", "file_path": str(path.relative_to(ROOT)), "width": WATER_SIZE,
+            "height": WATER_SIZE, "tileable": True, "status": "Prototype",
+            "method": f"image quilting of {len(pool)} {bsz}px water blocks from 03_Ground_Tileset.png rect {list(WATER_REGION)}, seed {WATER_SEED}",
+            "replace_with": "owner-painted seamless water texture (MISSING_ASSETS W1)"}
+
+
+# Front parapet of the stone bridge (arch face, front railing, front pillars) cut
+# from the same sprite with a polygon mask, so it can be drawn OVER a character
+# walking on the deck (06 §09 "split foreground"). Polygon in the stored
+# (unmirrored) sprite's pixel coordinates.
+BRIDGE_FRONT_POLY_FLIPPED = [(84, 50), (128, 50), (150, 44), (185, 32), (262, 20), (306, 20), (318, 40),
+                             (332, 58), (332, 175), (84, 175)]
+
+
+def bridge_front_layer(report: dict) -> dict:
+    from PIL import ImageDraw
+    rec = next(o for o in report["objects"] if o["asset_id"] == "gv_str_stone_bridge")
+    im = Image.open(ROOT / rec["file_path"]).convert("RGBA")
+    poly = [(im.width - 1 - x, y) for x, y in BRIDGE_FRONT_POLY_FLIPPED]
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).polygon(poly, fill=255)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    out.paste(im, (0, 0), mask)
+    a = np.minimum(np.asarray(im)[..., 3], np.asarray(mask))
+    arr = np.asarray(out).copy()
+    arr[..., 3] = a
+    path = ENV / "structures" / "gv_str_stone_bridge_front.png"
+    Image.fromarray(arr, "RGBA").save(path, optimize=True)
+    return {"asset_id": "gv_str_stone_bridge_front", "file_path": str(path.relative_to(ROOT)), "width": im.width,
+            "height": im.height, "ground_pivot": rec["ground_pivot"], "status": "Prototype",
+            "method": "polygon mask of gv_str_stone_bridge (same canvas/pivot) - front parapet drawn over the deck",
+            "replace_with": "bridge delivered as separate deck + front railing layers (MISSING_ASSETS #10)"}
+
+
 def main() -> int:
     errors: list[str] = []
     for name, want in EXPECTED_SHA.items():
@@ -401,6 +506,9 @@ def main() -> int:
         if abs(ratio - 2.0) > 0.15:
             rec.setdefault("issues", []).append(
                 f"top face is {ratio:.2f}:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically")
+        sp = np.asarray(small).astype(float)
+        solid = sp[..., 3] > 200
+        rec["face_luma"] = round(float((sp[..., :3][solid] @ [0.299, 0.587, 0.114]).mean()), 2) if solid.any() else 0.0
         atlas_cells.append((tid, small, rec))
         tile_imgs.append((tid, im))
         report["tiles"].append(rec)
@@ -427,6 +535,9 @@ def main() -> int:
     tiles_dir = ENV / "tilesets"
     tiles_dir.mkdir(parents=True, exist_ok=True)
     atlas.save(tiles_dir / "greenwood_ground_atlas.png", optimize=True)
+
+    # ---- derived assets (built only from the owner's own pixels; see DERIVED docs)
+    report["derived"] = [water_surface(tile_sheet, tiles_dir), bridge_front_layer(report)]
 
     # ---- QA previews (on dark, light and checker backgrounds)
     for tag, bg in (("dark", (30, 28, 26, 255)), ("light", (236, 228, 210, 255)), ("green", (60, 140, 60, 255))):

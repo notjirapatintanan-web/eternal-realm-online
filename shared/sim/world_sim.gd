@@ -33,6 +33,7 @@ var character: Dictionary = {}  ## {name, class_id, gold, exp}
 var inventory: Inventory
 var item_ready_at := 0.0
 var portal_ready_at := 0.0
+var _closed_portal_id := ""     ## disabled portal marker the player stands on (notice once per visit)
 
 var _next_id := 1
 var _accum := 0.0
@@ -182,9 +183,12 @@ func _enter_map(map_id: String, spawn_name: String, at: Vector2 = Vector2(-1, -1
 		e.facing = str(n.facing)
 		e.radius = 0.35
 		entities[e.id] = e
+	_closed_portal_id = ""
 	for s in map.monster_spawns:
 		for i in int(s.count):
-			_spawn_monster(str(s.monster), s.area, str(s.id))
+			var mon := _spawn_monster(str(s.monster), s.area, str(s.id))
+			mon.territory = s.territory
+			mon.respawn_override = float(s.respawn)
 	portal_ready_at = time + PORTAL_COOLDOWN
 	_emit({"type": "map_changed", "map": map.id})
 
@@ -317,6 +321,13 @@ func _tick_player(p: SimEntity, dt: float) -> void:
 		if not portal.is_empty():
 			_emit({"type": "portal", "portal": portal.id, "to_map": portal.to_map})
 			_enter_map(str(portal.to_map), str(portal.to_spawn))
+			return
+	var closed := map.closed_portal_at(p.pos)
+	var cid := str(closed.get("id", ""))
+	if cid != _closed_portal_id:
+		_closed_portal_id = cid
+		if cid != "":
+			_emit({"type": "portal_closed", "portal": cid, "label": closed.label, "required_level": closed.required_level, "reason": closed.reason})
 
 
 func _follow_target(p: SimEntity, goal: Vector2) -> void:
@@ -419,7 +430,7 @@ func _kill(t: SimEntity, killer: SimEntity) -> void:
 	_emit({"type": "death", "entity": t.id, "killer": killer.id})
 	if t.kind == SimEntity.MONSTER:
 		t.ai_state = "dead"
-		t.respawn_at = time + float(db.monster(t.def_id).get("respawn_time", 10.0))
+		t.respawn_at = time + (t.respawn_override if t.respawn_override >= 0.0 else float(db.monster(t.def_id).get("respawn_time", 10.0)))
 		if killer == player:
 			_reward(t)
 		if player.target_id == t.id and player.intent == "attack":
@@ -514,7 +525,7 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 	var rec := db.monster(m.def_id)
 	match m.ai_state:
 		"idle", "wander":
-			if str(rec.get("ai", "passive")) == "aggressive" and player.alive and not map.is_safe_at(player.pos) and m.pos.distance_to(player.pos) <= float(rec.get("aggro_range", 0.0)):
+			if str(rec.get("ai", "passive")) == "aggressive" and player.alive and not map.is_safe_at(player.pos) and _in_territory(m, player.pos) and m.pos.distance_to(player.pos) <= float(rec.get("aggro_range", 0.0)):
 				_begin_detect(m, player)
 			elif m.ai_state == "idle" and time >= m.ai_timer:
 				var w: Dictionary = rec.get("wander", {})
@@ -553,12 +564,15 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 			elif m.pos.distance_to(m.home) > float(rec.get("chase_range", 8.0)):
 				m.target_id = -1
 				_set_ai(m, "return")
-			elif m.pos.distance_to(t.pos) <= _reach(m, t):
+			elif m.pos.distance_to(t.pos) <= _reach(m, t) and not map.is_safe_at(t.pos):
 				m.clear_path()
 				m.velocity = Vector2.ZERO
 				m.facing = Direction8.from_world_vector(t.pos - m.pos, m.facing)
 				if time >= m.attack_ready_at and m.pending_hit.is_empty():
 					_start_attack(m, t)
+			elif map.is_safe_at(t.pos) or not _in_territory(m, t.pos):
+				m.target_id = -1           # target fled into the village / off the Training Ground
+				_set_ai(m, "return")
 			elif time < m.stun_until:
 				m.velocity = Vector2.ZERO   # staggered by a hit
 			else:
@@ -578,6 +592,11 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 				_emit({"type": "ai", "entity": m.id, "state": "idle"})
 
 
+## Monsters with a territory (Training Ground) never chase or walk out of it.
+func _in_territory(m: SimEntity, pos: Vector2) -> bool:
+	return not m.territory.has_area() or m.territory.has_point(pos)
+
+
 func _move_monster(m: SimEntity, dt: float, speed_mult: float) -> void:
 	if not m.has_path():
 		m.velocity = Vector2.ZERO
@@ -595,6 +614,9 @@ func _move_monster(m: SimEntity, dt: float, speed_mult: float) -> void:
 		else:
 			m.pos = map.nav.move(m.pos, to / d * budget, m.radius)
 			budget = 0.0
+	if not _in_territory(m, m.pos) or (map.is_safe_at(m.pos) and not map.is_safe_at(start)):
+		m.pos = start                # hard border: never step out of the territory / into a safe zone
+		m.clear_path()
 	var moved := m.pos - start
 	m.velocity = moved / dt
 	if moved.length() < m.speed * speed_mult * dt * 0.2:
@@ -774,6 +796,92 @@ func cmd_npc_service(entity_id: int, service: String) -> Dictionary:
 			player.hp = player.max_hp()
 			player.mp = player.max_mp()
 			_emit({"type": "healed_by_npc", "npc": n.def_id, "hp": player.hp, "mp": player.mp})
+	return _ok()
+
+
+## NPC trade/teleport validation shared by the commands below.
+func _service_npc(entity_id: int, service: String) -> Variant:
+	var n: SimEntity = entities.get(entity_id, null)
+	if not player.alive:
+		return _fail("dead")
+	if n == null or n.kind != SimEntity.NPC:
+		return _fail("invalid_target")
+	if player.pos.distance_to(n.pos) > float(db.b("interaction", "npc_range", 1.6)) + 0.5:
+		return _fail("too_far")
+	if not (db.npcs.get(n.def_id, {}).get("services", []) as Array).has(service):
+		return _fail("unknown_service")
+	return n
+
+
+## Buy from an NPC shop. Price comes from data/content/shops.json; the client
+## only names the item and amount (server-authoritative in Phase 03).
+func cmd_shop_buy(entity_id: int, item_id: String, qty: int) -> Dictionary:
+	var n: Variant = _service_npc(entity_id, "shop")
+	if n is Dictionary:
+		return n as Dictionary
+	var shop_id := str(db.npcs[(n as SimEntity).def_id].get("shop", ""))
+	var price := db.shop_price(shop_id, item_id)
+	if price <= 0:
+		return _fail("not_sold_here")
+	if qty < 1 or qty > int(db.b("economy", "max_trade_qty", 99)):
+		return _fail("invalid_amount")
+	var cost := price * qty
+	if int(character.gold) < cost:
+		return _fail("not_enough_gold")
+	if inventory.room_for(item_id) < qty:
+		return _fail("inventory_full")
+	var left := inventory.add(item_id, qty)
+	if left != 0:   # cannot happen after room_for; never take gold for items not given
+		return _fail("inventory_full")
+	character.gold = int(character.gold) - cost
+	_emit({"type": "shop_bought", "npc": (n as SimEntity).def_id, "item": item_id, "qty": qty, "cost": cost, "gold": character.gold})
+	_emit({"type": "inventory_changed"})
+	return _ok()
+
+
+## Sell an inventory slot (not equipped items) to any merchant.
+func cmd_shop_sell(entity_id: int, slot: int, qty: int) -> Dictionary:
+	var n: Variant = _service_npc(entity_id, "shop")
+	if n is Dictionary:
+		return n as Dictionary
+	var it := inventory.get_slot(slot)
+	if it.is_empty():
+		return _fail("invalid_slot")
+	var unit := db.sell_price(it)
+	if unit <= 0:
+		return _fail("cannot_sell")
+	if qty < 1 or qty > int(it.qty):
+		return _fail("invalid_amount")
+	var removed := inventory.remove_at(slot, qty)
+	if removed.is_empty():
+		return _fail("invalid_slot")
+	var gain := unit * int(removed.qty)
+	character.gold = mini(GOLD_CAP, int(character.gold) + gain)
+	_emit({"type": "shop_sold", "npc": (n as SimEntity).def_id, "item": str(removed.id), "qty": int(removed.qty), "gain": gain, "gold": character.gold})
+	_emit({"type": "inventory_changed"})
+	return _ok()
+
+
+func cmd_teleport(entity_id: int, dest_id: String) -> Dictionary:
+	var n: Variant = _service_npc(entity_id, "teleport")
+	if n is Dictionary:
+		return n as Dictionary
+	var dest: Dictionary = {}
+	for d in db.npcs[(n as SimEntity).def_id].get("teleport", []):
+		if str(d.get("id", "")) == dest_id:
+			dest = d
+	if dest.is_empty():
+		return _fail("invalid_target")
+	if not bool(dest.get("enabled", true)):
+		return _fail("portal_closed")
+	if player.level < int(dest.get("min_level", 1)):
+		return _fail("level_too_low")
+	var cost := int(dest.get("cost", 0))
+	if int(character.gold) < cost:
+		return _fail("not_enough_gold")
+	character.gold = int(character.gold) - cost
+	_emit({"type": "teleport", "dest": dest_id, "cost": cost, "gold": character.gold})
+	_enter_map(str(dest.map), str(dest.spawn))
 	return _ok()
 
 

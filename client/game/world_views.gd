@@ -428,8 +428,11 @@ class NpcView extends EntityView:
 	func _init() -> void:
 		kind = "npc"
 
+	var services: Array = []
+
 	func setup(def: Dictionary) -> void:
 		display_name = ContentDB.text(def.get("name", def.get("id", "?")))
+		services = def.get("services", [])
 
 	func hit_rect() -> Rect2:
 		return Rect2(-26, -150, 52, 160)
@@ -516,6 +519,27 @@ class PortalView extends Node2D:
 		draw_polyline(corners + PackedVector2Array([corners[0]]), Color(0.75, 0.88, 1.0, a + 0.3), 2.0)
 		var c := (corners[0] + corners[2]) * 0.5
 		ErTheme.draw_outlined(self, c + Vector2(0, -20), label, 14, Color(0.85, 0.93, 1.0))
+
+
+## Disabled portal marker (layout portal whose target map is not built yet):
+## a dim ring + "closed" label so the player sees why nothing happens. No art.
+class ClosedPortalView extends Node2D:
+	var corners := PackedVector2Array()
+	var label := ""
+
+	func setup(rect: Rect2, p_label: String) -> void:
+		var iso := GameData.iso
+		var r := rect.grow(0.15)
+		corners = PackedVector2Array([iso.world_to_screen(r.position), iso.world_to_screen(Vector2(r.end.x, r.position.y)),
+			iso.world_to_screen(r.end), iso.world_to_screen(Vector2(r.position.x, r.end.y))])
+		label = p_label
+		z_index = -4
+
+	func _draw() -> void:
+		draw_colored_polygon(corners, Color(0.4, 0.4, 0.45, 0.22))
+		draw_polyline(corners + PackedVector2Array([corners[0]]), Color(0.7, 0.7, 0.75, 0.55), 1.5)
+		var c := (corners[0] + corners[2]) * 0.5
+		ErTheme.draw_outlined(self, c + Vector2(0, -18), label, 12, Color(0.78, 0.78, 0.8, 0.9))
 
 
 ## Rising combat text (damage, MISS, EXP, LEVEL UP).

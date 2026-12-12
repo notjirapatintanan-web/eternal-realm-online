@@ -114,3 +114,17 @@ Manual checklist for the owner:
 5. Press **G** → blocked cells, zones, footprints, NPC / slime spawn / disabled portal markers; press G again to hide.
 6. Talk to Old Bram and Sister Maren; walk to the South Entrance → Greenwood Outskirts → fight a slime → return.
 7. Report FPS (HUD) while walking in the square.
+
+## Greenwood Village G03 + asset fixes (2026-12-12)
+Automated: same pipeline as above + `test_greenwood_g03` (10 tests: NPC roles on markers, shop buy/sell rules, teleport, territory, full combat loop, closed portal, asset-fix layers, bridge parapet, minimap colours). Capture adds `gv10_merchant_dialogue`, `gv11_shop_window`, `gv12_teleport_master`, `gv13_training_ground_kill`.
+Last run: validator 0 errors (1501/1501 reachable, 32/32 targets); suite 102 tests / 1949 checks / 0 failed; capture: shop buy 300 → 190 G, Training Ground kill +14 EXP, 0 frames inside blocked cells; web smoke 6/6 PASS, 0 console errors.
+
+Manual checklist for the owner:
+1. The river looks like flowing water; lawns and roads have no checker pattern; houses are in proportion to the Novice.
+2. Walk onto the bridge deck → the front railing covers the character's legs; south of the bridge → the character is in front.
+3. Talk to each NPC (gold diamond = shop, blue = service on the minimap). Odda / Lysa / Garrick / innkeeper: buy (quantity), sell 1 / sell all; a Rare item asks before selling; buttons disable when Gold is short.
+4. Planned services show greyed buttons with the phase; Mystic Forest teleport is greyed with "Lv 10".
+5. Seren (south of the river): teleport to the Outskirts for 20 Gold.
+6. Training Ground: fight a slime, get EXP/loot, watch it respawn inside the ground; run back over the bridge → slimes do not follow into town.
+7. Walk into a closed portal ring → message with the reason, no scene change.
+8. Report FPS (HUD) in the square and in the Training Ground.

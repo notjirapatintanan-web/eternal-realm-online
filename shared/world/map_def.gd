@@ -13,7 +13,8 @@ var pvp := false
 var spawns: Dictionary = {}          ## name -> Vector2
 var portals: Array[Dictionary] = []  ## {id, rect: Rect2, to_map, to_spawn, label}
 var npc_placements: Array[Dictionary] = []   ## {npc, pos: Vector2, facing}
-var monster_spawns: Array[Dictionary] = []   ## {id, monster, count, area: Rect2}
+var monster_spawns: Array[Dictionary] = []   ## {id, monster, count, area: Rect2, territory: Rect2, respawn: float}
+var closed_portals: Array[Dictionary] = []   ## disabled portal markers: {id, rect: Rect2, label, required_level, reason}
 var props: Array[Dictionary] = []    ## raw prop records (tile, size, height, kind, label)
 var objects: Array[Dictionary] = []  ## art objects (G02 maps): asset, texture, footprint [x,y,w,h], blocks, sort, ...
 var safe_rects: Array[Rect2] = []    ## zones with safe=true (if a map has zones, safety is per position)
@@ -39,7 +40,14 @@ static func from_dict(d: Dictionary) -> MapDef:
 	for n in d.get("npcs", []):
 		m.npc_placements.append({"npc": str(n.get("npc", "")), "pos": _v2(n.get("pos", [0, 0])), "facing": str(n.get("facing", "S"))})
 	for ms in d.get("monster_spawns", []):
-		m.monster_spawns.append({"id": str(ms.get("id", "")), "monster": str(ms.get("monster", "")), "count": int(ms.get("count", 0)), "area": _rect(ms.get("area", [0, 0, 1, 1]))})
+		m.monster_spawns.append({"id": str(ms.get("id", "")), "monster": str(ms.get("monster", "")), "count": int(ms.get("count", 0)),
+			"area": _rect(ms.get("area", [0, 0, 1, 1])), "territory": _rect(ms.get("territory", [0, 0, 0, 0])), "respawn": float(ms.get("respawn", -1.0))})
+	for pm in d.get("portal_markers", []):
+		if bool(pm.get("enabled", false)):
+			continue
+		var t := _v2(pm.get("tile", [0, 0]))
+		m.closed_portals.append({"id": str(pm.get("id", "")), "rect": Rect2(t, Vector2.ONE), "label": pm.get("label", pm.get("id", "")),
+			"required_level": int(pm.get("required_level", 1)), "reason": pm.get("reason_text", pm.get("reason", ""))})
 	for p in d.get("props", []):
 		m.props.append(p)
 	for o in d.get("objects", []):
@@ -101,6 +109,13 @@ func portal_at(pos: Vector2) -> Dictionary:
 
 ## Safe (no PvE damage / death penalty / aggro): per zone when the map defines
 ## zones, otherwise the map-wide flag.
+func closed_portal_at(pos: Vector2) -> Dictionary:
+	for p in closed_portals:
+		if (p.rect as Rect2).has_point(pos):
+			return p
+	return {}
+
+
 func is_safe_at(pos: Vector2) -> bool:
 	if not has_zones:
 		return safe_zone

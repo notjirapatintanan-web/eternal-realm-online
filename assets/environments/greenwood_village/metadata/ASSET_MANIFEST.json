@@ -1469,6 +1469,64 @@
      180
     ]
    }
+  },
+  {
+   "asset_id": "gv_tex_water_surface",
+   "asset_name": "image quilting of 213 20px water blocks from 03_Ground_Tileset.png rect [440, 800, 1140, 945], seed 4801",
+   "category": "derived",
+   "file_path": "assets/environments/greenwood_village/tilesets/greenwood_water_surface.png",
+   "width": 256,
+   "height": 256,
+   "pivot": null,
+   "footprint": null,
+   "collision": {
+    "type": "none"
+   },
+   "default_scale": 1.0,
+   "render_layer": "water",
+   "occlusion_enabled": false,
+   "walkable": false,
+   "interactive": false,
+   "animation": null,
+   "asset_status": "Prototype",
+   "used_in_greenwood_g02": true,
+   "version": 1,
+   "source": {
+    "derived_from": "owner art",
+    "method": "image quilting of 213 20px water blocks from 03_Ground_Tileset.png rect [440, 800, 1140, 945], seed 4801",
+    "replace_with": "owner-painted seamless water texture (MISSING_ASSETS W1)"
+   }
+  },
+  {
+   "asset_id": "gv_str_stone_bridge_front",
+   "asset_name": "polygon mask of gv_str_stone_bridge (same canvas/pivot) - front parapet drawn over the deck",
+   "category": "derived",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_stone_bridge_front.png",
+   "width": 332,
+   "height": 175,
+   "pivot": {
+    "x": 233,
+    "y": 170,
+    "unit": "px"
+   },
+   "footprint": null,
+   "collision": {
+    "type": "none"
+   },
+   "default_scale": 1.0,
+   "render_layer": "objects",
+   "occlusion_enabled": false,
+   "walkable": false,
+   "interactive": false,
+   "animation": null,
+   "asset_status": "Prototype",
+   "used_in_greenwood_g02": true,
+   "version": 1,
+   "source": {
+    "derived_from": "owner art",
+    "method": "polygon mask of gv_str_stone_bridge (same canvas/pivot) - front parapet drawn over the deck",
+    "replace_with": "bridge delivered as separate deck + front railing layers (MISSING_ASSETS #10)"
+   }
   }
  ],
  "tiles": [
@@ -3696,7 +3754,7 @@
    "issues": [
     "top face is 1.23:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
-   "used_in_greenwood_g02": true,
+   "used_in_greenwood_g02": false,
    "source": {
     "sheet": "03_Ground_Tileset.png",
     "rect": [
@@ -3817,7 +3875,7 @@
    "issues": [
     "top face is 1.56:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
-   "used_in_greenwood_g02": true,
+   "used_in_greenwood_g02": false,
    "source": {
     "sheet": "03_Ground_Tileset.png",
     "rect": [

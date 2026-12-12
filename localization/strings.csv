@@ -94,9 +94,9 @@ MSG_ENTER_MAP,Entered %s,เข้าสู่ %s
 MSG_RESPAWNED,You wake up in Greenwood Village.,คุณตื่นขึ้นที่หมู่บ้านกรีนวูด
 MSG_SAVED,Game saved.,บันทึกเกมแล้ว
 MSG_SAVE_FAILED,Save failed: %s,บันทึกไม่สำเร็จ: %s
-MSG_WELCOME_NEW,"A new Novice arrives in Greenwood Village. Talk to Old Bram, then cross the river bridge to the south.",โนวิสคนใหม่มาถึงหมู่บ้านกรีนวูด ลองคุยกับบรัมผู้เฒ่า แล้วข้ามสะพานแม่น้ำไปทางใต้
+MSG_WELCOME_NEW,"A new Novice arrives in Greenwood Village. Talk to Old Bram, then cross the river bridge south to the Training Ground.",โนวิสคนใหม่มาถึงหมู่บ้านกรีนวูด ลองคุยกับบรัมผู้เฒ่า แล้วข้ามสะพานแม่น้ำไปลานฝึกทางใต้
 MSG_WELCOME_BACK,Welcome back. Progress loaded from this browser/computer.,ยินดีต้อนรับกลับ โหลดความคืบหน้าจากเบราว์เซอร์/เครื่องนี้แล้ว
-MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Greenwood Village uses the official environment art (G02 prototype); NPCs and the Outskirts field are still PLACEHOLDERS.",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น หมู่บ้านกรีนวูดใช้ภาพฉากจริงแล้ว (ต้นแบบ G02) ส่วน NPC และทุ่งชานเมืองยังเป็นภาพชั่วคราว
+MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Greenwood Village uses the official environment art (G03 prototype); NPC figures and the Outskirts field are still PLACEHOLDERS.",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น หมู่บ้านกรีนวูดใช้ภาพฉากจริงแล้ว (ต้นแบบ G03) ส่วนรูป NPC และทุ่งชานเมืองยังเป็นภาพชั่วคราว
 MSG_LANGUAGE_NEXT,Language changed. Some panels update when reopened.,เปลี่ยนภาษาแล้ว บางหน้าต่างจะอัปเดตเมื่อเปิดใหม่
 LEVEL_UP,LEVEL UP!,เลเวลอัป!
 MISS,MISS,พลาด
@@ -122,3 +122,39 @@ ERR_INVALID_SLOT,Invalid slot.,ช่องไม่ถูกต้อง
 ERR_INVALID_AMOUNT,Invalid amount.,จำนวนไม่ถูกต้อง
 ERR_NOTHING_EQUIPPED,Nothing is equipped there.,ไม่มีอะไรสวมใส่อยู่
 MSG_CONTROLS,Controls: left click move / attack / pick up / talk (hold to keep walking) · WASD move · Shift run · Tab nearest monster · 1-4 hotbar · I inventory · E equipment · G debug · Esc menu,การควบคุม: คลิกซ้าย เดิน/โจมตี/เก็บของ/คุย (กดค้างเพื่อเดินต่อ) · WASD เดิน · Shift วิ่ง · Tab มอนสเตอร์ใกล้สุด · 1-4 แถบลัด · I กระเป๋า · E อุปกรณ์ · G ดีบัก · Esc เมนู
+SERVICE_SHOP,Trade,ซื้อขาย
+SERVICE_TELEPORT_TO,Teleport: %s (%d G),เคลื่อนย้าย: %s (%d G)
+SERVICE_TELEPORT_CLOSED,%s - closed,%s - ยังปิด
+SERVICE_PLANNED_TIP,Not available yet: added in %s.,ยังใช้ไม่ได้: จะเพิ่มใน %s
+SERVICE_REFINE,Refine,ตีบวก
+SERVICE_REPAIR,Repair,ซ่อม
+SERVICE_STORAGE,Storage,ฝากของ
+SERVICE_CLASS_CHANGE,Class change,เปลี่ยนอาชีพ
+SERVICE_REST,Rest,พักผ่อน
+SERVICE_QUESTS,Quests,เควสต์
+SERVICE_GUILD,Guild,กิลด์
+SHOP_BUY,Buy,ซื้อ
+SHOP_SELL,Sell (from your bag),ขาย (จากกระเป๋า)
+SHOP_HINT,Prices are checked by the game rules. Selling Rare or better asks for confirmation. Equipped items cannot be sold.,ราคาตรวจโดยกฎของเกม การขายของระดับ Rare ขึ้นไปจะถามยืนยันก่อน ของที่สวมใส่อยู่ขายไม่ได้
+SHOP_NOTHING_TO_SELL,Nothing in your bag can be sold.,ไม่มีของในกระเป๋าที่ขายได้
+BTN_BUY,Buy,ซื้อ
+BTN_SELL,Sell 1,ขาย 1
+BTN_SELL_ALL,Sell all,ขายทั้งหมด
+CONFIRM_SELL,Sell %s for %d Gold?,ขาย %s ได้ %d Gold ใช่ไหม?
+MSG_BOUGHT,Bought %s x%d for %d Gold.,ซื้อ %s x%d ราคา %d Gold
+MSG_SOLD,Sold %s x%d for %d Gold.,ขาย %s x%d ได้ %d Gold
+MSG_TELEPORTED,Teleported (%d Gold).,เคลื่อนย้ายแล้ว (%d Gold)
+PORTAL_CLOSED_LABEL,%s (closed),%s (ปิดอยู่)
+ERR_PORTAL_CLOSED,This way is closed.,ทางนี้ยังปิดอยู่
+ERR_NOT_ENOUGH_GOLD,Not enough Gold.,Gold ไม่พอ
+ERR_NOT_SOLD_HERE,This merchant does not sell that.,พ่อค้าคนนี้ไม่ได้ขายของชิ้นนั้น
+ERR_CANNOT_SELL,This item cannot be sold.,ของชิ้นนี้ขายไม่ได้
+ERR_UNKNOWN_SERVICE,Not available here.,ใช้บริการนี้ที่นี่ไม่ได้
+MM_YOU,You,คุณ
+MM_SHOP,Shop,ร้านค้า
+MM_SERVICE,Service,บริการ
+MM_NPC,NPC,NPC
+MM_MONSTER,Monster,มอนสเตอร์
+MM_PORTAL,Portal,ประตูมิติ
+MM_CLOSED,Closed,ปิดอยู่
+MM_TRAINING,Training,ลานฝึก

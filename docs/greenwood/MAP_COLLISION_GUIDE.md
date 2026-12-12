@@ -10,7 +10,7 @@
   edges are blocked.
 
 ## Validator results (`tools/asset_validator/validate_greenwood.py`, 2026-12-12)
-- 1575 walkable cells, **1575 reachable** from the spawn (no islands).
+- 1501 walkable cells, **1501 reachable** from the spawn (no islands) — revision 3 (5×5 houses); 32/32 NPC, spawn and portal targets reachable.
 - **21 / 21 targets reachable:** 10 NPC markers, 3 slime spawn markers, 2 portal markers, spawn, bridge, training ground, South link …
 - Every water cell is blocked; 0 errors, 0 warnings.
 

@@ -140,3 +140,51 @@ func _run() -> void:
 	game._toggle_debug()
 	cam.zoom = Vector2(1.3, 1.3)
 	await _wait(5)
+	await _g03_shots()
+
+
+func _npc_entity(def_id: String) -> SimEntity:
+	for e: SimEntity in game.sim.entities.values():
+		if e.kind == SimEntity.NPC and e.def_id == def_id:
+			return e
+	return null
+
+
+## G03: NPC dialogue + shop window, training-ground fight, teleport master.
+func _g03_shots() -> void:
+	var sim := game.sim
+	sim.character.gold = 300
+	var odda := _npc_entity("npc_general_merchant")
+	game._send("interact", [odda.id])
+	await _until(func() -> bool: return sim.player.intent == "" and sim.player.path.is_empty(), 900)
+	await _wait(15)
+	await _shot("gv10_merchant_dialogue")
+	game.hud.open_shop(odda.id, odda.def_id)
+	await _wait(10)
+	_log("shop open: %s" % str(game.hud.is_shop_open()))
+	await _shot("gv11_shop_window")
+	var r: Dictionary = sim.cmd_shop_buy(odda.id, "itm_red_potion", 2)
+	_log("buy 2 red potions: %s, gold now %d" % [str(r), int(sim.character.gold)])
+	game.hud.close_shop()
+	await _wait(5)
+	# Teleport master dialogue (gate south of the river).
+	var seren := _npc_entity("npc_teleport_master")
+	game._send("interact", [seren.id])
+	await _until(func() -> bool: return sim.player.intent == "" and sim.player.path.is_empty(), 1500)
+	await _wait(15)
+	await _shot("gv12_teleport_master")
+	# Fight in the Training Ground.
+	var target: SimEntity = null
+	for e: SimEntity in sim.entities.values():
+		if e.kind == SimEntity.MONSTER and e.alive:
+			if target == null or e.pos.distance_to(sim.player.pos) < target.pos.distance_to(sim.player.pos):
+				target = e
+	var exp0 := int(sim.character.exp)
+	game._send("attack", [target.id])
+	var frames := {"n": 0, "shot": false}
+	await _until(func() -> bool:
+		frames.n += 1
+		return not target.alive, 1800)
+	_log("training ground fight: slime dead=%s after %d frames, player HP %d/%d, EXP %d -> %d" % [str(not target.alive), int(frames.n), sim.player.hp, sim.player.max_hp(), exp0, int(sim.character.exp)])
+	await _wait(20)
+	await _shot("gv13_training_ground_kill")

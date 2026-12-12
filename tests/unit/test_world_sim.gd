@@ -52,7 +52,7 @@ func test_new_character_starts_in_village_equipped() -> void:
 	var npcs := 0
 	for e: SimEntity in s.entities.values():
 		npcs += 1 if e.kind == SimEntity.NPC else 0
-	eq(npcs, 2, "two NPCs placed")
+	eq(npcs, 11, "11 NPCs placed (10 layout roles + Sister Maren)")
 	eq(s.cmd_attack(999).error, "invalid_target", "unknown target rejected")
 
 

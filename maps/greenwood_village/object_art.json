@@ -168,6 +168,29 @@
     0,
     6
    ]
+  },
+  "stone_bridge_front": {
+   "asset": "gv_str_stone_bridge_front",
+   "mode": "scale",
+   "scale": 1.15,
+   "flip_h": true,
+   "occlude": false,
+   "sort": "footprint",
+   "at": [
+    24.0,
+    37.5
+   ],
+   "pivot": [
+    166,
+    92
+   ],
+   "note": "front parapet of the bridge (masked from the same sprite) drawn OVER a character on the deck; behind characters south of the bridge",
+   "sort_footprint": [
+    25,
+    35,
+    1,
+    5
+   ]
   }
  },
  "by_hint": {
@@ -280,5 +303,82 @@
    ],
    "scale": 1.3
   }
- ]
+ ],
+ "extra_objects": [
+  {
+   "id": "stone_bridge_front",
+   "category": "bridge",
+   "footprint": {
+    "x": 22,
+    "y": 35,
+    "width": 4,
+    "height": 5
+   },
+   "blocks_movement": false
+  }
+ ],
+ "bank_decor": {
+  "row_y": 40.12,
+  "x_from": 1.0,
+  "x_to": 46.5,
+  "step": [
+   0.9,
+   1.9
+  ],
+  "seed": 4802,
+  "skip_x": [
+   [
+    20.5,
+    27.5
+   ]
+  ],
+  "assets": [
+   [
+    "gv_gdec_rock_mound",
+    0.9,
+    3
+   ],
+   [
+    "gv_gdec_pebbles_01",
+    1.0,
+    3
+   ],
+   [
+    "gv_gdec_pebbles_02",
+    1.0,
+    3
+   ],
+   [
+    "gv_gdec_pebbles_03",
+    0.9,
+    2
+   ],
+   [
+    "gv_gdec_grass_tuft_01",
+    1.1,
+    3
+   ],
+   [
+    "gv_gdec_grass_tuft_02",
+    1.1,
+    2
+   ],
+   [
+    "gv_gdec_grass_tuft_03",
+    1.1,
+    2
+   ],
+   [
+    "gv_gdec_fern_01",
+    1.0,
+    2
+   ],
+   [
+    "gv_gdec_fern_02",
+    1.0,
+    2
+   ]
+  ],
+  "note": "South river bank has no tile in the pack: owner decor sprites (rocks, pebbles, grass, ferns) are lined along the grass edge to break the straight tile border."
+ }
 }

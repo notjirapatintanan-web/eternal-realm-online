@@ -8,7 +8,7 @@
   + ground_rules.json (terrain symbol → tiles)
         │  tools/world_builder/build_greenwood.py
         ▼
-data/content/maps/map_greenwood_village.json   (runtime map, revision 2)
+data/content/maps/map_greenwood_village.json   (runtime map, revision 3; water_layer drawn by client/world/water_layer.gd)
 assets/environments/greenwood_village/metadata/ASSET_MANIFEST.json
         │  tools/asset_validator/validate_greenwood.py  → metadata/validation_report.json
         ▼

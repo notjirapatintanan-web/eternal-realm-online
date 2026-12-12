@@ -26,18 +26,22 @@ Last verified: 2026-12-12 (Phase 02 test pass + action pack + Greenwood G01/G02)
 | ID | Issue | Effect in game | Needed |
 |---|---|---|---|
 | GV1 | Ground tiles are 1.5–1.8:1 diamonds, not 2:1 | scaled uniformly (never squashed) → tiles overlap slightly, faint seams | 2:1 tiles (256×128 master) |
-| GV2 | No seamless open-water tile, no south bank / corners | river built from riverbank tiles, reads as a rocky stream | water + bank set |
-| GV3 | Only one plain dirt tile | Training Ground shows a repeating grid | 3+ dirt variants |
-| GV4 | Grass variants differ in brightness | checker pattern on large lawns | matched grass set |
+| GV2 | No seamless open-water tile, no south bank / corners | **mitigated (G03):** flowing water layer derived from the pack's river pixels; south bank uses pack decor | real water + bank set for final art |
+| GV3 | Only one plain dirt tile | **partly mitigated:** tint noise + mirroring; Training Ground still shows a grid | 3+ dirt variants |
+| GV4 | Grass variants differ in brightness | **fixed in engine (G03):** noise patches + brightness match | matched grass set (optional) |
 | GV5 | Building art is ~1/3 of the resolution needed next to the 512 px Novice | buildings upscaled ×2.1–3.5 look soft | higher-resolution buildings |
-| GV6 | Layout's 3×3 house footprints force small cottages (doors ~92 px vs 170 px character) | houses look too small for the character | bigger footprints or redrawn houses (owner decision) |
-| GV7 | Bridge is one sprite, drawn under entities | the front railing never covers the character | bridge split into deck + front railing |
+| GV6 | Layout's 3×3 house footprints force small cottages (doors ~92 px vs 170 px character) | **fixed (G03):** houses on 5×5 footprints (layout override, documented); softness from upscaling remains (GV5) | — |
+| GV7 | Bridge is one sprite, drawn under entities | **fixed (G03):** front parapet masked from the same sprite, sorted separately | separate railing layer (optional, cleaner edge) |
 | GV8 | Bridge in the sheet runs along the other axis | mirrored horizontally (environment only, symmetric art; characters are never mirrored) | bridge drawn for this orientation (optional) |
 | GV9 | Merchant, Warehouse, Class Trainer, Inn have no own art | visual reuse of cottages (06 §05 allows for prototypes) | dedicated buildings |
 | GV10 | 8 tiles are not diamond-shaped (cliffs, cobble T, …) | Needs Alignment, not used | re-cut / redraw |
 | GV11 | Residual red/yellow edge pixels (1848 px, mostly real red leaves) | barely visible on some trees | cleaner source sheet with real alpha |
+| GV12 | NPCs have no art | labelled "NPC (PH)" figures on the role markers | 11 NPC sprites (idle, 8 dir or at least S/SE) + portraits |
+| GV13 | 288 slime frames (256 px) now load in the village | texture memory 85.9 → 183 MB on desktop probe; the Outskirts already loaded the same set | engineering: texture atlas / compression before more monsters (P-task, no art needed) |
 
 ## Greenwood Village G01/G02 — engineering notes
+- G03 fixed: mirrored ground tiles were culled (black holes) → mirrored transform; item stack counts drawn outside the slot → fixed.
+- Training Ground slimes are passive (Phase 02 balance); aggro never crosses into the safe zone.
 - GV-E1: the layout's 2 portals are disabled (06 §16); a **prototype link** at the South Entrance leads to the old Greenwood Outskirts until G03. NPC markers beyond Old Bram / Sister Maren are metadata only (G key).
 - GV-E2: saves from the old 24×24 village keep level/items but the position is reset to the spawn (map revision check).
 - GV-E3: web data grew to 25.5 MB `index.pck` (+6.3 MB). Texture atlases/streaming are needed before more maps.

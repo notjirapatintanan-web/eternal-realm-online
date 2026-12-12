@@ -45,7 +45,7 @@ func test_scene_starts_with_hud_on_screen() -> void:
 			if not vp.encloses(r):
 				off += 1
 	eq(off, 0, "every visible HUD panel is inside the viewport")
-	eq(g.views.size(), 2, "two NPC views")
+	eq(g.views.size(), 17, "11 NPC + 6 slime views in the village")
 	check(g.player_view.renderer.current_key() == "idle_SE", "official novice idle shown")
 	await _close(g)
 	LocalSave.delete()

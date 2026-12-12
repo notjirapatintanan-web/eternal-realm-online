@@ -66,6 +66,15 @@ def main() -> int:
             errors.append(f"{aid}: file missing {rec['file_path']}")
             continue
         im = Image.open(p)
+        if rec.get("category") == "derived" and rec.get("render_layer") == "water":
+            # tileable texture: opposite edges must continue each other (wrap seam ~ interior variation)
+            import numpy as np
+            arr = np.asarray(im.convert("RGB")).astype(float)
+            wrap = (np.abs(arr[:, 0] - arr[:, -1]).mean() + np.abs(arr[0] - arr[-1]).mean()) / 2
+            inner = (np.abs(arr[:, 1:] - arr[:, :-1]).mean() + np.abs(arr[1:] - arr[:-1]).mean()) / 2
+            if wrap > inner * 1.6:
+                errors.append(f"{aid}: not tileable (wrap seam {wrap:.1f} vs interior {inner:.1f})")
+            continue
         if im.mode != "RGBA":
             errors.append(f"{aid}: not RGBA ({im.mode})")
         if im.size != (rec["width"], rec["height"]):
@@ -74,6 +83,8 @@ def main() -> int:
         lo, hi = a.getextrema()
         if lo != 0 or hi != 255:
             errors.append(f"{aid}: alpha range {lo}-{hi} (needs transparent background and opaque body)")
+        if "rect" not in rec["source"]:
+            continue
         x, y, w, h = rec["source"]["rect"]
         if x < 0 or y < 0 or x + w > SHEET_SIZE[0] or y + h > SHEET_SIZE[1]:
             errors.append(f"{aid}: crop rect outside the source sheet")
@@ -158,6 +169,24 @@ def main() -> int:
         reach.append({"target": name, "tile": list(t), "reachable": ok})
         if not ok:
             errors.append(f"unreachable: {name} at {t}")
+    for n in m["npcs"]:
+        targets.append(("npc " + n["npc"], (int(n["pos"][0]), int(n["pos"][1]))))
+        r = reach_adjacent((int(n["pos"][0]), int(n["pos"][1])))
+        reach.append({"target": "npc " + n["npc"], "tile": [int(n["pos"][0]), int(n["pos"][1])], "reachable": r})
+        if not r:
+            errors.append(f"unreachable: npc {n['npc']}")
+    safe = [z["rect"] for z in m["zones"] if z["safe"]]
+    for sp in m["monster_spawns"]:
+        ax, ay, aw, ah = sp["area"]
+        tx, ty, tw, th = sp["territory"]
+        if ax < tx or ay < ty or ax + aw > tx + tw or ay + ah > ty + th:
+            errors.append(f"{sp['id']}: spawn area outside its territory")
+        for sx0, sy0, sw, sh in safe:
+            if tx < sx0 + sw and sx0 < tx + tw and ty < sy0 + sh and sy0 < ty + th:
+                errors.append(f"{sp['id']}: territory overlaps a safe zone")
+        free = sum(1 for yy in range(int(ay), int(ay + ah)) for xx in range(int(ax), int(ax + aw)) if walk((xx, yy)) and (xx, yy) in dist)
+        if free < sp["count"]:
+            errors.append(f"{sp['id']}: only {free} reachable walkable cells for {sp['count']} monsters")
     # river cells other than the bridge deck must be blocked
     for y in range(35, 40):
         for x in range(W):

@@ -54,10 +54,11 @@ Every record has a unique `id` with a type prefix; text fields are `{"en": "..."
 | `monsters.json` | `mon_*`: name, level, type, race, element, size, stats (hp/mp/atk/def/hit/flee/crit/aspd/attack_range), move_speed, radius, ai (passive/aggressive, aggro_range, chase_range), exp, job_exp, gold [min,max], drop_table, respawn_time, animation_asset |
 | `items.json` | `equipment_slots`; `itm_*`: name, description, type, rarity (base), icon, stack, weight, buy/sell price, required_level/class, slot, stats, use effect (heal_hp/heal_mp, cooldown), tradeable, bound |
 | `drop_tables.json` | `drop_*`: `items` [{item, chance, min, max}], `equipment` {chance, pool [{item, weight}]} — equipment chance and rarity are rolled separately |
-| `npcs.json` | `npc_*`: name, type, dialogue lines, service (e.g. heal_full) |
+| `npcs.json` | schema 2 — `npc_*`: name, title, role, dialogue lines, `services` (heal_full / shop / teleport), `shop` (shop id), `teleports` [{id, name, to_map, to_spawn, cost, min_level, enabled, reason}], `planned_services` [{id, phase}], `visual_asset` (null until art), `art_status` |
+| `shops.json` | `shop_*`: name, `stock` [{item, price}] — price > item sell price; bought items are Common |
 | `maps/<map_id>.json` | id, name, size, safe_zone, spawns, props (tile, size, height, kind, blocking), blocked rects, portals (rect, to_map, to_spawn), npcs (id, pos), monster_spawns (monster, count, area) |
 
-Planned: skills (Phase 04), quests (Phase 06), shops (Phase 05).
+Planned: skills (Phase 04), quests (Phase 06). `balance.economy`: `sell_rarity_multiplier` per rarity, `max_trade_qty`.
 
 ### Monster fields added 2026-12-12 (`monsters.json`)
 | Field | Meaning | Validation |
@@ -83,3 +84,6 @@ One JSON object per changed value: `{"file", "path", "old", "new", "time" (UTC),
 
 ## Database (Phase 03, outline)
 accounts, characters, character_stats, character_skills, items (unique instance id), inventory, equipment, monsters, drop_tables, maps, npcs, quests, character_quests, guilds, guild_members, friends, marketplace, transactions, mail, pets, achievements, game_logs, admin_logs — with FKs, migrations, audit log; passwords Argon2id. Detailed in SERVER_ARCHITECTURE.md when Phase 03 starts.
+
+### Greenwood revision 3 (G03)
+`water_layer` {texture, cells [[x, y, depth]], flow speed} — drawn by `WaterLayer`; ground defs may carry `flip` / `tint`; objects may carry `sort_footprint` (bridge front parapet); `monster_spawns` [{monster, count, area, territory, respawn}]; disabled `portal_markers` carry `label` {en,th} and `reason_text` → closed-portal notices. Overrides in `maps/greenwood_village/layout_overrides.json` (`objects`, `npcs`, `monster_spawns`, `portal_labels`) each with a reason.

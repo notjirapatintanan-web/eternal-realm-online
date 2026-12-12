@@ -44,6 +44,8 @@ var stun_until := 0.0       ## monsters: no movement until this time (hit reacti
 var ai_timer := 0.0
 var home := Vector2.ZERO
 var area := Rect2()
+var territory := Rect2()          ## monsters never leave it (empty = no limit); G03 Training Ground
+var respawn_override := -1.0      ## per-spawn respawn time (map data); < 0 = monster default
 var spawn_id := ""
 var respawn_at := 0.0
 

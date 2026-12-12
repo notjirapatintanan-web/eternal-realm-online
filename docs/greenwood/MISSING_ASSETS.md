@@ -3,7 +3,7 @@
 Status after G01/G02. Nothing below was redrawn by code; the map uses only the owner's art and reports these gaps.
 
 ## Ground tiles (priority 1)
-1. **Seamless open-water tile(s)** — 2–3 variants, 2:1, tileable on all sides. The river is now built from riverbank tiles and does not read as water.
+1. **Seamless open-water tile(s)** — 2–3 variants, 2:1, tileable on all sides. G03: an interim flowing water texture is derived from the river pixels of 03_Ground_Tileset (engine-side, no new art) so the river reads as water; a real tile set is still wanted for final art.
 2. **South bank and bank corners** (N, S, E, W, inner/outer corners) for the river.
 3. **Dirt variants** — at least 3 more plain dirt tiles (the Training Ground shows a repeating grid).
 4. **Grass variants with matching brightness** (current ones produce a checker pattern).
@@ -22,3 +22,7 @@ Status after G01/G02. Nothing below was redrawn by code; the map uses only the o
 13. NPC sprites + portraits for all 10 village roles (now the 2 functional NPCs use the PLACEHOLDER drawing).
 14. Effects: lantern glow, forge fire, chimney smoke, water flow, leaves (G04).
 15. Minimap icon set (shop, blacksmith, warehouse, trainer, portal).
+
+## Status after G03 (2026-12-12)
+- Fixed in the engine with the pack's own pixels: water (derived), grass/cobble variety, bridge front parapet (masked), house size (5×5 footprints).
+- Still needs art: 11 NPC sprites + portraits (shown as "NPC (PH)"), 3+ dirt tiles, 2:1 tiles, higher-resolution buildings, dedicated Merchant/Warehouse/Trainer/Inn buildings.

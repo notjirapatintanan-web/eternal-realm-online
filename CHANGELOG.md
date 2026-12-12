@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.4.0-greenwood-g03] - 2026-12-12
+### Added
+- **Greenwood G03 — town services:** 11 NPCs on the 10 layout role markers + Sister Maren (`data/content/npcs.json` schema 2: role, EN/TH dialogue, services, planned services, `art_status: missing`).
+- **NPC shops** (`data/content/shops.json`, `ShopPanel`): Potions, General Goods, Blacksmith, Inn. Buy with quantity, sell 1 / sell all, Rare+ sale asks for confirmation; prices and stock validated by ContentDB (buy price > sell price); sell price = item sell × rarity multiplier (`balance.economy`). `WorldSim.cmd_shop_buy/cmd_shop_sell` decide everything (range, gold, stock, space, tradeable/bound/quest items).
+- **Teleport Master** (`cmd_teleport`): Greenwood Outskirts for 20 Gold; Mystic Forest shown **disabled** (Lv 10, map not built).
+- **Training Ground slimes:** 6 Corrupted Slimes at the 3 layout spawns (2 each), territory = the Training Ground: they never leave it, never enter the safe zone, never chase across the bridge, respawn 12 s inside it.
+- **Closed portals:** both layout portals drawn as closed rings with a label; walking in shows the reason once (no scene change).
+- **Minimap markers + legend:** player, shops (gold), services (blue), other NPCs, monsters, open/closed portals, Training Ground outline.
+- Planned NPC services (refine, repair, storage, class change, rest, quests, guild) appear as **disabled buttons with the phase that brings them**.
+- Tests: `test_greenwood_g03` (10 tests); capture adds merchant dialogue, shop, teleport master and a Training Ground kill.
+### Changed (engine-side fixes for the pack's art problems — no new art, owner pixels only)
+- **Water (GV2):** a seamless water texture is derived from the pack's own river pixels (image quilting, `greenwood_water_surface.png`) and drawn as a slowly flowing water layer under the bank tiles.
+- **Ground variety (GV3/GV4):** grass/cobble/dirt chosen in noise patches, brightness-matched tint, hashed mirror of ground tiles (environment only) → no checkerboard on lawns/roads. The Training Ground dirt still repeats (only one dirt tile exists).
+- **Bridge front parapet (GV7):** the front railing is cut from the same bridge sprite with a polygon mask and depth-sorted separately, so it covers a character on the deck.
+- **House size (GV6):** the 4 cottages use 5×5 footprints (from 3×3), so doors fit the 170 px character; two trees moved one cell to make room (`layout_overrides.json`, reasons recorded). Map revision 3.
+- Bank decor (grass/stones from the pack) along the south bank.
+### Fixed
+- Mirrored ground tiles were culled by the renderer (negative-size rect) → black holes in the ground; now drawn with a mirrored transform.
+- Item stack count was drawn outside the slot (right-aligned text used the wrong origin) in inventory, hotbar and shop.
+
 ## [0.3.0-greenwood-g02] - 2026-12-12
 ### Added
 - Greenwood Village Complete Pack V1.0: sources archived unchanged; importer `tools/asset_importer/greenwood_slice.py` (40 objects, 14 decor, 62-tile atlas), world builder `tools/world_builder/build_greenwood.py`, validator `tools/asset_validator/validate_greenwood.py`; ASSET_MANIFEST, slice/validation reports, previews and 10×10 tile tests.

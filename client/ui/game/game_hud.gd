@@ -41,10 +41,12 @@ var _eq_slots: Dictionary = {}
 var _stats_label: RichTextLabel
 var _dlg_window: GameWindow
 var _dlg_text: Label
-var _dlg_buttons: HBoxContainer
+var _dlg_buttons: HFlowContainer
 var _dlg_npc_entity := -1
 var _dlg_lines: Array = []
 var _dlg_i := 0
+var _shop_window: GameWindow
+var _shop: ShopPanel
 var _death_panel: PanelContainer
 ## Seconds between the player's death and the respawn panel (death animation length + a beat).
 const DEATH_PANEL_DELAY := 1.5
@@ -71,6 +73,7 @@ func setup(p_sim: WorldSim, p_send: Callable) -> void:
 	_build_inventory()
 	_build_equipment()
 	_build_dialogue()
+	_build_shop()
 	_build_death()
 	_build_menu()
 	_context = PopupMenu.new()
@@ -202,6 +205,24 @@ func _build_minimap() -> void:
 	_coord_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_coord_label.add_theme_font_size_override("font_size", 12)
 	v.add_child(_coord_label)
+	var legend := HFlowContainer.new()
+	legend.custom_minimum_size = Vector2(220, 0)
+	legend.add_theme_constant_override("h_separation", 8)
+	v.add_child(legend)
+	for spec: Array in [["MM_YOU", Color.WHITE, "dot"], ["MM_SHOP", Minimap.MARK_SHOP, "diamond"], ["MM_SERVICE", Minimap.MARK_SERVICE, "diamond"],
+			["MM_NPC", Minimap.MARK_NPC, "diamond"], ["MM_MONSTER", Minimap.MARK_MONSTER, "dot"], ["MM_PORTAL", Color(0.55, 0.75, 1.0), "square"],
+			["MM_CLOSED", Minimap.MARK_CLOSED, "cross"], ["MM_TRAINING", Minimap.MARK_TRAINING, "line"]]:
+		var item := HBoxContainer.new()
+		item.add_theme_constant_override("separation", 3)
+		var sw := LegendSwatch.new()
+		sw.col = spec[1]
+		sw.shape = str(spec[2])
+		item.add_child(sw)
+		var l := Label.new()
+		l.text = tr(str(spec[0]))
+		l.add_theme_font_size_override("font_size", 10)
+		item.add_child(l)
+		legend.add_child(item)
 
 
 func _build_bottom() -> void:
@@ -354,10 +375,34 @@ func _build_dialogue() -> void:
 	_dlg_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_dlg_text.custom_minimum_size = Vector2(490, 60)
 	_dlg_window.body.add_child(_dlg_text)
-	_dlg_buttons = HBoxContainer.new()
-	_dlg_buttons.alignment = BoxContainer.ALIGNMENT_END
+	_dlg_buttons = HFlowContainer.new()
+	_dlg_buttons.alignment = FlowContainer.ALIGNMENT_END
 	_dlg_window.body.add_child(_dlg_buttons)
 	_dlg_window.visible = false
+
+
+func _build_shop() -> void:
+	_shop_window = GameWindow.new("")
+	_shop_window.position = Vector2(330, 150)
+	add_child(_shop_window)
+	_shop = ShopPanel.new()
+	_shop_window.body.add_child(_shop)
+	_shop_window.visible = false
+
+
+func open_shop(entity_id: int, npc_id: String) -> void:
+	_shop.open(sim, _send, _tooltip, entity_id, npc_id)
+	_shop_window.set_title(_shop.shop_name())
+	_shop_window.visible = true
+	close_dialogue()
+
+
+func close_shop() -> void:
+	_shop_window.visible = false
+
+
+func is_shop_open() -> bool:
+	return _shop_window.visible
 
 
 func _build_death() -> void:
@@ -433,6 +478,8 @@ func refresh_inventory() -> void:
 		_inv_slots[i].set_item(sim.inventory.get_slot(i))
 	_gold_label.text = "%s: %d" % [tr("GOLD"), int(sim.character.gold)]
 	refresh_hotbar()
+	if _shop != null and _shop_window.visible:
+		_shop.refresh()
 
 
 func refresh_equipment() -> void:
@@ -471,6 +518,12 @@ func update_frame() -> void:
 		_target_name.text = "%s   %s %d   [%s]" % [ContentDB.text(rec.get("name", t.def_id)), tr("LV"), t.level, str(rec.get("element", "neutral")).capitalize()]
 		_target_bar.max_value = t.max_hp()
 		_target_bar.value = t.hp
+	# Walking away from the NPC closes its dialogue / shop (the server would reject trades anyway).
+	if _dlg_window.visible or _shop_window.visible:
+		var npc: SimEntity = sim.entity(_shop.npc_entity if _shop_window.visible else _dlg_npc_entity)
+		if npc == null or p.pos.distance_to(npc.pos) > float(sim.db.b("interaction", "npc_range", 1.6)) + 1.5:
+			close_dialogue()
+			close_shop()
 	_minimap.queue_redraw()
 
 
@@ -513,10 +566,21 @@ func on_event(ev: Dictionary) -> void:
 			log_msg(tr("MSG_EXP_LOST") % int(ev.amount), ErTheme.BAD)
 		"healed_by_npc":
 			log_msg(tr("MSG_HEALED"), ErTheme.GOOD)
+		"shop_bought":
+			log_msg(tr("MSG_BOUGHT") % [item_name(str(ev.item)), int(ev.qty), int(ev.cost)], ErTheme.GOLD)
+			refresh_inventory()
+		"shop_sold":
+			log_msg(tr("MSG_SOLD") % [item_name(str(ev.item)), int(ev.qty), int(ev.gain)], ErTheme.GOLD)
+			refresh_inventory()
+		"teleport":
+			log_msg(tr("MSG_TELEPORTED") % int(ev.cost), ErTheme.STEEL)
+		"portal_closed":
+			log_msg(ContentDB.text(ev.get("reason", "")) if str(ContentDB.text(ev.get("reason", ""))) != "" else tr("ERR_PORTAL_CLOSED"), ErTheme.WARN)
 		"map_changed":
 			refresh_all()
 			log_msg(tr("MSG_ENTER_MAP") % ContentDB.text(sim.map.raw.get("name", sim.map.id)), ErTheme.STEEL)
 			close_dialogue()
+			close_shop()
 		"error":
 			show_error(str(ev.error))
 		"death":
@@ -557,7 +621,7 @@ func toggle_menu() -> void:
 
 
 func close_top_window() -> bool:
-	for w: Control in [_dlg_window, _menu_window, _inv_window, _eq_window]:
+	for w: Control in [_dlg_window, _shop_window, _menu_window, _inv_window, _eq_window]:
 		if w.visible:
 			w.visible = false
 			return true
@@ -584,11 +648,39 @@ func _show_dialogue_line(rec: Dictionary) -> void:
 	_dlg_text.text = ContentDB.text(_dlg_lines[_dlg_i]) if _dlg_i < _dlg_lines.size() else ""
 	for c in _dlg_buttons.get_children():
 		c.queue_free()
+	var npc_id := str(rec.get("id", ""))
 	for svc in rec.get("services", []):
-		var b := Button.new()
-		b.text = tr("SERVICE_" + str(svc).to_upper())
-		b.pressed.connect(func() -> void: _send("npc_service", [_dlg_npc_entity, str(svc)]))
-		_dlg_buttons.add_child(b)
+		match str(svc):
+			"shop":
+				var b := Button.new()
+				b.text = tr("SERVICE_SHOP")
+				b.pressed.connect(func() -> void: open_shop(_dlg_npc_entity, npc_id))
+				_dlg_buttons.add_child(b)
+			"teleport":
+				for d in rec.get("teleport", []):
+					var tb := Button.new()
+					var dest_name := ContentDB.text(d.get("label", d.get("id", "")))
+					var dest_id := str(d.get("id", ""))
+					if bool(d.get("enabled", true)):
+						tb.text = tr("SERVICE_TELEPORT_TO") % [dest_name, int(d.get("cost", 0))]
+						tb.pressed.connect(func() -> void: _send("teleport", [_dlg_npc_entity, dest_id]))
+					else:
+						tb.text = tr("SERVICE_TELEPORT_CLOSED") % dest_name
+						tb.disabled = true
+						tb.tooltip_text = ContentDB.text(d.get("reason", ""))
+					_dlg_buttons.add_child(tb)
+			_:
+				var b2 := Button.new()
+				b2.text = tr("SERVICE_" + str(svc).to_upper())
+				b2.pressed.connect(func() -> void: _send("npc_service", [_dlg_npc_entity, str(svc)]))
+				_dlg_buttons.add_child(b2)
+	# Services that later phases add: visible but disabled, with the reason (no fake UI).
+	for p in rec.get("planned_services", []):
+		var pb := Button.new()
+		pb.text = "%s (%s)" % [tr("SERVICE_" + str(p.get("id", "")).to_upper()), str(p.get("phase", ""))]
+		pb.disabled = true
+		pb.tooltip_text = tr("SERVICE_PLANNED_TIP") % str(p.get("phase", ""))
+		_dlg_buttons.add_child(pb)
 	if _dlg_i < _dlg_lines.size() - 1:
 		var nxt := Button.new()
 		nxt.text = tr("BTN_NEXT")
@@ -775,19 +867,50 @@ class GameWindow extends PanelContainer:
 			position = position.clamp(Vector2(-size.x + 60, 0), vp - Vector2(60, 30))
 
 
+## Minimap legend glyph (same shapes as the minimap markers).
+class LegendSwatch extends Control:
+	var col := Color.WHITE
+	var shape := "dot"
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(10, 14)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := Vector2(5, 8)
+		match shape:
+			"dot":
+				draw_circle(c, 3.0, col)
+			"diamond":
+				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -4), c + Vector2(4, 0), c + Vector2(0, 4), c + Vector2(-4, 0)]), col)
+			"square":
+				draw_rect(Rect2(c - Vector2(3.5, 3.5), Vector2(7, 7)), col)
+			"cross":
+				draw_line(c + Vector2(-3, -3), c + Vector2(3, 3), col, 1.5)
+				draw_line(c + Vector2(-3, 3), c + Vector2(3, -3), col, 1.5)
+			_:
+				draw_line(c + Vector2(-4, 0), c + Vector2(4, 0), col, 2.0)
+
+
 ## Map overview drawn from the navigation grid (no art needed).
 class Minimap extends Control:
 	## Static layer (terrain, blocked cells, portals) is baked into one ArrayMesh
 	## on rebuild -> one draw call, whatever the map size (48x48 Greenwood had
 	## ~750 polygons = ~750 draw calls per frame before).
 	const TERRAIN_COLORS := {"g": Color("3f4c30"), "c": Color("7a6d5c"), "d": Color("6e5a42"), "w": Color("2f5566"), "b": Color("8a7a5e")}
+	const MARK_SHOP := Color("e8b64a")
+	const MARK_SERVICE := Color("7fc3e8")
+	const MARK_NPC := Color("e6e1d6")
+	const MARK_MONSTER := Color("d0504a")
+	const MARK_CLOSED := Color("9a9aa2")
+	const MARK_TRAINING := Color("c8743a")
 	var sim: WorldSim
 	var _scale := 1.0
 	var _origin := Vector2.ZERO
 	var _mesh: ArrayMesh
 
 	func _init() -> void:
-		custom_minimum_size = Vector2(200, 150)
+		custom_minimum_size = Vector2(220, 165)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func rebuild() -> void:
@@ -843,9 +966,32 @@ class Minimap extends Control:
 			return
 		if _mesh != null:
 			draw_mesh(_mesh, null)
+		var m := sim.map
+		var tg: Variant = m.raw.get("training_ground", null)
+		if tg is Array and (tg as Array).size() == 4:
+			var r := Rect2(float(tg[0]), float(tg[1]), float(tg[2]), float(tg[3]))
+			var poly := PackedVector2Array([_to_mm(r.position), _to_mm(Vector2(r.end.x, r.position.y)), _to_mm(r.end), _to_mm(Vector2(r.position.x, r.end.y)), _to_mm(r.position)])
+			draw_polyline(poly, MARK_TRAINING, 1.2)
+		for p in m.closed_portals:
+			var c := _to_mm((p.rect as Rect2).get_center())
+			draw_line(c + Vector2(-3, -3), c + Vector2(3, 3), MARK_CLOSED, 1.5)
+			draw_line(c + Vector2(-3, 3), c + Vector2(3, -3), MARK_CLOSED, 1.5)
 		for e: SimEntity in sim.entities.values():
 			if e.kind == SimEntity.MONSTER and e.alive:
-				draw_circle(_to_mm(e.pos), 2.0, Color("d0504a"))
+				draw_circle(_to_mm(e.pos), 2.0, MARK_MONSTER)
 			elif e.kind == SimEntity.NPC:
-				draw_circle(_to_mm(e.pos), 2.5, ErTheme.GOLD_BRIGHT)
-		draw_circle(_to_mm(sim.player.pos), 3.0, Color.WHITE)
+				draw_npc_marker(_to_mm(e.pos), marker_color(sim.db.npcs.get(e.def_id, {})))
+		draw_circle(_to_mm(sim.player.pos), 3.2, Color.BLACK)
+		draw_circle(_to_mm(sim.player.pos), 2.4, Color.WHITE)
+
+	func draw_npc_marker(c: Vector2, col: Color) -> void:
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -3.5), c + Vector2(3.5, 0), c + Vector2(0, 3.5), c + Vector2(-3.5, 0)]), col)
+
+	## Marker colour per NPC role (shops, services, other).
+	static func marker_color(rec: Dictionary) -> Color:
+		var svc: Array = rec.get("services", [])
+		if svc.has("shop"):
+			return MARK_SHOP
+		if svc.has("teleport") or svc.has("heal_full") or not (rec.get("planned_services", []) as Array).is_empty():
+			return MARK_SERVICE
+		return MARK_NPC

@@ -11,7 +11,7 @@ signal dropped_on(slot: ItemSlot, data: Dictionary)
 
 const SIZE := 50.0
 
-var area := "inv"        ## inv | equip | hotbar
+var area := "inv"        ## inv | equip | hotbar | shop (display only)
 var index := -1          ## inventory index / hotbar index
 var equip_slot := ""     ## equipment slot name
 var item: Dictionary = {}
@@ -55,7 +55,7 @@ func drag_payload() -> Dictionary:
 
 
 func _get_drag_data(_at: Vector2) -> Variant:
-	if item.is_empty():
+	if item.is_empty() or area == "shop":   # shop rows only display (buy/sell via buttons)
 		return null
 	var preview := ItemSlot.new()
 	preview.set_item(item)
@@ -65,7 +65,7 @@ func _get_drag_data(_at: Vector2) -> Variant:
 
 
 func _can_drop_data(_at: Vector2, data: Variant) -> bool:
-	return data is Dictionary and bool((data as Dictionary).get("er_item", false))
+	return area != "shop" and data is Dictionary and bool((data as Dictionary).get("er_item", false))
 
 
 func _drop_data(_at: Vector2, data: Variant) -> void:
@@ -105,7 +105,7 @@ func _draw() -> void:
 		_draw_placeholder_icon(inner, col)
 	draw_rect(rect.grow(-1), col, false, 2.0)
 	if int(item.get("qty", 1)) > 1:
-		ErTheme.draw_outlined(self, Vector2(size.x - 4, size.y - 5), str(item.qty), 12, ErTheme.BEIGE, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 6)
+		ErTheme.draw_outlined(self, Vector2(2, size.y - 5), str(item.qty), 12, ErTheme.BEIGE, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 6)
 	if hotkey != "":
 		ErTheme.draw_outlined(self, Vector2(4, 14), hotkey, 11, Color(ErTheme.STEEL, 0.9), HORIZONTAL_ALIGNMENT_LEFT, size.x)
 

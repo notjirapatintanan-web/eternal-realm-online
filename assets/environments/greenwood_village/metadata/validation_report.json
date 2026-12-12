@@ -1,8 +1,8 @@
 {
  "errors": [],
  "warnings": [],
- "walkable_cells": 1575,
- "reachable_cells": 1575,
+ "walkable_cells": 1501,
+ "reachable_cells": 1501,
  "targets": [
   {
    "target": "npc village_elder",
@@ -171,8 +171,96 @@
     43
    ],
    "reachable": true
+  },
+  {
+   "target": "npc npc_village_guide",
+   "tile": [
+    21,
+    19
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_blacksmith",
+   "tile": [
+    16,
+    17
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_general_merchant",
+   "tile": [
+    41,
+    21
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_potion_merchant",
+   "tile": [
+    31,
+    17
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_warehouse_keeper",
+   "tile": [
+    16,
+    31
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_class_trainer",
+   "tile": [
+    16,
+    7
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_innkeeper",
+   "tile": [
+    31,
+    31
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_village_guard",
+   "tile": [
+    24,
+    3
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_teleport_master",
+   "tile": [
+    35,
+    42
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_guild_officer",
+   "tile": [
+    27,
+    19
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc npc_healer",
+   "tile": [
+    25,
+    24
+   ],
+   "reachable": true
   }
  ],
- "assets_checked": 54,
+ "assets_checked": 56,
  "tiles_checked": 62
 }

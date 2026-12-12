@@ -30,7 +30,7 @@ ENV = ROOT / "assets/environments/greenwood_village"
 OUT_MAP = ROOT / "data/content/maps/map_greenwood_village.json"
 OUT_MANIFEST = ENV / "metadata/ASSET_MANIFEST.json"
 TILE_W, TILE_H = 128, 64
-MAP_REVISION = 2      # bump when cell coordinates change meaning (old saved positions are then dropped)
+MAP_REVISION = 3      # bump when cell coordinates change meaning (old saved positions are then dropped)
 
 
 def load(p: Path) -> dict:
@@ -50,6 +50,22 @@ def stable_pick(variants: list, key: str, seed: int) -> str:
         if r < 0:
             return tid
     return variants[-1][0]
+
+
+def h01(key: str, seed: int) -> float:
+    return int(hashlib.sha256(f"{seed}:{key}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+
+
+def value_noise(x: float, y: float, scale: float, seed: int) -> float:
+    """Smooth 0..1 value noise (bilinear, smoothstep) - deterministic on every build."""
+    gx, gy = x / scale, y / scale
+    x0, y0 = int(gx // 1), int(gy // 1)
+    fx, fy = gx - x0, gy - y0
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    v = lambda i, j: h01(f"n{i},{j}", seed)
+    a = v(x0, y0) * (1 - fx) + v(x0 + 1, y0) * fx
+    b = v(x0, y0 + 1) * (1 - fx) + v(x0 + 1, y0 + 1) * fx
+    return a * (1 - fy) + b * fy
 
 
 def main() -> int:
@@ -72,13 +88,81 @@ def main() -> int:
                 if "collision" in ov:
                     collision[y][x] = ov["collision"]
 
+    # object overrides (resized/moved footprints): vacate old cells, block new ones
+    obj_over = overrides.get("objects", {})
+    for o in layout["objects"]:
+        ov = obj_over.get(o["id"])
+        if ov is None:
+            continue
+        fp = o["footprint"]
+        if o["blocks_movement"]:
+            for y in range(fp["y"], fp["y"] + fp["height"]):
+                for x in range(fp["x"], fp["x"] + fp["width"]):
+                    collision[y][x] = "."
+        nx, ny, nw, nh = ov["footprint"]
+        o["footprint"] = {"x": nx, "y": ny, "width": nw, "height": nh}
+    for o in layout["objects"]:
+        if o["id"] in obj_over and o["blocks_movement"]:
+            fp = o["footprint"]
+            for y in range(fp["y"], fp["y"] + fp["height"]):
+                for x in range(fp["x"], fp["x"] + fp["width"]):
+                    if terrain[y][x] in "wb":
+                        errors.append(f"{o['id']}: override footprint cell {x},{y} is water")
+                    collision[y][x] = "#"
+
     sprites = {o["asset_id"]: o for o in report["objects"]}
+    for d in report.get("decor", []):
+        sprites.setdefault(d["tile_id"], {**d, "asset_id": d["tile_id"], "notes": "ground decor"})
+    for d in report.get("derived", []):
+        if "ground_pivot" in d:
+            sprites[d["asset_id"]] = {**d, "notes": d["method"]}
     tiles = {t["tile_id"]: t for t in report["tiles"]}
 
     # ---------------------------------------------------------------- ground
-    used_tiles: list[str] = []
-    cells: list[list[int]] = []
+    seed = int(rules["seed"])
     trules = rules["terrain"]
+    defs: list[dict] = []
+    def_index: dict[tuple, int] = {}
+    group_luma: dict[str, float] = {}
+
+    def def_for(tid: str, flip: bool, tint: float) -> int:
+        key = (tid, flip, round(tint, 3))
+        if key not in def_index:
+            t = tiles[tid]
+            cx, cy = t["atlas_position"]
+            cw, ch = t["atlas_cell"]
+            def_index[key] = len(defs)
+            defs.append({"id": tid, "region": [cx, cy, cw, ch], "anchor": t["atlas_anchor"], "status": t["status"],
+                         "flip": flip, "tint": round(tint, 3)})
+        return def_index[key]
+
+    def pick(rule: dict, letter: str, x: int, y: int) -> int:
+        variants = rule.get("rows", {}).get(str(y), rule["variants"])
+        if "rows" in rule and str(y) in rule["rows"] or rule.get("mode") != "patch":
+            tid = stable_pick(variants, f"{x},{y}", seed)
+            return def_for(tid, False, 1.0) if tid in tiles else -2
+        base = sorted((v[0] for v in variants), key=lambda t: tiles[t].get("face_luma", 0.0))
+        if any(t not in tiles for t in base):
+            return -2
+        if letter not in group_luma:
+            group_luma[letter] = sum(tiles[t].get("face_luma", 0.0) for t in base) / len(base)
+        n = value_noise(x, y, float(rule.get("patch", 4.0)), seed) + (h01(f"j{x},{y}", seed) - 0.5) * float(rule.get("jitter", 0.0))
+        tid = base[min(len(base) - 1, max(0, int(n * len(base))))]
+        accents = rule.get("accents", [])
+        if accents and h01(f"a{x},{y}", seed) < float(rule.get("accent_chance", 0.0)):
+            tid = stable_pick(accents, f"acc{x},{y}", seed)
+        k = float(rule.get("luma_match", 0.0))
+        luma = max(1.0, tiles[tid].get("face_luma", group_luma[letter]))
+        tint = 1.0 + k * (group_luma[letter] / luma - 1.0)
+        tn = float(rule.get("tint_noise", 0.0))
+        if tn > 0:
+            tint *= 1.0 + tn * (value_noise(x + 101, y + 57, 2.5, seed + 1) * 2 - 1)
+        tint = round(min(1.15, max(0.85, tint)) / 0.02) * 0.02
+        flip = bool(rule.get("flip", False)) and h01(f"f{x},{y}", seed) < 0.5
+        return def_for(tid, flip, tint)
+
+    cells: list[list[int]] = []
+    water_cells: list[list[float]] = []
     for y in range(H):
         row = []
         for x in range(W):
@@ -90,22 +174,23 @@ def main() -> int:
                 continue
             if "same_as" in rule:
                 rule = trules[rule["same_as"]]
-            variants = rule.get("rows", {}).get(str(y), rule["variants"])
-            tid = stable_pick(variants, f"{x},{y}", int(rules["seed"]))
-            if tid not in tiles:
-                errors.append(f"ground tile {tid} not in slice report")
-                row.append(-1)
-                continue
-            if tid not in used_tiles:
-                used_tiles.append(tid)
-            row.append(used_tiles.index(tid))
+            if rule.get("surface") == "water":
+                # depth 0 at the banks .. 1 mid-river (column scan; the river runs along x)
+                up = next((k for k in range(1, H) if y - k < 0 or terrain[y - k][x] not in "wb"), H)
+                dn = next((k for k in range(1, H) if y + k >= H or terrain[y + k][x] not in "wb"), H)
+                water_cells.append([x, y, round(min(1.0, (min(up, dn) - 0.5) / 2.0), 3)])
+                if str(y) not in rule.get("rows", {}):
+                    row.append(-1)
+                    continue
+            i = pick(rule, letter, x, y)
+            if i == -2:
+                errors.append(f"ground tile for '{letter}' at {x},{y} not in slice report")
+                i = -1
+            row.append(i)
         cells.append(row)
-    tile_defs = []
-    for tid in used_tiles:
-        t = tiles[tid]
-        cx, cy = t["atlas_position"]
-        cw, ch = t["atlas_cell"]
-        tile_defs.append({"id": tid, "region": [cx, cy, cw, ch], "anchor": t["atlas_anchor"], "status": t["status"]})
+    used_tiles = sorted({d["id"] for d in defs})
+    tile_defs = defs
+    water = next((d for d in report.get("derived", []) if d["asset_id"] == "gv_tex_water_surface"), None)
 
     # ---------------------------------------------------------------- objects
     objects = []
@@ -134,7 +219,7 @@ def main() -> int:
         return rec
 
     hint_counter: dict[str, int] = {}
-    for o in layout["objects"]:
+    for o in layout["objects"] + [{**e, "asset_hint": ""} for e in art.get("extra_objects", [])]:
         oid = o["id"]
         fp = o["footprint"]
         footprint = [fp["x"], fp["y"], fp["width"], fp["height"]]
@@ -153,6 +238,8 @@ def main() -> int:
             at = [footprint[0] + footprint[2] / 2, footprint[1] + footprint[3] / 2]
         rec = sprite_rec(oid, cfg["asset"], cfg, footprint, bool(o["blocks_movement"]), at, o["category"])
         if rec:
+            if "sort_footprint" in cfg:
+                rec["footprint"] = cfg["sort_footprint"]   # depth relation line (bridge front parapet)
             objects.append(rec)
     for d in art.get("decor", []):
         rec = sprite_rec(d["id"], d["asset"], {"mode": "scale", "scale": d.get("scale", 1.0), "sort": "point",
@@ -161,6 +248,25 @@ def main() -> int:
         if rec:
             rec["parent"] = d.get("parent", "")
             objects.append(rec)
+
+    bd = art.get("bank_decor")
+    if bd:
+        x = float(bd["x_from"])
+        i = 0
+        bseed = int(bd["seed"])
+        while x < float(bd["x_to"]):
+            if not any(a <= x <= b for a, b in bd.get("skip_x", [])):
+                asset, sc, _w = bd["assets"][int(h01(f"bd{i}", bseed) * len(bd["assets"])) % len(bd["assets"])]
+                yy = float(bd["row_y"]) + h01(f"by{i}", bseed) * 0.25
+                at = [round(x, 2), round(yy, 2)]
+                rec = sprite_rec(f"bank_decor_{i:02d}", asset, {"mode": "scale", "scale": sc * (0.9 + 0.2 * h01(f"bs{i}", bseed)),
+                                 "sort": "point", "occlude": False, "offset": [0, 0]}, [int(x), int(yy), 1, 1], False, at, "decor")
+                if rec:
+                    rec["parent"] = "river_bank"
+                    objects.append(rec)
+            lo, hi = bd["step"]
+            x += lo + (hi - lo) * h01(f"bx{i}", bseed)
+            i += 1
 
     # blocking footprints must agree with the collision grid
     for rec in objects:
@@ -173,11 +279,39 @@ def main() -> int:
                     errors.append(f"{rec['id']}: footprint cell {x},{y} is walkable in collision grid")
 
     # ---------------------------------------------------------------- markers / gameplay metadata
-    npc_markers = [{"id": n["id"], "tile": n["tile"], "status": n.get("status", "placement_only")} for n in layout["npcs"]]
-    spawn_markers = [{"monster": m["monster_id"], "tile": m["tile"], "respawn_seconds": m.get("respawn_seconds", 0),
-                      "status": "G03 - not spawned yet"} for m in layout["monster_spawns"]]
+    marker_tiles = {n["id"]: n["tile"] for n in layout["npcs"]}
+    npcs = []
+    for n in overrides["npcs"]:
+        if n.get("pos"):
+            pos = n["pos"]
+        elif n["marker"] in marker_tiles:
+            tx, ty = marker_tiles[n["marker"]]
+            pos = [tx + 0.5, ty + 0.5]
+        else:
+            errors.append(f"npc {n['npc']}: unknown marker {n['marker']}")
+            continue
+        cx, cy = int(pos[0]), int(pos[1])
+        if collision[cy][cx] == "#":
+            errors.append(f"npc {n['npc']} stands on a blocked cell {cx},{cy}")
+        npcs.append({"npc": n["npc"], "pos": pos, "facing": n["facing"], "marker": n.get("marker")})
+    used_markers = {n.get("marker") for n in npcs}
+    npc_markers = [{"id": n["id"], "tile": n["tile"], "status": "npc placed (G03)" if n["id"] in used_markers else "placement_only"} for n in layout["npcs"]]
+    ms = overrides["monster_spawns"]
+    terr = next(z["rect"] for z in layout["zones"] if z["id"] == ms["territory_zone"])
+    monster_spawns = []
+    spawn_markers = []
+    for i, m in enumerate(layout["monster_spawns"]):
+        tx, ty = m["tile"]
+        hh = float(ms["area_half"])
+        area = [tx + 0.5 - hh, ty + 0.5 - hh, hh * 2, hh * 2]
+        monster_spawns.append({"id": f"spawn_training_{i + 1:02d}", "monster": ms["monster"], "count": int(ms["count_per_marker"]),
+                               "area": area, "territory": terr, "respawn": float(m.get("respawn_seconds", 12))})
+        spawn_markers.append({"monster": m["monster_id"], "tile": m["tile"], "respawn_seconds": m.get("respawn_seconds", 0),
+                              "status": "spawned (G03)"})
+    plabels = overrides.get("portal_labels", {})
     portal_markers = [{"id": p["id"], "tile": p["tile"], "target_map": p["target_map"], "enabled": bool(p["enabled"]),
-                       "required_level": p.get("required_level", 1), "reason": p.get("reason", "")} for p in layout["portals"]]
+                       "required_level": p.get("required_level", 1), "reason": p.get("reason", ""),
+                       **plabels.get(p["id"], {})} for p in layout["portals"]]
     sx, sy = layout["player_spawn"]
     zones = [{"id": z["id"], "rect": z["rect"], "safe": bool(z.get("safe", False)), "pvp": bool(z.get("pvp", False))} for z in layout["zones"]]
 
@@ -197,6 +331,8 @@ def main() -> int:
         "ground": {"style": "tiles", "tint": "#55603f"},
         "ground_layer": {"atlas": res("assets/environments/greenwood_village/tilesets/greenwood_ground_atlas.png"),
                          "tiles": tile_defs, "cells": cells},
+        "water_layer": {"texture": res(water["file_path"]), "texture_size": [water["width"], water["height"]],
+                        "flow": [0.035, 0.012], "cells": water_cells, "status": water["status"]} if water else None,
         "terrain_rows": ["".join(r) for r in terrain],
         "collision_rows": ["".join(r) for r in collision],
         "music": None, "lighting": "day", "weather": "clear",
@@ -206,9 +342,9 @@ def main() -> int:
         "blocked": [],
         "portals": [overrides["legacy_link"]["portal"]],
         "portal_markers": portal_markers,
-        "npcs": overrides["functional_npcs"],
+        "npcs": npcs,
         "npc_markers": npc_markers,
-        "monster_spawns": [],
+        "monster_spawns": monster_spawns,
         "monster_spawn_markers": spawn_markers,
         "training_ground": next((z["rect"] for z in layout["zones"] if z["id"] == "training_ground"), None),
     }
@@ -237,6 +373,15 @@ def main() -> int:
             "interactive": False, "animation": None, "asset_status": s["status"],
             "used_in_greenwood_g02": s["asset_id"] in used_assets, "version": 1,
             "source": {"sheet": "02_Environment_Assets.png", "rect": s["source_rect"]}})
+    for d in report.get("derived", []):
+        manifest["objects"].append({"asset_id": d["asset_id"], "asset_name": d["method"], "category": "derived",
+                                    "file_path": d["file_path"], "width": d["width"], "height": d["height"],
+                                    "pivot": ({"x": d["ground_pivot"][0], "y": d["ground_pivot"][1], "unit": "px"} if "ground_pivot" in d else None),
+                                    "footprint": None, "collision": {"type": "none"}, "default_scale": 1.0,
+                                    "render_layer": "water" if d["asset_id"] == "gv_tex_water_surface" else "objects",
+                                    "occlusion_enabled": False, "walkable": False, "interactive": False, "animation": None,
+                                    "asset_status": d["status"], "used_in_greenwood_g02": True, "version": 1,
+                                    "source": {"derived_from": "owner art", "method": d["method"], "replace_with": d["replace_with"]}})
     for t in report["tiles"]:
         manifest["tiles"].append({
             "tile_id": t["tile_id"], "terrain_type": t["terrain_type"], "tile_width": TILE_W, "tile_height": TILE_H,
@@ -252,7 +397,7 @@ def main() -> int:
                                   "walkable": True, "asset_status": d["status"],
                                   "source": {"sheet": "03_Ground_Tileset.png", "rect": d["source_rect"]}})
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
-    print(f"map: {len(objects)} objects, {len(used_tiles)} ground tiles used, {W}x{H}")
+    print(f"map: {len(objects)} objects, {len(used_tiles)} ground tiles ({len(tile_defs)} defs), {len(water_cells)} water cells, {len(npcs)} npcs, {sum(m['count'] for m in monster_spawns)} monsters, {W}x{H}")
     return 0
 
 

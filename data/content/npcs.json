@@ -1,16 +1,303 @@
 {
- "schema_version": 1,
- "notes": "NPC database. type: general|quest|merchant|blacksmith|class_trainer|skill_trainer|storage|teleport|guild|event. services are executed and validated by the simulation (server later). Dialogue lines are shown in order.",
+ "schema_version": 2,
+ "notes": "NPC database. type: general|quest|merchant|blacksmith|class_trainer|skill_trainer|storage|teleport|guild|event. role = Greenwood layout marker id. services are executed and validated by the simulation (server later): heal_full | shop (needs 'shop' id in shops.json) | teleport (needs 'teleport' destinations). planned_services are shown as DISABLED buttons with the phase that adds them (no fake UI). Dialogue lines are shown in order.",
  "npcs": [
-  { "id": "npc_village_guide", "type": "general", "name": { "en": "Old Bram, Village Guide", "th": "บรัมผู้เฒ่า ผู้นำทางหมู่บ้าน" },
-    "dialogue": [
-     { "en": "Welcome to Greenwood, traveler. Not many walk out of the Cataclysm lands alive.", "th": "ยินดีต้อนรับสู่กรีนวูด นักเดินทาง ไม่ค่อยมีใครรอดออกมาจากดินแดนแห่งมหาวิบัติได้หรอก" },
-     { "en": "Cross the stone bridge south and leave by the South Entrance: the fields beyond are crawling with corrupted slimes. Thin them out and you will grow stronger.", "th": "ข้ามสะพานหินไปทางใต้แล้วออกทางประตูใต้ ทุ่งหญ้าข้างนอกเต็มไปด้วยสไลม์ต้องคำสาป ลองไปกำจัดพวกมันดู แล้วเจ้าจะแข็งแกร่งขึ้น" },
-     { "en": "If you are hurt, Sister Maren by the well will tend to you.", "th": "ถ้าบาดเจ็บ ซิสเตอร์มาเรนข้างบ่อน้ำจะช่วยรักษาให้" }
-    ], "services": [], "visual_asset": "res://assets/npcs/npc_village_guide/manifest.json" },
-  { "id": "npc_healer", "type": "general", "name": { "en": "Sister Maren", "th": "ซิสเตอร์มาเรน" },
-    "dialogue": [
-     { "en": "Rest a moment, child. The light still answers here.", "th": "พักสักครู่เถิด แสงสว่างยังตอบรับที่นี่" }
-    ], "services": ["heal_full"], "visual_asset": "res://assets/npcs/npc_healer/manifest.json" }
+  {
+   "id": "npc_village_guide",
+   "type": "quest",
+   "role": "village_elder",
+   "name": {
+    "en": "Old Bram, Village Elder",
+    "th": "บรัมผู้เฒ่า ผู้อาวุโสประจำหมู่บ้าน"
+   },
+   "dialogue": [
+    {
+     "en": "Welcome to Greenwood, traveler. Not many walk out of the Cataclysm lands alive.",
+     "th": "ยินดีต้อนรับสู่กรีนวูด นักเดินทาง ไม่ค่อยมีใครรอดออกมาจากดินแดนแห่งมหาวิบัติได้หรอก"
+    },
+    {
+     "en": "Cross the stone bridge south: the Training Ground beyond the river is full of corrupted slimes. Thin them out and you will grow stronger.",
+     "th": "ข้ามสะพานหินไปทางใต้ ลานฝึกฝั่งโน้นของแม่น้ำมีสไลม์ต้องคำสาปเต็มไปหมด ลองไปกำจัดพวกมันดู แล้วเจ้าจะแข็งแกร่งขึ้น"
+    },
+    {
+     "en": "Inside the village you are safe: no beast crosses into Greenwood. Lysa sells potions north of the well, Odda trades in the east, and Garrick forges arms by the north road.",
+     "th": "ในหมู่บ้านเจ้าปลอดภัย ไม่มีสัตว์ร้ายตัวไหนข้ามเข้ามาในกรีนวูดได้ ไลซ่าขายยาทางเหนือของบ่อน้ำ ออดดาค้าขายอยู่ฝั่งตะวันออก และการ์ริกตีอาวุธอยู่ริมถนนสายเหนือ"
+    },
+    {
+     "en": "If you are hurt, Sister Maren by the well will tend to you.",
+     "th": "ถ้าบาดเจ็บ ซิสเตอร์มาเรนข้างบ่อน้ำจะช่วยรักษาให้"
+    }
+   ],
+   "services": [],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_healer",
+   "type": "general",
+   "role": "healer",
+   "name": {
+    "en": "Sister Maren",
+    "th": "ซิสเตอร์มาเรน"
+   },
+   "dialogue": [
+    {
+     "en": "Rest a moment, child. The light still answers here.",
+     "th": "พักสักครู่เถิด แสงสว่างยังตอบรับที่นี่"
+    }
+   ],
+   "services": [
+    "heal_full"
+   ],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_blacksmith",
+   "type": "blacksmith",
+   "role": "blacksmith",
+   "name": {
+    "en": "Garrick the Blacksmith",
+    "th": "การ์ริก ช่างตีเหล็ก"
+   },
+   "dialogue": [
+    {
+     "en": "Iron does not lie, Novice. Buy what you can carry and swing it until it feels like your own arm.",
+     "th": "เหล็กไม่เคยโกหก โนวิส ซื้อเท่าที่เจ้าแบกไหว แล้วเหวี่ยงมันจนรู้สึกเหมือนแขนตัวเอง"
+    }
+   ],
+   "services": [
+    "shop"
+   ],
+   "shop": "shop_blacksmith",
+   "planned_services": [
+    {
+     "id": "refine",
+     "phase": "Phase 05"
+    },
+    {
+     "id": "repair",
+     "phase": "Phase 05"
+    }
+   ],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_general_merchant",
+   "type": "merchant",
+   "role": "general_merchant",
+   "name": {
+    "en": "Odda, General Merchant",
+    "th": "ออดดา พ่อค้าของทั่วไป"
+   },
+   "dialogue": [
+    {
+     "en": "Bread, boots, bandages - and I buy whatever the slimes leave behind.",
+     "th": "ขนมปัง รองเท้า ผ้าพันแผล และข้าซื้อทุกอย่างที่สไลม์ทิ้งไว้"
+    }
+   ],
+   "services": [
+    "shop"
+   ],
+   "shop": "shop_general",
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_potion_merchant",
+   "type": "merchant",
+   "role": "potion_merchant",
+   "name": {
+    "en": "Lysa, Potion Seller",
+    "th": "ไลซ่า คนขายยา"
+   },
+   "dialogue": [
+    {
+     "en": "Red for wounds, blue for a tired mind. Never walk past the bridge without both.",
+     "th": "สีแดงรักษาบาดแผล สีฟ้าฟื้นจิตใจที่อ่อนล้า อย่าข้ามสะพานไปโดยไม่มีทั้งสองอย่าง"
+    }
+   ],
+   "services": [
+    "shop"
+   ],
+   "shop": "shop_potions",
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_warehouse_keeper",
+   "type": "storage",
+   "role": "warehouse_keeper",
+   "name": {
+    "en": "Tobin, Warehouse Keeper",
+    "th": "โทบิน ผู้ดูแลโกดัง"
+   },
+   "dialogue": [
+    {
+     "en": "The vaults are being rebuilt after the last flood. Come back when the new ledgers are ready.",
+     "th": "ห้องเก็บของกำลังซ่อมหลังน้ำท่วมครั้งก่อน กลับมาอีกทีเมื่อสมุดบัญชีใหม่พร้อม"
+    }
+   ],
+   "services": [],
+   "planned_services": [
+    {
+     "id": "storage",
+     "phase": "Phase 05"
+    }
+   ],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_class_trainer",
+   "type": "class_trainer",
+   "role": "class_trainer",
+   "name": {
+    "en": "Master Aldric, Class Trainer",
+    "th": "อาจารย์อัลดริก ครูฝึกอาชีพ"
+   },
+   "dialogue": [
+    {
+     "en": "Swordsman, Mage, Archer... a path is earned, not chosen. Reach level 10 and prove yourself, then we will talk.",
+     "th": "นักดาบ จอมเวท นักธนู... เส้นทางต้องได้มาด้วยความพยายาม ไม่ใช่แค่เลือก ไปให้ถึงเลเวล 10 และพิสูจน์ตัวเองก่อน แล้วค่อยมาคุยกัน"
+    }
+   ],
+   "services": [],
+   "planned_services": [
+    {
+     "id": "class_change",
+     "phase": "Phase 04"
+    }
+   ],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_innkeeper",
+   "type": "merchant",
+   "role": "innkeeper",
+   "name": {
+    "en": "Hilde, Innkeeper",
+    "th": "ฮิลด์ เจ้าของโรงเตี๊ยม"
+   },
+   "dialogue": [
+    {
+     "en": "Warm bread, cold ale, and gossip for free. The rooms upstairs are still being repaired.",
+     "th": "ขนมปังอุ่น ๆ เบียร์เย็น ๆ ส่วนข่าวลือแจกฟรี ห้องพักชั้นบนยังซ่อมอยู่"
+    }
+   ],
+   "services": [
+    "shop"
+   ],
+   "shop": "shop_inn",
+   "planned_services": [
+    {
+     "id": "rest",
+     "phase": "Phase 04"
+    }
+   ],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_village_guard",
+   "type": "general",
+   "role": "village_guard",
+   "name": {
+    "en": "Corwin, Village Guard",
+    "th": "คอร์วิน ยามประจำหมู่บ้าน"
+   },
+   "dialogue": [
+    {
+     "en": "The North Gate stays shut. The road to the Forgotten Mine is for seasoned adventurers - level 25 at least - and it is not safe yet.",
+     "th": "ประตูเหนือยังปิดอยู่ ถนนไปเหมืองที่ถูกลืมมีไว้สำหรับนักผจญภัยที่ช่ำชอง อย่างน้อยเลเวล 25 และตอนนี้ยังไม่ปลอดภัย"
+    },
+    {
+     "en": "Slimes never cross the river into the village. If one chases you, run back over the bridge.",
+     "th": "สไลม์ไม่เคยข้ามแม่น้ำเข้ามาในหมู่บ้าน ถ้าถูกไล่ ให้วิ่งกลับข้ามสะพานมา"
+    }
+   ],
+   "services": [],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_teleport_master",
+   "type": "teleport",
+   "role": "teleport_master",
+   "name": {
+    "en": "Seren, Teleport Master",
+    "th": "เซเรน ผู้ใช้เวทเคลื่อนย้าย"
+   },
+   "dialogue": [
+    {
+     "en": "The old ley lines still hum under Greenwood. For a few coins I can send you where they reach.",
+     "th": "สายพลังโบราณยังสั่นอยู่ใต้กรีนวูด แลกกับเหรียญไม่กี่เหรียญ ข้าส่งเจ้าไปได้ทุกที่ที่สายพลังไปถึง"
+    }
+   ],
+   "services": [
+    "teleport"
+   ],
+   "teleport": [
+    {
+     "id": "tp_outskirts",
+     "map": "map_greenwood_outskirts",
+     "spawn": "from_village",
+     "cost": 20,
+     "min_level": 1,
+     "label": {
+      "en": "Greenwood Outskirts",
+      "th": "ชานเมืองกรีนวูด"
+     }
+    },
+    {
+     "id": "tp_mystic_forest",
+     "map": "",
+     "spawn": "",
+     "cost": 0,
+     "min_level": 10,
+     "enabled": false,
+     "label": {
+      "en": "Mystic Forest",
+      "th": "ป่าลึกลับ"
+     },
+     "reason": {
+      "en": "Not open yet (map not built, level 10)",
+      "th": "ยังไม่เปิด (ยังไม่มีแผนที่, ต้องเลเวล 10)"
+     }
+    }
+   ],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  },
+  {
+   "id": "npc_guild_officer",
+   "type": "guild",
+   "role": "adventurer_guild_officer",
+   "name": {
+    "en": "Brenna, Adventurer Guild Officer",
+    "th": "เบรนนา เจ้าหน้าที่กิลด์นักผจญภัย"
+   },
+   "dialogue": [
+    {
+     "en": "The Guild posts bounties here once the board is repaired. Until then: kill slimes, sell the gel to Odda, and buy potions.",
+     "th": "กิลด์จะติดประกาศค่าหัวที่นี่เมื่อซ่อมกระดานเสร็จ ระหว่างนี้ ไปล่าสไลม์ เอาเจลไปขายให้ออดดา แล้วซื้อยาติดตัวไว้"
+    }
+   ],
+   "services": [],
+   "planned_services": [
+    {
+     "id": "quests",
+     "phase": "Phase 06"
+    },
+    {
+     "id": "guild",
+     "phase": "Phase 07"
+    }
+   ],
+   "visual_asset": null,
+   "art_status": "missing - labelled PLACEHOLDER until NPC art is delivered"
+  }
  ]
 }

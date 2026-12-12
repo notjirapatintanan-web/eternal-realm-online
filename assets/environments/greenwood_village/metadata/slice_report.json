@@ -1197,6 +1197,7 @@
    "issues": [
     "top face is 1.76:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 128.03,
    "atlas_position": [
     0,
     0
@@ -1244,6 +1245,7 @@
    "issues": [
     "top face is 1.76:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 116.42,
    "atlas_position": [
     160,
     0
@@ -1291,6 +1293,7 @@
    "issues": [
     "top face is 1.78:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 109.96,
    "atlas_position": [
     320,
     0
@@ -1338,6 +1341,7 @@
    "issues": [
     "top face is 1.78:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 96.61,
    "atlas_position": [
     480,
     0
@@ -1385,6 +1389,7 @@
    "issues": [
     "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 100.47,
    "atlas_position": [
     640,
     0
@@ -1432,6 +1437,7 @@
    "issues": [
     "top face is 1.80:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 111.96,
    "atlas_position": [
     800,
     0
@@ -1479,6 +1485,7 @@
    "issues": [
     "top face is 1.82:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 101.99,
    "atlas_position": [
     960,
     0
@@ -1526,6 +1533,7 @@
    "issues": [
     "top face is 1.62:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 107.2,
    "atlas_position": [
     1120,
     0
@@ -1573,6 +1581,7 @@
    "issues": [
     "top face is 1.65:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 131.98,
    "atlas_position": [
     0,
     160
@@ -1620,6 +1629,7 @@
    "issues": [
     "top face is 1.64:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 126.82,
    "atlas_position": [
     160,
     160
@@ -1667,6 +1677,7 @@
    "issues": [
     "top face is 1.57:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 128.81,
    "atlas_position": [
     320,
     160
@@ -1714,6 +1725,7 @@
    "issues": [
     "top face is 1.59:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 132.76,
    "atlas_position": [
     480,
     160
@@ -1761,6 +1773,7 @@
    "issues": [
     "top face is 2.96:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 135.11,
    "atlas_position": [
     640,
     160
@@ -1808,6 +1821,7 @@
    "issues": [
     "top face is 1.56:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 138.54,
    "atlas_position": [
     800,
     160
@@ -1855,6 +1869,7 @@
    "issues": [
     "top face is 1.51:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 118.61,
    "atlas_position": [
     960,
     160
@@ -1902,6 +1917,7 @@
    "issues": [
     "top face is 1.53:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 120.61,
    "atlas_position": [
     1120,
     160
@@ -1949,6 +1965,7 @@
    "issues": [
     "top face is 1.47:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 118.25,
    "atlas_position": [
     0,
     320
@@ -1996,6 +2013,7 @@
    "issues": [
     "top face is 1.58:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 116.85,
    "atlas_position": [
     160,
     320
@@ -2043,6 +2061,7 @@
    "issues": [
     "top face is 1.78:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 127.88,
    "atlas_position": [
     320,
     320
@@ -2090,6 +2109,7 @@
    "issues": [
     "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 123.59,
    "atlas_position": [
     480,
     320
@@ -2137,6 +2157,7 @@
    "issues": [
     "top face is 1.61:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 129.65,
    "atlas_position": [
     640,
     320
@@ -2181,6 +2202,7 @@
     66,
     35
    ],
+   "face_luma": 124.26,
    "atlas_position": [
     800,
     320
@@ -2229,6 +2251,7 @@
     "top face is 1.72:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 127.86,
    "atlas_position": [
     960,
     320
@@ -2276,6 +2299,7 @@
    "issues": [
     "top face is 1.74:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 125.59,
    "atlas_position": [
     1120,
     320
@@ -2323,6 +2347,7 @@
    "issues": [
     "top face is 1.67:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 126.21,
    "atlas_position": [
     0,
     480
@@ -2370,6 +2395,7 @@
    "issues": [
     "top face is 2.73:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 128.44,
    "atlas_position": [
     160,
     480
@@ -2418,6 +2444,7 @@
     "top face is 0.92:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 126.68,
    "atlas_position": [
     320,
     480
@@ -2465,6 +2492,7 @@
    "issues": [
     "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 129.77,
    "atlas_position": [
     480,
     480
@@ -2512,6 +2540,7 @@
    "issues": [
     "top face is 1.84:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 130.43,
    "atlas_position": [
     640,
     480
@@ -2556,6 +2585,7 @@
     67,
     34
    ],
+   "face_luma": 131.47,
    "atlas_position": [
     800,
     480
@@ -2603,6 +2633,7 @@
    "issues": [
     "top face is 1.82:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 122.27,
    "atlas_position": [
     960,
     480
@@ -2647,6 +2678,7 @@
     68,
     35
    ],
+   "face_luma": 124.41,
    "atlas_position": [
     1120,
     480
@@ -2691,6 +2723,7 @@
     68,
     35
    ],
+   "face_luma": 124.14,
    "atlas_position": [
     0,
     640
@@ -2738,6 +2771,7 @@
    "issues": [
     "top face is 3.09:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 118.24,
    "atlas_position": [
     160,
     640
@@ -2785,6 +2819,7 @@
    "issues": [
     "top face is 1.62:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 123.42,
    "atlas_position": [
     320,
     640
@@ -2832,6 +2867,7 @@
    "issues": [
     "top face is 1.60:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 131.09,
    "atlas_position": [
     480,
     640
@@ -2879,6 +2915,7 @@
    "issues": [
     "top face is 1.68:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 127.91,
    "atlas_position": [
     640,
     640
@@ -2926,6 +2963,7 @@
    "issues": [
     "top face is 1.45:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 128.57,
    "atlas_position": [
     800,
     640
@@ -2973,6 +3011,7 @@
    "issues": [
     "top face is 1.69:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 121.93,
    "atlas_position": [
     960,
     640
@@ -3017,6 +3056,7 @@
     67,
     34
    ],
+   "face_luma": 123.51,
    "atlas_position": [
     1120,
     640
@@ -3061,6 +3101,7 @@
     68,
     33
    ],
+   "face_luma": 114.64,
    "atlas_position": [
     0,
     800
@@ -3108,6 +3149,7 @@
    "issues": [
     "top face is 1.79:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 109.66,
    "atlas_position": [
     160,
     800
@@ -3155,6 +3197,7 @@
    "issues": [
     "top face is 1.74:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 111.84,
    "atlas_position": [
     320,
     800
@@ -3202,6 +3245,7 @@
    "issues": [
     "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 110.52,
    "atlas_position": [
     480,
     800
@@ -3249,6 +3293,7 @@
    "issues": [
     "top face is 1.17:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 110.26,
    "atlas_position": [
     640,
     800
@@ -3297,6 +3342,7 @@
     "top face is 1.12:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 107.56,
    "atlas_position": [
     800,
     800
@@ -3344,6 +3390,7 @@
    "issues": [
     "top face is 1.77:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 106.13,
    "atlas_position": [
     960,
     800
@@ -3391,6 +3438,7 @@
    "issues": [
     "top face is 1.65:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 100.36,
    "atlas_position": [
     1120,
     800
@@ -3439,6 +3487,7 @@
     "top face is 1.09:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 99.53,
    "atlas_position": [
     0,
     960
@@ -3486,6 +3535,7 @@
    "issues": [
     "top face is 1.33:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 104.61,
    "atlas_position": [
     160,
     960
@@ -3534,6 +3584,7 @@
     "top face is 1.12:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 105.55,
    "atlas_position": [
     320,
     960
@@ -3582,6 +3633,7 @@
     "top face is 0.98:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 103.24,
    "atlas_position": [
     480,
     960
@@ -3629,6 +3681,7 @@
    "issues": [
     "top face is 1.42:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 108.39,
    "atlas_position": [
     640,
     960
@@ -3676,6 +3729,7 @@
    "issues": [
     "top face is 1.27:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 104.67,
    "atlas_position": [
     800,
     960
@@ -3724,6 +3778,7 @@
     "top face is 1.10:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 106.29,
    "atlas_position": [
     960,
     960
@@ -3771,6 +3826,7 @@
    "issues": [
     "top face is 1.23:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 107.25,
    "atlas_position": [
     1120,
     960
@@ -3819,6 +3875,7 @@
     "top face is 0.88:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
     "runtime tile larger than its atlas cell; clipped"
    ],
+   "face_luma": 106.66,
    "atlas_position": [
     0,
     1120
@@ -3866,6 +3923,7 @@
    "issues": [
     "top face is 1.59:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 107.07,
    "atlas_position": [
     160,
     1120
@@ -3913,6 +3971,7 @@
    "issues": [
     "top face is 1.56:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 108.15,
    "atlas_position": [
     320,
     1120
@@ -3960,6 +4019,7 @@
    "issues": [
     "top face is 1.35:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 108.51,
    "atlas_position": [
     480,
     1120
@@ -4007,6 +4067,7 @@
    "issues": [
     "top face is 1.47:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 117.04,
    "atlas_position": [
     640,
     1120
@@ -4054,6 +4115,7 @@
    "issues": [
     "top face is 1.51:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
    ],
+   "face_luma": 114.05,
    "atlas_position": [
     800,
     1120
@@ -4446,6 +4508,31 @@
     33,
     59
    ]
+  }
+ ],
+ "derived": [
+  {
+   "asset_id": "gv_tex_water_surface",
+   "file_path": "assets/environments/greenwood_village/tilesets/greenwood_water_surface.png",
+   "width": 256,
+   "height": 256,
+   "tileable": true,
+   "status": "Prototype",
+   "method": "image quilting of 213 20px water blocks from 03_Ground_Tileset.png rect [440, 800, 1140, 945], seed 4801",
+   "replace_with": "owner-painted seamless water texture (MISSING_ASSETS W1)"
+  },
+  {
+   "asset_id": "gv_str_stone_bridge_front",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_stone_bridge_front.png",
+   "width": 332,
+   "height": 175,
+   "ground_pivot": [
+    233,
+    170
+   ],
+   "status": "Prototype",
+   "method": "polygon mask of gv_str_stone_bridge (same canvas/pivot) - front parapet drawn over the deck",
+   "replace_with": "bridge delivered as separate deck + front railing layers (MISSING_ASSETS #10)"
   }
  ],
  "source_sha256": {

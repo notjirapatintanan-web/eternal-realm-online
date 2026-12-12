@@ -2,32 +2,150 @@
  "schema_version": 1,
  "id": "balance_default",
  "notes": "Global rules and formulas used by shared/ gameplay code. Every number the owner may want to tune lives here. Distances are in world tiles, times in seconds.",
- "rates": { "exp": 1.0, "drop": 1.0, "gold": 1.0 },
- "sim": { "tick_rate": 30 },
- "combat": {
-  "hit_base": 0.80, "hit_per_point": 0.01, "hit_min": 0.05, "hit_max": 0.95,
-  "crit_per_point": 0.01, "crit_max": 0.50, "crit_ignores_flee": true,
-  "damage_variance": 0.10, "def_constant": 100.0, "min_damage": 1,
-  "attack_hit_delay": 0.45, "attack_motion_time": 0.90,
-  "range_leeway": 0.35, "in_combat_timeout": 5.0
+ "rates": {
+  "exp": 1.0,
+  "drop": 1.0,
+  "gold": 1.0
  },
- "regen": { "interval": 4.0, "hp_pct": 0.03, "mp_pct": 0.04, "only_out_of_combat": true },
- "death": { "exp_penalty_pct": 0.01, "respawn_map": "map_greenwood_village", "respawn_spawn": "default", "respawn_hp_pct": 0.5 },
- "progression": { "level_up_full_heal": true },
- "loot": { "ground_expiry": 60.0, "owner_protect": 10.0, "pickup_range": 1.2, "scatter_radius": 0.8 },
+ "sim": {
+  "tick_rate": 30
+ },
+ "combat": {
+  "hit_base": 0.8,
+  "hit_per_point": 0.01,
+  "hit_min": 0.05,
+  "hit_max": 0.95,
+  "crit_per_point": 0.01,
+  "crit_max": 0.5,
+  "crit_ignores_flee": true,
+  "damage_variance": 0.1,
+  "def_constant": 100.0,
+  "min_damage": 1,
+  "attack_hit_delay": 0.45,
+  "attack_motion_time": 0.9,
+  "range_leeway": 0.35,
+  "in_combat_timeout": 5.0
+ },
+ "regen": {
+  "interval": 4.0,
+  "hp_pct": 0.03,
+  "mp_pct": 0.04,
+  "only_out_of_combat": true
+ },
+ "death": {
+  "exp_penalty_pct": 0.01,
+  "respawn_map": "map_greenwood_village",
+  "respawn_spawn": "default",
+  "respawn_hp_pct": 0.5
+ },
+ "progression": {
+  "level_up_full_heal": true
+ },
+ "loot": {
+  "ground_expiry": 60.0,
+  "owner_protect": 10.0,
+  "pickup_range": 1.2,
+  "scatter_radius": 0.8
+ },
  "rarity": {
-  "order": ["common", "uncommon", "rare", "epic", "legendary", "mythic"],
-  "weights": { "common": 65.0, "uncommon": 24.0, "rare": 8.0, "epic": 2.5, "legendary": 0.49, "mythic": 0.01 },
-  "stat_multiplier": { "common": 1.0, "uncommon": 1.15, "rare": 1.3, "epic": 1.5, "legendary": 1.75, "mythic": 2.0 },
-  "colors": { "common": "#e6e1d6", "uncommon": "#6fbf5a", "rare": "#4f8fe0", "epic": "#a35fd6", "legendary": "#d9a43a", "mythic": "#d64545" },
+  "order": [
+   "common",
+   "uncommon",
+   "rare",
+   "epic",
+   "legendary",
+   "mythic"
+  ],
+  "weights": {
+   "common": 65.0,
+   "uncommon": 24.0,
+   "rare": 8.0,
+   "epic": 2.5,
+   "legendary": 0.49,
+   "mythic": 0.01
+  },
+  "stat_multiplier": {
+   "common": 1.0,
+   "uncommon": 1.15,
+   "rare": 1.3,
+   "epic": 1.5,
+   "legendary": 1.75,
+   "mythic": 2.0
+  },
+  "colors": {
+   "common": "#e6e1d6",
+   "uncommon": "#6fbf5a",
+   "rare": "#4f8fe0",
+   "epic": "#a35fd6",
+   "legendary": "#d9a43a",
+   "mythic": "#d64545"
+  },
   "confirm_from": "rare"
  },
- "interaction": { "npc_range": 1.6 },
- "inventory": { "slots": 40 },
- "stat_limits": {
-  "max_hp": [1, 999999], "max_mp": [0, 999999], "atk": [0, 99999], "def": [0, 9999],
-  "hit": [0, 9999], "flee": [0, 9999], "crit": [0, 100], "crit_damage": [1.0, 5.0],
-  "aspd": [0.2, 5.0], "attack_range": [0.5, 12.0], "move_speed": [0.0, 8.0]
+ "interaction": {
+  "npc_range": 1.6
  },
- "save": { "autosave_interval": 30.0 }
+ "inventory": {
+  "slots": 40
+ },
+ "stat_limits": {
+  "max_hp": [
+   1,
+   999999
+  ],
+  "max_mp": [
+   0,
+   999999
+  ],
+  "atk": [
+   0,
+   99999
+  ],
+  "def": [
+   0,
+   9999
+  ],
+  "hit": [
+   0,
+   9999
+  ],
+  "flee": [
+   0,
+   9999
+  ],
+  "crit": [
+   0,
+   100
+  ],
+  "crit_damage": [
+   1.0,
+   5.0
+  ],
+  "aspd": [
+   0.2,
+   5.0
+  ],
+  "attack_range": [
+   0.5,
+   12.0
+  ],
+  "move_speed": [
+   0.0,
+   8.0
+  ]
+ },
+ "save": {
+  "autosave_interval": 30.0
+ },
+ "economy": {
+  "sell_rarity_multiplier": {
+   "common": 1.0,
+   "uncommon": 1.5,
+   "rare": 2.5,
+   "epic": 5.0,
+   "legendary": 10.0,
+   "mythic": 20.0
+  },
+  "max_trade_qty": 99
+ }
 }

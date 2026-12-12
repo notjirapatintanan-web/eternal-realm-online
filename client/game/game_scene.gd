@@ -21,6 +21,7 @@ var iso: IsoProjection
 var world: Node2D
 var ground: Polygon2D
 var ground_tiles: GroundLayer       ## hand-painted ground (maps with "ground_layer")
+var water: WaterLayer               ## continuous river surface (maps with "water_layer")
 var env_props: Array[EnvProp] = []
 var map_debug: MapDebugOverlay
 var camera: Camera2D
@@ -69,6 +70,9 @@ func _ready() -> void:
 	mat.set_shader_parameter("tile_h", iso.tile_h)
 	ground.material = mat
 	add_child(ground)
+	water = WaterLayer.new()
+	water.name = "Water"
+	add_child(water)
 	ground_tiles = GroundLayer.new()
 	ground_tiles.name = "GroundTiles"
 	add_child(ground_tiles)
@@ -138,7 +142,7 @@ func _rebuild_map() -> void:
 		if c != player_view:
 			c.queue_free()
 	for c in get_children():
-		if c is WorldViews.PortalView or c is EnvProp:
+		if c is WorldViews.PortalView or c is WorldViews.ClosedPortalView or c is EnvProp:
 			c.queue_free()
 	env_props.clear()
 	views.clear()
@@ -154,6 +158,8 @@ func _rebuild_map() -> void:
 	var tiled := not layer_def.is_empty() and ground_tiles.setup(layer_def, m.width, m.height)
 	ground_tiles.visible = tiled
 	ground.visible = not tiled
+	var water_def: Variant = m.raw.get("water_layer", null)
+	water.visible = water_def is Dictionary and water.setup(water_def as Dictionary)
 	for o in m.objects:
 		var ep := EnvProp.new()
 		if not ep.setup(o):
@@ -181,6 +187,10 @@ func _rebuild_map() -> void:
 		var pv := WorldViews.PortalView.new()
 		pv.setup(p.rect, ContentDB.text(p.label))
 		add_child(pv)
+	for p in m.closed_portals:
+		var cv := WorldViews.ClosedPortalView.new()
+		cv.setup(p.rect, tr("PORTAL_CLOSED_LABEL") % ContentDB.text(p.label))
+		add_child(cv)
 	for e: SimEntity in sim.entities.values():
 		_add_entity_view(e)
 	for l: Dictionary in sim.loot.values():

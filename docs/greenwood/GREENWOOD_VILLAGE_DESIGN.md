@@ -7,7 +7,7 @@ contains the same three images (identical sha256), so only one copy is kept.
 | Field | Value |
 |---|---|
 | Layout id | `greenwood_village_001` (05_Map_Layout.json, copied verbatim to `maps/greenwood_village/greenwood_village_001.layout.json`) |
-| Runtime map id | `map_greenwood_village` (kept so existing saves, portals and tests still work), revision 2 |
+| Runtime map id | `map_greenwood_village` (kept so existing saves, portals and tests still work), revision 3 (G03: bigger houses, water layer) |
 | Role | Starting town, recommended Lv 1–10, PvP disabled |
 | Grid | 48 × 48 logical cells, x = east, y = south, origin top-left, half-open rectangles, cell centre (x+0.5, y+0.5) |
 | Player spawn | [24, 27] (south side of the square) |
@@ -36,3 +36,19 @@ dedicated art for them. This is listed in MISSING_ASSETS.md.
 ## What is deliberately NOT done (G03–G05)
 NPC art/shops, slimes in the Training Ground, the two layout portals, minimap markers for shops, lighting/smoke/water
 animation, the World Builder Studio. See WORLD_BUILDER_PLAN.md and the project roadmap.
+
+## G03 — town services (built 2026-12-12)
+| Marker role | NPC | Works now | Later |
+|---|---|---|---|
+| Elder | Old Bram (`npc_village_guide`) | dialogue | quests (Phase 06) |
+| Healer (centre) | Sister Maren | heal to full | — |
+| Blacksmith | Garrick | shop (weapons/armor) | refine, repair (Phase 05) |
+| Merchant | Odda | shop (general goods) | — |
+| Potion | Lysa | shop (potions) | — |
+| Warehouse | keeper | dialogue | storage (Phase 05) |
+| Class Trainer | trainer | dialogue | class change (Phase 04) |
+| Inn | innkeeper | shop (bread) | rest (Phase 04) |
+| Guard | guard | dialogue | — |
+| Teleport | Seren | teleport → Outskirts (20 G) | Mystic Forest (Lv 10, map not built) |
+| Guild | officer | dialogue | quests (06), guild (07) |
+Training Ground: 6 Corrupted Slimes (3 spawns × 2), territory-locked; both layout portals closed with a reason; South Entrance prototype link kept. Map revision 3.

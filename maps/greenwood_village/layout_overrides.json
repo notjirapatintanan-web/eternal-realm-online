@@ -47,26 +47,151 @@
    45.5
   ]
  },
- "functional_npcs": [
+ "objects": {
+  "house_01": {
+   "footprint": [
+    3,
+    4,
+    5,
+    5
+   ],
+   "reason": "GV6: 3x3 cottages had doors ~92 px next to the 170 px Novice. 5x5 gives the cottage art the same scale as the Merchant/Warehouse cottages (~2.8x, doors ~150 px). Same centre, only grass cells used."
+  },
+  "house_02": {
+   "footprint": [
+    40,
+    6,
+    5,
+    5
+   ],
+   "reason": "GV6 (see house_01)"
+  },
+  "house_03": {
+   "footprint": [
+    3,
+    29,
+    5,
+    5
+   ],
+   "reason": "GV6 (see house_01)"
+  },
+  "house_04": {
+   "footprint": [
+    41,
+    29,
+    5,
+    5
+   ],
+   "reason": "GV6 (see house_01)"
+  },
+  "tree_11": {
+   "footprint": [
+    9,
+    5,
+    1,
+    1
+   ],
+   "reason": "moved 2 cells east: inside the enlarged house_01"
+  },
+  "tree_08": {
+   "footprint": [
+    46,
+    34,
+    1,
+    1
+   ],
+   "reason": "moved: inside the enlarged house_04"
+  }
+ },
+ "npcs": [
   {
    "npc": "npc_village_guide",
-   "pos": [
-    21.5,
-    19.5
-   ],
-   "facing": "SE",
    "marker": "village_elder",
-   "reason": "existing Phase 02 NPC (Old Bram) placed on the Village Elder marker"
+   "facing": "SE"
+  },
+  {
+   "npc": "npc_blacksmith",
+   "marker": "blacksmith",
+   "facing": "S"
+  },
+  {
+   "npc": "npc_general_merchant",
+   "marker": "general_merchant",
+   "facing": "SW"
+  },
+  {
+   "npc": "npc_potion_merchant",
+   "marker": "potion_merchant",
+   "facing": "S"
+  },
+  {
+   "npc": "npc_warehouse_keeper",
+   "marker": "warehouse_keeper",
+   "facing": "E"
+  },
+  {
+   "npc": "npc_class_trainer",
+   "marker": "class_trainer",
+   "facing": "SE"
+  },
+  {
+   "npc": "npc_innkeeper",
+   "marker": "innkeeper",
+   "facing": "W"
+  },
+  {
+   "npc": "npc_village_guard",
+   "marker": "village_guard",
+   "facing": "S"
+  },
+  {
+   "npc": "npc_teleport_master",
+   "marker": "teleport_master",
+   "facing": "SW"
+  },
+  {
+   "npc": "npc_guild_officer",
+   "marker": "adventurer_guild_officer",
+   "facing": "SW"
   },
   {
    "npc": "npc_healer",
+   "marker": null,
+   "facing": "SW",
    "pos": [
-    31.5,
-    17.5
+    25.5,
+    24.5
    ],
-   "facing": "S",
-   "marker": "potion_merchant",
-   "reason": "existing Phase 02 NPC (Sister Maren, heals) placed on the Potion Merchant marker"
+   "reason": "existing Phase 02 healer (not a layout role): kept beside the well as Old Bram's dialogue says"
   }
- ]
+ ],
+ "monster_spawns": {
+  "monster": "mon_corrupted_slime",
+  "count_per_marker": 2,
+  "area_half": 1.5,
+  "territory_zone": "training_ground",
+  "reason": "3 layout markers x 2 slimes; each spawn area is the 3x3 cells around its marker; slimes never leave the Training Ground zone (06 §13)"
+ },
+ "portal_labels": {
+  "mystic_forest": {
+   "label": {
+    "en": "Mystic Forest",
+    "th": "ป่าลึกลับ"
+   },
+   "reason_text": {
+    "en": "The way to the Mystic Forest is not open yet (level 10, map not built).",
+    "th": "ทางไปป่าลึกลับยังไม่เปิด (ต้องเลเวล 10 และยังไม่มีแผนที่)"
+   }
+  },
+  "forgotten_mine": {
+   "label": {
+    "en": "Forgotten Mine (North Gate)",
+    "th": "เหมืองที่ถูกลืม (ประตูเหนือ)"
+   },
+   "reason_text": {
+    "en": "The North Gate is closed: the Forgotten Mine is future content (level 25).",
+    "th": "ประตูเหนือปิดอยู่ เหมืองที่ถูกลืมเป็นเนื้อหาในอนาคต (เลเวล 25)"
+   }
+  }
+ }
 }

@@ -1,0 +1,86 @@
+{
+ "schema_version": 1,
+ "notes": "NPC shops. price in Gold; must be > the item's sell price (no buy-low/sell-high loop). Items bought from a shop are Common. Every merchant buys any tradeable, unbound item with sell > 0 (price = item sell x economy.sell_rarity_multiplier).",
+ "shops": [
+  {
+   "id": "shop_potions",
+   "name": {
+    "en": "Lysa's Potions",
+    "th": "ร้านยาของไลซ่า"
+   },
+   "stock": [
+    {
+     "item": "itm_red_potion",
+     "price": 50
+    },
+    {
+     "item": "itm_blue_potion",
+     "price": 80
+    }
+   ]
+  },
+  {
+   "id": "shop_general",
+   "name": {
+    "en": "Odda's General Goods",
+    "th": "ร้านของทั่วไปของออดดา"
+   },
+   "stock": [
+    {
+     "item": "itm_red_potion",
+     "price": 55
+    },
+    {
+     "item": "itm_bread",
+     "price": 20
+    },
+    {
+     "item": "itm_traveler_boots",
+     "price": 120
+    },
+    {
+     "item": "itm_padded_leather_gloves",
+     "price": 110
+    }
+   ]
+  },
+  {
+   "id": "shop_blacksmith",
+   "name": {
+    "en": "Garrick's Forge",
+    "th": "โรงตีเหล็กของการ์ริก"
+   },
+   "stock": [
+    {
+     "item": "itm_rusty_dagger",
+     "price": 80
+    },
+    {
+     "item": "itm_sturdy_iron_sword",
+     "price": 180
+    },
+    {
+     "item": "itm_iron_helmet",
+     "price": 130
+    },
+    {
+     "item": "itm_kite_shield",
+     "price": 150
+    }
+   ]
+  },
+  {
+   "id": "shop_inn",
+   "name": {
+    "en": "The Greenwood Tavern",
+    "th": "โรงเตี๊ยมกรีนวูด"
+   },
+   "stock": [
+    {
+     "item": "itm_bread",
+     "price": 18
+    }
+   ]
+  }
+ ]
+}

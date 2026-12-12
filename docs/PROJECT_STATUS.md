@@ -4,8 +4,8 @@
 **Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
 **Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.3.0-greenwood-g02 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + **Greenwood Village G01/G02**)
-**Greenwood Village G01 + G02 built and tested 2026-12-12 — waiting for owner review. G03 (NPCs, Training Ground slimes, portals, minimap markers) NOT started.**
+Last updated: 2026-12-12 · version 0.4.0-greenwood-g03 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + Greenwood Village G01/G02 + **G03 + engine-side asset fixes**)
+**Greenwood Village G03 built and tested 2026-12-12 — waiting for owner review. G04/G05 and Phase 03 NOT started (Phase 03 questions still open, owner will answer later).**
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:
@@ -56,6 +56,23 @@ Full documentation: `docs/greenwood/` (GREENWOOD_VILLAGE_DESIGN, ENVIRONMENT_ASS
 - **Results:** validator 1575/1575 walkable cells reachable, 21/21 targets, 0 errors; unit suite **92 tests, 1659 checks, 0 failed**; strict lint + secret scan passed; real-scene capture: 0 frames inside blocked cells on 8 walks, front/behind blacksmith correct (alpha 1.0 / 0.42), tree fade, well stop, bridge crossed, deck edge stop at x 24.74, river click → nearest walkable; web export + Chromium smoke **6/6 PASS, 0 console errors** (walk over the bridge → South link → Outskirts → combat → save → reload).
 - **Web size/memory:** `index.pck` 25.5 MB (was 19.2), `index.wasm` 35.4 MB. Desktop probe (Xvfb llvmpipe, Xeon 2.1 GHz × 4, **not representative**): scene ready ~435 ms, walk avg 23 FPS, ≤ 80 draw calls (minimap now one mesh; was 813), texture memory 85.9 MB (mostly the 512 px Novice frames). Please measure FPS on your PC.
 - Screenshots: `docs/screenshots/greenwood_*.jpg`.
+
+## Greenwood Village — G03 NPC/Shops/Training Ground + asset fixes (2026-12-12, owner: "ทำข้อ1 และ 2 ต่อเลย", "แก้ปัญหาได้เลย")
+**Asset problems fixed in the engine (owner pixels only, nothing redrawn):**
+- GV2 water: seamless flowing water derived from the pack's own river pixels (quilted, tileability checked by the validator) under the bank tiles. A real open-water tile set is still wanted for final art.
+- GV3/GV4 ground: noise patches + brightness match + mirrored ground tiles → lawns and roads no longer checker. Training Ground dirt still repeats (one dirt tile in the pack).
+- GV6 houses: 5×5 footprints; door now in proportion to the Novice. GV7 bridge: front parapet masked from the bridge sprite, covers the character on the deck (seen in desktop and browser).
+- Not fixable without new art: GV1 tile ratio, GV5 building resolution, GV9 dedicated buildings, GV10 non-diamond tiles, NPC figures.
+
+**G03 (06 prompt):**
+- 11 NPCs on the role markers (Old Bram, Sister Maren, Garrick blacksmith, Odda general goods, Lysa potions, warehouse keeper, class trainer, innkeeper, guard, Seren teleport master, guild officer). Figures are labelled **NPC (PH)** placeholders.
+- **Working:** dialogue (EN/TH), heal, 4 shops (buy/sell, Rare+ confirmation), teleport to the Outskirts (20 G). **Disabled with reason:** Mystic Forest teleport (Lv 10, map not built), refine/repair/storage (Phase 05), class change/rest (Phase 04), quests (Phase 06), guild (Phase 07).
+- 6 Training Ground slimes at the 3 layout spawns; territory-locked (never in town, never across the bridge, no damage in the safe zone); full loop tested: target → attack → counter-attack → kill → EXP/Gold/loot → respawn inside the ground.
+- Both layout portals stay **closed** (06: only real tested scenes) with an on-map label and reason; the South Entrance prototype link to the Outskirts is kept.
+- Minimap: markers for player, shops, services, NPCs, monsters, portals (open/closed), Training Ground, plus legend.
+
+**Results (this container, 2026-12-12):** importer/builder/validator 0 errors (walkable 1501, reachable 1501, targets 32/32); unit suite **102 tests, 1949 checks, 0 failed**; strict lint passed; secret scan passed; real-scene capture: 0 frames inside blocked cells, shop buy 2 potions 300 → 190 G, Training Ground kill +14 EXP; web export + Chromium smoke **6/6 PASS, 0 console errors** (water and bridge parapet render in WebGL). Perf (Xvfb llvmpipe, not representative): scene ready 938 ms, walk avg 19.6 FPS, draw calls ≤ 146, **texture memory 183 MB** (was 85.9: the 288 slime frames now load in the village) — see KNOWN_ISSUES GV13. `index.pck` 25.8 MB.
+- Screenshots: `docs/screenshots/greenwood_g03_*.jpg`.
 
 ## Phase 02 test results (all run for real, 2026-12-12, this container)
 | Check | Result |

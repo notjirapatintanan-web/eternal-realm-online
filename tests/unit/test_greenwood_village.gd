@@ -34,18 +34,40 @@ func test_map_matches_owner_layout() -> void:
 	eq(m.width, 48, "48 wide")
 	eq(m.height, 48, "48 high")
 	eq(str(raw.get("layout_id", "")), "greenwood_village_001", "built from greenwood_village_001")
-	eq(m.revision, 2, "map revision 2")
+	eq(m.revision, 3, "map revision 3 (G03: houses 5x5, trees moved)")
 	var layout: Dictionary = JsonUtil.read_dict("res://maps/greenwood_village/greenwood_village_001.layout.json", [])
 	var lrows: Array = layout.get("collision_rows", [])
 	var rows: Array = raw.get("collision_rows", [])
 	eq(rows.size(), 48, "48 collision rows")
+	# Allowed differences = cells named in layout_overrides.json (bridge edges,
+	# resized houses' new footprints, moved trees' old + new cells).
+	var ov: Dictionary = JsonUtil.read_dict("res://maps/greenwood_village/layout_overrides.json", [])
+	var allowed := {}
+	for c in ov.get("cells", []):
+		var r: Array = c.rect
+		for yy in range(int(r[1]), int(r[1]) + int(r[3])):
+			for xx in range(int(r[0]), int(r[0]) + int(r[2])):
+				allowed[Vector2i(xx, yy)] = true
+	var lobj := {}
+	for o in layout.get("objects", []):
+		lobj[str(o.id)] = o.footprint
+	var obj_ov: Dictionary = ov.get("objects", {})
+	for oid in obj_ov:
+		var nf: Array = obj_ov[oid].footprint
+		var of: Dictionary = lobj[oid]
+		for rr: Array in [nf, [of.x, of.y, of.width, of.height]]:
+			for yy in range(int(rr[1]), int(rr[1]) + int(rr[3])):
+				for xx in range(int(rr[0]), int(rr[0]) + int(rr[2])):
+					allowed[Vector2i(xx, yy)] = true
 	var diffs := 0
+	var bad := 0
 	for y in 48:
 		for x in 48:
 			if str(lrows[y])[x] != str(rows[y])[x]:
 				diffs += 1
-				check((x == 22 or x == 25) and y >= 35 and y <= 39, "only documented override cells differ (bridge edge %d,%d)" % [x, y])
-	eq(diffs, 10, "10 overridden cells (bridge narrowed to its deck)")
+				bad += 0 if allowed.has(Vector2i(x, y)) else 1
+	eq(bad, 0, "only documented override cells differ from the owner's layout")
+	check(diffs >= 10, "bridge edges + documented object changes differ (%d cells)" % diffs)
 	eq(m.spawn_point("default"), Vector2(24.5, 27.5), "player spawn from layout [24,27]")
 	var ids: Array = []
 	for o in m.objects:
@@ -158,7 +180,7 @@ func test_old_save_position_dropped_after_layout_change() -> void:
 	var s2 := WorldSim.new(db, 1)
 	s2.load_character(WorldSim.new_character_data(db, "New"))
 	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(s2.to_save()))
-	eq(int(round_trip.character.map_rev), 2, "saves record the map revision")
+	eq(int(round_trip.character.map_rev), 3, "saves record the map revision")
 	var s3 := WorldSim.new(db, 1)
 	eq(s3.load_character(round_trip).size(), 0, "current saves load without warnings")
 

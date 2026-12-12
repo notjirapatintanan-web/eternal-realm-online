@@ -14,13 +14,15 @@ var monsters: Dictionary = {}
 var items: Dictionary = {}
 var drop_tables: Dictionary = {}
 var npcs: Dictionary = {}
+var shops: Dictionary = {}        ## id -> {name, stock: [{item, price}]}
 var maps: Dictionary = {}          ## id -> raw map record
 var errors: Array[String] = []
 var warnings: Array[String] = []
 
 const ITEM_TYPES := ["weapon", "armor", "shield", "helmet", "gloves", "pants", "boots", "cape", "accessory", "consumable", "material", "quest", "card", "costume"]
 const AI_TYPES := ["passive", "aggressive"]
-const NPC_SERVICES := ["heal_full"]
+const NPC_SERVICES := ["heal_full", "shop", "teleport"]
+const PLANNED_SERVICES := ["refine", "repair", "storage", "class_change", "rest", "quests", "guild"]
 
 
 static func load_dir(dir: String = DEFAULT_DIR) -> ContentDB:
@@ -93,6 +95,7 @@ func _load(dir: String) -> void:
 	_index(JsonUtil.read_dict(dir.path_join("monsters.json"), raw_errors).get("monsters", []), monsters, "monsters.json")
 	_index(JsonUtil.read_dict(dir.path_join("drop_tables.json"), raw_errors).get("drop_tables", []), drop_tables, "drop_tables.json")
 	_index(JsonUtil.read_dict(dir.path_join("npcs.json"), raw_errors).get("npcs", []), npcs, "npcs.json")
+	_index(JsonUtil.read_dict(dir.path_join("shops.json"), raw_errors).get("shops", []), shops, "shops.json")
 	var maps_dir := dir.path_join("maps")
 	var files := DirAccess.get_files_at(maps_dir)
 	files.sort()
@@ -119,7 +122,7 @@ func _index(records: Array, into: Dictionary, src: String) -> void:
 
 
 func _id_used(id: String) -> bool:
-	for d in [items, classes, monsters, drop_tables, npcs, maps]:
+	for d in [items, classes, monsters, drop_tables, npcs, shops, maps]:
 		if (d as Dictionary).has(id):
 			return true
 	return false
@@ -142,11 +145,10 @@ func _validate() -> void:
 		_validate_monster(id, monsters[id])
 	for id in drop_tables:
 		_validate_drop_table(id, drop_tables[id])
+	for id in shops:
+		_validate_shop(id, shops[id])
 	for id in npcs:
-		var n: Dictionary = npcs[id]
-		for s in n.get("services", []):
-			if not NPC_SERVICES.has(str(s)):
-				_err("npc %s: unknown service '%s'" % [id, s])
+		_validate_npc(id, npcs[id])
 	for id in maps:
 		_validate_map(id, maps[id])
 
@@ -264,6 +266,63 @@ func _validate_drop_table(id: String, r: Dictionary) -> void:
 			var iid := str(p.get("item", ""))
 			if not is_equipment(iid):
 				_err("drop table %s: equipment pool item '%s' is not equipment" % [id, iid])
+
+
+func _validate_shop(id: String, r: Dictionary) -> void:
+	var stock: Array = r.get("stock", [])
+	if stock.is_empty():
+		_err("shop %s: empty stock" % id)
+	for e in stock:
+		var iid := str(e.get("item", ""))
+		if not items.has(iid):
+			_err("shop %s: unknown item '%s'" % [id, iid])
+			continue
+		var price := int(e.get("price", 0))
+		if price <= 0:
+			_err("shop %s: %s price must be > 0" % [id, iid])
+		elif price <= int(items[iid].get("sell", 0)):
+			_err("shop %s: %s price %d must be above its sell price %d" % [id, iid, price, int(items[iid].get("sell", 0))])
+
+
+func _validate_npc(id: String, n: Dictionary) -> void:
+	for s in n.get("services", []):
+		if not NPC_SERVICES.has(str(s)):
+			_err("npc %s: unknown service '%s'" % [id, s])
+	var svc: Array = n.get("services", [])
+	if svc.has("shop") and not shops.has(str(n.get("shop", ""))):
+		_err("npc %s: shop '%s' not found" % [id, n.get("shop", "")])
+	if svc.has("teleport"):
+		var dests: Array = n.get("teleport", [])
+		if dests.is_empty():
+			_err("npc %s: teleport service without destinations" % id)
+		for d in dests:
+			if not bool(d.get("enabled", true)):
+				continue
+			var to := str(d.get("map", ""))
+			if not maps.has(to):
+				_err("npc %s: teleport %s to unknown map '%s'" % [id, d.get("id", "?"), to])
+			elif not (maps[to].get("spawns", {}) as Dictionary).has(str(d.get("spawn", ""))):
+				_err("npc %s: teleport %s spawn '%s' missing" % [id, d.get("id", "?"), d.get("spawn", "")])
+			if int(d.get("cost", -1)) < 0:
+				_err("npc %s: teleport %s cost must be >= 0" % [id, d.get("id", "?")])
+	for p in n.get("planned_services", []):
+		if not PLANNED_SERVICES.has(str(p.get("id", ""))):
+			_err("npc %s: unknown planned service '%s'" % [id, p.get("id", "")])
+
+
+func shop_price(shop_id: String, item_id: String) -> int:
+	for e in shops.get(shop_id, {}).get("stock", []):
+		if str(e.get("item", "")) == item_id:
+			return int(e.get("price", 0))
+	return 0
+
+
+func sell_price(it: Dictionary) -> int:
+	var rec := item(str(it.get("id", "")))
+	if rec.is_empty() or not bool(rec.get("tradeable", true)) or bool(it.get("bound", false)) or str(rec.get("type", "")) == "quest":
+		return 0
+	var mult: Dictionary = b("economy", "sell_rarity_multiplier", {})
+	return int(floor(float(rec.get("sell", 0)) * float(mult.get(str(it.get("rarity", "common")), 1.0))))
 
 
 func _validate_map(id: String, r: Dictionary) -> void:
