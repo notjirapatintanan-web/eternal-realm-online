@@ -7,6 +7,8 @@ extends Control
 
 signal request_main_menu
 signal request_save
+signal request_effects_cycle
+signal request_lighting_cycle
 
 const HOTBAR_SIZE := 4
 const LOG_LINES := 80
@@ -52,6 +54,8 @@ var _death_panel: PanelContainer
 const DEATH_PANEL_DELAY := 1.5
 var _death_text: Label
 var _menu_window: GameWindow
+var _fx_button: Button
+var _light_button: Button
 var _context: PopupMenu
 var _context_slot := -1
 var _confirm: ConfirmationDialog
@@ -444,7 +448,29 @@ func _build_menu() -> void:
 		b.custom_minimum_size = Vector2(0, 40)
 		b.pressed.connect(spec[1])
 		_menu_window.body.add_child(b)
+	# G04 display settings (player-side only; saved in user://settings.cfg)
+	_fx_button = Button.new()
+	_fx_button.custom_minimum_size = Vector2(0, 40)
+	_fx_button.tooltip_text = tr("TIP_EFFECTS")
+	_fx_button.pressed.connect(func() -> void: request_effects_cycle.emit())
+	_menu_window.body.add_child(_fx_button)
+	_menu_window.body.move_child(_fx_button, _menu_window.body.get_child_count() - 2)
+	_light_button = Button.new()
+	_light_button.custom_minimum_size = Vector2(0, 40)
+	_light_button.tooltip_text = tr("TIP_LIGHTING")
+	_light_button.pressed.connect(func() -> void: request_lighting_cycle.emit())
+	_menu_window.body.add_child(_light_button)
+	_menu_window.body.move_child(_light_button, _menu_window.body.get_child_count() - 2)
 	_menu_window.visible = false
+
+
+## Shows the current effect quality / lighting preset on the menu buttons.
+func set_display_settings(quality: String, preset_id: String) -> void:
+	if _fx_button == null:
+		return
+	_fx_button.text = tr("MENU_EFFECTS") % tr("FX_" + quality.to_upper())
+	var preset: Dictionary = UserSettings.lighting_presets().get(preset_id, {})
+	_light_button.text = tr("MENU_LIGHTING") % ContentDB.text(preset.get("name", preset_id))
 
 
 # ---------------------------------------------------------------- refresh

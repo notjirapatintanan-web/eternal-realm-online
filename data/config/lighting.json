@@ -1,0 +1,11 @@
+{
+ "schema_version": 1,
+ "notes": "Lighting presets (06 prompt section 14: prepare Day/Night, full cycle not required yet). 'tint' multiplies the world (HUD untouched); 'light_scale' blends each light from its day 'energy' (0) to its 'night_energy' (1). Maps name their default preset in their 'lighting' field. The player can preview presets in the in-game menu.",
+ "default": "day",
+ "presets": {
+  "day": {"name": {"en": "Day", "th": "กลางวัน"}, "tint": "#ffffff", "light_scale": 0.0},
+  "dusk": {"name": {"en": "Dusk", "th": "พลบค่ำ"}, "tint": "#e2c3a4", "light_scale": 0.65},
+  "night": {"name": {"en": "Night", "th": "กลางคืน"}, "tint": "#6c7694", "light_scale": 1.0}
+ },
+ "order": ["day", "dusk", "night"]
+}

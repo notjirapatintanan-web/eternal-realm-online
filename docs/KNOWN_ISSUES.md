@@ -37,7 +37,9 @@ Last verified: 2026-12-12 (Phase 02 test pass + action pack + Greenwood G01/G02)
 | GV10 | 8 tiles are not diamond-shaped (cliffs, cobble T, …) | Needs Alignment, not used | re-cut / redraw |
 | GV11 | Residual red/yellow edge pixels (1848 px, mostly real red leaves) | barely visible on some trees | cleaner source sheet with real alpha |
 | GV12 | NPCs have no art | labelled "NPC (PH)" figures on the role markers | 11 NPC sprites (idle, 8 dir or at least S/SE) + portraits |
-| GV13 | 288 slime frames (256 px) now load in the village | texture memory 85.9 → 183 MB on desktop probe; the Outskirts already loaded the same set | engineering: texture atlas / compression before more monsters (P-task, no art needed) |
+| GV13 | 288 slime frames (256 px) load in the village | **fixed in G04:** trimmed runtime frames, texture memory 183 → 113 MB; the 512 px Novice frames (63 % used) remain the largest share | atlas/compression for the Novice when more directions arrive |
+| GV14 | Effects use engine gradients (glow, smoke, mist, dust) | readable, subtle; leaves use owner pixels | painted VFX sheets (smoke, fire, embers, glow) for final art |
+| GV15 | Effects cost FPS on weak GPUs (llvmpipe 19.6 → 17.5 FPS) | Effects Low/Off setting | owner FPS measurement on real hardware |
 
 ## Greenwood Village G01/G02 — engineering notes
 - G03 fixed: mirrored ground tiles were culled (black holes) → mirrored transform; item stack counts drawn outside the slot → fixed.

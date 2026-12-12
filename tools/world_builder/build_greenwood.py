@@ -72,6 +72,7 @@ def main() -> int:
     layout = load(MAPS / "greenwood_village_001.layout.json")
     overrides = load(MAPS / "layout_overrides.json")
     art = load(MAPS / "object_art.json")
+    fx = load(MAPS / "effects.json")
     rules = load(MAPS / "ground_rules.json")
     report = load(ENV / "metadata/slice_report.json")
     errors: list[str] = []
@@ -348,6 +349,42 @@ def main() -> int:
         "monster_spawn_markers": spawn_markers,
         "training_ground": next((z["rect"] for z in layout["zones"] if z["id"] == "training_ground"), None),
     }
+    # ---- G04 effects: per-asset emitters (sprite pixel space) + wind + ambient
+    derived = {d["asset_id"]: d for d in report.get("derived", [])}
+    sizes = {k: (int(v["width"]), int(v["height"])) for k, v in sprites.items()}
+    n_fx = 0
+    for rec in objects:
+        a = rec["asset"]
+        if a in fx["assets"]:
+            em = []
+            for e in fx["assets"][a]:
+                if e["type"] not in fx["types"]:
+                    errors.append(f"effects: unknown type {e['type']} on {a}")
+                    continue
+                w, h = sizes[a]
+                pts = [e["px"]] if "px" in e else [e["rect"][:2], [e["rect"][0] + e["rect"][2], e["rect"][1] + e["rect"][3]]]
+                if any(not (0 <= p[0] <= w and 0 <= p[1] <= h) for p in pts):
+                    errors.append(f"effects: {e['type']} on {a} outside the sprite {w}x{h}")
+                    continue
+                e = dict(e)
+                if "texture" in e:
+                    d = derived.get(e["texture"])
+                    if d is None:
+                        errors.append(f"effects: texture {e['texture']} not derived")
+                        continue
+                    e["texture"] = res(d["file_path"])
+                    e["frames"] = int(d.get("frames", 1))
+                em.append(e)
+            if em:
+                rec["effects"] = em
+                n_fx += len(em)
+        amp = fx["wind"]["assets"].get(a)
+        if amp:
+            rec["wind"] = amp
+    out["effect_types"] = fx["types"]
+    out["ambient"] = {**fx["ambient"], "wind": {"speed": fx["wind"]["speed"], "min_quality": fx["wind"]["min_quality"]}}
+    print(f"effects: {n_fx} emitters on {sum(1 for r in objects if 'effects' in r)} objects, wind on {sum(1 for r in objects if 'wind' in r)}")
+
     if errors:
         print("\n".join(errors))
         return 1
@@ -378,7 +415,7 @@ def main() -> int:
                                     "file_path": d["file_path"], "width": d["width"], "height": d["height"],
                                     "pivot": ({"x": d["ground_pivot"][0], "y": d["ground_pivot"][1], "unit": "px"} if "ground_pivot" in d else None),
                                     "footprint": None, "collision": {"type": "none"}, "default_scale": 1.0,
-                                    "render_layer": "water" if d["asset_id"] == "gv_tex_water_surface" else "objects",
+                                    "render_layer": "water" if d["asset_id"] == "gv_tex_water_surface" else ("effects" if d["asset_id"].startswith("gv_fx_") else "objects"),
                                     "occlusion_enabled": False, "walkable": False, "interactive": False, "animation": None,
                                     "asset_status": d["status"], "used_in_greenwood_g02": True, "version": 1,
                                     "source": {"derived_from": "owner art", "method": d["method"], "replace_with": d["replace_with"]}})

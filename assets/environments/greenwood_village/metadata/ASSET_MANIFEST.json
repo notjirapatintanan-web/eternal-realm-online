@@ -1527,6 +1527,60 @@
     "method": "polygon mask of gv_str_stone_bridge (same canvas/pivot) - front parapet drawn over the deck",
     "replace_with": "bridge delivered as separate deck + front railing layers (MISSING_ASSETS #10)"
    }
+  },
+  {
+   "asset_id": "gv_fx_leaves_tree_red",
+   "asset_name": "8 fallen leaves cut from the foot of gv_veg_tree_red (alpha islands, rows >= 78%)",
+   "category": "derived",
+   "file_path": "assets/environments/greenwood_village/effects/gv_fx_leaves_tree_red.png",
+   "width": 128,
+   "height": 16,
+   "pivot": null,
+   "footprint": null,
+   "collision": {
+    "type": "none"
+   },
+   "default_scale": 1.0,
+   "render_layer": "effects",
+   "occlusion_enabled": false,
+   "walkable": false,
+   "interactive": false,
+   "animation": null,
+   "asset_status": "Prototype",
+   "used_in_greenwood_g02": true,
+   "version": 1,
+   "source": {
+    "derived_from": "owner art",
+    "method": "8 fallen leaves cut from the foot of gv_veg_tree_red (alpha islands, rows >= 78%)",
+    "replace_with": "painted falling-leaf VFX sheet (MISSING_ASSETS FX)"
+   }
+  },
+  {
+   "asset_id": "gv_fx_leaves_tree_autumn",
+   "asset_name": "8 fallen leaves cut from the foot of gv_veg_tree_autumn (alpha islands, rows >= 78%)",
+   "category": "derived",
+   "file_path": "assets/environments/greenwood_village/effects/gv_fx_leaves_tree_autumn.png",
+   "width": 128,
+   "height": 16,
+   "pivot": null,
+   "footprint": null,
+   "collision": {
+    "type": "none"
+   },
+   "default_scale": 1.0,
+   "render_layer": "effects",
+   "occlusion_enabled": false,
+   "walkable": false,
+   "interactive": false,
+   "animation": null,
+   "asset_status": "Prototype",
+   "used_in_greenwood_g02": true,
+   "version": 1,
+   "source": {
+    "derived_from": "owner art",
+    "method": "8 fallen leaves cut from the foot of gv_veg_tree_autumn (alpha islands, rows >= 78%)",
+    "replace_with": "painted falling-leaf VFX sheet (MISSING_ASSETS FX)"
+   }
   }
  ],
  "tiles": [

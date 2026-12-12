@@ -4533,6 +4533,26 @@
    "status": "Prototype",
    "method": "polygon mask of gv_str_stone_bridge (same canvas/pivot) - front parapet drawn over the deck",
    "replace_with": "bridge delivered as separate deck + front railing layers (MISSING_ASSETS #10)"
+  },
+  {
+   "asset_id": "gv_fx_leaves_tree_red",
+   "file_path": "assets/environments/greenwood_village/effects/gv_fx_leaves_tree_red.png",
+   "width": 128,
+   "height": 16,
+   "frames": 8,
+   "status": "Prototype",
+   "method": "8 fallen leaves cut from the foot of gv_veg_tree_red (alpha islands, rows >= 78%)",
+   "replace_with": "painted falling-leaf VFX sheet (MISSING_ASSETS FX)"
+  },
+  {
+   "asset_id": "gv_fx_leaves_tree_autumn",
+   "file_path": "assets/environments/greenwood_village/effects/gv_fx_leaves_tree_autumn.png",
+   "width": 128,
+   "height": 16,
+   "frames": 8,
+   "status": "Prototype",
+   "method": "8 fallen leaves cut from the foot of gv_veg_tree_autumn (alpha islands, rows >= 78%)",
+   "replace_with": "painted falling-leaf VFX sheet (MISSING_ASSETS FX)"
   }
  ],
  "source_sha256": {

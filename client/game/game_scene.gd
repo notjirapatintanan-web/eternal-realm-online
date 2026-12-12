@@ -25,6 +25,10 @@ var water: WaterLayer               ## continuous river surface (maps with "wate
 var env_props: Array[EnvProp] = []
 var map_debug: MapDebugOverlay
 var camera: Camera2D
+var cam_cfg: Dictionary = {}
+var zoom_target := 1.3
+const CAMERA_PATH := "res://data/config/camera.json"
+var effects: EnvEffects
 var hud: GameHud
 var player_view: WorldViews.PlayerView
 var views: Dictionary = {}        ## entity id -> EntityView (monsters, npcs)
@@ -85,17 +89,23 @@ func _ready() -> void:
 	player_view.entity_id = sim.player.id
 	world.add_child(player_view)
 	player_view.setup(PLAYER_MANIFEST)
+	cam_cfg = JsonUtil.read_dict(CAMERA_PATH, [])
 	camera = Camera2D.new()
 	camera.position_smoothing_enabled = true
-	camera.position_smoothing_speed = 7.0
-	camera.zoom = Vector2(1.3, 1.3)
-	camera.offset = Vector2(0, -60)
+	camera.position_smoothing_speed = float(cam_cfg.get("follow_smoothing", 7.0))
+	camera.offset = MapDef._v2(cam_cfg.get("offset", [0, -60]))
 	player_view.add_child(camera)
+	set_zoom(float(cam_cfg.get("zoom_default", 1.3)), true)
 	map_debug = MapDebugOverlay.new()
 	map_debug.name = "MapDebug"
 	add_child(map_debug)
+	UserSettings.ensure_loaded()
+	effects = EnvEffects.new()
+	effects.name = "EnvEffects"
+	add_child(effects)
 
 	var layer := CanvasLayer.new()
+	layer.layer = 10   # above the lighting tint (1) and lights (2)
 	add_child(layer)
 	hud = GameHud.new()
 	layer.add_child(hud)
@@ -106,6 +116,12 @@ func _ready() -> void:
 	hud.setup(sim, _send)
 	hud.request_save.connect(func() -> void: save_game(true))
 	hud.request_main_menu.connect(_back_to_menu)
+	hud.request_effects_cycle.connect(func() -> void:
+		UserSettings.cycle_quality()
+		_apply_effects())
+	hud.request_lighting_cycle.connect(func() -> void:
+		UserSettings.cycle_lighting(str(sim.map.raw.get("lighting", "")))
+		_apply_effects())
 	_rebuild_map()
 	sim.take_events()   # initial map_changed already applied
 	hud.log_msg(tr("MSG_WELCOME_NEW") if fresh else tr("MSG_WELCOME_BACK"), ErTheme.GOLD_BRIGHT)
@@ -172,6 +188,7 @@ func _rebuild_map() -> void:
 		env_props.append(ep)
 	map_debug.setup(m)
 	map_debug.visible = debug_overlay
+	_apply_effects()
 	for p in m.props:
 		var t := MapDef._v2(p.get("tile", [0, 0]))
 		var sz := MapDef._v2(p.get("size", [1, 1]))
@@ -196,6 +213,7 @@ func _rebuild_map() -> void:
 	for l: Dictionary in sim.loot.values():
 		_add_loot_view(l)
 	_place_views(1.0)
+	_apply_camera_bounds()
 	camera.reset_smoothing()
 	hud.target_id = -1
 
@@ -273,6 +291,9 @@ func _process(delta: float) -> void:
 		_handle_event(ev)
 		hud.on_event(ev)
 	_place_views(alpha)
+	if absf(camera.zoom.x - zoom_target) > 0.0005:
+		var z := lerpf(camera.zoom.x, zoom_target, 1.0 - exp(-float(cam_cfg.get("zoom_smoothing", 10.0)) * delta))
+		camera.zoom = Vector2(z, z)
 	player_view.sync(sim.player, delta)
 	for id in views:
 		if views[id] is WorldViews.MonsterView:
@@ -443,9 +464,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_mouse_held = false
 		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
-			camera.zoom = (camera.zoom * 1.1).clamp(Vector2(0.6, 0.6), Vector2(2.5, 2.5))
+			set_zoom(zoom_target * float(cam_cfg.get("zoom_step", 1.12)))
 		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			camera.zoom = (camera.zoom / 1.1).clamp(Vector2(0.6, 0.6), Vector2(2.5, 2.5))
+			set_zoom(zoom_target / float(cam_cfg.get("zoom_step", 1.12)))
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match (event as InputEventKey).keycode:
 			KEY_I: hud.toggle_inventory()
@@ -495,6 +516,36 @@ func _target_nearest() -> void:
 		return
 	_selected = id
 	_send("attack", [id])
+
+
+## Smooth zoom toward z, clamped to camera.json. instant = jump there without
+## clamping (start-up, tests and overview captures only; players use the wheel).
+func set_zoom(z: float, instant := false) -> void:
+	zoom_target = z if instant else clampf(z, float(cam_cfg.get("zoom_min", 0.6)), float(cam_cfg.get("zoom_max", 2.2)))
+	if instant:
+		camera.zoom = Vector2(zoom_target, zoom_target)
+
+
+## Keeps the view on the map: limits = the map diamond's screen box + margin.
+func _apply_camera_bounds() -> void:
+	var w := float(sim.map.width)
+	var h := float(sim.map.height)
+	var pts := [iso.world_to_screen(Vector2(0, 0)), iso.world_to_screen(Vector2(w, 0)), iso.world_to_screen(Vector2(w, h)), iso.world_to_screen(Vector2(0, h))]
+	var box := Rect2(pts[0], Vector2.ZERO)
+	for p: Vector2 in pts:
+		box = box.expand(p)
+	box = box.grow(float(cam_cfg.get("bounds_margin_px", 260)))
+	camera.limit_left = int(box.position.x)
+	camera.limit_top = int(box.position.y)
+	camera.limit_right = int(box.end.x)
+	camera.limit_bottom = int(box.end.y)
+	camera.limit_smoothed = true
+
+
+## (Re)builds the G04 environment effects for the current map and settings.
+func _apply_effects() -> void:
+	effects.setup(sim.map, env_props, camera)
+	hud.set_display_settings(UserSettings.effects_quality, effects.preset_id)
 
 
 func _toggle_debug() -> void:

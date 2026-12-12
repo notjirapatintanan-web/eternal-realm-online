@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "notes": "G04 environment effects (06 prompt section 14). Emitter positions are pixels in the asset's own sprite (same space as its pivot), so they follow scale/offset automatically. Every effect is engine VFX layered over the owner's art (glow, particles, shaders); textures are soft engine gradients except the falling leaves, which are cut from the tree sprites (tools/asset_importer, derived). Quality levels: off / low / high (player setting).",
+ "types": {
+  "lantern_glow": {"layer": "light", "color": "#ffb45a", "radius": 28, "energy": 0.55, "night_energy": 1.0, "flicker": 0.10, "flicker_speed": 7.0, "min_quality": "low"},
+  "window_glow": {"layer": "light", "color": "#ffa648", "radius": 17, "energy": 0.30, "night_energy": 0.85, "flicker": 0.05, "flicker_speed": 3.0, "min_quality": "low"},
+  "forge_fire": {"layer": "light", "color": "#ff7a26", "radius": 34, "energy": 0.70, "night_energy": 1.15, "flicker": 0.22, "flicker_speed": 11.0, "min_quality": "low",
+                 "embers": {"amount": 10, "lifetime": 1.3, "speed": [18, 42], "spread": 35, "size": [1.5, 3.0], "color": "#ffb04a", "min_quality": "high"}},
+  "potion_glow": {"layer": "light", "color": "#ff5a6e", "radius": 14, "energy": 0.35, "night_energy": 0.8, "flicker": 0.06, "flicker_speed": 2.0, "min_quality": "low"},
+  "chimney_smoke": {"layer": "particles", "amount": {"low": 5, "high": 9}, "lifetime": 4.2, "speed": [14, 22], "spread": 12, "size": [10, 34],
+                    "color": "#c9c3bb", "alpha": 0.32, "min_quality": "low"},
+  "leaf_fall": {"layer": "particles", "amount": {"low": 0, "high": 3}, "lifetime": 5.5, "fall_speed": [16, 26], "sway": 14, "spin": 140,
+                "fall_distance": 110, "min_quality": "high"}
+ },
+ "assets": {
+  "gv_bld_cottage_thatch_a": [
+   {"type": "chimney_smoke", "px": [147, 38]},
+   {"type": "window_glow", "px": [58, 186]}, {"type": "window_glow", "px": [156, 180]}],
+  "gv_bld_cottage_ivy_a": [
+   {"type": "chimney_smoke", "px": [160, 6]},
+   {"type": "window_glow", "px": [80, 156]}, {"type": "window_glow", "px": [155, 90]}, {"type": "window_glow", "px": [190, 155]}],
+  "gv_bld_cottage_stone_a": [
+   {"type": "chimney_smoke", "px": [155, 40]},
+   {"type": "window_glow", "px": [56, 186]}, {"type": "window_glow", "px": [173, 190]}],
+  "gv_bld_blacksmith": [
+   {"type": "chimney_smoke", "px": [108, 32]},
+   {"type": "forge_fire", "px": [170, 172]}],
+  "gv_bld_tavern": [
+   {"type": "chimney_smoke", "px": [245, 10]},
+   {"type": "window_glow", "px": [65, 90]}, {"type": "window_glow", "px": [131, 95]}, {"type": "window_glow", "px": [215, 86]},
+   {"type": "window_glow", "px": [301, 111]}, {"type": "window_glow", "px": [146, 170]}, {"type": "window_glow", "px": [300, 170]},
+   {"type": "window_glow", "px": [345, 160]}, {"type": "lantern_glow", "px": [215, 160], "scale": 0.6}],
+  "gv_bld_potion_shop": [
+   {"type": "chimney_smoke", "px": [215, 10]},
+   {"type": "window_glow", "px": [105, 88]}, {"type": "window_glow", "px": [231, 88]}, {"type": "window_glow", "px": [205, 166]},
+   {"type": "potion_glow", "px": [105, 172]}],
+  "gv_lgt_lantern_post_a": [{"type": "lantern_glow", "px": [70, 55]}],
+  "gv_lgt_lantern_post_b": [{"type": "lantern_glow", "px": [73, 55]}],
+  "gv_veg_tree_red": [{"type": "leaf_fall", "rect": [15, 10, 170, 85], "texture": "gv_fx_leaves_tree_red"}],
+  "gv_veg_tree_autumn": [{"type": "leaf_fall", "rect": [15, 10, 145, 85], "texture": "gv_fx_leaves_tree_autumn"}]
+ },
+ "wind": {
+  "notes": "Sway of the top of the sprite in screen px (shear; the ground pivot never moves).",
+  "speed": 1.1,
+  "assets": {"gv_veg_tree_red": 3.0, "gv_veg_tree_autumn": 3.0, "gv_gdec_fern_01": 1.6, "gv_gdec_fern_02": 1.6,
+             "gv_gdec_grass_tuft_02": 1.4, "gv_gdec_grass_tuft_03": 1.4},
+  "min_quality": "low"
+ },
+ "ambient": {
+  "fog": {"color": "#c8cfc4", "alpha": 0.07, "edge_alpha": 0.16, "scale": 0.0016, "speed": [0.012, 0.004], "min_quality": "low"},
+  "dust": {"amount": {"low": 0, "high": 28}, "lifetime": 7.0, "speed": [3, 9], "size": [1.2, 2.4], "color": "#ffe9b8", "alpha": 0.35, "min_quality": "high"},
+  "contact_shadow": {"alpha": 0.22, "kinds": ["building", "vegetation", "landmark", "decoration", "market", "gate"], "min_quality": "low"}
+ }
+}

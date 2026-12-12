@@ -68,6 +68,9 @@ Greenwood environment still wanted for final art (docs/greenwood/MISSING_ASSETS.
 - **Old Bram** — village guide (`npc_village_guide`): idle 6 frames, facing SE and SW at least; 256×256 portrait for the dialogue window.
 - **Sister Maren** — healer (`npc_healer`): idle 6 frames (SE, SW); portrait; a short heal effect (6–8 frames).
 
+## K2. Greenwood VFX (G04 runs on engine gradients until these exist)
+Painted, transparent sprite sheets in the house style: chimney smoke puff (8–12 frames), forge fire + embers loop, lantern/window glow halo, falling leaf set (red + orange, 6–8 leaves; G04 cut them from the tree sprites), drifting mist texture (tileable), water sparkle. Listed in KNOWN_ISSUES GV14.
+
 ## L. Phase 02 — item icons (24 delivered 2026-12-12, World & Equipment pack; still missing: Worn Leather Coat, Padded Leather Gloves, a distinct Sturdy Iron Sword; transparent frameless versions wanted — KNOWN_ISSUES WE1/WE2)
 64×64 hand-painted, transparent, readable at 48 px: red potion, tainted slime gel, novice iron sword, worn leather coat, sturdy iron sword, padded leather gloves, traveler boots. Rarity is shown by the frame colour, so icons must not include a frame.
 

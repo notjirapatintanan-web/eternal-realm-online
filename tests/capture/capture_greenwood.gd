@@ -16,6 +16,7 @@ func _ready() -> void:
 		out_dir = args[0]
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	LocalSave.dir = "user://capture_saves"
+	UserSettings.reset_for_tests("user://capture_settings.cfg")
 	LocalSave.delete()
 	await _run()
 	LocalSave.delete()
@@ -76,15 +77,30 @@ func _run() -> void:
 	await _wait(40)
 	_log("map %s rev %d, %d env props, %d ground tiles types" % [game.sim.map.id, game.sim.map.revision, game.env_props.size(), game.ground_tiles.tile_count()])
 	await _shot("gv01_spawn")
-	var cam := game.camera
 	# Overview: zoomed out on the town centre.
-	cam.zoom = Vector2(0.32, 0.32)
+	game.set_zoom(0.32, true)
 	await _wait(20)
 	await _shot("gv00_overview_town")
-	cam.zoom = Vector2(0.6, 0.6)
+	game.set_zoom(0.6, true)
 	await _wait(10)
 	await _shot("gv00_overview_square")
-	cam.zoom = Vector2(1.3, 1.3)
+	# G04 lighting presets (preview of the prepared day/night) + quality levels.
+	for preset: String in ["dusk", "night"]:
+		UserSettings.lighting = preset
+		game._apply_effects()
+		await _wait(20)
+		await _shot("gv14_lighting_" + preset)
+	UserSettings.lighting = ""
+	for q: String in ["off", "low"]:
+		UserSettings.effects_quality = q
+		game._apply_effects()
+		await _wait(10)
+		_log("effects quality %s: %s" % [q, str(game.effects.stats())])
+	UserSettings.effects_quality = "high"
+	game._apply_effects()
+	await _wait(10)
+	_log("effects quality high: %s" % str(game.effects.stats()))
+	game.set_zoom(1.3, true)
 	await _wait(10)
 	# In front of the blacksmith (footprint 13..20 x 12..17): south side.
 	await _walk(Vector2(16.5, 18.2))
@@ -133,12 +149,12 @@ func _run() -> void:
 	_log("click in the river: ended at %s, blocked cell: %s" % [game.sim.player.pos, str(game.sim.map.nav.is_blocked_cell(NavGrid.cell_of(game.sim.player.pos)))])
 	# Debug metadata overlay (G key).
 	game._toggle_debug()
-	cam.zoom = Vector2(0.45, 0.45)
+	game.set_zoom(0.45, true)
 	await _walk(Vector2(24.5, 27.5), 1200)
 	await _wait(20)
 	await _shot("gv09_debug_metadata")
 	game._toggle_debug()
-	cam.zoom = Vector2(1.3, 1.3)
+	game.set_zoom(1.3, true)
 	await _wait(5)
 	await _g03_shots()
 

@@ -4,8 +4,8 @@
 **Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
 **Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.4.0-greenwood-g03 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + Greenwood Village G01/G02 + **G03 + engine-side asset fixes**)
-**Greenwood Village G03 built and tested 2026-12-12 — waiting for owner review. G04/G05 and Phase 03 NOT started (Phase 03 questions still open, owner will answer later).**
+Last updated: 2026-12-12 · version 0.5.0-greenwood-g04 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + Greenwood Village G01/G02 + **G03 + engine-side asset fixes**)
+**Greenwood Village G04 (effects, lighting presets, camera, performance) built and tested 2026-12-12 — waiting for owner review. G05 (World Builder Studio) and Phase 03 NOT started. Phase 03 decisions answered (WEB_PLATFORM_PLAN.md §6): Supabase via connector, local game server first, 3 characters, name rules.** Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:
@@ -56,6 +56,15 @@ Full documentation: `docs/greenwood/` (GREENWOOD_VILLAGE_DESIGN, ENVIRONMENT_ASS
 - **Results:** validator 1575/1575 walkable cells reachable, 21/21 targets, 0 errors; unit suite **92 tests, 1659 checks, 0 failed**; strict lint + secret scan passed; real-scene capture: 0 frames inside blocked cells on 8 walks, front/behind blacksmith correct (alpha 1.0 / 0.42), tree fade, well stop, bridge crossed, deck edge stop at x 24.74, river click → nearest walkable; web export + Chromium smoke **6/6 PASS, 0 console errors** (walk over the bridge → South link → Outskirts → combat → save → reload).
 - **Web size/memory:** `index.pck` 25.5 MB (was 19.2), `index.wasm` 35.4 MB. Desktop probe (Xvfb llvmpipe, Xeon 2.1 GHz × 4, **not representative**): scene ready ~435 ms, walk avg 23 FPS, ≤ 80 draw calls (minimap now one mesh; was 813), texture memory 85.9 MB (mostly the 512 px Novice frames). Please measure FPS on your PC.
 - Screenshots: `docs/screenshots/greenwood_*.jpg`.
+
+## Greenwood Village — G04 Visual Enhancement (2026-12-12, owner approved "3": G04)
+- **Effects** from data (`maps/greenwood_village/effects.json`): 35 lights (6 lantern posts + tavern lamp, 25 windows, forge, potion glow) with gentle flicker; forge embers; chimney smoke ×10; falling leaves ×12 trees (leaf textures cut from the owner's tree sprites); dust motes; drifting ground mist denser at the map edge; wind sway on 24 trees/plants; soft contact shadows. The hand-painted art stays readable (lights are additive and faint by day).
+- **Lighting presets** Day / Dusk / Night (`data/config/lighting.json`), previewable in the Esc menu; HUD never tinted. Full day/night cycle is prepared, not built (06 §14).
+- **Settings** in the Esc menu: Effects Off / Low / High (remembered), Lighting preview.
+- **Camera:** smooth wheel zoom 0.6–2.2, bounds = map + 260 px, follow smoothing — all in `data/config/camera.json`.
+- **Performance:** slime frames trimmed losslessly (same 256 px runtime size, border removed; masters excluded from the web build): texture memory 183 → 113 MB, `index.pck` 24.9 MB.
+- **Results (this container):** unit suite **108 tests, 2063 checks, 0 failed**; strict lint + secret scan passed; validator 0 errors; capture: effects counts off/low/high = 0 / 35 lights+10 smoke+24 wind+33 shadows+fog / + 12 leaves + embers + dust; slimes identical after trimming; web export + Chromium smoke **6/6 PASS, 0 console errors**. Perf probe (llvmpipe, not representative): walk avg 17.5 FPS (G03 19.6), draw calls ≤ 159. **Please measure FPS on your PC with Effects High and Low.**
+- Screenshots: `docs/screenshots/greenwood_g04_*.jpg`.
 
 ## Greenwood Village — G03 NPC/Shops/Training Ground + asset fixes (2026-12-12, owner: "ทำข้อ1 และ 2 ต่อเลย", "แก้ปัญหาได้เลย")
 **Asset problems fixed in the engine (owner pixels only, nothing redrawn):**

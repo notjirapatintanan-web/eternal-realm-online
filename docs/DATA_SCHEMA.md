@@ -87,3 +87,10 @@ accounts, characters, character_stats, character_skills, items (unique instance 
 
 ### Greenwood revision 3 (G03)
 `water_layer` {texture, cells [[x, y, depth]], flow speed} — drawn by `WaterLayer`; ground defs may carry `flip` / `tint`; objects may carry `sort_footprint` (bridge front parapet); `monster_spawns` [{monster, count, area, territory, respawn}]; disabled `portal_markers` carry `label` {en,th} and `reason_text` → closed-portal notices. Overrides in `maps/greenwood_village/layout_overrides.json` (`objects`, `npcs`, `monster_spawns`, `portal_labels`) each with a reason.
+
+### G04 (2026-12-12)
+- `maps/greenwood_village/effects.json` → map `effect_types` {type: layer light|particles, color, radius, energy, night_energy, flicker, amount{low,high}, min_quality …}, `objects[].effects` [{type, px:[x,y] | rect:[x,y,w,h], texture, frames, scale}] in sprite pixel space, `objects[].wind` (px), `ambient` {fog, dust, contact_shadow, wind}.
+- `data/config/lighting.json`: `presets` {id: {name, tint, light_scale}}, `order`, `default`; maps name theirs in `lighting`.
+- `data/config/camera.json`: zoom_default/min/max/step/smoothing, follow_smoothing, offset, bounds_margin_px.
+- `data/animation/frame_trim.json` (generated): original res path → {file, canvas, offset, size}.
+- `user://settings.cfg` [graphics] effects_quality (off|low|high), lighting ("" = map default). Display only, never sent to a server.

@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0-greenwood-g04] - 2026-12-12
+### Added (Greenwood G04 — visual enhancement, 06 prompt section 14/15)
+- **Environment effects** (`client/world/env_effects.gd`, data in `maps/greenwood_village/effects.json` → map `effect_types` / `objects[].effects` / `ambient`): warm lantern light (6 posts + tavern lamp), window light (25 windows), blacksmith forge fire with flicker and embers, potion-shop glow, chimney smoke on all 10 buildings, falling leaves from the 12 trees, floating dust motes, drifting ground mist (denser at the map edge), wind sway of trees/ferns/grass (shader, the ground pivot never moves), soft contact shadows. Emitters are authored in each sprite's own pixel space, so they follow scale/offset.
+- **Falling-leaf textures cut from the owner's tree sprites** (the single leaves painted at each tree's foot; importer `fallen_leaves`), no new art; all other effects use soft engine gradients over the art.
+- **Lighting presets** (`data/config/lighting.json`): Day / Dusk / Night tint + light strength, prepared for the future day/night cycle; previewable from the in-game menu. HUD is never tinted.
+- **Display settings** (`client/settings/user_settings.gd`, `user://settings.cfg`): Effects Off / Low / High and the lighting preview, in the Esc menu, remembered between sessions.
+- **Camera polish** (`data/config/camera.json`): smooth mouse-wheel zoom with limits (0.6–2.2), bounds = map + margin, follow smoothing from data.
+- Tests: `test_greenwood_g04` (6 tests); capture adds dusk/night shots and the quality-level counts.
+### Performance
+- **Trimmed runtime frames for the Corrupted Slime** (`tools/assets/trim_runtime_frames.py`, `data/animation/frame_trim.json`): same 256 px runtime size as before, transparent border cut off (27 % of the area remains); `FrameLoader` restores the full canvas with an AtlasTexture margin, so pivot, size and depth sorting are unchanged. The untrimmed masters stay in the repo for the editor/GM Studio but are excluded from the web export. Desktop probe: texture memory **183 → 113 MB**; `index.pck` 25.8 → 24.9 MB.
+### Fixed
+- Web smoke test clicked "Lighting" instead of "Save and return to main menu" after the menu gained two buttons (test coordinates only).
+
 ## [0.4.0-greenwood-g03] - 2026-12-12
 ### Added
 - **Greenwood G03 — town services:** 11 NPCs on the 10 layout role markers + Sister Maren (`data/content/npcs.json` schema 2: role, EN/TH dialogue, services, planned services, `art_status: missing`).

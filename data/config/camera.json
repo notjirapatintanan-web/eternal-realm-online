@@ -1,0 +1,12 @@
+{
+ "schema_version": 1,
+ "notes": "Game camera (06 prompt section 15): isometric follow, configurable zoom, smooth movement, bounds. Zoom changes the view only - sprites keep their proportions.",
+ "zoom_default": 1.3,
+ "zoom_min": 0.6,
+ "zoom_max": 2.2,
+ "zoom_step": 1.12,
+ "zoom_smoothing": 10.0,
+ "follow_smoothing": 7.0,
+ "offset": [0, -60],
+ "bounds_margin_px": 260
+}

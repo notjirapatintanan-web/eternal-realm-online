@@ -128,3 +128,15 @@ Manual checklist for the owner:
 6. Training Ground: fight a slime, get EXP/loot, watch it respawn inside the ground; run back over the bridge → slimes do not follow into town.
 7. Walk into a closed portal ring → message with the reason, no scene change.
 8. Report FPS (HUD) in the square and in the Training Ground.
+
+## Greenwood Village G04 (2026-12-12)
+Automated: `test_greenwood_g04` (6 tests: effects data, lighting/settings persistence, effects by quality in the real scene, emitter positions, camera zoom/bounds, trimmed slime frames). Capture adds `gv14_lighting_dusk/night` and logs effect counts per quality. Re-run `python3 tools/assets/trim_runtime_frames.py` after slime frames change.
+Last run: 108 tests / 2063 checks / 0 failed; web smoke 6/6 PASS, 0 console errors.
+
+Manual checklist for the owner:
+1. Chimney smoke rises from every chimney; the forge flickers with embers; lanterns and windows glow softly; leaves drift down from the red/orange trees; trees and ferns sway; faint mist at the map edges.
+2. Esc → **Effects: High / Low / Off** — Low removes leaves/dust/embers, Off removes all effects; the choice is remembered after a reload.
+3. Esc → **Lighting: Day → Dusk → Night** — windows and lanterns light up at night; HUD stays normal.
+4. Mouse wheel: zoom is smooth and stops at the limits; the view never leaves the map.
+5. Slimes look exactly as before (size, feet on the ground).
+6. Report FPS with Effects High and with Low.

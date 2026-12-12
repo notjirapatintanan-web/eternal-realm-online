@@ -435,6 +435,49 @@ def bridge_front_layer(report: dict) -> dict:
             "replace_with": "bridge delivered as separate deck + front railing layers (MISSING_ASSETS #10)"}
 
 
+# Falling-leaf particle strips: the single fallen leaves painted at the foot of
+# each tree sprite (owner pixels) are cut out as connected alpha islands and
+# packed into a strip of equal cells (particle animation frames, chosen at random).
+LEAF_CELL = 16
+LEAF_MAX = 8
+
+
+def fallen_leaves(report: dict, asset_id: str) -> dict:
+    from scipy import ndimage
+    rec = next(o for o in report["objects"] if o["asset_id"] == asset_id)
+    im = np.asarray(Image.open(ROOT / rec["file_path"]).convert("RGBA"))
+    h = im.shape[0]
+    y0 = int(h * 0.78)
+    a = im[y0:, :, 3] > 110
+    lab, n = ndimage.label(a)
+    cands = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        hh, ww = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        area = int((lab[sl] == i).sum())
+        rgb = im[y0:, :, :3][sl][lab[sl] == i].astype(int)
+        warm = float((rgb[:, 0] - rgb[:, 2]).mean())   # leaves are red/orange, not grey roots
+        if 3 <= ww <= LEAF_CELL - 2 and 2 <= hh <= LEAF_CELL - 2 and 6 <= area <= 90 and warm > 40:
+            cands.append((area, sl, i))
+    cands.sort(key=lambda c: -c[0])
+    picks = cands[:LEAF_MAX]
+    strip = np.zeros((LEAF_CELL, LEAF_CELL * max(1, len(picks)), 4), np.uint8)
+    for k, (_, sl, i) in enumerate(picks):
+        cut = im[y0:, :][sl].copy()
+        cut[..., 3] = np.where(lab[sl] == i, cut[..., 3], 0)
+        hh, ww = cut.shape[:2]
+        oy, ox = (LEAF_CELL - hh) // 2, k * LEAF_CELL + (LEAF_CELL - ww) // 2
+        strip[oy:oy + hh, ox:ox + ww] = cut
+    fx = ENV / "effects"
+    fx.mkdir(parents=True, exist_ok=True)
+    out_id = asset_id.replace("gv_veg_", "gv_fx_leaves_")
+    path = fx / f"{out_id}.png"
+    Image.fromarray(strip, "RGBA").save(path, optimize=True)
+    return {"asset_id": out_id, "file_path": str(path.relative_to(ROOT)), "width": int(strip.shape[1]),
+            "height": LEAF_CELL, "frames": len(picks), "status": "Prototype",
+            "method": f"{len(picks)} fallen leaves cut from the foot of {asset_id} (alpha islands, rows >= 78%)",
+            "replace_with": "painted falling-leaf VFX sheet (MISSING_ASSETS FX)"}
+
+
 def main() -> int:
     errors: list[str] = []
     for name, want in EXPECTED_SHA.items():
@@ -537,7 +580,8 @@ def main() -> int:
     atlas.save(tiles_dir / "greenwood_ground_atlas.png", optimize=True)
 
     # ---- derived assets (built only from the owner's own pixels; see DERIVED docs)
-    report["derived"] = [water_surface(tile_sheet, tiles_dir), bridge_front_layer(report)]
+    report["derived"] = [water_surface(tile_sheet, tiles_dir), bridge_front_layer(report),
+                         fallen_leaves(report, "gv_veg_tree_red"), fallen_leaves(report, "gv_veg_tree_autumn")]
 
     # ---- QA previews (on dark, light and checker backgrounds)
     for tag, bg in (("dark", (30, 28, 26, 255)), ("light", (236, 228, 210, 255)), ("green", (60, 140, 60, 255))):

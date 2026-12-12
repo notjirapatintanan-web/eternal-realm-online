@@ -109,3 +109,12 @@ The Web export is rebuilt and smoke-tested in CI on every push, plus a manual br
 3. **Supabase project:** create it yourself (free tier, region `ap-southeast-1` Singapore recommended for Thailand), or authorize me to create it through the Supabase connector.
 4. **Game server hosting (costs money or setup time):** e.g. a small VPS (Hetzner/DigitalOcean/Oracle Free Tier) with Caddy for TLS, or Fly.io. Development can run locally until W2's deploy step.
 5. **Character slots per account** (proposed 3) and **name rules** (proposed 3–16 chars, Thai/English letters and digits, unique ignoring case).
+
+### Owner answers (2026-12-12)
+| # | Decision |
+|---|---|
+| 2 | GitHub: `notjirapatintanan-web/eternal-realm-online` (branch `main`), connected and pushed 2026-12-12 |
+| 3 | Supabase: **(ข)** Claude creates the project through the Supabase connector (free tier, Singapore) — when Phase 03 starts |
+| 4 | Game server: **(ก)** run locally/in the dev container first (free; 2-player tests; not reachable from outside). Paid hosting needs a later approval |
+| 5 | 3 characters per account; names 3–16 characters, Thai/English letters and digits, unique ignoring case, profanity filtered (server-side) |
+Phase 03 itself still starts only with the owner's go-ahead (phase gate).

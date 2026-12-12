@@ -77,7 +77,7 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   await page.keyboard.press('Escape');
   await page.waitForTimeout(800);
   await shot('web_game_menu_window');
-  await page.mouse.click(800, 533);
+  await page.mouse.click(800, 577);   // last button: "Save and return to main menu" (G04 added Effects + Lighting above it)
   const saveLine = await saved;
   check(!!saveLine, `saved when returning to the menu: ${saveLine}`);
   const prog = saveLine && saveLine.match(/level=(\d+) exp=(\d+) gold=(\d+)/);
@@ -99,7 +99,7 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   await shot('web_game_continued');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(800);
-  await page.mouse.click(800, 533);
+  await page.mouse.click(800, 577);   // last button: "Save and return to main menu" (G04 added Effects + Lighting above it)
   await page.waitForTimeout(3000);
 
   // --- Phase 01 regression: test scene, Studio, Thai menu

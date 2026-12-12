@@ -76,6 +76,16 @@ func screen_rect() -> Rect2:
 	return _screen_rect
 
 
+## A pixel of the object's own sprite (same space as its pivot) in map screen
+## coordinates. Effect emitters are authored this way (maps/*/effects.json).
+func sprite_px_to_map(px: Vector2) -> Vector2:
+	return base_screen + (px + sprite.offset) * sprite.scale
+
+
+func sprite_scale() -> float:
+	return absf(sprite.scale.y)
+
+
 ## World-space relation of a point to the footprint: +1 in front (drawn over the
 ## object), -1 behind, 0 when far / not applicable.
 func relation_of(world_pos: Vector2) -> int:

@@ -1,0 +1,4329 @@
+{
+ "schema_version": 1,
+ "generator": "tools/assets/trim_runtime_frames.py",
+ "notes": "original res path -> trimmed runtime file; offset = top-left of the trimmed image on the runtime canvas",
+ "frames": {
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    130
+   ],
+   "size": [
+    161,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    32,
+    147
+   ],
+   "size": [
+    178,
+    102
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    28,
+    153
+   ],
+   "size": [
+    180,
+    96
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    57,
+    106
+   ],
+   "size": [
+    155,
+    138
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    121
+   ],
+   "size": [
+    187,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    148
+   ],
+   "size": [
+    200,
+    101
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    139
+   ],
+   "size": [
+    177,
+    110
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_e_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_e_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    131
+   ],
+   "size": [
+    164,
+    118
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    112
+   ],
+   "size": [
+    151,
+    137
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    134
+   ],
+   "size": [
+    168,
+    118
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    143
+   ],
+   "size": [
+    169,
+    110
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    56,
+    83
+   ],
+   "size": [
+    144,
+    160
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    42,
+    96
+   ],
+   "size": [
+    173,
+    141
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    35,
+    126
+   ],
+   "size": [
+    186,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    119
+   ],
+   "size": [
+    166,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_n_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_n_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    113
+   ],
+   "size": [
+    154,
+    136
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    119
+   ],
+   "size": [
+    154,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    37,
+    139
+   ],
+   "size": [
+    171,
+    112
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    34,
+    148
+   ],
+   "size": [
+    173,
+    104
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    59,
+    93
+   ],
+   "size": [
+    147,
+    151
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    106
+   ],
+   "size": [
+    178,
+    134
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    134
+   ],
+   "size": [
+    190,
+    111
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    127
+   ],
+   "size": [
+    170,
+    121
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_ne_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_ne_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    121
+   ],
+   "size": [
+    156,
+    129
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    122
+   ],
+   "size": [
+    151,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    141
+   ],
+   "size": [
+    168,
+    110
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    150
+   ],
+   "size": [
+    169,
+    102
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    96
+   ],
+   "size": [
+    145,
+    148
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    108
+   ],
+   "size": [
+    175,
+    132
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    22,
+    136
+   ],
+   "size": [
+    187,
+    109
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    40,
+    130
+   ],
+   "size": [
+    167,
+    118
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_nw_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_nw_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    123
+   ],
+   "size": [
+    154,
+    127
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    122
+   ],
+   "size": [
+    149,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    138
+   ],
+   "size": [
+    166,
+    109
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    144
+   ],
+   "size": [
+    167,
+    102
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    57,
+    99
+   ],
+   "size": [
+    142,
+    147
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    42,
+    119
+   ],
+   "size": [
+    172,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    36,
+    148
+   ],
+   "size": [
+    184,
+    108
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    135
+   ],
+   "size": [
+    165,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_s_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_s_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    124
+   ],
+   "size": [
+    152,
+    126
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    125
+   ],
+   "size": [
+    158,
+    125
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    34,
+    141
+   ],
+   "size": [
+    177,
+    107
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    31,
+    147
+   ],
+   "size": [
+    178,
+    100
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    58,
+    101
+   ],
+   "size": [
+    150,
+    145
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    119
+   ],
+   "size": [
+    181,
+    129
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    149
+   ],
+   "size": [
+    195,
+    106
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    136
+   ],
+   "size": [
+    174,
+    116
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_se_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_se_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    126
+   ],
+   "size": [
+    161,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    129
+   ],
+   "size": [
+    157,
+    121
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    145
+   ],
+   "size": [
+    174,
+    103
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    150
+   ],
+   "size": [
+    176,
+    97
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    106
+   ],
+   "size": [
+    148,
+    140
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    26,
+    124
+   ],
+   "size": [
+    178,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    20,
+    152
+   ],
+   "size": [
+    192,
+    103
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    37,
+    140
+   ],
+   "size": [
+    172,
+    112
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_sw_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_sw_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    131
+   ],
+   "size": [
+    160,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    132
+   ],
+   "size": [
+    160,
+    118
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    149
+   ],
+   "size": [
+    178,
+    101
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    155
+   ],
+   "size": [
+    180,
+    95
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    109
+   ],
+   "size": [
+    153,
+    136
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    18,
+    123
+   ],
+   "size": [
+    185,
+    121
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    11,
+    150
+   ],
+   "size": [
+    199,
+    100
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    33,
+    141
+   ],
+   "size": [
+    177,
+    109
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/attack/corrupted_slime_attack_w_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/attack/corrupted_slime_attack_w_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    133
+   ],
+   "size": [
+    163,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    129
+   ],
+   "size": [
+    161,
+    120
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    138
+   ],
+   "size": [
+    169,
+    111
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    39,
+    149
+   ],
+   "size": [
+    180,
+    100
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    32,
+    162
+   ],
+   "size": [
+    191,
+    87
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    30,
+    178
+   ],
+   "size": [
+    197,
+    72
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    26,
+    192
+   ],
+   "size": [
+    204,
+    58
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    24,
+    205
+   ],
+   "size": [
+    209,
+    45
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    22,
+    213
+   ],
+   "size": [
+    212,
+    37
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    23,
+    218
+   ],
+   "size": [
+    213,
+    32
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_e_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_e_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    23,
+    220
+   ],
+   "size": [
+    213,
+    30
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    110
+   ],
+   "size": [
+    151,
+    139
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    121
+   ],
+   "size": [
+    159,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    134
+   ],
+   "size": [
+    169,
+    115
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    39,
+    149
+   ],
+   "size": [
+    179,
+    100
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    36,
+    167
+   ],
+   "size": [
+    185,
+    83
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    32,
+    184
+   ],
+   "size": [
+    192,
+    66
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    30,
+    199
+   ],
+   "size": [
+    196,
+    51
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    29,
+    209
+   ],
+   "size": [
+    199,
+    41
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    214
+   ],
+   "size": [
+    202,
+    36
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_n_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_n_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    29,
+    217
+   ],
+   "size": [
+    200,
+    33
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    118
+   ],
+   "size": [
+    154,
+    132
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    128
+   ],
+   "size": [
+    162,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    42,
+    140
+   ],
+   "size": [
+    173,
+    110
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    36,
+    155
+   ],
+   "size": [
+    183,
+    95
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    34,
+    172
+   ],
+   "size": [
+    189,
+    78
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    30,
+    188
+   ],
+   "size": [
+    196,
+    62
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    28,
+    201
+   ],
+   "size": [
+    200,
+    49
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    211
+   ],
+   "size": [
+    203,
+    39
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    216
+   ],
+   "size": [
+    204,
+    34
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_ne_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_ne_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    218
+   ],
+   "size": [
+    202,
+    32
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    121
+   ],
+   "size": [
+    151,
+    129
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    130
+   ],
+   "size": [
+    160,
+    120
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    142
+   ],
+   "size": [
+    170,
+    108
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    39,
+    157
+   ],
+   "size": [
+    180,
+    93
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    35,
+    173
+   ],
+   "size": [
+    186,
+    77
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    32,
+    189
+   ],
+   "size": [
+    193,
+    61
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    30,
+    202
+   ],
+   "size": [
+    197,
+    48
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    30,
+    212
+   ],
+   "size": [
+    198,
+    38
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    216
+   ],
+   "size": [
+    203,
+    34
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_nw_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_nw_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    219
+   ],
+   "size": [
+    201,
+    31
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    121
+   ],
+   "size": [
+    149,
+    129
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    131
+   ],
+   "size": [
+    158,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    143
+   ],
+   "size": [
+    167,
+    107
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    39,
+    157
+   ],
+   "size": [
+    177,
+    93
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    36,
+    173
+   ],
+   "size": [
+    183,
+    77
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    33,
+    189
+   ],
+   "size": [
+    190,
+    61
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    31,
+    202
+   ],
+   "size": [
+    194,
+    48
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    30,
+    212
+   ],
+   "size": [
+    196,
+    38
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    29,
+    216
+   ],
+   "size": [
+    199,
+    34
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_s_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_s_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    29,
+    219
+   ],
+   "size": [
+    199,
+    31
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    124
+   ],
+   "size": [
+    158,
+    126
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    133
+   ],
+   "size": [
+    167,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    40,
+    145
+   ],
+   "size": [
+    177,
+    105
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    33,
+    159
+   ],
+   "size": [
+    188,
+    91
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    31,
+    175
+   ],
+   "size": [
+    194,
+    75
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    27,
+    190
+   ],
+   "size": [
+    202,
+    60
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    25,
+    203
+   ],
+   "size": [
+    206,
+    47
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    24,
+    212
+   ],
+   "size": [
+    207,
+    38
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    22,
+    217
+   ],
+   "size": [
+    210,
+    33
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_se_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_se_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    22,
+    219
+   ],
+   "size": [
+    210,
+    31
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    128
+   ],
+   "size": [
+    157,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    137
+   ],
+   "size": [
+    165,
+    113
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    40,
+    149
+   ],
+   "size": [
+    175,
+    101
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    35,
+    162
+   ],
+   "size": [
+    186,
+    88
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    32,
+    177
+   ],
+   "size": [
+    191,
+    73
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    29,
+    192
+   ],
+   "size": [
+    199,
+    58
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    28,
+    204
+   ],
+   "size": [
+    202,
+    46
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    25,
+    213
+   ],
+   "size": [
+    204,
+    37
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    24,
+    218
+   ],
+   "size": [
+    207,
+    32
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_sw_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_sw_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    26,
+    220
+   ],
+   "size": [
+    205,
+    30
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    131
+   ],
+   "size": [
+    160,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    140
+   ],
+   "size": [
+    170,
+    110
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    37,
+    151
+   ],
+   "size": [
+    181,
+    99
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    34,
+    164
+   ],
+   "size": [
+    191,
+    86
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    29,
+    179
+   ],
+   "size": [
+    197,
+    71
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    26,
+    193
+   ],
+   "size": [
+    204,
+    57
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    24,
+    205
+   ],
+   "size": [
+    207,
+    45
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    22,
+    214
+   ],
+   "size": [
+    212,
+    36
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_009.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_009.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    21,
+    218
+   ],
+   "size": [
+    213,
+    32
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/death/corrupted_slime_death_w_010.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/death/corrupted_slime_death_w_010.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    21,
+    221
+   ],
+   "size": [
+    213,
+    29
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_e_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_e_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    129
+   ],
+   "size": [
+    161,
+    120
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_e_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_e_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    25,
+    153
+   ],
+   "size": [
+    186,
+    95
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_e_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_e_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    120
+   ],
+   "size": [
+    150,
+    129
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_e_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_e_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    134
+   ],
+   "size": [
+    165,
+    115
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_n_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_n_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    110
+   ],
+   "size": [
+    151,
+    139
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_n_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_n_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    41,
+    143
+   ],
+   "size": [
+    175,
+    109
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_n_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_n_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    58,
+    101
+   ],
+   "size": [
+    141,
+    150
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_n_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_n_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    115
+   ],
+   "size": [
+    155,
+    134
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_ne_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_ne_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    118
+   ],
+   "size": [
+    154,
+    132
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_ne_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_ne_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    32,
+    148
+   ],
+   "size": [
+    177,
+    103
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_ne_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_ne_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    109
+   ],
+   "size": [
+    143,
+    142
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_ne_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_ne_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    123
+   ],
+   "size": [
+    158,
+    127
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_nw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_nw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    121
+   ],
+   "size": [
+    151,
+    129
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_nw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_nw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    150
+   ],
+   "size": [
+    175,
+    101
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_nw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_nw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    61,
+    112
+   ],
+   "size": [
+    141,
+    139
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_nw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_nw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    126
+   ],
+   "size": [
+    156,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_s_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_s_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    121
+   ],
+   "size": [
+    149,
+    129
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_s_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_s_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    41,
+    144
+   ],
+   "size": [
+    173,
+    101
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_s_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_s_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    58,
+    110
+   ],
+   "size": [
+    139,
+    138
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_s_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_s_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    126
+   ],
+   "size": [
+    153,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_se_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_se_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    124
+   ],
+   "size": [
+    158,
+    126
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_se_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_se_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    28,
+    147
+   ],
+   "size": [
+    184,
+    99
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_se_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_se_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    113
+   ],
+   "size": [
+    148,
+    136
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_se_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_se_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    128
+   ],
+   "size": [
+    162,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_sw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_sw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    128
+   ],
+   "size": [
+    157,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_sw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_sw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    151
+   ],
+   "size": [
+    183,
+    95
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_sw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_sw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    58,
+    118
+   ],
+   "size": [
+    147,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_sw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_sw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    133
+   ],
+   "size": [
+    161,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_w_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_w_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    131
+   ],
+   "size": [
+    160,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_w_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_w_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    155
+   ],
+   "size": [
+    186,
+    94
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_w_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_w_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    58,
+    123
+   ],
+   "size": [
+    150,
+    127
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/hit/corrupted_slime_hit_w_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/hit/corrupted_slime_hit_w_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    136
+   ],
+   "size": [
+    165,
+    114
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_e_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_e_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    128
+   ],
+   "size": [
+    162,
+    121
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_e_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_e_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    132
+   ],
+   "size": [
+    166,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_e_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_e_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    134
+   ],
+   "size": [
+    165,
+    115
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_e_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_e_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    131
+   ],
+   "size": [
+    161,
+    118
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_e_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_e_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    126
+   ],
+   "size": [
+    156,
+    123
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_e_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_e_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    125
+   ],
+   "size": [
+    157,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_n_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_n_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    109
+   ],
+   "size": [
+    151,
+    140
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_n_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_n_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    114
+   ],
+   "size": [
+    155,
+    135
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_n_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_n_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    116
+   ],
+   "size": [
+    155,
+    133
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_n_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_n_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    112
+   ],
+   "size": [
+    151,
+    137
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_n_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_n_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    55,
+    107
+   ],
+   "size": [
+    146,
+    142
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_n_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_n_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    55,
+    105
+   ],
+   "size": [
+    146,
+    144
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_ne_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_ne_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    117
+   ],
+   "size": [
+    154,
+    133
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_ne_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_ne_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    122
+   ],
+   "size": [
+    158,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_ne_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_ne_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    123
+   ],
+   "size": [
+    159,
+    127
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_ne_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_ne_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    120
+   ],
+   "size": [
+    153,
+    130
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_ne_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_ne_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    115
+   ],
+   "size": [
+    150,
+    135
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_ne_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_ne_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    54,
+    113
+   ],
+   "size": [
+    149,
+    137
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_nw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_nw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    119
+   ],
+   "size": [
+    152,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_nw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_nw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    124
+   ],
+   "size": [
+    156,
+    126
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_nw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_nw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    126
+   ],
+   "size": [
+    156,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_nw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_nw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    122
+   ],
+   "size": [
+    152,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_nw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_nw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    55,
+    117
+   ],
+   "size": [
+    147,
+    133
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_nw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_nw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    54,
+    116
+   ],
+   "size": [
+    147,
+    134
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_s_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_s_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    120
+   ],
+   "size": [
+    149,
+    130
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_s_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_s_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    125
+   ],
+   "size": [
+    153,
+    125
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_s_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_s_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    126
+   ],
+   "size": [
+    153,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_s_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_s_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    53,
+    123
+   ],
+   "size": [
+    149,
+    127
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_s_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_s_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    55,
+    118
+   ],
+   "size": [
+    145,
+    132
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_s_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_s_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    55,
+    116
+   ],
+   "size": [
+    145,
+    134
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_se_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_se_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    122
+   ],
+   "size": [
+    158,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_se_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_se_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    127
+   ],
+   "size": [
+    163,
+    123
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_se_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_se_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    128
+   ],
+   "size": [
+    163,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_se_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_se_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    125
+   ],
+   "size": [
+    158,
+    125
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_se_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_se_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    120
+   ],
+   "size": [
+    154,
+    130
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_se_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_se_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    119
+   ],
+   "size": [
+    154,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_sw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_sw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    127
+   ],
+   "size": [
+    156,
+    123
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_sw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_sw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    131
+   ],
+   "size": [
+    161,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_sw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_sw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    133
+   ],
+   "size": [
+    161,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_sw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_sw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    130
+   ],
+   "size": [
+    156,
+    120
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_sw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_sw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    125
+   ],
+   "size": [
+    152,
+    125
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_sw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_sw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    124
+   ],
+   "size": [
+    151,
+    126
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_w_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_w_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    130
+   ],
+   "size": [
+    161,
+    120
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_w_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_w_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    134
+   ],
+   "size": [
+    165,
+    116
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_w_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_w_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    136
+   ],
+   "size": [
+    165,
+    114
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_w_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_w_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    133
+   ],
+   "size": [
+    161,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_w_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_w_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    128
+   ],
+   "size": [
+    157,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/idle/corrupted_slime_idle_w_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/idle/corrupted_slime_idle_w_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    127
+   ],
+   "size": [
+    156,
+    123
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    40,
+    147
+   ],
+   "size": [
+    179,
+    102
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    125
+   ],
+   "size": [
+    168,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    59,
+    106
+   ],
+   "size": [
+    147,
+    133
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    55,
+    109
+   ],
+   "size": [
+    153,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    123
+   ],
+   "size": [
+    167,
+    114
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    36,
+    143
+   ],
+   "size": [
+    183,
+    102
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    32,
+    156
+   ],
+   "size": [
+    190,
+    93
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_e_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_e_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    42,
+    136
+   ],
+   "size": [
+    173,
+    113
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    44,
+    131
+   ],
+   "size": [
+    168,
+    118
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    105
+   ],
+   "size": [
+    156,
+    142
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    60,
+    84
+   ],
+   "size": [
+    137,
+    154
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    57,
+    89
+   ],
+   "size": [
+    142,
+    144
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    106
+   ],
+   "size": [
+    156,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    128
+   ],
+   "size": [
+    171,
+    117
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    39,
+    142
+   ],
+   "size": [
+    178,
+    108
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_n_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_n_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    118
+   ],
+   "size": [
+    162,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    138
+   ],
+   "size": [
+    172,
+    112
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    113
+   ],
+   "size": [
+    160,
+    134
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    61,
+    93
+   ],
+   "size": [
+    140,
+    146
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    58,
+    97
+   ],
+   "size": [
+    145,
+    136
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    113
+   ],
+   "size": [
+    160,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    41,
+    135
+   ],
+   "size": [
+    174,
+    111
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    37,
+    148
+   ],
+   "size": [
+    181,
+    102
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_ne_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_ne_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    126
+   ],
+   "size": [
+    165,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    140
+   ],
+   "size": [
+    169,
+    110
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    116
+   ],
+   "size": [
+    158,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    56,
+    96
+   ],
+   "size": [
+    137,
+    143
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    54,
+    99
+   ],
+   "size": [
+    143,
+    134
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    115
+   ],
+   "size": [
+    157,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    137
+   ],
+   "size": [
+    171,
+    109
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    40,
+    150
+   ],
+   "size": [
+    178,
+    100
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_nw_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_nw_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    128
+   ],
+   "size": [
+    163,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    140
+   ],
+   "size": [
+    166,
+    110
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    117
+   ],
+   "size": [
+    155,
+    131
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    60,
+    98
+   ],
+   "size": [
+    135,
+    143
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    57,
+    101
+   ],
+   "size": [
+    141,
+    133
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    50,
+    116
+   ],
+   "size": [
+    155,
+    121
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    137
+   ],
+   "size": [
+    169,
+    108
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    40,
+    149
+   ],
+   "size": [
+    176,
+    100
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_s_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_s_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    128
+   ],
+   "size": [
+    160,
+    122
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    40,
+    142
+   ],
+   "size": [
+    176,
+    108
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    48,
+    120
+   ],
+   "size": [
+    164,
+    128
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    60,
+    100
+   ],
+   "size": [
+    143,
+    140
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    56,
+    104
+   ],
+   "size": [
+    149,
+    130
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    47,
+    118
+   ],
+   "size": [
+    164,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    38,
+    139
+   ],
+   "size": [
+    179,
+    106
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    34,
+    151
+   ],
+   "size": [
+    186,
+    98
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_se_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_se_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    131
+   ],
+   "size": [
+    170,
+    119
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    41,
+    146
+   ],
+   "size": [
+    173,
+    104
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    45,
+    124
+   ],
+   "size": [
+    161,
+    124
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    54,
+    105
+   ],
+   "size": [
+    141,
+    135
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    52,
+    108
+   ],
+   "size": [
+    147,
+    126
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    46,
+    122
+   ],
+   "size": [
+    162,
+    115
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    39,
+    142
+   ],
+   "size": [
+    177,
+    103
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    37,
+    155
+   ],
+   "size": [
+    184,
+    94
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_sw_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_sw_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    135
+   ],
+   "size": [
+    169,
+    115
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_001.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_001.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    38,
+    149
+   ],
+   "size": [
+    179,
+    101
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_002.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_002.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    42,
+    127
+   ],
+   "size": [
+    167,
+    121
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_003.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_003.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    51,
+    108
+   ],
+   "size": [
+    146,
+    132
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_004.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_004.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    49,
+    111
+   ],
+   "size": [
+    152,
+    123
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_005.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_005.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    43,
+    125
+   ],
+   "size": [
+    167,
+    112
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_006.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_006.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    38,
+    145
+   ],
+   "size": [
+    182,
+    100
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_007.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_007.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    35,
+    157
+   ],
+   "size": [
+    189,
+    93
+   ]
+  },
+  "res://assets/monsters/corrupted_slime/move/corrupted_slime_move_w_008.png": {
+   "file": "res://assets/monsters/corrupted_slime/_runtime/move/corrupted_slime_move_w_008.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "offset": [
+    42,
+    138
+   ],
+   "size": [
+    172,
+    112
+   ]
+  }
+ },
+ "pixels_before": 18874368,
+ "pixels_after": 5121600
+}

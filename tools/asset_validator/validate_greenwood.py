@@ -81,6 +81,11 @@ def main() -> int:
             errors.append(f"{aid}: size {im.size} != manifest {rec['width']}x{rec['height']}")
         a = im.getchannel("A")
         lo, hi = a.getextrema()
+        if rec.get("render_layer") == "effects":
+            # particle strip (soft-edged leaves cut from the trees): transparent cells, visible body
+            if lo != 0 or hi < 160:
+                errors.append(f"{aid}: effect strip alpha range {lo}-{hi}")
+            continue
         if lo != 0 or hi != 255:
             errors.append(f"{aid}: alpha range {lo}-{hi} (needs transparent background and opaque body)")
         if "rect" not in rec["source"]:

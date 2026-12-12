@@ -158,3 +158,10 @@ MM_MONSTER,Monster,มอนสเตอร์
 MM_PORTAL,Portal,ประตูมิติ
 MM_CLOSED,Closed,ปิดอยู่
 MM_TRAINING,Training,ลานฝึก
+MENU_EFFECTS,Effects: %s,เอฟเฟกต์: %s
+MENU_LIGHTING,Lighting: %s (preview),แสง: %s (ทดลอง)
+FX_OFF,Off,ปิด
+FX_LOW,Low,ต่ำ
+FX_HIGH,High,สูง
+TIP_EFFECTS,"Lantern and window light, forge fire, chimney smoke, falling leaves, dust, ground mist, wind. Off / Low / High (display only).","แสงตะเกียงและหน้าต่าง ไฟเตา ควันปล่องไฟ ใบไม้ร่วง ฝุ่น หมอก ลม · ปิด / ต่ำ / สูง (เฉพาะการแสดงผล)"
+TIP_LIGHTING,"Preview of the lighting presets prepared for the future day/night cycle (display only).","ทดลองชุดแสงที่เตรียมไว้สำหรับระบบกลางวัน/กลางคืนในอนาคต (เฉพาะการแสดงผล)"

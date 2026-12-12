@@ -8,10 +8,45 @@ static var _cache: Dictionary = {}
 static var _alpha_info: Dictionary = {}
 
 
+const TRIM_REGISTRY := "res://data/animation/frame_trim.json"
+static var _trim: Dictionary = {}
+static var _trim_loaded := false
+
+
+## Trimmed runtime copy of a frame (tools/assets/trim_runtime_frames.py), or {}.
+static func trim_entry(path: String) -> Dictionary:
+	if not _trim_loaded:
+		_trim_loaded = true
+		_trim = JsonUtil.read_dict(TRIM_REGISTRY, []).get("frames", {})
+	return _trim.get(path, {})
+
+
+## The trimmed image rebuilt to its full runtime canvas: an AtlasTexture whose
+## margin restores the transparent border, so size/pivot/scale are unchanged.
+static func _load_trimmed(e: Dictionary) -> Texture2D:
+	var t := load(str(e.get("file", ""))) as Texture2D
+	if t == null:
+		return null
+	var canvas: Array = e.get("canvas", [t.get_width(), t.get_height()])
+	var off: Array = e.get("offset", [0, 0])
+	var at := AtlasTexture.new()
+	at.atlas = t
+	at.region = Rect2(0, 0, t.get_width(), t.get_height())
+	at.margin = Rect2(float(off[0]), float(off[1]), float(canvas[0]) - t.get_width(), float(canvas[1]) - t.get_height())
+	at.filter_clip = true
+	return at
+
+
 static func load_texture(path: String) -> Texture2D:
 	if _cache.has(path):
 		return _cache[path]
 	var tex: Texture2D = null
+	var te := trim_entry(path)
+	if not te.is_empty():
+		tex = _load_trimmed(te)
+		if tex != null:
+			_cache[path] = tex
+			return tex
 	if path.begins_with("res://") and ResourceLoader.exists(path):
 		tex = load(path) as Texture2D
 	if tex == null:
