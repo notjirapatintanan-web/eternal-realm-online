@@ -46,3 +46,30 @@ func test_facing() -> void:
 	f.set_facing("bogus")
 	eq(seen.size(), 1, "one change event")
 	eq(f.facing, "NW")
+
+
+func test_facing_locked_during_attack() -> void:
+	var f := _fsm()
+	f.set_facing("SE")
+	f.request("attack_normal")
+	var changes := []
+	f.facing_changed.connect(func(a, b): changes.append([a, b]))
+	f.set_facing("N")   # target moved past a sector boundary mid-swing
+	eq(f.facing, "SE", "facing stays locked while the swing plays")
+	eq(changes.size(), 0, "no facing_changed (the swing is not restarted)")
+	f.notify_finished("attack_normal")
+	eq(f.current_state, "idle", "back to locomotion")
+	eq(f.facing, "N", "the last requested facing is applied after the swing")
+	f.request("attack_normal")
+	f.set_facing("W", true)   # a NEW action aims explicitly
+	eq(f.facing, "W", "forced facing for a new action")
+
+
+func test_facing_not_locked_for_hit_or_locomotion() -> void:
+	var f := _fsm()
+	f.set_locomotion("walk")
+	f.set_facing("E")
+	eq(f.facing, "E", "walking turns freely")
+	f.request("hit")
+	f.set_facing("S")
+	eq(f.facing, "S", "hit reaction does not lock facing")

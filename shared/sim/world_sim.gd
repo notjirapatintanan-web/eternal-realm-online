@@ -627,6 +627,8 @@ func _move_player(p: SimEntity, dt: float) -> void:
 		p.stuck_time = 0.0
 	if p.velocity.length() > m.min_moving_speed:
 		p.facing = Direction8.from_world_vector(p.velocity, p.facing)
+	elif m.input_vector.length() > 0.001:
+		p.facing = Direction8.from_world_vector(m.input_vector, p.facing)   # pressing into a wall still turns
 
 
 func _reach(att: SimEntity, t: SimEntity) -> float:

@@ -5,7 +5,7 @@
   "states": {
     "idle":   { "priority": 0,   "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": null },
     "move":   { "priority": 1,   "loop": true,  "interruptible": true,  "target_frames": 8,  "fallback": "idle" },
-    "attack": { "priority": 5,   "loop": false, "interruptible": false, "target_frames": 8,  "fallback": "idle", "next": "idle" },
+    "attack": { "priority": 5,   "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 8,  "fallback": "idle", "next": "idle" },
     "hit":    { "priority": 6,   "loop": false, "interruptible": true,  "target_frames": 4,  "fallback": "idle", "next": "idle" },
     "death":  { "priority": 100, "loop": false, "interruptible": false, "target_frames": 10, "fallback": "idle", "next": null }
   }

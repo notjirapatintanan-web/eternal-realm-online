@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Animation state machine definition. priority: higher interrupts lower. interruptible: whether a state can be cut by an equal/lower priority request before it finishes. fallback: animation used for RENDERING when this state's frames are missing (never a rotated/flipped substitute). target_frames: production target per direction (master spec section 08).",
+  "notes": "Animation state machine definition. priority: higher interrupts lower. interruptible: whether a state can be cut by an equal/lower priority request before it finishes. lock_facing: facing changes wait until the state ends (no mid-swing turn/restart). fallback: animation used for RENDERING when this state's frames are missing (never a rotated/flipped substitute). target_frames: production target per direction (master spec section 08).",
   "default_state": "idle",
   "states": {
     "idle":          { "priority": 0,  "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": null },
@@ -9,10 +9,10 @@
     "sit":           { "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 4,  "fallback": "idle" },
     "emote":         { "priority": 2,  "loop": false, "interruptible": true,  "target_frames": 8,  "fallback": "idle", "next": "idle" },
     "casting":       { "priority": 4,  "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": "idle" },
-    "attack_normal": { "priority": 5,  "loop": false, "interruptible": false, "target_frames": 10, "fallback": "idle", "next": "idle" },
-    "attack_heavy":  { "priority": 5,  "loop": false, "interruptible": false, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
-    "attack_skill":  { "priority": 6,  "loop": false, "interruptible": false, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
-    "dodge":         { "priority": 7,  "loop": false, "interruptible": false, "target_frames": 6,  "fallback": "walk", "next": "idle" },
+    "attack_normal": { "priority": 5,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 10, "fallback": "idle", "next": "idle" },
+    "attack_heavy":  { "priority": 5,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
+    "attack_skill":  { "priority": 6,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 12, "fallback": "attack_normal", "next": "idle" },
+    "dodge":         { "priority": 7,  "loop": false, "interruptible": false, "lock_facing": true, "target_frames": 6,  "fallback": "walk", "next": "idle" },
     "hit":           { "priority": 8,  "loop": false, "interruptible": true,  "target_frames": 4,  "fallback": "idle", "next": "idle" },
     "death":         { "priority": 100,"loop": false, "interruptible": false, "target_frames": 10, "fallback": "idle", "next": null },
     "respawn":       { "priority": 90, "loop": false, "interruptible": false, "target_frames": 8,  "fallback": "idle", "next": "idle" }

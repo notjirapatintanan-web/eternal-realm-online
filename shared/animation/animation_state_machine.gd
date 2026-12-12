@@ -19,6 +19,7 @@ var states: Dictionary = {}
 var current_state: String = "idle"
 var locomotion_state: String = "idle"
 var facing: String = Direction8.SE
+var pending_facing := ""   ## facing asked for during a locked state, applied when it ends
 var time_in_state: float = 0.0
 
 
@@ -45,12 +46,25 @@ func is_dead() -> bool:
 	return current_state == "death"
 
 
-func set_facing(dir: String) -> void:
-	if dir == facing or not Direction8.is_valid(dir) or is_dead():
+## Facing requests while a state with `lock_facing` plays (attacks, dodge) are
+## kept and applied when that state ends, so a swing is never restarted in a
+## new direction. `aim` = a NEW action aiming at its target (play_action).
+func set_facing(dir: String, aim: bool = false) -> void:
+	if not Direction8.is_valid(dir) or is_dead():
+		return
+	if not aim and is_facing_locked():
+		pending_facing = dir
+		return
+	pending_facing = ""
+	if dir == facing:
 		return
 	var old := facing
 	facing = dir
 	facing_changed.emit(old, dir)
+
+
+func is_facing_locked() -> bool:
+	return bool(states.get(current_state, {}).get("lock_facing", false))
 
 
 ## Base movement layer: idle / walk / run / sit.
@@ -117,4 +131,10 @@ func _enter(s: String) -> void:
 	var old := current_state
 	current_state = s
 	time_in_state = 0.0
+	if pending_facing != "" and not is_facing_locked():
+		var old_f := facing
+		facing = pending_facing
+		pending_facing = ""
+		if old_f != facing:
+			facing_changed.emit(old_f, facing)
 	state_changed.emit(old, s)

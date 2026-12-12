@@ -172,3 +172,7 @@ Owner checklist (server running on your PC, two browser windows — one normal, 
 9. Log in with the same character in the second window → the first is told "logged in from another window".
 10. Stop the server while playing → "connection lost, reconnecting…" banner; start it again → you are back.
 11. Delete a character (type the name to confirm).
+
+## 8-direction facing (2026-12-12)
+Automated: `ER_TEST_FILTER=player_facing godot --headless --path . res://tests/run_tests.tscn` (7 tests) + `test_state_machine` facing-lock tests. Capture: `DISPLAY=:99 godot --path . --rendering-driver opengl3 --resolution 1600x900 res://tests/capture/capture_facing.tscn -- <out>` (8 crops). Last run: full suite 136 tests / 2692 checks / 0 failed; web smoke 6/6, 0 console errors.
+Owner checklist: walk with W, A, S, D and diagonals → the gold arrow under the feet points where you go and the HUD names the missing direction (SE: no arrow, no notice); stop → arrow keeps the last direction; walk into a wall → arrow turns to the key; attack a slime behind you → arrow points at it.

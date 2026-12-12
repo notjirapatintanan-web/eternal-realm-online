@@ -288,7 +288,7 @@ func test_ai_return_to_spawn_when_leashed() -> void:
 	_run(s, 3.0, func() -> bool: return m.ai_state == "chase")
 	eq(m.ai_state, "chase", "chasing")
 	m.home = m.pos + Vector2(float(s.db.monster(m.def_id).chase_range) + 1.0, 0)   # pretend it was pulled past the leash
-	var evs := _run(s, 1.0, func() -> bool: return m.ai_state == "return")
+	var _evs := _run(s, 1.0, func() -> bool: return m.ai_state == "return")
 	eq(m.ai_state, "return", "beyond chase_range -> return to spawn")
 	eq(m.target_id, -1, "drops its target")
 
@@ -351,10 +351,10 @@ func test_gm_editor_edit_validate_publish_audit() -> void:
 	near(float(db.drop_tables.drop_corrupted_slime.items[0].chance), 0.7, 0.0001, "item drop rate saved")
 	near(float(db.drop_tables.drop_corrupted_slime.equipment.chance), 0.08, 0.0001, "equipment drop rate saved")
 	check(not g.is_dirty(), "clean after publish")
-	var log := FileAccess.get_file_as_string(g.audit_path).strip_edges().split("\n")
+	var audit_lines := FileAccess.get_file_as_string(g.audit_path).strip_edges().split("\n")
 	eq(str(mrec.ai), "aggressive", "AI type saved")
-	eq(log.size(), 9, "one audit line per changed value")
-	var first: Dictionary = JSON.parse_string(log[0])
+	eq(audit_lines.size(), 9, "one audit line per changed value")
+	var first: Dictionary = JSON.parse_string(audit_lines[0])
 	check(first.has("old") and first.has("new") and first.has("time") and first.editor == "test", "audit has who/when/old/new")
 
 

@@ -61,6 +61,12 @@ class PlayerView extends EntityView:
 		renderer = CharacterRenderer.new()
 		renderer.name = "Renderer"
 		add_child(renderer)
+		_hint_overlay = Node2D.new()
+		_hint_overlay.name = "FacingHint"
+		_hint_overlay.draw.connect(func() -> void:
+			if not facing_hint.is_empty():
+				_draw_facing_arrow(_hint_overlay, facing_hint))
+		add_child(_hint_overlay)   # drawn after the sprite, so N/NE stay visible over the legs
 		var m := CharacterManifest.load_from_file(manifest_path)
 		renderer.setup(m, GameData.animation_states)
 		# A one-shot ends when its real frames finish. If the state has no frames
@@ -83,6 +89,7 @@ class PlayerView extends EntityView:
 	## Called every frame with the simulation entity (velocity is world tiles/s).
 	func sync(e: SimEntity, delta: float) -> void:
 		fsm.update(delta)
+		update_facing_hint()
 		if _action_left > 0.0:
 			_action_left -= delta
 			if _action_left <= 0.0 and not _shows_real_frames():
@@ -108,7 +115,7 @@ class PlayerView extends EntityView:
 	## the frames are played at the speed that makes them fit, so the impact
 	## frame lines up with the moment the simulation resolves the hit.
 	func play_action(state: String, facing: String, duration: float) -> void:
-		fsm.set_facing(facing)
+		fsm.set_facing(facing, true)   # a new action aims at its target, even right after another swing
 		var accepted := fsm.request(state)
 		if not accepted and fsm.current_state == state:
 			fsm.force(fsm.locomotion_state)   # the same action again (faster attack speed): restart it
@@ -173,11 +180,40 @@ class PlayerView extends EntityView:
 			display_name = v
 			queue_redraw()
 	var dead := false
+	## Real facing while that direction has no art yet (renderer shows SE frames,
+	## never mirrored): a ground arrow makes the true direction visible. "" = art exists.
+	var _hint_overlay: Node2D
+	var facing_hint := "":
+		set(v):
+			if v != facing_hint:
+				facing_hint = v
+				if _hint_overlay:
+					_hint_overlay.queue_redraw()
+
+	func update_facing_hint() -> void:
+		var missing_dir := renderer.manifest != null and renderer.shown_dir != renderer.requested_dir
+		facing_hint = renderer.requested_dir if missing_dir and not dead else ""
 
 	func _draw() -> void:
 		draw_selection_ring(34, 15)
 		if not display_name.is_empty():
 			ErTheme.draw_outlined(self, Vector2(0, hit_rect().position.y - 8), display_name, 14, ErTheme.BEIGE)
+
+	## Chevron on the ground ellipse around the feet, pointing along the facing.
+	static func _draw_facing_arrow(ci: CanvasItem, dir: String) -> void:
+		var sv := GameData.iso.world_to_screen_vector(Direction8.to_world_vector(dir))
+		if sv.length_squared() < 1e-6:
+			return
+		var rx := 74.0
+		var ry := 37.0
+		var tip := sv / sqrt(pow(sv.x / rx, 2.0) + pow(sv.y / ry, 2.0))
+		var fwd := sv.normalized()
+		var side := Vector2(-fwd.y, fwd.x)
+		var base := tip - fwd * 20.0
+		var notch := tip - fwd * 13.0
+		var shape := PackedVector2Array([tip, base + side * 11.0, notch, base - side * 11.0])
+		ci.draw_colored_polygon(shape, Color(ErTheme.GOLD_BRIGHT, 0.95))
+		ci.draw_polyline(shape + PackedVector2Array([tip]), Color(0.08, 0.05, 0.03, 0.95), 2.0, true)
 
 
 ## Monster: the Monster Animation Controller. With a manifest (official art)
@@ -286,7 +322,7 @@ class MonsterView extends EntityView:
 	func play_attack(facing: String, motion: float) -> void:
 		if fsm == null:
 			return
-		fsm.set_facing(facing)
+		fsm.set_facing(facing, true)
 		var ok := fsm.request("attack")
 		if not ok and fsm.current_state == "attack":
 			fsm.force(fsm.locomotion_state)

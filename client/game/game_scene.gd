@@ -345,7 +345,11 @@ func _process(delta: float) -> void:
 	for id in views:
 		views[id].selected = id == _selected
 	hud.target_id = _selected if views.has(_selected) and views[_selected] is WorldViews.MonsterView else -1
-	hud.set_missing_asset(("MISSING ASSET: " + player_view.renderer.missing_reason + " (showing " + player_view.renderer.current_key() + ", never mirrored)") if player_view.renderer.is_missing else "")
+	var rr := player_view.renderer
+	var miss_text := ""
+	if rr.is_missing:
+		miss_text = tr("GAME_MISSING_DIR") % [rr.requested_dir, rr.current_key()] if rr.shown_dir != rr.requested_dir else "MISSING ASSET: " + rr.missing_reason
+	hud.set_missing_asset(miss_text)
 	hud.update_frame()
 	_autosave_t += delta
 	if _autosave_t >= _autosave_interval and not online:

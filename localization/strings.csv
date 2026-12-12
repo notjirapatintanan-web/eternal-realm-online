@@ -240,3 +240,4 @@ ONL_ERR_validation_failed,Please check the e-mail and password.,กรุณา�
 ONL_TITLE_CHARS,Eternal Realm Online — Characters,Eternal Realm Online — ตัวละคร
 ONL_HINT_EMPTY,Empty slot selected: Create character is available; Delete and Enter need a character.,เลือกช่องว่างอยู่: สร้างตัวละครได้ ส่วนลบและเข้าสู่โลกต้องเลือกช่องที่มีตัวละคร
 ONL_HINT_USED,"Slot in use: Enter the world or Delete. To create, select an empty slot.",ช่องนี้มีตัวละครแล้ว: เข้าสู่โลกหรือลบได้ ถ้าจะสร้างใหม่ให้เลือกช่องว่าง
+GAME_MISSING_DIR,"MISSING ASSET: no art for facing %s yet - showing %s (never mirrored). The gold arrow shows the real direction.","ยังไม่มีภาพทิศ %s - แสดงภาพ %s แทน (ไม่กลับภาพ) ลูกศรสีทองใต้เท้าคือทิศจริง"

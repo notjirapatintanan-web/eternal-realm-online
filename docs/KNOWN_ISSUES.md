@@ -139,3 +139,11 @@ Measured with `tools/asset_audit` and frame analysis; seen in the game captures 
 | MP9 | Low | `game_servers.players` updates only with the 30 s heartbeat; a server that stops without a clean shutdown is hidden by the client after 120 s | — |
 | MP10 | Info | Female character creation disabled (no art) | needs the female Novice pack |
 | MP11 | Info | Single-player (offline) mode still uses the local save; online characters and local saves are separate | by design for the prototype |
+
+## 8-direction check (2026-12-12, owner report)
+| ID | Severity | Issue | Status |
+|---|---|---|---|
+| D1 | High (art) | Male Novice faces SE in every direction on screen | **Cause: only SE frames delivered (322 frames missing, ASSET_REQUIREMENTS B).** Code verified for all 8 directions; ground arrow + HUD show the real facing until art arrives |
+| D2 | Fixed | Attack could restart in a new direction if the target crossed a sector boundary mid-swing | facing lock (`lock_facing`) |
+| D3 | Fixed | Holding a direction into a wall kept the old facing | turns toward the input |
+| D4 | Info | The 8-direction turnaround (`reference/novice_male_8dir_turnaround_draft.webp`) is a single still per direction on a white background (draft for direction checks, master prompt §08) — not used as game frames | owner may approve it as a labelled still placeholder, otherwise wait for animated frames |

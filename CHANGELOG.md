@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1] - 2026-12-12
+### Fixed / investigated (owner report: "the Novice always faces the same way")
+- **Root cause:** not code — the 8-direction logic works in every layer (simulation → animation state machine → renderer, offline and online), but only **SE** frames exist for the Male Novice, so every direction is drawn with the SE frames (by rule: never mirror). Proven by the new test suite `test_player_facing_8dir` (WASD 8 directions, idle keeps last facing, click path turns per segment, attack turns to a target behind, new manifest directions are used without code change, delivered-directions report).
+- **Facing lock during attacks** (data: `lock_facing` in `data/animation/animation_states.json` and the monster file): a target crossing a direction boundary mid-swing no longer restarts the swing in another direction; the new facing is applied after it.
+- **Pressing a direction into a wall now turns the character** (was: kept the old facing when blocked).
+- **Missing direction is visible:** gold ground arrow under the Novice shows the real facing whenever that direction has no art; HUD notice in EN/TH (`GAME_MISSING_DIR`).
+- Capture `tests/capture/capture_facing.tscn`; two old strict-lint warnings in `test_corrupted_slime.gd`.
+
 ## [0.7.0-phase03] - 2026-12-12
 ### Added (Phase 03 — Multiplayer foundation)
 - **Supabase backend** (new free project, Singapore): migrations `supabase/migrations/20261212100000_w1_accounts_characters.sql`, `…100100_w1_banned_words_seed.sql` — `characters` (3 slots, name rules + banned words, case-insensitive unique names, save jsonb, lease), `game_servers`, RLS on every table, server role via `app_metadata`. RLS test script `supabase/tests/w1_rls_test.sql`.

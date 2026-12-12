@@ -29,6 +29,8 @@ Delivered: ✅ idle SE (6), ✅ walk SE (8), ✅ run SE (8), ✅ attack SE (10),
 | death | 10 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 70 |
 | **Total** | | | | | | | | | | **322** |
 
+**This is why the Novice faces the same way in game (checked 2026-12-12, owner report).** The code already turns him in all 8 directions (tests `test_player_facing_8dir`); only SE frames exist, so every direction shows the SE frames with a gold ground arrow and a HUD notice (never mirrored). **Delivery = drop-in, no code change:** put frames at `assets/characters/novice_male/<anim>/novice_male_<anim>_<dir>_<NNN>.png` (dir lower-case: `n ne e s sw w nw`, anim folders `idle walk run attack hit death`; attack's manifest key is `attack_normal`), 512×512 transparent PNG, ground pivot between the feet, and add the direction under `animations.<anim>.directions.<DIR>` in `manifest.json` (same fields as SE: `pivot`, `frames`, optional `frame_offsets`/`scale`). I can do the manifest step when the files arrive. Screen meaning: N = walking up the monitor = back to the camera; S = facing the camera; E/W = profile right/left.
+
 Suggested order (most visible first): idle+walk **S, E, SW** → **N, NE, NW, W** → attack (every target direction) → run → hit → death. Please deliver every animation of a direction in **one consistent style and scale** (same proportions, pauldron side and sword hand as the chosen reference) and native 512 px (no upscaled crops).
 For each attack also state the **impact frame** (for the hit event) and for walk/run the **foot-contact frames**.
 
