@@ -1,11 +1,22 @@
 # Project Status
 
 **Platform:** browser-based MMORPG (owner directive 2026-12-11) — see WEB_PLATFORM_PLAN.md.
-**Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
-**Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
-**Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.6.0-greenwood-g05 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + Greenwood Village G01/G02 + **G03 + engine-side asset fixes**)
-**Greenwood Village G05 (World Builder Studio) built and tested 2026-12-12 (the owner approved G05 and then Phase 03 in one message). Phase 03 (multiplayer foundation) is next and approved; the repository stays private (no GitHub Pages, option ค). Phase 03 decisions answered (WEB_PLATFORM_PLAN.md §6): Supabase via connector, local game server first, 3 characters, name rules.** Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
+**Current milestone:** **Phase 03 — Multiplayer foundation** — built and tested 2026-12-12, **waiting for owner review.**
+**Approved:** Phase 01 + W0, Phase 02, Greenwood G01–G05, Phase 03 start (owner, 2026-12-12). Repository stays private (no GitHub Pages, option ค).
+**Next (NOT started):** Phase 04 — RPG & Class system (stats, job level, class change, Swordsman/Mage/Archer, skills). Needs owner approval.
+Last updated: 2026-12-12 · version 0.7.0-phase03. Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
+
+## Phase 03 — Multiplayer foundation (2026-12-12)
+**What works:** main menu → *Play Online* → sign up / sign in (Supabase Auth) → 3 character slots (create with server-checked name rules: 3–16 Thai/English letters + digits, unique ignoring case, banned words; delete with typed confirmation) → pick server → enter Greenwood with other players. The **zone server** (Godot headless, WebSocket) runs every rule: movement, combat, monsters, EXP, drops, gold, shops, teleport, portals; clients only send intents and draw interpolated snapshots. Chat per map, name tags, duplicate-login protection (lease), auto-reconnect, saves to Supabase every 30 s + on map change + on logout (never per frame). Offline single-player mode is unchanged.
+Architecture and protocol: SERVER_ARCHITECTURE.md · security: SECURITY.md · DB: DATA_SCHEMA.md.
+**Supabase:** new project `fswxnwnrrilfwafbeaxc` (free, Singapore; the owner's other project untouched). RLS on all tables. The server uses its own `game_server` account — no secret key exists in the repo or on the server.
+**Tests run 2026-12-12:**
+- Unit/integration suite: **127 tests / 2613 checks / 0 failed**, strict lint and secret check passed (Phase 03 adds 11 tests: multiplayer sim 5, real-WebSocket server 3, accounts/codec/lobby 3).
+- Live against real Supabase with the server running: two accounts sign in, RLS lists only own characters, create LiveAria / LiveBram, join with JWT, see each other, B sees A walk, chat, logout releases the lease, save written, saved position matches (checked in SQL: version 3, lease cleared).
+- Desktop: two real client windows through the lobby — each sees the other with a name tag; Thai chat shown.
+- Browser (Chromium, two tabs, web export): sign-in, character list, enter world, B sees A walk and A's chat; 0 script errors. Offline web smoke 6/6.
+- **Not tested:** two different computers over the internet (needs wss hosting), more than 3 simultaneous players, a person playing with mouse/keyboard online. No player-count claim.
+Known limits: KNOWN_ISSUES MP1–MP11 (no client prediction, ws only on LAN, 30 s crash window, per-map chat).
 
 ## Greenwood G05 — World Builder Studio (2026-12-12)
 Local owner tool (main menu → *World Builder Studio (local)*; Godot editor binary on desktop only; excluded from the web export). Edits the same map file the game loads; drafts never touch the live map until **Publish** (validate → archive in history → write → audit log); **Rollback** to any archived version; **Playtest** runs the draft in the real game without saving. Full checklist: docs/greenwood/WORLD_BUILDER_PLAN.md.

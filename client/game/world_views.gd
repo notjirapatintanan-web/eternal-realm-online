@@ -151,6 +151,7 @@ class PlayerView extends EntityView:
 		_flash = 1.0
 
 	func play_death() -> void:
+		dead = true
 		_flash = 0.0
 		_action_left = 0.0
 		fsm.force("death")
@@ -160,13 +161,23 @@ class PlayerView extends EntityView:
 		renderer.modulate = Color.WHITE if _shows_real_frames() else Color(0.55, 0.5, 0.5, 0.85)
 
 	func play_respawn() -> void:
+		dead = false
 		fsm.force("idle")
 		fsm.set_locomotion("idle")
 		renderer.set_speed_scale(1.0)
 		renderer.modulate = Color.WHITE
 
+	## Online: another player's character name above the head (empty = own player).
+	var display_name := "":
+		set(v):
+			display_name = v
+			queue_redraw()
+	var dead := false
+
 	func _draw() -> void:
 		draw_selection_ring(34, 15)
+		if not display_name.is_empty():
+			ErTheme.draw_outlined(self, Vector2(0, hit_rect().position.y - 8), display_name, 14, ErTheme.BEIGE)
 
 
 ## Monster: the Monster Animation Controller. With a manifest (official art)

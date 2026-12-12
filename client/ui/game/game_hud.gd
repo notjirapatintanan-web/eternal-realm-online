@@ -273,6 +273,61 @@ func _build_log() -> void:
 	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_log.add_theme_font_size_override("normal_font_size", 13)
 	v.add_child(_log)
+	_chat_box = v
+
+
+# ---------------------------------------------------------------- chat (online)
+
+var _chat_box: VBoxContainer
+var _chat_input: LineEdit
+var _chat_send: Callable
+var _conn_banner: Label
+
+
+## Online only: a chat line under the log. Enter focuses it, Enter sends, Esc leaves it.
+func enable_chat(p_send: Callable) -> void:
+	_chat_send = p_send
+	_chat_input = LineEdit.new()
+	_chat_input.placeholder_text = tr("ONL_CHAT_PLACEHOLDER")
+	_chat_input.max_length = NetCodec.MAX_CHAT
+	_chat_input.add_theme_font_size_override("font_size", 13)
+	_chat_input.text_submitted.connect(func(t: String) -> void:
+		if not t.strip_edges().is_empty() and not bool(_chat_send.call(t)):
+			log_msg(tr("ONL_CHAT_NOT_SENT"), ErTheme.WARN)
+		_chat_input.clear()
+		_chat_input.release_focus())
+	_chat_box.add_child(_chat_input)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if _chat_input == null or not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	var k := (event as InputEventKey).keycode
+	if (k == KEY_ENTER or k == KEY_KP_ENTER) and not _chat_input.has_focus():
+		_chat_input.grab_focus()
+		get_viewport().set_input_as_handled()
+
+
+func _input(event: InputEvent) -> void:
+	if _chat_input != null and _chat_input.has_focus() and event is InputEventKey and event.pressed and (event as InputEventKey).keycode == KEY_ESCAPE:
+		_chat_input.release_focus()
+		get_viewport().set_input_as_handled()
+
+
+## Online: a banner in the middle of the screen while the connection is down ("" hides it).
+func set_connection_banner(text: String) -> void:
+	if _conn_banner == null:
+		_conn_banner = Label.new()
+		_conn_banner.add_theme_font_size_override("font_size", 22)
+		_conn_banner.add_theme_color_override("font_color", ErTheme.WARN)
+		_conn_banner.add_theme_color_override("font_outline_color", Color.BLACK)
+		_conn_banner.add_theme_constant_override("outline_size", 6)
+		_conn_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_conn_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_conn_banner)
+		dock(_conn_banner, Vector2(0.5, 0.3), Vector2(0, 0))
+	_conn_banner.text = text
+	_conn_banner.visible = not text.is_empty()
 
 
 func _build_buttons() -> void:
@@ -585,6 +640,10 @@ func set_missing_asset(text: String) -> void:
 
 # ---------------------------------------------------------------- log & events
 
+static func _escape_bb(t: String) -> String:
+	return t.replace("[", "[lb]")
+
+
 func log_msg(text: String, col: Color = ErTheme.BEIGE) -> void:
 	_log.append_text("[color=#%s]%s[/color]\n" % [col.to_html(false), text])
 	if _log.get_paragraph_count() > LOG_LINES:
@@ -635,6 +694,10 @@ func on_event(ev: Dictionary) -> void:
 			close_shop()
 		"error":
 			show_error(str(ev.error))
+		"chat":
+			log_msg("[%s] %s" % [str(ev.get("from", "?")), _escape_bb(str(ev.get("text", "")))], ErTheme.BEIGE.lightened(0.2))
+		"net_error":
+			log_msg(tr("ONL_SERVER_SAID") % Online.error_text(str(ev.get("code", ""))), ErTheme.WARN)
 		"death":
 			if int(ev.entity) == sim.player.id:
 				_death_text.text = tr("DEATH_TEXT")

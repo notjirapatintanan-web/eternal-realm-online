@@ -118,3 +118,8 @@ The Web export is rebuilt and smoke-tested in CI on every push, plus a manual br
 | 4 | Game server: **(ก)** run locally/in the dev container first (free; 2-player tests; not reachable from outside). Paid hosting needs a later approval |
 | 5 | 3 characters per account; names 3–16 characters, Thai/English letters and digits, unique ignoring case, profanity filtered (server-side) |
 Phase 03 itself still starts only with the owner's go-ahead (phase gate).
+
+### Implementation notes (Phase 03, 2026-12-12)
+- **Deviation (§3 Keys):** the game server does **not** use the Supabase secret key. It signs in as a dedicated Auth account with `app_metadata.role = game_server`; RLS grants that role exactly what the server needs. Reason: no all-powerful key on any machine, rotation in the dashboard, smaller blast radius. Details: SERVER_ARCHITECTURE.md.
+- Tables actually created: `characters` (save jsonb with versioning, lease columns) and `game_servers`; `private.banned_words`. Item instances/ledger tables are later work (Phase 05); items live in the character save with unique uids for now.
+- Supabase project: `fswxnwnrrilfwafbeaxc` (free plan, Singapore), created via the connector. Game server runs locally (owner answer 4 ก).

@@ -35,7 +35,7 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   await shot('web_menu');
 
   // --- Phase 02: play
-  await page.mouse.click(800, 329); // Start / Continue - Greenwood
+  await page.mouse.click(800, 357); // Start / Continue - Greenwood (P03: 'Play Online' sits above it)
   await page.waitForTimeout(7000);
   await shot('web_game_village');
   // Greenwood Village G02 (48x48): spawn (24.5,27.5) -> straight south along
@@ -94,7 +94,7 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   check(!!(m1 && m2 && m1[1] === m2[2] && m1[2] === m2[1] && m1[3] === m2[3]), `save survives a page reload (saved: ${m1 && m1.slice(1).join('/')}, loaded: ${m2 && [m2[2], m2[1], m2[3]].join('/')})`);
   await page.waitForTimeout(3000);
   await shot('web_menu_after_reload');
-  await page.mouse.click(800, 329); // Continue
+  await page.mouse.click(800, 357); // Continue
   await page.waitForTimeout(7000);
   await shot('web_game_continued');
   await page.keyboard.press('Escape');
@@ -103,19 +103,19 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   await page.waitForTimeout(3000);
 
   // --- Phase 01 regression: test scene, Studio, Thai menu
-  await page.mouse.click(800, 548); // Isometric Test Scene
+  await page.mouse.click(800, 576); // Isometric Test Scene
   await page.waitForTimeout(6000);
   await page.mouse.click(1100, 560);
   await page.waitForTimeout(1500);
   await shot('web_scene_walking');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(2000);
-  await page.mouse.click(800, 492); // Studio
+  await page.mouse.click(800, 520); // Studio
   await page.waitForTimeout(8000);
   await shot('web_studio');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(2000);
-  await page.mouse.click(800, 604); // Language -> Thai
+  await page.mouse.click(800, 632); // Language -> Thai
   await page.waitForTimeout(1500);
   await shot('web_menu_th');
 

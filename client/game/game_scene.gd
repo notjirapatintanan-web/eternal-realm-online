@@ -18,6 +18,10 @@ static var start_mode := "continue"
 ## (the builder put the draft into GameData.content) and nothing is saved.
 static var playtest_map := ""
 static var playtest_return := ""
+## Phase 03: set by the online lobby. The world comes from the zone server
+## (Online.net_sim); nothing is saved locally.
+static var online := false
+const LOBBY := "res://client/scenes/online_lobby.tscn"
 
 var db: ContentDB
 var sim: WorldSim
@@ -59,17 +63,25 @@ func _ready() -> void:
 	if not db.is_valid():
 		_show_fatal("Content errors:\n" + "\n".join(db.errors))
 		return
-	sim = WorldSim.new(db)
 	var data: Dictionary = {}
-	if start_mode != "new" and playtest_map.is_empty():
-		data = LocalSave.load_data(SAVE_SLOT)
-	var fresh := data.is_empty()
-	if fresh:
-		data = WorldSim.new_character_data(db, tr("DEFAULT_NAME"))
-	if not playtest_map.is_empty():
-		data.character["map"] = playtest_map
-		data.character["spawn"] = "default"
-	load_problems = sim.load_character(data)
+	var fresh := false
+	if online:
+		var ns: NetSim = Online.net_sim
+		if ns == null or not ns.connected or ns.player == null:
+			_show_fatal("Not connected to a game server.")
+			return
+		sim = ns
+	else:
+		sim = WorldSim.new(db)
+		if start_mode != "new" and playtest_map.is_empty():
+			data = LocalSave.load_data(SAVE_SLOT)
+		fresh = data.is_empty()
+		if fresh:
+			data = WorldSim.new_character_data(db, tr("DEFAULT_NAME"))
+		if not playtest_map.is_empty():
+			data.character["map"] = playtest_map
+			data.character["spawn"] = "default"
+		load_problems = sim.load_character(data)
 	_autosave_interval = float(db.b("save", "autosave_interval", 30.0))
 
 	ground = Polygon2D.new()
@@ -131,8 +143,11 @@ func _ready() -> void:
 		_apply_effects())
 	_rebuild_map()
 	sim.take_events()   # initial map_changed already applied
-	hud.log_msg(tr("MSG_WELCOME_NEW") if fresh else tr("MSG_WELCOME_BACK"), ErTheme.GOLD_BRIGHT)
-	hud.log_msg(tr("MSG_PROTOTYPE_NOTE"), ErTheme.STEEL)
+	if online:
+		_setup_online()
+	else:
+		hud.log_msg(tr("MSG_WELCOME_NEW") if fresh else tr("MSG_WELCOME_BACK"), ErTheme.GOLD_BRIGHT)
+		hud.log_msg(tr("MSG_PROTOTYPE_NOTE"), ErTheme.STEEL)
 	hud.log_msg(tr("MSG_CONTROLS"), ErTheme.BEIGE)
 	if not playtest_map.is_empty():
 		hud.log_msg("WORLD BUILDER PLAYTEST — %s (draft). Progress is NOT saved. Esc -> back to the builder." % playtest_map, ErTheme.WARN)
@@ -154,7 +169,7 @@ func _show_fatal(text: String) -> void:
 
 ## Intent gateway: the only way this scene changes game state.
 func _send(cmd: String, args: Array = []) -> Dictionary:
-	var res: Dictionary = sim.callv("cmd_" + cmd, args)
+	var res: Dictionary = (sim as NetSim).request(cmd, args) if sim is NetSim else sim.callv("cmd_" + cmd, args)
 	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
 		hud.show_error(str(res.error))
 	return res
@@ -240,10 +255,18 @@ func _prop_color(kind: String) -> Color:
 
 
 func _add_entity_view(e: SimEntity) -> void:
-	if e.kind == SimEntity.PLAYER:
+	if e.kind == SimEntity.PLAYER and e.id == sim.player.id:
 		return
 	var v: WorldViews.EntityView
-	if e.kind == SimEntity.MONSTER:
+	if e.kind == SimEntity.PLAYER:
+		# Another player (online): the same official Novice art, with a name tag.
+		var pv := WorldViews.PlayerView.new()
+		pv.setup(PLAYER_MANIFEST)
+		pv.display_name = e.display_name
+		if not e.alive:
+			pv.play_death()
+		v = pv
+	elif e.kind == SimEntity.MONSTER:
 		var mv := WorldViews.MonsterView.new()
 		mv.setup(db.monster(e.def_id))
 		mv.set_hp(e.hp, e.max_hp())
@@ -304,11 +327,20 @@ func _process(delta: float) -> void:
 		var z := lerpf(camera.zoom.x, zoom_target, 1.0 - exp(-float(cam_cfg.get("zoom_smoothing", 10.0)) * delta))
 		camera.zoom = Vector2(z, z)
 	player_view.sync(sim.player, delta)
+	if online:
+		_sync_remote_views()
 	for id in views:
 		if views[id] is WorldViews.MonsterView:
 			var me: SimEntity = sim.entity(id)
 			if me != null:
 				(views[id] as WorldViews.MonsterView).sync(me, delta)
+		elif views[id] is WorldViews.PlayerView:
+			var pe: SimEntity = sim.entity(id)
+			var rv := views[id] as WorldViews.PlayerView
+			if pe != null:
+				if pe.alive and rv.dead:
+					rv.play_respawn()   # other players' respawns arrive as state, not events
+				rv.sync(pe, delta)
 	_update_hover()
 	for id in views:
 		views[id].selected = id == _selected
@@ -316,7 +348,7 @@ func _process(delta: float) -> void:
 	hud.set_missing_asset(("MISSING ASSET: " + player_view.renderer.missing_reason + " (showing " + player_view.renderer.current_key() + ", never mirrored)") if player_view.renderer.is_missing else "")
 	hud.update_frame()
 	_autosave_t += delta
-	if _autosave_t >= _autosave_interval:
+	if _autosave_t >= _autosave_interval and not online:
 		save_game(false)
 
 
@@ -334,6 +366,7 @@ func _poll_keyboard() -> void:
 func _handle_event(ev: Dictionary) -> void:
 	match str(ev.type):
 		"map_changed":
+			player_view.entity_id = sim.player.id   # online: a new zone gives a new entity id
 			_rebuild_map()
 			save_game(false)
 		"attack":
@@ -345,7 +378,9 @@ func _handle_event(ev: Dictionary) -> void:
 					# No attack frames at all: placeholder slash so the swing is visible.
 					var dir := iso.world_to_screen_vector(Direction8.to_world_vector(str(ev.facing)))
 					player_view.add_child(WorldViews.SwingFx.new(dir))
-			elif views.has(src) and dst != null:
+			elif views.has(src) and views[src] is WorldViews.PlayerView:
+				(views[src] as WorldViews.PlayerView).play_action("attack_normal", str(ev.facing), float(ev.motion))
+			elif views.has(src) and dst != null and views[src] is WorldViews.MonsterView:
 				var a: SimEntity = sim.entity(src)
 				var amv := views[src] as WorldViews.MonsterView
 				if amv.has_real_art():
@@ -366,6 +401,8 @@ func _handle_event(ev: Dictionary) -> void:
 			if id == sim.player.id:
 				player_view.play_death()
 				_mouse_held = false
+			elif views.has(id) and views[id] is WorldViews.PlayerView:
+				(views[id] as WorldViews.PlayerView).play_death()
 			elif views.has(id):
 				(views[id] as WorldViews.MonsterView).die()
 				if _selected == id:
@@ -417,6 +454,9 @@ func _on_damage(ev: Dictionary) -> void:
 	if to_player:
 		player_view.play_hit(0.25)
 		_float_at(target, str(amount), Color("e0574f"), 18, -110)
+	elif target is WorldViews.PlayerView:
+		(target as WorldViews.PlayerView).play_hit(0.25)
+		_float_at(target, str(amount), Color("e0a07a"), 16, -110)
 	else:
 		var mv := target as WorldViews.MonsterView
 		if amount > 0:
@@ -584,6 +624,10 @@ var _exit_saved := false
 
 
 func save_game(manual: bool) -> void:
+	if online:
+		if manual:
+			hud.log_msg(tr("ONL_SERVER_SAVES"), ErTheme.STEEL)
+		return
 	if sim == null or sim.player == null or not playtest_map.is_empty():
 		return
 	_autosave_t = 0.0
@@ -596,6 +640,11 @@ func save_game(manual: bool) -> void:
 
 
 func _back_to_menu() -> void:
+	if online:
+		_exit_saved = true
+		Online.leave_world()   # the server writes the final save
+		get_tree().change_scene_to_file(LOBBY)
+		return
 	save_game(false)
 	_exit_saved = true
 	if not playtest_map.is_empty():
@@ -606,6 +655,40 @@ func _back_to_menu() -> void:
 		get_tree().change_scene_to_file(back)
 		return
 	get_tree().change_scene_to_file(MENU)
+
+
+# ---------------------------------------------------------------- online (Phase 03)
+
+func _setup_online() -> void:
+	hud.enable_chat(func(text: String) -> bool: return (sim as NetSim).send_chat(text))
+	hud.log_msg(tr("ONL_JOINED") % [str(sim.character.name), Online.server_label()], ErTheme.GOLD_BRIGHT)
+	hud.log_msg(tr("ONL_CHAT_HINT"), ErTheme.STEEL)
+	var net: NetClient = Online.net
+	net.connection_lost.connect(func() -> void:
+		hud.set_connection_banner(tr("ONL_RECONNECTING"))
+		hud.log_msg(tr("ONL_RECONNECTING"), ErTheme.WARN))
+	net.reconnected.connect(func() -> void:
+		hud.set_connection_banner("")
+		hud.log_msg(tr("ONL_RECONNECTED"), ErTheme.GOOD))
+	net.gave_up.connect(func(code: String) -> void:
+		hud.set_connection_banner(tr("ONL_DISCONNECTED") % Online.error_text(code))
+		hud.log_msg(tr("ONL_DISCONNECTED") % Online.error_text(code), ErTheme.BAD))
+
+
+## Views follow the server's entity set (other players join / leave).
+func _sync_remote_views() -> void:
+	for e: SimEntity in sim.entities.values():
+		if not views.has(e.id) and e.id != sim.player.id:
+			_add_entity_view(e)
+	for id: int in views.keys():
+		if not sim.entities.has(id):
+			(views[id] as Node).queue_free()
+			views.erase(id)
+			if _selected == id:
+				_selected = -1
+	for lid: int in sim.loot.keys():
+		if not loot_views.has(lid):
+			_add_loot_view(sim.loot[lid])
 
 
 func _notification(what: int) -> void:

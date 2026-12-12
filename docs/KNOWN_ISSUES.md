@@ -1,6 +1,6 @@
 # Known Issues
 
-Last verified: 2026-12-12 (Phase 02 test pass + action pack + Greenwood G01/G02).
+Last verified: 2026-12-12 (Phase 03 multiplayer foundation).
 
 ## Fixed in the verification pass
 | ID | Issue |
@@ -124,3 +124,18 @@ Measured with `tools/asset_audit` and frame analysis; seen in the game captures 
 | G8 | Minimap is small and schematic (no map art) | polish with map art |
 | G9 | Simulation RNG seed is random per session (deterministic for a given seed; tests fix the seed) | server owns the seed in Phase 03 |
 | G10 | Performance only measured with software rendering in this container (llvmpipe ≈28 FPS game scene; SwiftShader ≈10 FPS) | owner PC measurement |
+
+## Phase 03 — Multiplayer foundation (2026-12-12)
+| ID | Severity | Issue | Plan |
+|---|---|---|---|
+| MP1 | Medium | No client-side prediction: your own character moves after ~100–200 ms (interpolation + round trip). Fine on LAN; noticeable on high ping | add prediction for own movement in a later network pass |
+| MP2 | Medium | Server is reachable only on the same machine/LAN with `ws://`; browsers on an `https://` page need `wss://` (TLS) | TLS reverse proxy when hosting is approved |
+| MP3 | Medium | A server crash loses up to 30 s of progress; the character stays locked for up to 90 s (lease) | shorter lease + item/currency transactions in Phase 05 |
+| MP4 | Low | Chat is per map only (no world/party/whisper channels); no mute/report | Phase 07 social |
+| MP5 | Low | Interest management = whole map (fine for the current small maps and few players); no load test yet — **no player-count claim** | spatial grid + load test (Phase 11/12) |
+| MP6 | Owner | Supabase "leaked password protection" is off (Security Advisor WARN) | enable in Dashboard → Authentication if your plan allows |
+| MP7 | Owner | Supabase default: new accounts must confirm their e-mail before the first sign-in (the lobby says so). The built-in mailer is limited to a few e-mails per hour and is for testing only; the test accounts were created confirmed via SQL | before opening to the public: set up your own SMTP (Dashboard → Authentication → SMTP) or turn confirmation off for closed testing |
+| MP8 | Low | `run_server_windows.bat` reads `.env` line by line; passwords containing `"`, `^`, `&` or `%` may break it | use a password without those characters or set the variables in the system |
+| MP9 | Low | `game_servers.players` updates only with the 30 s heartbeat; a server that stops without a clean shutdown is hidden by the client after 120 s | — |
+| MP10 | Info | Female character creation disabled (no art) | needs the female Novice pack |
+| MP11 | Info | Single-player (offline) mode still uses the local save; online characters and local saves are separate | by design for the prototype |

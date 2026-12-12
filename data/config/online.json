@@ -1,0 +1,11 @@
+{
+ "_comment": "Public client settings for online play (Phase 03). Only the project URL and the PUBLISHABLE key belong here (safe to ship: Row Level Security protects the data). Secret / service-role keys never go in the client or in git.",
+ "supabase_url": "https://fswxnwnrrilfwafbeaxc.supabase.co",
+ "publishable_key": "sb_publishable_I6ScL5_16Zv4AH9ZRT2OQA_cbCgQYKA",
+ "protocol": 1,
+ "fallback_servers": [
+  {"id": "local", "name": "Local server (this computer)", "url": "ws://127.0.0.1:8765"}
+ ],
+ "request_timeout": 15.0,
+ "remember_session": true
+}

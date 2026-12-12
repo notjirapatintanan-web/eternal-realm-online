@@ -1,0 +1,24 @@
+{
+  "_doc": "Zone server tunables (docs/SERVER_ARCHITECTURE.md). Secrets are NOT here: they come from environment variables.",
+  "port": 8765,
+  "bind": "*",
+  "server_id": "local-dev",
+  "server_name": "Local development server",
+  "public_url": "ws://127.0.0.1:8765",
+  "region": "local",
+  "max_players": 50,
+  "snapshot_rate": 15,
+  "max_fps": 60,
+  "save_interval": 30,
+  "lease_seconds": 90,
+  "heartbeat_interval": 30,
+  "hello_timeout": 10,
+  "idle_timeout": 45,
+  "limits": {
+    "cmd_per_second": 30,
+    "cmd_burst": 60,
+    "chat_per_second": 0.5,
+    "chat_burst": 3,
+    "max_dropped_before_kick": 300
+  }
+}

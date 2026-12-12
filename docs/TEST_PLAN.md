@@ -153,3 +153,22 @@ Owner checklist (Godot 4.3 editor → F5 → main menu → **World Builder Studi
 7. Playtest → walk around the draft → Esc → back in the builder with the draft.
 8. Publish (type your name) → the game shows the change; History lists the old version; Roll back restores it. `data/gm_audit_log.jsonl` has the entries.
 9. New… / Duplicate… / Resize… a map; Export / Import JSON.
+
+## Phase 03 — Multiplayer foundation (2026-12-12)
+Automated (no network): `ER_TEST_FILTER=p03 godot --headless --path . res://tests/run_tests.tscn` — multiplayer WorldSim (5), zone server over real WebSockets with an in-memory backend (3: join, see each other, move, chat, refused intent, save+lease release, bad token / not owner / command before hello kicked, duplicate login, portal transfer, kill + EXP, reconnect), accounts/name rules/codec/lobby (3).
+Live (real Supabase, server running): `ER_LIVE_A_EMAIL=… ER_LIVE_A_PASSWORD=… ER_LIVE_B_EMAIL=… ER_LIVE_B_PASSWORD=… godot --headless --path . res://tests/live/live_two_players.tscn`.
+Browser two tabs: `ER_A_EMAIL=… ER_A_PASSWORD=… ER_B_EMAIL=… ER_B_PASSWORD=… node tools/web/online_test.js <out> http://127.0.0.1:8060/index.html`.
+Last run (2026-12-12): full suite 127 tests / 2613 checks / 0 failed; live two-player PASS; browser two-tab PASS (0 script errors).
+
+Owner checklist (server running on your PC, two browser windows — one normal, one private/incognito):
+1. Main menu → **Play Online** → Create account (real e-mail + password, at least 6 characters) → open the confirmation e-mail → back in the game press Sign in.
+2. Create a character: try a 2-letter name, a symbol, a rude word, a name already used (any case) → each refused with a reason; a good Thai or English name works. 3 slots max.
+3. Pick the server "local-dev" → Enter the world → you are in Greenwood.
+4. In the second window sign in with another account, create a character, enter → both windows show each other with name tags; walking in one moves the character in the other.
+5. Press Enter, type a chat message (Thai works) → shown in both windows.
+6. Kill a slime in the Training Ground → EXP/loot in your window only; the other player sees the fight.
+7. Teleport / walk through the portal → the other window no longer shows you; come back → visible again.
+8. Esc → back to menu → sign in again → Enter → same place, level, items.
+9. Log in with the same character in the second window → the first is told "logged in from another window".
+10. Stop the server while playing → "connection lost, reconnecting…" banner; start it again → you are back.
+11. Delete a character (type the name to confirm).

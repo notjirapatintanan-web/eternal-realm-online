@@ -6,7 +6,7 @@ MENU_QUIT,Quit,ออก
 MENU_GM_STUDIO,GM Studio — Monster Editor (local),GM Studio — แก้ไขมอนสเตอร์ (เฉพาะเครื่องผู้พัฒนา)
 MENU_WORLD_BUILDER,World Builder Studio (local),World Builder Studio — สร้าง/แก้แผนที่ (เฉพาะเครื่องผู้พัฒนา)
 MENU_LANGUAGE,Language: English,ภาษา: ไทย
-MENU_PHASE,"Phase 02 — Core Gameplay (local prototype, placeholder environment art)",เฟส 02 — ระบบเกมหลัก (ต้นแบบออฟไลน์ ฉากยังเป็นภาพชั่วคราว)
+MENU_PHASE,Phase 03 — Multiplayer foundation (online: account + zone server; offline prototype still available),เฟส 03 — พื้นฐานผู้เล่นหลายคน (ออนไลน์: บัญชี + เซิร์ฟเวอร์ ยังเล่นแบบออฟไลน์ได้)
 MENU_PLAY_CONTINUE,Continue — Greenwood,เล่นต่อ — กรีนวูด
 MENU_PLAY_NEW,Start — Greenwood,เริ่มเล่น — กรีนวูด
 MENU_NEW_CHARACTER,New character (erase local save),สร้างตัวละครใหม่ (ลบเซฟในเครื่อง)
@@ -97,7 +97,7 @@ MSG_SAVED,Game saved.,บันทึกเกมแล้ว
 MSG_SAVE_FAILED,Save failed: %s,บันทึกไม่สำเร็จ: %s
 MSG_WELCOME_NEW,"A new Novice arrives in Greenwood Village. Talk to Old Bram, then cross the river bridge south to the Training Ground.",โนวิสคนใหม่มาถึงหมู่บ้านกรีนวูด ลองคุยกับบรัมผู้เฒ่า แล้วข้ามสะพานแม่น้ำไปลานฝึกทางใต้
 MSG_WELCOME_BACK,Welcome back. Progress loaded from this browser/computer.,ยินดีต้อนรับกลับ โหลดความคืบหน้าจากเบราว์เซอร์/เครื่องนี้แล้ว
-MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Greenwood Village uses the official environment art (G03 prototype); NPC figures and the Outskirts field are still PLACEHOLDERS.",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น หมู่บ้านกรีนวูดใช้ภาพฉากจริงแล้ว (ต้นแบบ G03) ส่วนรูป NPC และทุ่งชานเมืองยังเป็นภาพชั่วคราว
+MSG_PROTOTYPE_NOTE,Local prototype: progress is saved in this browser only. Greenwood Village uses the official environment art (G03 prototype); NPC figures and the Outskirts field are still PLACEHOLDERS.,ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น หมู่บ้านกรีนวูดใช้ภาพฉากจริงแล้ว (ต้นแบบ G03) ส่วนรูป NPC และทุ่งชานเมืองยังเป็นภาพชั่วคราว
 MSG_LANGUAGE_NEXT,Language changed. Some panels update when reopened.,เปลี่ยนภาษาแล้ว บางหน้าต่างจะอัปเดตเมื่อเปิดใหม่
 LEVEL_UP,LEVEL UP!,เลเวลอัป!
 MISS,MISS,พลาด
@@ -164,5 +164,79 @@ MENU_LIGHTING,Lighting: %s (preview),แสง: %s (ทดลอง)
 FX_OFF,Off,ปิด
 FX_LOW,Low,ต่ำ
 FX_HIGH,High,สูง
-TIP_EFFECTS,"Lantern and window light, forge fire, chimney smoke, falling leaves, dust, ground mist, wind. Off / Low / High (display only).","แสงตะเกียงและหน้าต่าง ไฟเตา ควันปล่องไฟ ใบไม้ร่วง ฝุ่น หมอก ลม · ปิด / ต่ำ / สูง (เฉพาะการแสดงผล)"
-TIP_LIGHTING,"Preview of the lighting presets prepared for the future day/night cycle (display only).","ทดลองชุดแสงที่เตรียมไว้สำหรับระบบกลางวัน/กลางคืนในอนาคต (เฉพาะการแสดงผล)"
+TIP_EFFECTS,"Lantern and window light, forge fire, chimney smoke, falling leaves, dust, ground mist, wind. Off / Low / High (display only).",แสงตะเกียงและหน้าต่าง ไฟเตา ควันปล่องไฟ ใบไม้ร่วง ฝุ่น หมอก ลม · ปิด / ต่ำ / สูง (เฉพาะการแสดงผล)
+TIP_LIGHTING,Preview of the lighting presets prepared for the future day/night cycle (display only).,ทดลองชุดแสงที่เตรียมไว้สำหรับระบบกลางวัน/กลางคืนในอนาคต (เฉพาะการแสดงผล)
+MENU_PLAY_ONLINE,Play Online (account + server),เล่นออนไลน์ (บัญชี + เซิร์ฟเวอร์)
+ONL_TITLE,Eternal Realm Online — Sign in,Eternal Realm Online — เข้าสู่ระบบ
+ONL_EMAIL,E-mail,อีเมล
+ONL_PASSWORD,Password (min. 6 characters),รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)
+ONL_SIGN_IN,Sign in,เข้าสู่ระบบ
+ONL_REGISTER,Create account,สมัครสมาชิก
+ONL_BACK,Back to main menu,กลับเมนูหลัก
+ONL_SIGN_OUT,Sign out,ออกจากระบบ
+ONL_WORKING,Please wait…,กรุณารอสักครู่…
+ONL_SIGNED_IN_AS,Signed in as %s,เข้าสู่ระบบในชื่อ %s
+ONL_CONFIRM_EMAIL,"Account created. Open the confirmation e-mail, then sign in.",สร้างบัญชีแล้ว กรุณายืนยันอีเมลก่อน แล้วจึงเข้าสู่ระบบ
+ONL_CHARACTERS,Characters (%d / %d),ตัวละคร (%d / %d)
+ONL_SLOT_EMPTY,Empty slot %d,ช่องว่าง %d
+ONL_SLOT_INFO,%s — Lv %d %s,%s — เลเวล %d %s
+ONL_CREATE,Create character,สร้างตัวละคร
+ONL_DELETE,Delete,ลบ
+ONL_PLAY,Enter the world,เข้าสู่โลก
+ONL_SERVER,Server,เซิร์ฟเวอร์
+ONL_NAME,Name,ชื่อ
+ONL_NAME_RULES,"3–16 letters or digits (Thai / English), no spaces. Must be unique.",3–16 ตัวอักษรหรือตัวเลข (ไทย/อังกฤษ) ไม่มีเว้นวรรค ห้ามซ้ำ
+ONL_GENDER,Body,รูปร่าง
+ONL_MALE,Male (official Novice art),ชาย (ภาพ Novice ทางการ)
+ONL_FEMALE_DISABLED,Female — not available yet (no art),หญิง — ยังไม่เปิด (ยังไม่มีภาพ)
+ONL_DELETE_CONFIRM,Delete %s forever? Type the name to confirm:,ลบ %s ถาวรหรือไม่? พิมพ์ชื่อเพื่อยืนยัน:
+ONL_DELETE_MISMATCH,The name does not match; nothing was deleted.,ชื่อไม่ตรง ไม่ได้ลบ
+ONL_SELECT_FIRST,Select a character first.,กรุณาเลือกตัวละครก่อน
+ONL_NO_SERVER,No game server is online. Start one (see README → Online) and press Refresh.,ไม่มีเซิร์ฟเวอร์ออนไลน์ เปิดเซิร์ฟเวอร์ (ดู README → Online) แล้วกดรีเฟรช
+ONL_REFRESH,Refresh,รีเฟรช
+ONL_ERR_name_length,Name must be 3–16 characters.,ชื่อต้องยาว 3–16 ตัวอักษร
+ONL_ERR_name_characters,"Only Thai / English letters and digits, no spaces.",ใช้ได้เฉพาะตัวอักษรไทย/อังกฤษและตัวเลข ไม่มีเว้นวรรค
+ONL_ERR_name_not_allowed,This name is not allowed.,ไม่อนุญาตให้ใช้ชื่อนี้
+ONL_ERR_name_taken,This name is already taken.,ชื่อนี้มีผู้ใช้แล้ว
+ONL_ERR_slot_limit,All 3 character slots are used.,ใช้ช่องตัวละครครบ 3 ช่องแล้ว
+ONL_ERR_slot_taken,That slot is already used.,ช่องนี้ถูกใช้แล้ว
+ONL_ERR_character_online,The character is online; log out of the game first.,ตัวละครกำลังออนไลน์อยู่ ออกจากเกมก่อน
+ONL_ERR_invalid_credentials,Wrong e-mail or password.,อีเมลหรือรหัสผ่านไม่ถูกต้อง
+ONL_ERR_email_not_confirmed,Please confirm your e-mail first.,กรุณายืนยันอีเมลก่อน
+ONL_ERR_network,Cannot reach the server. Check the internet connection.,เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ต
+ONL_ERR_not_configured,Online play is not configured in this build.,บิลด์นี้ยังไม่ได้ตั้งค่าการเล่นออนไลน์
+ONL_ERR_generic,Error: %s,ข้อผิดพลาด: %s
+ONL_SERVER_SAVES,Online: the game server saves your character automatically.,ออนไลน์: เซิร์ฟเวอร์บันทึกตัวละครให้อัตโนมัติ
+ONL_JOINED,%s entered the world on %s.,%s เข้าสู่โลกที่เซิร์ฟเวอร์ %s
+ONL_CHAT_HINT,Press Enter to chat with players on this map.,กด Enter เพื่อแชตกับผู้เล่นในแผนที่นี้
+ONL_CHAT_PLACEHOLDER,Enter = chat (this map),Enter = แชต (แผนที่นี้)
+ONL_CHAT_NOT_SENT,Message not sent (not connected).,ส่งข้อความไม่ได้ (ไม่ได้เชื่อมต่อ)
+ONL_RECONNECTING,Connection lost — reconnecting…,การเชื่อมต่อหลุด — กำลังเชื่อมต่อใหม่…
+ONL_RECONNECTED,Reconnected.,เชื่อมต่อใหม่สำเร็จ
+ONL_DISCONNECTED,Disconnected: %s — Esc → menu to return to the lobby.,ตัดการเชื่อมต่อ: %s — กด Esc → เมนู เพื่อกลับล็อบบี้
+ONL_SERVER_SAID,Server: %s,เซิร์ฟเวอร์: %s
+ONL_ERR_bad_token,Session expired. Sign in again.,เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่
+ONL_ERR_not_owner,That character belongs to another account.,ตัวละครนี้เป็นของบัญชีอื่น
+ONL_ERR_no_character,Character not found.,ไม่พบตัวละคร
+ONL_ERR_already_online,This character is online on another server. Try again in about 90 seconds.,ตัวละครนี้ออนไลน์อยู่ที่เซิร์ฟเวอร์อื่น ลองใหม่ในอีกประมาณ 90 วินาที
+ONL_ERR_logged_in_elsewhere,This character logged in from another window.,ตัวละครนี้ถูกเข้าเล่นจากหน้าต่างอื่น
+ONL_ERR_server_full,The server is full.,เซิร์ฟเวอร์เต็ม
+ONL_ERR_protocol_mismatch,Game version does not match the server. Reload the page.,เวอร์ชันเกมไม่ตรงกับเซิร์ฟเวอร์ กรุณาโหลดหน้าใหม่
+ONL_ERR_connect_failed,Cannot connect to the game server.,เชื่อมต่อเซิร์ฟเวอร์เกมไม่ได้
+ONL_ERR_connect_timeout,The game server did not answer.,เซิร์ฟเวอร์เกมไม่ตอบสนอง
+ONL_ERR_connection_closed,The game server closed the connection.,เซิร์ฟเวอร์เกมปิดการเชื่อมต่อ
+ONL_ERR_idle_timeout,Disconnected for inactivity.,ถูกตัดการเชื่อมต่อเพราะไม่มีการตอบสนอง
+ONL_ERR_rate_limited,Too many actions too fast.,ส่งคำสั่งเร็วเกินไป
+ONL_ERR_lease_lost,Another server took over this character.,เซิร์ฟเวอร์อื่นรับตัวละครนี้ไปแล้ว
+ONL_ERR_server_shutdown,The server is shutting down.,เซิร์ฟเวอร์กำลังปิด
+ONL_ERR_replaced,This character logged in from another window.,ตัวละครนี้ถูกเข้าเล่นจากหน้าต่างอื่น
+ONL_ERR_chat_too_fast,You are chatting too fast.,แชตเร็วเกินไป
+ONL_ERR_not_connected,Not connected to the game server.,ไม่ได้เชื่อมต่อเซิร์ฟเวอร์เกม
+ONL_ERR_user_already_exists,An account with this e-mail already exists.,มีบัญชีที่ใช้อีเมลนี้แล้ว
+ONL_ERR_weak_password,Password is too weak (min. 6 characters).,รหัสผ่านง่ายเกินไป (อย่างน้อย 6 ตัวอักษร)
+ONL_ERR_email_address_invalid,This e-mail address is not accepted.,ไม่รับอีเมลนี้
+ONL_ERR_over_email_send_rate_limit,Too many sign-ups right now. Try again later.,สมัครสมาชิกบ่อยเกินไป กรุณาลองใหม่ภายหลัง
+ONL_ERR_validation_failed,Please check the e-mail and password.,กรุณาตรวจสอบอีเมลและรหัสผ่าน
+ONL_TITLE_CHARS,Eternal Realm Online — Characters,Eternal Realm Online — ตัวละคร
+ONL_HINT_EMPTY,Empty slot selected: Create character is available; Delete and Enter need a character.,เลือกช่องว่างอยู่: สร้างตัวละครได้ ส่วนลบและเข้าสู่โลกต้องเลือกช่องที่มีตัวละคร
+ONL_HINT_USED,"Slot in use: Enter the world or Delete. To create, select an empty slot.",ช่องนี้มีตัวละครแล้ว: เข้าสู่โลกหรือลบได้ ถ้าจะสร้างใหม่ให้เลือกช่องว่าง

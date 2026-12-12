@@ -1,7 +1,7 @@
 # Eternal Realm Online
 
 Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-direction sprites, real-time combat, Thai/English). Plays in a web browser (Godot Web export, WebGL 2) — architecture: [docs/WEB_PLATFORM_PLAN.md](docs/WEB_PLATFORM_PLAN.md).
-**Current state (v0.6.0, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)):** Phase 02 local prototype + **Greenwood Village G01–G05** (G05 = World Builder Studio, a local owner map editor) — the 48×48 starting town built from the owner's hand-painted pack (NPCs with shops/heal/teleport, Training Ground with Corrupted Slimes, river and bridge, lantern/window light, smoke, leaves, mist, Day/Dusk/Night preview). Real-time combat, EXP/levels, loot, inventory/equipment, local save. Single-player; accounts and multiplayer start in Phase 03. NPC figures and the Outskirts field are still labelled placeholders.
+**Current state (v0.7.0, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)):** **Phase 03 multiplayer foundation** — Supabase accounts, 3 character slots, an authoritative Godot zone server over WebSocket, several players on the same map with chat and server-side saves (see "Online" below). Before that: Phase 02 local prototype + **Greenwood Village G01–G05** (G05 = World Builder Studio, a local owner map editor) — the 48×48 starting town built from the owner's hand-painted pack (NPCs with shops/heal/teleport, Training Ground with Corrupted Slimes, river and bridge, lantern/window light, smoke, leaves, mist, Day/Dusk/Night preview). Real-time combat, EXP/levels, loot, inventory/equipment, local save. Offline single-player mode is still available. NPC figures and the Outskirts field are still labelled placeholders.
 
 **Repository:** https://github.com/notjirapatintanan-web/eternal-realm-online (private, branch `main`).
 
@@ -89,6 +89,22 @@ node tools/web/smoke_test.js /tmp/er_web http://127.0.0.1:8060/index.html
 3. Every push to `main` runs `.github/workflows/web.yml`: secret check → import → unit tests → Web export → deploy. The URL appears in the workflow summary (`https://<user>.github.io/<repo>/`).
 
 Supabase and the game server are not connected yet (milestones W1/W2). Server settings template: `.env.example` — never commit a real `.env` or any secret key.
+
+## Online (Phase 03) / เล่นออนไลน์
+Three parts: the game client (browser or Godot), the **zone server** (Godot headless, this repo's `server/`) and **Supabase** (accounts + saves). Details: [docs/SERVER_ARCHITECTURE.md](docs/SERVER_ARCHITECTURE.md).
+
+1. **Server account (once).** Supabase Dashboard → Authentication → Users → *Add user* (e-mail + long password, "auto confirm"). Then SQL editor: `select private.make_game_server('that-email');`
+2. **`.env` (server computer only, never committed):** copy `.env.example` to `.env` and fill in `GAME_SERVER_EMAIL` / `GAME_SERVER_PASSWORD`. No secret/service-role key is used anywhere.
+3. **Start the server** (keep the window open):
+
+```bash
+GODOT=/path/to/godot server/run_server.sh
+```
+
+   Windows: `set GODOT=C:\path\to\Godot_v4.3-stable_win64_console.exe` then `server\run_server_windows.bat`. It prints `listening on *:8765` and registers itself in `game_servers`.
+4. **Play:** run the web build (see below) or the project → *Play Online* → sign in / create account → create a character → choose *local-dev* → *Enter the world*. For a second player on the same PC open a second browser window in private/incognito mode (or a second Godot window) with another account.
+
+The client finds servers in `game_servers` (heartbeat < 2 min) and falls back to `ws://127.0.0.1:8765` (`data/config/online.json`). Server tunables: `data/config/server.json`. Over the internet the server needs `wss://` (TLS) — not set up yet (KNOWN_ISSUES MP2).
 
 ## Git / GitHub notes
 - `git clone https://github.com/notjirapatintanan-web/eternal-realm-online.git`, then open `project.godot` in Godot 4.3 (first import ~1 min).

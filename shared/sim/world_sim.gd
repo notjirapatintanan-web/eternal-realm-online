@@ -35,6 +35,40 @@ var item_ready_at := 0.0
 var portal_ready_at := 0.0
 var _closed_portal_id := ""     ## disabled portal marker the player stands on (notice once per visit)
 
+## Multi-player zone mode (Phase 03, zone server). One WorldSim = one map.
+## Every per-player field above (player, character, inventory, item_ready_at,
+## portal_ready_at, _closed_portal_id) is the CURRENT player's; _use(pid)
+## switches it, so the single-player rules run unchanged for each player.
+var multi := false
+var players: Dictionary = {}    ## pid (player entity id) -> PlayerCtx
+var cur_pid := -1
+var _transfers: Array = []      ## [{pid, data}] players that left for another map
+
+## Events only the acting player receives (everything else is seen by the zone).
+const PERSONAL_EVENTS := ["map_changed", "portal", "portal_closed", "npc_dialogue", "exp", "exp_lost", "gold",
+	"level_up", "stats_changed", "inventory_changed", "pickup", "error", "healed_by_npc", "shop_bought",
+	"shop_sold", "teleport", "item_used", "regen", "player_respawn", "transfer"]
+
+## Network command surface: name -> argument types. Anything else is rejected.
+const COMMANDS := {
+	"move": [TYPE_VECTOR2], "set_input": [TYPE_VECTOR2], "set_running": [TYPE_BOOL],
+	"attack": [TYPE_INT], "pickup": [TYPE_INT], "interact": [TYPE_INT], "stop": [],
+	"npc_service": [TYPE_INT, TYPE_STRING], "shop_buy": [TYPE_INT, TYPE_STRING, TYPE_INT],
+	"shop_sell": [TYPE_INT, TYPE_INT, TYPE_INT], "teleport": [TYPE_INT, TYPE_STRING],
+	"use_item": [TYPE_INT], "equip": [TYPE_INT], "unequip": [TYPE_STRING],
+	"move_item": [TYPE_INT, TYPE_INT], "split_item": [TYPE_INT, TYPE_INT], "sort_inventory": [],
+	"drop_item": [TYPE_INT, TYPE_INT], "respawn": [],
+}
+
+
+class PlayerCtx extends RefCounted:
+	var player: SimEntity
+	var character: Dictionary
+	var inventory: Inventory
+	var item_ready_at := 0.0
+	var portal_ready_at := 0.0
+	var closed_portal_id := ""
+
 var _next_id := 1
 var _accum := 0.0
 var _events: Array = []
@@ -91,6 +125,14 @@ static func new_character_data(p_db: ContentDB, char_name: String, class_id: Str
 ## (bad entries are repaired or dropped, never trusted blindly).
 func load_character(data: Dictionary) -> Array:
 	var errors: Array = []
+	var where := _load_player(data, errors)
+	_enter_map(str(where.map), str(where.spawn), where.pos)
+	return errors
+
+
+## Builds player/character/inventory from (untrusted) save data. Returns where
+## the character wants to be: {map, spawn, pos (Vector2(-1,-1) = use spawn)}.
+func _load_player(data: Dictionary, errors: Array) -> Dictionary:
 	var c: Dictionary = data.get("character", {})
 	var class_id := str(c.get("class_id", "cls_novice"))
 	if not db.classes.has(class_id):
@@ -137,8 +179,27 @@ func load_character(data: Dictionary) -> Array:
 		c = c.duplicate()
 		c["spawn"] = str(dd.get("respawn_spawn", "default"))
 		pos = null
-	_enter_map(map_id, str(c.get("spawn", "default")), Vector2(float(pos[0]), float(pos[1])) if pos is Array and (pos as Array).size() == 2 else Vector2(-1, -1))
-	return errors
+	var at := Vector2(-1, -1)
+	if pos is Array and (pos as Array).size() == 2:
+		at = Vector2(float(pos[0]), float(pos[1]))
+		if not at.is_finite():
+			at = Vector2(-1, -1)
+	return {"map": map_id, "spawn": str(c.get("spawn", "default")), "pos": at}
+
+
+## Map a saved character belongs on (what _load_player resolves): dead -> the
+## respawn map, unknown map -> the class starting map. Used by the zone server.
+static func resolve_map(p_db: ContentDB, data: Dictionary) -> String:
+	var c: Dictionary = data.get("character", {})
+	if c.has("hp") and int(c.get("hp", 1)) <= 0:
+		var dm := str(p_db.balance.get("death", {}).get("respawn_map", ""))
+		if p_db.maps.has(dm):
+			return dm
+	var m := str(c.get("map", ""))
+	if p_db.maps.has(m):
+		return m
+	var cls: Dictionary = p_db.classes.get(str(c.get("class_id", "cls_novice")), p_db.classes.get("cls_novice", {}))
+	return str(cls.get("starting_map", ""))
 
 
 ## Serialisable character state (local save now, database row in Phase 03).
@@ -157,9 +218,25 @@ func to_save() -> Dictionary:
 # =========================================================================
 
 func _enter_map(map_id: String, spawn_name: String, at: Vector2 = Vector2(-1, -1)) -> void:
+	if multi:
+		if map_id != map.id:
+			_transfer(map_id, spawn_name)
+			return
+		_place_player(spawn_name, at)   # same map (teleport / respawn here)
+		portal_ready_at = time + PORTAL_COOLDOWN
+		_emit({"type": "map_changed", "map": map.id})
+		return
 	entities.clear()
 	loot.clear()
 	map = MapDef.from_dict(db.maps[map_id])
+	_place_player(spawn_name, at)
+	entities[player.id] = player
+	_populate_map()
+	portal_ready_at = time + PORTAL_COOLDOWN
+	_emit({"type": "map_changed", "map": map.id})
+
+
+func _place_player(spawn_name: String, at: Vector2) -> void:
 	var p := at if (at.x >= 0.0 and map.nav.is_walkable_circle(at, player.radius)) else map.spawn_point(spawn_name)
 	if not map.nav.is_walkable_circle(p, player.radius):
 		var cell := map.nav.nearest_open_cell(NavGrid.cell_of(p))
@@ -172,7 +249,11 @@ func _enter_map(map_id: String, spawn_name: String, at: Vector2 = Vector2(-1, -1
 	player.clear_path()
 	player.intent = ""
 	player.pending_hit = {}
-	entities[player.id] = player
+	_closed_portal_id = ""
+
+
+## NPCs and monsters of the current map.
+func _populate_map() -> void:
 	for n in map.npc_placements:
 		var e := SimEntity.new()
 		e.id = _new_id()
@@ -183,14 +264,173 @@ func _enter_map(map_id: String, spawn_name: String, at: Vector2 = Vector2(-1, -1
 		e.facing = str(n.facing)
 		e.radius = 0.35
 		entities[e.id] = e
-	_closed_portal_id = ""
 	for s in map.monster_spawns:
 		for i in int(s.count):
 			var mon := _spawn_monster(str(s.monster), s.area, str(s.id))
 			mon.territory = s.territory
 			mon.respawn_override = float(s.respawn)
+
+
+# =========================================================================
+# Multi-player zone (Phase 03): one WorldSim per map on the zone server
+# =========================================================================
+
+## Turns this sim into an (empty) zone for map_id: NPCs and monsters, no players.
+func open_zone(map_id: String) -> bool:
+	if not db.maps.has(map_id):
+		return false
+	multi = true
+	entities.clear()
+	loot.clear()
+	players.clear()
+	map = MapDef.from_dict(db.maps[map_id])
+	_populate_map()
+	return true
+
+
+## Adds a character to the zone. Data is validated like a local save. A save
+## that belongs to another map (or a stale layout) starts at this map's spawn.
+## Returns {pid, errors}.
+func add_player(data: Dictionary, spawn_name: String = "") -> Dictionary:
+	_store_cur()
+	var errors: Array = []
+	var where := _load_player(data, errors)
+	var ctx := PlayerCtx.new()
+	ctx.player = player
+	ctx.character = character
+	ctx.inventory = inventory
+	players[player.id] = ctx
+	cur_pid = player.id
+	item_ready_at = 0.0
+	var same := str(where.map) == map.id
+	_place_player(spawn_name if not spawn_name.is_empty() else (str(where.spawn) if same else "default"), where.pos if same and spawn_name.is_empty() else Vector2(-1, -1))
 	portal_ready_at = time + PORTAL_COOLDOWN
+	entities[player.id] = player
 	_emit({"type": "map_changed", "map": map.id})
+	return {"pid": player.id, "errors": errors}
+
+
+## Removes a player and returns their save data (logout / disconnect / transfer).
+func remove_player(pid: int) -> Dictionary:
+	if not players.has(pid):
+		return {}
+	_use(pid)
+	var data := to_save()
+	_drop_player(pid)
+	return data
+
+
+func _drop_player(pid: int) -> void:
+	entities.erase(pid)
+	players.erase(pid)
+	for m: SimEntity in entities.values():
+		if m.kind == SimEntity.MONSTER and m.target_id == pid:
+			m.target_id = -1
+			if m.alive:
+				_set_ai(m, "return")
+	cur_pid = -1
+	player = null
+	character = {}
+	inventory = null
+
+
+## Save data of one player without removing them (periodic save).
+func save_player(pid: int) -> Dictionary:
+	if not players.has(pid):
+		return {}
+	_use(pid)
+	return to_save()
+
+
+func player_ids() -> Array:
+	return players.keys()
+
+
+## Players that walked through a portal / teleported / respawned on another map.
+## The zone server adds each to the destination zone.
+func take_transfers() -> Array:
+	var out := _transfers
+	_transfers = []
+	return out
+
+
+func _transfer(map_id: String, spawn_name: String) -> void:
+	var pid := cur_pid
+	var data := to_save()
+	data.character["map"] = map_id
+	data.character["spawn"] = spawn_name
+	data.character["pos"] = null
+	_emit({"type": "transfer", "map": map_id, "spawn": spawn_name})
+	_drop_player(pid)
+	_transfers.append({"pid": pid, "data": data, "map": map_id, "spawn": spawn_name})
+
+
+## Makes pid the current player (no-op in single-player mode).
+func _use(pid: int) -> void:
+	if not multi or pid == cur_pid or not players.has(pid):
+		return
+	_store_cur()
+	var ctx: PlayerCtx = players[pid]
+	cur_pid = pid
+	player = ctx.player
+	character = ctx.character
+	inventory = ctx.inventory
+	item_ready_at = ctx.item_ready_at
+	portal_ready_at = ctx.portal_ready_at
+	_closed_portal_id = ctx.closed_portal_id
+
+
+func _store_cur() -> void:
+	if multi and players.has(cur_pid):
+		var ctx: PlayerCtx = players[cur_pid]
+		ctx.item_ready_at = item_ready_at
+		ctx.portal_ready_at = portal_ready_at
+		ctx.closed_portal_id = _closed_portal_id
+
+
+## Network entry point: runs command `name` for player pid with JSON-decoded args.
+## Types are checked and converted here; unknown commands and bad args fail.
+func cmd(pid: int, name: String, args: Array) -> Dictionary:
+	if not players.has(pid):
+		return _fail("not_in_zone")
+	if not COMMANDS.has(name):
+		return _fail("unknown_command")
+	var types: Array = COMMANDS[name]
+	if args.size() != types.size():
+		return _fail("bad_args")
+	var conv: Array = []
+	for i in types.size():
+		var v: Variant = _coerce(args[i], int(types[i]))
+		if v == null:
+			return _fail("bad_args")
+		conv.append(v)
+	_use(pid)
+	if name == "set_running":
+		cmd_set_running(bool(conv[0]))
+		return _ok()
+	var res: Variant = callv("cmd_" + name, conv)
+	return res as Dictionary if res is Dictionary else _ok()
+
+
+static func _coerce(v: Variant, t: int) -> Variant:
+	match t:
+		TYPE_INT:
+			if (v is float or v is int) and is_finite(float(v)) and absf(float(v)) < 1e9 and float(v) == floorf(float(v)):
+				return int(v)
+		TYPE_BOOL:
+			if v is bool:
+				return v
+		TYPE_STRING:
+			if v is String and (v as String).length() <= 64:
+				return v
+		TYPE_VECTOR2:
+			if v is Vector2 and (v as Vector2).is_finite():
+				return v
+			if v is Array and (v as Array).size() == 2 and ((v as Array)[0] is float or (v as Array)[0] is int) and ((v as Array)[1] is float or (v as Array)[1] is int):
+				var w := Vector2(float(v[0]), float(v[1]))
+				if w.is_finite() and absf(w.x) < 1e6 and absf(w.y) < 1e6:
+					return w
+	return null
 
 
 func _spawn_monster(mon_id: String, area: Rect2, spawn_id: String) -> SimEntity:
@@ -243,14 +483,25 @@ func tick() -> void:
 	time += tick_dt
 	for e: SimEntity in entities.values():
 		e.prev_pos = e.pos
-	if player.alive:
+	if multi:
+		for pid: int in players.keys():
+			if players.has(pid):
+				_use(pid)
+				if player.alive:
+					_tick_player(player, tick_dt)
+	elif player.alive:
 		_tick_player(player, tick_dt)
 	for e: SimEntity in entities.values():
 		if e.kind == SimEntity.MONSTER:
 			_tick_monster(e, tick_dt)
 	_tick_hits()
 	_tick_loot()
-	_tick_regen()
+	if multi:
+		for pid: int in players.keys():
+			_use(pid)
+			_tick_regen()
+	else:
+		_tick_regen()
 
 
 func take_events() -> Array:
@@ -261,6 +512,8 @@ func take_events() -> Array:
 
 func _emit(ev: Dictionary) -> void:
 	ev["t"] = time
+	if multi and cur_pid >= 0 and PERSONAL_EVENTS.has(str(ev.get("type", ""))):
+		ev["to"] = cur_pid
 	if _events.size() < MAX_EVENTS:
 		_events.append(ev)
 
@@ -431,11 +684,14 @@ func _kill(t: SimEntity, killer: SimEntity) -> void:
 	if t.kind == SimEntity.MONSTER:
 		t.ai_state = "dead"
 		t.respawn_at = time + (t.respawn_override if t.respawn_override >= 0.0 else float(db.monster(t.def_id).get("respawn_time", 10.0)))
-		if killer == player:
+		if killer.kind == SimEntity.PLAYER and (not multi or players.has(killer.id)):
+			_use(killer.id)
 			_reward(t)
-		if player.target_id == t.id and player.intent == "attack":
-			player.intent = ""
-	elif t == player:
+		for pe: SimEntity in entities.values():
+			if pe.kind == SimEntity.PLAYER and pe.target_id == t.id and pe.intent == "attack":
+				pe.intent = ""
+	elif t.kind == SimEntity.PLAYER:
+		_use(t.id)
 		player.intent = ""
 		player.mover.stop()
 		if not map.is_safe_at(player.pos):
@@ -525,8 +781,9 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 	var rec := db.monster(m.def_id)
 	match m.ai_state:
 		"idle", "wander":
-			if str(rec.get("ai", "passive")) == "aggressive" and player.alive and not map.is_safe_at(player.pos) and _in_territory(m, player.pos) and m.pos.distance_to(player.pos) <= float(rec.get("aggro_range", 0.0)):
-				_begin_detect(m, player)
+			var prey := _aggro_candidate(m, rec) if str(rec.get("ai", "passive")) == "aggressive" else null
+			if prey != null:
+				_begin_detect(m, prey)
 			elif m.ai_state == "idle" and time >= m.ai_timer:
 				var w: Dictionary = rec.get("wander", {})
 				var dist := float(w.get("distance", 2.0))
@@ -590,6 +847,21 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 				m.ai_state = "idle"
 				m.ai_timer = time + 1.0
 				_emit({"type": "ai", "entity": m.id, "state": "idle"})
+
+
+## Nearest living player an aggressive monster can see (outside safe zones,
+## inside its territory, within aggro range), or null.
+func _aggro_candidate(m: SimEntity, rec: Dictionary) -> SimEntity:
+	var best: SimEntity = null
+	var best_d := float(rec.get("aggro_range", 0.0))
+	for p: SimEntity in entities.values():
+		if p.kind != SimEntity.PLAYER or not p.alive or map.is_safe_at(p.pos) or not _in_territory(m, p.pos):
+			continue
+		var d := m.pos.distance_to(p.pos)
+		if d <= best_d:
+			best_d = d
+			best = p
+	return best
 
 
 ## Monsters with a territory (Training Ground) never chase or walk out of it.
@@ -984,8 +1256,13 @@ func cmd_respawn() -> Dictionary:
 	player.hp = maxi(1, roundi(player.max_hp() * float(d.get("respawn_hp_pct", 0.5))))
 	player.attack_ready_at = 0.0
 	player.last_combat = -1000.0
+	var hp := player.hp
+	if multi:
+		_emit({"type": "player_respawn", "hp": hp})   # before a possible transfer to the respawn map
+		_enter_map(str(d.get("respawn_map", map.id)), str(d.get("respawn_spawn", "default")))
+		return _ok()
 	_enter_map(str(d.get("respawn_map", map.id)), str(d.get("respawn_spawn", "default")))
-	_emit({"type": "player_respawn", "hp": player.hp})
+	_emit({"type": "player_respawn", "hp": hp})
 	return _ok()
 
 

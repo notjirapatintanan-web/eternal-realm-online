@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.0-phase03] - 2026-12-12
+### Added (Phase 03 — Multiplayer foundation)
+- **Supabase backend** (new free project, Singapore): migrations `supabase/migrations/20261212100000_w1_accounts_characters.sql`, `…100100_w1_banned_words_seed.sql` — `characters` (3 slots, name rules + banned words, case-insensitive unique names, save jsonb, lease), `game_servers`, RLS on every table, server role via `app_metadata`. RLS test script `supabase/tests/w1_rls_test.sql`.
+- **Online lobby** (main menu → *Play Online*): sign in / create account (Supabase Auth), list 3 character slots, create (live name check, Novice only, female disabled with reason: no art) and delete (type the name to confirm), pick a server, enter the world, sign out. EN/TH (~75 new strings).
+- **Authoritative zone server** (`server/`, Godot headless, WebSocket JSON protocol v1): one `WorldSim` zone per map, JWT verification, character leases (duplicate-login protection), whitelisted intents, 15 Hz snapshots, chat, portal/teleport/respawn transfers between zones, saves every 30 s / on map change / on logout, `game_servers` heartbeat, rate limits and timeouts. Run with `server/run_server.sh` or `server/run_server_windows.bat` + `.env`.
+- **Online client:** `Online` autoload, `NetClient` (auto-reconnect 1/2/4/8/15 s, fatal errors end the session), `NetSim` (interpolated mirror of the zone; same API as WorldSim so the game scene/HUD are reused), other players drawn with name tags, chat box (Enter), connection banner.
+- `WorldSim` zone mode (many players per map) — single-player mode unchanged.
+- Tests: `test_zone_multiplayer_p03` (5), `test_zone_server_net_p03` (3, real WebSockets), `test_online_accounts_p03` (3, name rules / codec / lobby); live test `tests/live/live_two_players.tscn`; browser two-tab test `tools/web/online_test.js`; capture `tests/capture/capture_online.tscn`.
+### Changed
+- `SupabaseClient` moved to `shared/net/` (server reuses it); honours HTTPS_PROXY / CA bundle on desktop; no gzip on web (fixed a `stream_peer_gzip` error in the browser).
+- Main menu gained *Play Online*; web smoke test coordinates updated.
+- Export excludes `server/*` and `data/config/server.json`.
+
 ## [0.6.0-greenwood-g05] - 2026-12-12
 ### Added (Greenwood G05 — World Builder Studio, 06 prompt section 17)
 - **World Builder Studio** (`tools/world_builder_studio/`, main menu → *World Builder Studio (local)*, desktop editor binary only, not in the web build): create/open/duplicate/resize maps; paint/erase ground tiles from the owner's atlas; paint collision; place/move/scale/flip/duplicate/delete objects from the searchable asset library; NPCs, monster spawns, portals, safe/PvP zones, standalone lights and spawn points; layer toggles; undo/redo (50 steps); import/export JSON; **Playtest** of the draft in the real game (nothing saved); **Validate** (content rules + reachability) → **Publish** with version history, **Rollback** and audit log. Rotation is disabled with the reason shown (single-view painted art). See docs/greenwood/WORLD_BUILDER_PLAN.md.

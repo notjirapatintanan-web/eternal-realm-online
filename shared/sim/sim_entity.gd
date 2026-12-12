@@ -20,6 +20,8 @@ var stats: StatBlock
 var hp := 1
 var mp := 0
 var alive := true
+var display_name := ""     ## players: character name (shown above other players online)
+var net_max_hp := 0        ## network mirror (client): max HP reported by the server
 
 # Movement / intent
 var mover: MovementModel   ## players only (acceleration model shared with Phase 01)
@@ -51,6 +53,8 @@ var respawn_at := 0.0
 
 
 func max_hp() -> int:
+	if net_max_hp > 0:
+		return net_max_hp
 	return maxi(1, stats.get_int("max_hp")) if stats else 1
 
 

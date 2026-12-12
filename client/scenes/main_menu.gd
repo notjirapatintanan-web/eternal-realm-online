@@ -5,6 +5,7 @@ extends Control
 const STUDIO := "res://tools/character_preview_studio/preview_studio.tscn"
 const TEST_SCENE := "res://client/scenes/iso_test_scene.tscn"
 const GAME_SCENE := "res://client/game/game_scene.tscn"
+const ONLINE_LOBBY := "res://client/scenes/online_lobby.tscn"
 
 var _buttons := {}
 var _confirm_new: ConfirmationDialog
@@ -36,6 +37,9 @@ func _ready() -> void:
 	v.add_child(sub)
 	_buttons["phase"] = sub
 	v.add_child(HSeparator.new())
+	_add_button(v, "online", func() -> void:
+		GameScene.online = true
+		get_tree().change_scene_to_file(ONLINE_LOBBY))
 	_add_button(v, "play", func() -> void: _start_game("continue"))
 	var info := Label.new()
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -75,6 +79,7 @@ func _ready() -> void:
 
 
 func _start_game(mode: String) -> void:
+	GameScene.online = false
 	GameScene.start_mode = mode
 	get_tree().change_scene_to_file(GAME_SCENE)
 
@@ -101,6 +106,7 @@ func _refresh_text() -> void:
 		print("[menu] local save found: level=%d map=%s gold=%d" % [int(c.get("level", 1)), str(c.get("map", "")), int(c.get("gold", 0))])
 	_buttons.save_info.text = (tr("MENU_SAVE_INFO") % [str(c.get("name", "?")), int(c.get("level", 1)), ContentDB.text(GameData.content.maps.get(str(c.get("map", "")), {}).get("name", "?"))]) if has_save else tr("MENU_NO_SAVE")
 	_confirm_new.dialog_text = tr("MENU_CONFIRM_NEW")
+	_buttons.online.text = tr("MENU_PLAY_ONLINE")
 	_buttons.studio.text = tr("MENU_STUDIO")
 	_buttons.test.text = tr("MENU_TEST_SCENE")
 	if _buttons.has("gm"):
