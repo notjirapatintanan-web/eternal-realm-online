@@ -8,7 +8,7 @@
   "hit_base": 0.80, "hit_per_point": 0.01, "hit_min": 0.05, "hit_max": 0.95,
   "crit_per_point": 0.01, "crit_max": 0.50, "crit_ignores_flee": true,
   "damage_variance": 0.10, "def_constant": 100.0, "min_damage": 1,
-  "attack_hit_delay": 0.30, "attack_motion_time": 0.55,
+  "attack_hit_delay": 0.45, "attack_motion_time": 0.90,
   "range_leeway": 0.35, "in_combat_timeout": 5.0
  },
  "regen": { "interval": 4.0, "hp_pct": 0.03, "mp_pct": 0.04, "only_out_of_combat": true },

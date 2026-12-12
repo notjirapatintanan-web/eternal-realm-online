@@ -7,7 +7,7 @@ GODOT="${GODOT:-godot}"
 SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-(cd "$SRC" && git ls-files -co --exclude-standard | grep -v '^build/' | while read -r f; do mkdir -p "$TMP/$(dirname "$f")"; cp "$f" "$TMP/$f"; done)
+(cd "$SRC" && git ls-files -co --exclude-standard | grep -v '^build/' | while read -r f; do [ -e "$f" ] || continue; mkdir -p "$TMP/$(dirname "$f")"; cp "$f" "$TMP/$f"; done)
 cat "$SRC/tools/ci/strict_warnings.cfg" >> "$TMP/project.godot"
 "$GODOT" --headless --path "$TMP" --import >/dev/null 2>&1 || true
 out="$(for sc in $(cd "$TMP" && git -C "$SRC" ls-files '*.tscn'); do timeout 60 "$GODOT" --headless --path "$TMP" --quit-after 5 "res://$sc" 2>&1 || true; done)"

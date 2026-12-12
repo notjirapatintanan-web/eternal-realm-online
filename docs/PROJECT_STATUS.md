@@ -4,7 +4,7 @@
 **Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
 **Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.2.0-phase02
+Last updated: 2026-12-12 · version 0.2.1-actions (Phase 02 + Novice SE action pack)
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:
@@ -20,17 +20,25 @@ Main menu → **Start / Continue — Greenwood** opens the game:
 
 Everything lives in data: `data/content/` (balance, class, EXP table 1–99, monster, items, drop table, NPCs, 2 maps). Game rules run in `shared/sim/WorldSim` — a fixed-tick (30 Hz), deterministic, rendering-free simulation that takes player **intents** (`cmd_move`, `cmd_attack`, `cmd_pickup`, `cmd_equip` …) and emits events. The client only draws and sends intents, so Phase 03 can run the same WorldSim on the authoritative server unchanged.
 
+## Novice SE action pack (2026-12-12, owner request within Phase 02)
+`Eternal_Realm_Novice_SE_Action_Animation_Pack.zip` (README + manifest read first) merged into `assets/characters/novice_male/`: **run 8, attack 10, hit 4, death 10** frames (SE), alongside the untouched idle 6 / walk 8. The zip and its original files are archived in `_source/`; the frames were renamed to the project convention, pixels untouched. The character now has **46 / 368** core frames (SE only).
+- **State machine in the game:** run loops (Shift); attack plays once and returns, its impact frame (6) lands exactly when the simulation resolves damage (verified in the real scene); hit plays once when standing or after the impact frame (flash only while moving or before impact); death plays once, holds the last frame until respawn, and the respawn panel now waits 1.5 s and sits below the character so the animation is visible.
+- **Checked per animation:** pivot (body centre aligned to idle), feet on the ground line (per-frame offsets), size (attack ×1.12, death ×0.92), FPS from the pack (90/90/100/120 ms), loop/one-shot/hold, transitions — all in the manifest, no art edited.
+- **Art problems found** (need redraws, see KNOWN_ISSUES AP1–AP8): run floats with no ground contact; pauldron on the opposite shoulder from walk/reference; hit/death are upscaled with a halo/blur; idle's chibi style pops against the rest.
+- Tests: new suite `test_action_animations` (8 tests) + in-scene test (damage on impact frame, death hold, respawn); capture `tests/capture/capture_actions.tscn` → `docs/screenshots/game_novice_actions_se.gif`.
+
 ## Phase 02 test results (all run for real, 2026-12-12, this container)
 | Check | Result |
 |---|---|
-| Unit + integration tests (`tests/run_tests.tscn`) | **56 tests, 379 checks, 0 failed** (Phase 01's 27 tests still pass → no regression) |
+| Unit + integration tests (`tests/run_tests.tscn`) | **65 tests, 456 checks, 0 failed** after the action pack (Phase 02 alone: 56 / 379; Phase 01's 27 tests still pass → no regression) |
 | New suites | content validation 8, WorldSim 11 (movement/path/collision, combat, AI leash, loot rights/expiry/no double pickup, level-up, death, inventory rules, save round trip, determinism), game scene 7 (real clicks → move/talk/attack/loot/UI/save/continue), LocalSave 3 |
 | Leak probe (5 game-scene reloads) | +0 nodes, +0 objects |
 | Strict GDScript lint (warnings = errors) | passed |
 | Secret scan | passed |
 | Desktop capture (Xvfb, llvmpipe) Phase 02 | 10 screenshots, no errors (docs/screenshots/game_*.jpg) |
 | Desktop capture Phase 01 (regression) | 57 screenshots, no errors |
-| Web export (single-thread) + Chromium smoke test | **all checks PASS, 0 console errors:** boots, walks through the portal, fights (level 2 reached), saves on return to menu, **reload → save restored**, Continue, Phase 01 test scene, Studio, Thai menu |
+| Action capture in the real game (Xvfb) | run / attack / hit / death / respawn sequence, no errors; damage numbers on attack frame 6 |
+| Web export (single-thread) + Chromium smoke test | **all checks PASS, 0 console errors** (re-run twice with the action pack, `index.pck` 14.9 MB; now also requires EXP from combat): boots, walks through the portal, fights (level 2 reached), saves on return to menu, **reload → save restored**, Continue, Phase 01 test scene, Studio, Thai menu |
 
 Performance: in this container there is no GPU (software rendering: llvmpipe ≈28 FPS, SwiftShader browser ≈10 FPS) — **not representative**. Please measure on your PC as you did for Phase 01.
 
@@ -53,7 +61,7 @@ Performance: in this container there is no GPU (software rendering: llvmpipe ≈
 | Item drop, inventory, basic equipment | ✅ (equipment changes stats, **not visuals** — needs layer art) |
 | Basic NPC | ✅ dialogue + healer (placeholder art) |
 | Local save/load | ✅ browser/computer only; moves to the server + Supabase in Phase 03 |
-| Attack / hit / death animation | ⚠️ no frames delivered → the character keeps the idle pose with a slash effect (PH) |
+| Attack / hit / death / run animation | ✅ SE frames from the action pack (prototype quality, AP1–AP8); other directions show SE + MISSING ASSET |
 
 ## Completed
 - Phase 02 (this milestone, awaiting review): see above.
@@ -68,7 +76,7 @@ Nothing — stopped for owner review of Phase 02.
 Phase 03 = W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WEB_PLATFORM_PLAN.md §5) and the owner decisions in §6 (GitHub repo, Supabase project, server hosting, slots/name rules).
 
 ## Missing assets (summary — full list in ASSET_REQUIREMENTS.md)
-14 of 368 core frames delivered (idle + walk SE). Corrections needed for the delivered idle/walk (A1–A5). Phase 02 adds: Corrupted Slime sprites, 2 NPCs, 7 item icons, village/field ground + props, portal, hit/slash effects, portrait, UI frames, audio — all currently labelled placeholders.
+46 of 368 core frames delivered (SE: idle, walk, run, attack, hit, death). Corrections needed for the delivered idle/walk (A1–A5). Phase 02 adds: Corrupted Slime sprites, 2 NPCs, 7 item icons, village/field ground + props, portal, hit/slash effects, portrait, UI frames, audio — all currently labelled placeholders.
 
 ## How to check it yourself (owner)
 **Browser build (Option B, same as Phase 01):**

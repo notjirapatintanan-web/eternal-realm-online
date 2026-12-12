@@ -365,10 +365,17 @@ func _reach(att: SimEntity, t: SimEntity) -> float:
 
 
 func _start_attack(a: SimEntity, t: SimEntity) -> void:
-	a.pending_hit = {"target": t.id, "at": time + float(_c.get("attack_hit_delay", 0.3))}
-	a.attack_ready_at = time + CombatRules.attack_interval(a.stats)
+	# The swing never lasts longer than the attack interval; when attack speed
+	# rises the whole motion (and its impact moment) is compressed together, so
+	# the client's impact frame stays on the moment damage is resolved here.
+	var interval := CombatRules.attack_interval(a.stats)
+	var full_motion := maxf(0.05, float(_c.get("attack_motion_time", 0.9)))
+	var motion := minf(full_motion, interval)
+	var hit_delay := float(_c.get("attack_hit_delay", 0.45)) * motion / full_motion
+	a.pending_hit = {"target": t.id, "at": time + hit_delay}
+	a.attack_ready_at = time + interval
 	a.last_combat = time
-	_emit({"type": "attack", "src": a.id, "dst": t.id, "facing": a.facing, "motion": float(_c.get("attack_motion_time", 0.55))})
+	_emit({"type": "attack", "src": a.id, "dst": t.id, "facing": a.facing, "motion": motion, "hit_delay": hit_delay})
 
 
 func _tick_hits() -> void:

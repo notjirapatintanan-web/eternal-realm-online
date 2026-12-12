@@ -11,9 +11,11 @@ func _studio() -> Node:
 func test_validation_matrix() -> void:
 	var s = _studio()
 	var r: Dictionary = s.validate(s.manifest)
-	eq(r.delivered, 2, "idle_SE + walk_SE delivered")
-	eq(r.frames, 14, "14 frames")
-	eq(r.cells["idle/SE"].state, "ok")
+	eq(r.delivered, 6, "idle, walk, run, attack_normal, hit, death SE delivered")
+	eq(r.frames, 46, "46 frames (6+8+8+10+4+10)")
+	for k in ["idle/SE", "walk/SE", "run/SE", "attack_normal/SE", "hit/SE", "death/SE"]:
+		eq(r.cells[k].state, "ok", k)
+	eq(r.cells["run/N"].state, "missing")
 	eq(r.cells["walk/N"].state, "missing")
 	check(r.errors.is_empty(), "no errors: %s" % str(r.errors))
 	check(str(r.warnings).contains("1-bit alpha"), "1-bit alpha warning surfaced")

@@ -6,6 +6,771 @@
     512
   ],
   "animations": {
+    "attack_normal/SE": {
+      "frame_count": 10,
+      "target": 10,
+      "frames": [
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_001.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            161,
+            58,
+            376,
+            480
+          ],
+          "contact_y": 480,
+          "foot_center_x": 246.0,
+          "foot_span": [
+            222,
+            266
+          ],
+          "head_center_x": 294.1,
+          "height_px": 422,
+          "opaque_area": 50332,
+          "body_luminance": 75.6,
+          "edge_luminance": 36.5,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_002.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            64,
+            74,
+            367,
+            479
+          ],
+          "contact_y": 478,
+          "foot_center_x": 222.3,
+          "foot_span": [
+            196,
+            245
+          ],
+          "head_center_x": 298.2,
+          "height_px": 404,
+          "opaque_area": 54046,
+          "body_luminance": 74.3,
+          "edge_luminance": 35.2,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_003.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            111,
+            41,
+            360,
+            480
+          ],
+          "contact_y": 480,
+          "foot_center_x": 190.3,
+          "foot_span": [
+            166,
+            211
+          ],
+          "head_center_x": 253.0,
+          "height_px": 439,
+          "opaque_area": 50899,
+          "body_luminance": 72.0,
+          "edge_luminance": 36.5,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_004.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            97,
+            39,
+            384,
+            480
+          ],
+          "contact_y": 480,
+          "foot_center_x": 134.3,
+          "foot_span": [
+            113,
+            155
+          ],
+          "head_center_x": 244.2,
+          "height_px": 441,
+          "opaque_area": 56358,
+          "body_luminance": 72.1,
+          "edge_luminance": 38.5,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_005.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            73,
+            31,
+            349,
+            453
+          ],
+          "contact_y": 453,
+          "foot_center_x": 182.8,
+          "foot_span": [
+            119,
+            346
+          ],
+          "head_center_x": 223.7,
+          "height_px": 422,
+          "opaque_area": 55246,
+          "body_luminance": 71.0,
+          "edge_luminance": 37.7,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_006.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            73,
+            72,
+            409,
+            463
+          ],
+          "contact_y": 463,
+          "foot_center_x": 383.8,
+          "foot_span": [
+            355,
+            409
+          ],
+          "head_center_x": 285.0,
+          "height_px": 391,
+          "opaque_area": 54656,
+          "body_luminance": 75.8,
+          "edge_luminance": 35.7,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_007.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            63,
+            92,
+            462,
+            464
+          ],
+          "contact_y": 463,
+          "foot_center_x": 126.2,
+          "foot_span": [
+            102,
+            462
+          ],
+          "head_center_x": 292.4,
+          "height_px": 371,
+          "opaque_area": 54065,
+          "body_luminance": 73.7,
+          "edge_luminance": 35.6,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_008.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            71,
+            100,
+            463,
+            476
+          ],
+          "contact_y": 476,
+          "foot_center_x": 110.6,
+          "foot_span": [
+            88,
+            130
+          ],
+          "head_center_x": 292.6,
+          "height_px": 376,
+          "opaque_area": 52788,
+          "body_luminance": 74.1,
+          "edge_luminance": 34.5,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_009.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            83,
+            74,
+            374,
+            480
+          ],
+          "contact_y": 480,
+          "foot_center_x": 174.1,
+          "foot_span": [
+            144,
+            258
+          ],
+          "head_center_x": 271.3,
+          "height_px": 406,
+          "opaque_area": 56962,
+          "body_luminance": 75.6,
+          "edge_luminance": 39.6,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/attack/novice_male_attack_se_010.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            118,
+            57,
+            335,
+            489
+          ],
+          "contact_y": 488,
+          "foot_center_x": 182.9,
+          "foot_span": [
+            161,
+            202
+          ],
+          "head_center_x": 250.6,
+          "height_px": 431,
+          "opaque_area": 52950,
+          "body_luminance": 76.2,
+          "edge_luminance": 36.2,
+          "light_fringe": false
+        }
+      ],
+      "contact_y_median": 479.0,
+      "contact_y_spread": 35,
+      "foot_x_mean": 195.3,
+      "head_x_mean": 270.5,
+      "head_x_spread": 74.5,
+      "height_median": 414.0,
+      "height_spread": 70,
+      "binary_alpha_frames": 0,
+      "light_fringe_frames": 0,
+      "suggested_pivot": [
+        195,
+        479
+      ],
+      "manifest_pivot": [
+        277,
+        479
+      ]
+    },
+    "death/SE": {
+      "frame_count": 10,
+      "target": 10,
+      "frames": [
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_001.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            112,
+            34,
+            413,
+            470
+          ],
+          "contact_y": 470,
+          "foot_center_x": 177.6,
+          "foot_span": [
+            149,
+            202
+          ],
+          "head_center_x": 305.9,
+          "height_px": 436,
+          "opaque_area": 67736,
+          "body_luminance": 58.3,
+          "edge_luminance": 23.7,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_002.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            108,
+            89,
+            421,
+            467
+          ],
+          "contact_y": 467,
+          "foot_center_x": 213.6,
+          "foot_span": [
+            141,
+            379
+          ],
+          "head_center_x": 344.1,
+          "height_px": 378,
+          "opaque_area": 65306,
+          "body_luminance": 55.1,
+          "edge_luminance": 26.5,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_003.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            89,
+            168,
+            438,
+            465
+          ],
+          "contact_y": 465,
+          "foot_center_x": 192.0,
+          "foot_span": [
+            125,
+            360
+          ],
+          "head_center_x": 354.5,
+          "height_px": 297,
+          "opaque_area": 56345,
+          "body_luminance": 58.4,
+          "edge_luminance": 27.4,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_004.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            89,
+            214,
+            414,
+            475
+          ],
+          "contact_y": 475,
+          "foot_center_x": 221.1,
+          "foot_span": [
+            95,
+            294
+          ],
+          "head_center_x": 303.5,
+          "height_px": 261,
+          "opaque_area": 54452,
+          "body_luminance": 56.6,
+          "edge_luminance": 24.5,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_005.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            80,
+            284,
+            425,
+            499
+          ],
+          "contact_y": 499,
+          "foot_center_x": 351.5,
+          "foot_span": [
+            290,
+            399
+          ],
+          "head_center_x": 254.9,
+          "height_px": 215,
+          "opaque_area": 46843,
+          "body_luminance": 57.7,
+          "edge_luminance": 20.4,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_006.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            95,
+            188,
+            425,
+            463
+          ],
+          "contact_y": 463,
+          "foot_center_x": 347.1,
+          "foot_span": [
+            307,
+            372
+          ],
+          "head_center_x": 240.6,
+          "height_px": 275,
+          "opaque_area": 45379,
+          "body_luminance": 59.4,
+          "edge_luminance": 24.8,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_007.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            89,
+            231,
+            419,
+            463
+          ],
+          "contact_y": 463,
+          "foot_center_x": 327.5,
+          "foot_span": [
+            277,
+            362
+          ],
+          "head_center_x": 248.6,
+          "height_px": 232,
+          "opaque_area": 44441,
+          "body_luminance": 59.4,
+          "edge_luminance": 30.4,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_008.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            75,
+            240,
+            444,
+            453
+          ],
+          "contact_y": 453,
+          "foot_center_x": 335.8,
+          "foot_span": [
+            275,
+            382
+          ],
+          "head_center_x": 230.9,
+          "height_px": 213,
+          "opaque_area": 42572,
+          "body_luminance": 60.6,
+          "edge_luminance": 25.7,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_009.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            84,
+            250,
+            407,
+            463
+          ],
+          "contact_y": 463,
+          "foot_center_x": 366.6,
+          "foot_span": [
+            308,
+            405
+          ],
+          "head_center_x": 258.3,
+          "height_px": 213,
+          "opaque_area": 41614,
+          "body_luminance": 60.1,
+          "edge_luminance": 24.8,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/death/novice_male_death_se_010.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            80,
+            279,
+            427,
+            487
+          ],
+          "contact_y": 485,
+          "foot_center_x": 197.5,
+          "foot_span": [
+            178,
+            213
+          ],
+          "head_center_x": 231.0,
+          "height_px": 206,
+          "opaque_area": 44159,
+          "body_luminance": 56.2,
+          "edge_luminance": 22.0,
+          "light_fringe": false
+        }
+      ],
+      "contact_y_median": 466.0,
+      "contact_y_spread": 46,
+      "foot_x_mean": 273.0,
+      "head_x_mean": 277.2,
+      "head_x_spread": 123.6,
+      "height_median": 246.5,
+      "height_spread": 230,
+      "binary_alpha_frames": 0,
+      "light_fringe_frames": 0,
+      "suggested_pivot": [
+        273,
+        466
+      ],
+      "manifest_pivot": [
+        259,
+        487
+      ]
+    },
+    "hit/SE": {
+      "frame_count": 4,
+      "target": 4,
+      "frames": [
+        {
+          "file": "assets/characters/novice_male/hit/novice_male_hit_se_001.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            90,
+            26,
+            403,
+            489
+          ],
+          "contact_y": 489,
+          "foot_center_x": 183.6,
+          "foot_span": [
+            164,
+            205
+          ],
+          "head_center_x": 276.0,
+          "height_px": 463,
+          "opaque_area": 64960,
+          "body_luminance": 72.7,
+          "edge_luminance": 135.9,
+          "light_fringe": true
+        },
+        {
+          "file": "assets/characters/novice_male/hit/novice_male_hit_se_002.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            115,
+            33,
+            401,
+            477
+          ],
+          "contact_y": 475,
+          "foot_center_x": 169.2,
+          "foot_span": [
+            148,
+            190
+          ],
+          "head_center_x": 198.3,
+          "height_px": 442,
+          "opaque_area": 65090,
+          "body_luminance": 70.4,
+          "edge_luminance": 134.8,
+          "light_fringe": true
+        },
+        {
+          "file": "assets/characters/novice_male/hit/novice_male_hit_se_003.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            114,
+            58,
+            400,
+            465
+          ],
+          "contact_y": 465,
+          "foot_center_x": 191.8,
+          "foot_span": [
+            166,
+            215
+          ],
+          "head_center_x": 199.6,
+          "height_px": 407,
+          "opaque_area": 63082,
+          "body_luminance": 68.9,
+          "edge_luminance": 125.6,
+          "light_fringe": true
+        },
+        {
+          "file": "assets/characters/novice_male/hit/novice_male_hit_se_004.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            104,
+            142,
+            370,
+            460
+          ],
+          "contact_y": 460,
+          "foot_center_x": 313.2,
+          "foot_span": [
+            273,
+            341
+          ],
+          "head_center_x": 265.0,
+          "height_px": 318,
+          "opaque_area": 53672,
+          "body_luminance": 69.2,
+          "edge_luminance": 135.9,
+          "light_fringe": true
+        }
+      ],
+      "contact_y_median": 470.0,
+      "contact_y_spread": 29,
+      "foot_x_mean": 214.4,
+      "head_x_mean": 234.7,
+      "head_x_spread": 77.7,
+      "height_median": 424.5,
+      "height_spread": 145,
+      "binary_alpha_frames": 0,
+      "light_fringe_frames": 4,
+      "suggested_pivot": [
+        214,
+        470
+      ],
+      "manifest_pivot": [
+        263,
+        487
+      ]
+    },
     "idle/SE": {
       "frame_count": 6,
       "target": 6,
@@ -201,6 +966,261 @@
       "manifest_pivot": [
         256,
         490
+      ]
+    },
+    "run/SE": {
+      "frame_count": 8,
+      "target": 8,
+      "frames": [
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_001.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 255,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            137,
+            22,
+            379,
+            489
+          ],
+          "contact_y": 488,
+          "foot_center_x": 317.0,
+          "foot_span": [
+            295,
+            352
+          ],
+          "head_center_x": 298.5,
+          "height_px": 466,
+          "opaque_area": 58773,
+          "body_luminance": 64.2,
+          "edge_luminance": 11.7,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_002.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            142,
+            22,
+            391,
+            430
+          ],
+          "contact_y": 427,
+          "foot_center_x": 248.4,
+          "foot_span": [
+            219,
+            283
+          ],
+          "head_center_x": 300.4,
+          "height_px": 405,
+          "opaque_area": 53506,
+          "body_luminance": 65.0,
+          "edge_luminance": 13.1,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_003.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            139,
+            22,
+            390,
+            440
+          ],
+          "contact_y": 432,
+          "foot_center_x": 289.1,
+          "foot_span": [
+            277,
+            299
+          ],
+          "head_center_x": 300.1,
+          "height_px": 410,
+          "opaque_area": 49912,
+          "body_luminance": 65.1,
+          "edge_luminance": 12.7,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_004.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            135,
+            22,
+            394,
+            455
+          ],
+          "contact_y": 455,
+          "foot_center_x": 335.0,
+          "foot_span": [
+            317,
+            356
+          ],
+          "head_center_x": 301.5,
+          "height_px": 433,
+          "opaque_area": 54769,
+          "body_luminance": 63.7,
+          "edge_luminance": 12.6,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_005.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            122,
+            21,
+            379,
+            463
+          ],
+          "contact_y": 463,
+          "foot_center_x": 322.2,
+          "foot_span": [
+            305,
+            348
+          ],
+          "head_center_x": 299.3,
+          "height_px": 442,
+          "opaque_area": 53745,
+          "body_luminance": 64.7,
+          "edge_luminance": 12.1,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_006.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            127,
+            21,
+            374,
+            469
+          ],
+          "contact_y": 469,
+          "foot_center_x": 284.3,
+          "foot_span": [
+            263,
+            318
+          ],
+          "head_center_x": 299.0,
+          "height_px": 448,
+          "opaque_area": 53959,
+          "body_luminance": 63.5,
+          "edge_luminance": 11.2,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_007.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            139,
+            21,
+            379,
+            442
+          ],
+          "contact_y": 432,
+          "foot_center_x": 289.1,
+          "foot_span": [
+            277,
+            299
+          ],
+          "head_center_x": 299.8,
+          "height_px": 411,
+          "opaque_area": 48101,
+          "body_luminance": 63.6,
+          "edge_luminance": 12.7,
+          "light_fringe": false
+        },
+        {
+          "file": "assets/characters/novice_male/run/novice_male_run_se_008.png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "alpha_levels": 256,
+          "binary_alpha": false,
+          "corner_alpha_max": 0,
+          "bbox": [
+            146,
+            21,
+            369,
+            451
+          ],
+          "contact_y": 450,
+          "foot_center_x": 279.9,
+          "foot_span": [
+            248,
+            314
+          ],
+          "head_center_x": 300.0,
+          "height_px": 429,
+          "opaque_area": 48572,
+          "body_luminance": 61.8,
+          "edge_luminance": 12.1,
+          "light_fringe": false
+        }
+      ],
+      "contact_y_median": 452.5,
+      "contact_y_spread": 61,
+      "foot_x_mean": 295.6,
+      "head_x_mean": 299.8,
+      "head_x_spread": 3.0,
+      "height_median": 431.0,
+      "height_spread": 61,
+      "binary_alpha_frames": 0,
+      "light_fringe_frames": 0,
+      "suggested_pivot": [
+        296,
+        452
+      ],
+      "manifest_pivot": [
+        265,
+        489
       ]
     },
     "walk/SE": {
@@ -463,7 +1483,6 @@
     "attack_normal/N",
     "attack_normal/NE",
     "attack_normal/E",
-    "attack_normal/SE",
     "attack_normal/S",
     "attack_normal/SW",
     "attack_normal/W",
@@ -471,7 +1490,6 @@
     "death/N",
     "death/NE",
     "death/E",
-    "death/SE",
     "death/S",
     "death/SW",
     "death/W",
@@ -479,7 +1497,6 @@
     "hit/N",
     "hit/NE",
     "hit/E",
-    "hit/SE",
     "hit/S",
     "hit/SW",
     "hit/W",
@@ -494,7 +1511,6 @@
     "run/N",
     "run/NE",
     "run/E",
-    "run/SE",
     "run/S",
     "run/SW",
     "run/W",
@@ -510,8 +1526,48 @@
   "issues": [
     {
       "severity": "warning",
+      "where": "attack_normal/SE#5",
+      "msg": "lowest solid row y=453 is 26.0px above the animation's ground line (479.0): character floats or both feet are lifted"
+    },
+    {
+      "severity": "warning",
+      "where": "attack_normal/SE#6",
+      "msg": "lowest solid row y=463 is 16.0px above the animation's ground line (479.0): character floats or both feet are lifted"
+    },
+    {
+      "severity": "warning",
+      "where": "attack_normal/SE#7",
+      "msg": "lowest solid row y=463 is 16.0px above the animation's ground line (479.0): character floats or both feet are lifted"
+    },
+    {
+      "severity": "warning",
+      "where": "death/SE#8",
+      "msg": "lowest solid row y=453 is 13.0px above the animation's ground line (466.0): character floats or both feet are lifted"
+    },
+    {
+      "severity": "warning",
+      "where": "hit/SE",
+      "msg": "4 frames show a light edge fringe (background halo)"
+    },
+    {
+      "severity": "warning",
       "where": "idle/SE",
       "msg": "6/6 frames have 1-bit alpha (from indexed GIF) - jagged edges when scaled; request PNG with full 8-bit alpha"
+    },
+    {
+      "severity": "warning",
+      "where": "run/SE#2",
+      "msg": "lowest solid row y=427 is 25.5px above the animation's ground line (452.5): character floats or both feet are lifted"
+    },
+    {
+      "severity": "warning",
+      "where": "run/SE#3",
+      "msg": "lowest solid row y=432 is 20.5px above the animation's ground line (452.5): character floats or both feet are lifted"
+    },
+    {
+      "severity": "warning",
+      "where": "run/SE#7",
+      "msg": "lowest solid row y=432 is 20.5px above the animation's ground line (452.5): character floats or both feet are lifted"
     },
     {
       "severity": "warning",

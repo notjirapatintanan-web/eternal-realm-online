@@ -1,0 +1,104 @@
+{
+  "character": "novice_male",
+  "direction": "SE",
+  "status": "prototype",
+  "frame_size": [
+    512,
+    512
+  ],
+  "pivot_suggested": [
+    256,
+    490
+  ],
+  "notes": "Draft action animations. Indexed-color source GIFs; hit/death extracted from smaller multi-action sheets. Approximate scale and ground pivot; validate foot contact, anatomy, weapon continuity, attack timing and transitions in engine. Death holds last frame; do not loop attack or hit. Merge animations into existing manifest, do not overwrite idle/walk.",
+  "animations": {
+    "run": {
+      "frames": [
+        "run/run_SE_01.png",
+        "run/run_SE_02.png",
+        "run/run_SE_03.png",
+        "run/run_SE_04.png",
+        "run/run_SE_05.png",
+        "run/run_SE_06.png",
+        "run/run_SE_07.png",
+        "run/run_SE_08.png"
+      ],
+      "frame_count": 8,
+      "frame_duration_ms": 90,
+      "fps": 11.11111111111111,
+      "loop": true,
+      "sheet": "run_SE_sheet.png",
+      "columns": 4,
+      "rows": 2,
+      "preview": "run_SE_preview.gif"
+    },
+    "attack": {
+      "frames": [
+        "attack/attack_SE_01.png",
+        "attack/attack_SE_02.png",
+        "attack/attack_SE_03.png",
+        "attack/attack_SE_04.png",
+        "attack/attack_SE_05.png",
+        "attack/attack_SE_06.png",
+        "attack/attack_SE_07.png",
+        "attack/attack_SE_08.png",
+        "attack/attack_SE_09.png",
+        "attack/attack_SE_10.png"
+      ],
+      "frame_count": 10,
+      "frame_duration_ms": 90,
+      "fps": 11.11111111111111,
+      "loop": false,
+      "sheet": "attack_SE_sheet.png",
+      "columns": 5,
+      "rows": 2,
+      "preview": "attack_SE_preview.gif",
+      "events": [
+        {
+          "frame_index": 5,
+          "event": "attack_impact_visual",
+          "status": "suggested_validate"
+        }
+      ]
+    },
+    "hit": {
+      "frames": [
+        "hit/hit_SE_01.png",
+        "hit/hit_SE_02.png",
+        "hit/hit_SE_03.png",
+        "hit/hit_SE_04.png"
+      ],
+      "frame_count": 4,
+      "frame_duration_ms": 100,
+      "fps": 10.0,
+      "loop": false,
+      "sheet": "hit_SE_sheet.png",
+      "columns": 2,
+      "rows": 2,
+      "preview": "hit_SE_preview.gif"
+    },
+    "death": {
+      "frames": [
+        "death/death_SE_01.png",
+        "death/death_SE_02.png",
+        "death/death_SE_03.png",
+        "death/death_SE_04.png",
+        "death/death_SE_05.png",
+        "death/death_SE_06.png",
+        "death/death_SE_07.png",
+        "death/death_SE_08.png",
+        "death/death_SE_09.png",
+        "death/death_SE_10.png"
+      ],
+      "frame_count": 10,
+      "frame_duration_ms": 120,
+      "fps": 8.333333333333334,
+      "loop": false,
+      "sheet": "death_SE_sheet.png",
+      "columns": 5,
+      "rows": 2,
+      "preview": "death_SE_preview.gif",
+      "hold_last_frame": true
+    }
+  }
+}

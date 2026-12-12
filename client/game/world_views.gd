@@ -63,12 +63,18 @@ class PlayerView extends EntityView:
 		add_child(renderer)
 		var m := CharacterManifest.load_from_file(manifest_path)
 		renderer.setup(m, GameData.animation_states)
+		# A one-shot ends when its real frames finish. If the state has no frames
+		# at all (looping fallback such as idle), it ends by time instead.
 		renderer.animation_finished.connect(func(s: String) -> void:
-			if not renderer.is_missing:
+			if _shows_real_frames():
 				fsm.notify_finished(s))
 		fsm.state_changed.connect(func(_o: String, _n: String) -> void: renderer.play(fsm.current_state, fsm.facing))
 		fsm.facing_changed.connect(func(_o: String, _n: String) -> void: renderer.play(fsm.current_state, fsm.facing))
 		renderer.play(fsm.current_state, fsm.facing)
+
+	## True when the current state is drawn with its own frames (any direction).
+	func _shows_real_frames() -> bool:
+		return renderer.shown_anim == fsm.current_state
 
 	func hit_rect() -> Rect2:
 		var h := renderer.manifest.hitbox() if renderer and renderer.manifest else Rect2(-70, -470, 140, 470)
@@ -79,38 +85,84 @@ class PlayerView extends EntityView:
 		fsm.update(delta)
 		if _action_left > 0.0:
 			_action_left -= delta
-			if _action_left <= 0.0 and renderer.is_missing:
+			if _action_left <= 0.0 and not _shows_real_frames():
 				fsm.notify_finished(fsm.current_state)   # fallback frames loop: end by time
 		if not e.alive:
 			return
 		var speed := e.velocity.length()
-		if speed >= 0.1:
-			fsm.set_locomotion("run" if e.mover and e.mover.running else "walk")
-			fsm.set_facing(e.facing)
-			var ref := _walk_ref * (e.mover.run_speed / e.mover.walk_speed if renderer.shown_anim == "run" and e.mover else 1.0)
-			renderer.set_speed_scale(clampf(speed / ref, _anim_min, _anim_max))
-		else:
-			fsm.set_locomotion("idle")
-			fsm.set_facing(e.facing)
-			renderer.set_speed_scale(1.0)
+		var moving := speed >= 0.1
+		fsm.set_locomotion(("run" if e.mover and e.mover.running else "walk") if moving else "idle")
+		fsm.set_facing(e.facing)
+		if fsm.is_locomotion(fsm.current_state):
+			# Locomotion playback follows the real ground speed (feet vs ground).
+			if moving:
+				var ref := _walk_ref * (e.mover.run_speed / e.mover.walk_speed if renderer.shown_anim == "run" and e.mover else 1.0)
+				renderer.set_speed_scale(clampf(speed / ref, _anim_min, _anim_max))
+			else:
+				renderer.set_speed_scale(1.0)
 		if _flash > 0.0:
 			_flash = maxf(0.0, _flash - delta * 4.0)
 			renderer.modulate = Color(1, 1, 1).lerp(Color(1.8, 0.7, 0.7), _flash)
 
+	## One-shot action lasting `duration` seconds (the simulation's timing):
+	## the frames are played at the speed that makes them fit, so the impact
+	## frame lines up with the moment the simulation resolves the hit.
 	func play_action(state: String, facing: String, duration: float) -> void:
 		fsm.set_facing(facing)
-		if fsm.request(state):
-			_action_left = duration
+		var accepted := fsm.request(state)
+		if not accepted and fsm.current_state == state:
+			fsm.force(fsm.locomotion_state)   # the same action again (faster attack speed): restart it
+			accepted = fsm.request(state)
+		if not accepted:
+			return
+		_action_left = duration
+		renderer.play(fsm.current_state, fsm.facing, true)
+		var length := action_length(state)
+		renderer.set_speed_scale(length / duration if length > 0.0 and duration > 0.0 else 1.0)
+
+	## Authored length in seconds of an animation's real frames (0 if missing).
+	func action_length(state: String) -> float:
+		var m := renderer.manifest
+		if m == null or not m.has_animation(state):
+			return 0.0
+		var dirs := m.directions_for(state)
+		if dirs.is_empty():
+			return 0.0
+		return float(m.frame_count(state, dirs[0])) / maxf(0.01, m.fps(state))
+
+	## Hit reaction: played when standing, or during the recovery part of an
+	## attack (after its impact frame). While walking/running only the red flash
+	## is shown, so the feet never slide in a hit pose.
+	func play_hit(duration: float) -> void:
+		flash()
+		var cur := fsm.current_state
+		if cur == "death" or cur == "hit":
+			return
+		if fsm.is_locomotion(cur) and cur != "idle":
+			return
+		if cur == "attack_normal" and _shows_real_frames():
+			var impact := renderer.manifest.event_frame("attack_normal", "attack_impact")
+			if renderer.sprite.frame <= impact:
+				return
+		var length := action_length("hit")
+		play_action("hit", fsm.facing, length if length > 0.0 else duration)
 
 	func flash() -> void:
 		_flash = 1.0
 
 	func play_death() -> void:
+		_flash = 0.0
+		_action_left = 0.0
 		fsm.force("death")
-		renderer.modulate = Color(0.55, 0.5, 0.5, 0.85)
+		renderer.set_speed_scale(1.0)
+		# Real death frames hold their last pose; without them the idle fallback
+		# is greyed so the state is still readable.
+		renderer.modulate = Color.WHITE if _shows_real_frames() else Color(0.55, 0.5, 0.5, 0.85)
 
 	func play_respawn() -> void:
 		fsm.force("idle")
+		fsm.set_locomotion("idle")
+		renderer.set_speed_scale(1.0)
 		renderer.modulate = Color.WHITE
 
 	func _draw() -> void:

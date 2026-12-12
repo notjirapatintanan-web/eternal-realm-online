@@ -19,11 +19,12 @@ godot --headless --path . res://tests/run_tests.tscn
 | test_content_rules | content files load and validate; duplicate ids, broken references, bad ranges are rejected; EXP table; rarity weights |
 | test_world_sim | click/path movement around obstacles, collision, portals, combat hit/miss/crit, monster AI + leash, kill rewards, loot owner rights/expiry/no double pickup, level-up, death + respawn, inventory/equipment rules, save round trip, determinism |
 | test_game_scene | the real game scene driven by clicks/keys: HUD on screen, move + NPC dialogue, attack + kill, loot pickup, inventory/equipment UI, save + Continue, 5-reload leak probe |
+| test_action_animations | action pack: 6 animations/frame counts/fps/loop/hold/impact event, idle+walk untouched, frames load at 512, feet on ground after corrections, size vs idle, PlayerView: run loops, attack once + return + speed fit, hit rules, death hold until respawn |
 | test_local_save | save/load/delete, newest copy wins (browser mirror vs stale file), corrupt main file → backup |
 
 Filter one suite: `ER_TEST_FILTER=world_sim godot --headless --path . res://tests/run_tests.tscn`.
 
-Last run 2026-12-12: **56 tests, 379 checks, 0 failed** (Phase 01's 27 included). Leak probes: +0 nodes, +0 objects.
+Last run 2026-12-12: **65 tests, 456 checks, 0 failed** (Phase 01's 27 included). Leak probes: +0 nodes, +0 objects. test_game_scene now also checks in the real scene that damage lands on attack frame 6 (±1) and that death holds until respawn.
 
 ## Strict lint
 ```bash
@@ -47,7 +48,7 @@ Exit code 1 on errors (wrong canvas, non-transparent background, missing file).
 ```bash
 xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 --resolution 1600x900 --fixed-fps 30 res://tests/capture/capture.tscn -- /tmp/er_captures
 ```
-Produces Studio and scene screenshots plus `route/route_NNN.png` (SE walk). Phase 02: `res://tests/capture/capture_game.tscn` → g01–g10 (village, dialogue, inventory, field, combat, rewards, loot, death, respawn). Copies are in `docs/screenshots/`. Last run 2026-12-12: both clean (57 + 10 images, no errors).
+Produces Studio and scene screenshots plus `route/route_NNN.png` (SE walk). Phase 02: `res://tests/capture/capture_game.tscn` → g01–g10 (village, dialogue, inventory, field, combat, rewards, loot, death, respawn). Action animations: `res://tests/capture/capture_actions.tscn` → run / attack / hit / death / respawn sequence cropped around the player (`seq/`) + 3 screenshots. Copies are in `docs/screenshots/` (game_novice_actions_se.gif). Last run 2026-12-12: all three clean, no errors.
 
 ## Web export (run after every major system)
 ```bash
@@ -80,6 +81,7 @@ CI also runs `tools/ci/check_secrets.sh` (✅ verified to fail on a planted fake
 9. Let slimes kill you: death panel → Respawn in the village with half HP, −1 % EXP.
 10. Esc → Save and return to main menu → menu shows your level/map → Continue restores everything. Close the tab and reopen → still there. "New character" asks before deleting.
 11. Switch language to Thai in the menu or Esc menu; all game text is Thai.
+11b. Action animations (facing SE looks right; other directions show SE frames + banner): hold Shift while moving → run loops; attack a slime → one swing, damage number appears on the downward slash, then idle; stand still and let a slime hit you → hit reaction; die → the Novice falls and stays down, the respawn panel appears below him after ~1.5 s.
 12. Note FPS in the field with several slimes on screen and your CPU/GPU/browser.
 
 ## Performance (P1 — open)

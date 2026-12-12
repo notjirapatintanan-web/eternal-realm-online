@@ -98,7 +98,7 @@ func _run() -> void:
 			e.ai_state = "chase"
 			break
 	await _until(func() -> bool: return not sim.player.alive, 1800)
-	await _wait(20)
+	await _wait(60)
 	await _shot("g09_death")
 	game._send("respawn")
 	await _wait(30)

@@ -51,7 +51,15 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   check(!!arrived, 'walked through the east portal to Greenwood Outskirts (autosave on map change)');
   await page.waitForTimeout(2500);
   await shot('web_game_field');
-  for (let i = 0; i < 8; i++) { await page.keyboard.press('Tab'); await page.waitForTimeout(3000); if (i === 1) await shot('web_game_combat'); }
+  // Walk into the field (monster spawns are random per session), then fight with Tab.
+  // Screen offset of a world step (+5, 0) at zoom 1.3: (416, 208).
+  await page.mouse.click(1216, 736);
+  await page.waitForTimeout(4000);
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(3000);
+    if (i === 1) await shot('web_game_combat');
+  }
   await shot('web_game_after_combat');
   await page.keyboard.press('i');
   await page.waitForTimeout(1200);
@@ -65,6 +73,8 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   await page.mouse.click(800, 533);
   const saveLine = await saved;
   check(!!saveLine, `saved when returning to the menu: ${saveLine}`);
+  const prog = saveLine && saveLine.match(/level=(\d+) exp=(\d+) gold=(\d+)/);
+  check(!!(prog && (+prog[1] > 1 || +prog[2] > 0)), `combat gave EXP (level/exp/gold: ${prog && prog.slice(1).join('/')})`);
   // --- Reload IMMEDIATELY: the save must survive even though IndexedDB is
   // written asynchronously (LocalSave also mirrors to localStorage).
   bootP = boot();

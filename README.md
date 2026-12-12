@@ -47,7 +47,7 @@ godot --path .
 |---|---|
 | Left click | Move (click-to-move) |
 | WASD / arrows | Move (screen directions) |
-| Shift | Run (no run frames yet → shows walk, flagged missing) |
+| Shift | Run (run SE frames; other directions flagged missing) |
 | Wheel, + / - | Zoom |
 | F1 | Pivot / hitbox / collision overlays |
 | F2 | Ground shadow on/off |

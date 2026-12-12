@@ -149,7 +149,7 @@ func _build_hud() -> void:
 	root.add_child(help_panel)
 	var help := Label.new()
 	help.add_theme_font_size_override("font_size", 13)
-	help.text = "Left click: move   •   WASD / arrows: move   •   Shift: run (no run frames yet)\nMouse wheel or +/-: zoom   •   1/F1: pivot/hitbox/collision   •   2/F2: shadow\n3/F3: SE route test   •   R: reset position   •   Esc: menu\nGrey blocks and ground are PLACEHOLDER art for depth/collision testing only."
+	help.text = "Left click: move   •   WASD / arrows: move   •   Shift: run (SE frames only)\nMouse wheel or +/-: zoom   •   1/F1: pivot/hitbox/collision   •   2/F2: shadow\n3/F3: SE route test   •   R: reset position   •   Esc: menu\nGrey blocks and ground are PLACEHOLDER art for depth/collision testing only."
 	help_panel.add_child(help)
 
 	var bar := HBoxContainer.new()

@@ -23,13 +23,29 @@
 "Fallback" is only what is *drawn* when frames are missing — the state itself is still the requested one, and the HUD/Studio show "MISSING ASSET".
 
 ## Manifest-driven parameters
-fps, loop, per-direction pivot, optional `frame_offsets`, events `[{frame, type, data}]`. Spec targets: Idle 6, Walk 8, Run 8, Attack 10, Hit 4, Death 10 = 46/direction, 368 total.
+fps, loop, `hold_last_frame`, per-direction pivot, optional `frame_offsets` (per-frame px), optional `scale_correction` (for art drawn at another size), events `[{frame, type, data}]` (`footstep`, `attack_impact`). Spec targets: Idle 6, Walk 8, Run 8, Attack 10, Hit 4, Death 10 = 46/direction, 368 total.
 
-## Current asset status
-Only **SE idle (6) and SE walk (8)** exist. Everything else renders the closest real asset with a visible warning. 8-direction animation is not complete.
+## Current asset status (2026-12-12)
+**SE only, all six core animations:** idle 6, walk 8 (first pack) + run 8, attack_normal 10, hit 4, death 10 (action pack v0.1) = 46 / 368 frames. Other directions render the SE frames with a visible MISSING ASSET warning (never mirrored). 8-direction animation is not complete.
+
+| Anim | fps (ms/frame) | Loop | End | Pivot (SE) | Corrections in manifest |
+|---|---|---|---|---|---|
+| idle | 7.14 (140) | ✓ | — | 256,490 | — |
+| walk | 9.09 (110) | ✓ | — | 266,488 | — |
+| run | 11.11 (90) | ✓ | — | 265,489 | x aligned to idle body centre |
+| attack_normal | 11.11 (90) | ✗ | → locomotion | 277,479 | scale ×1.12; x ramp 0→48 px (art drifts left); feet planted per frame; `attack_impact` on frame 5 (0-based) |
+| hit | 10 (100) | ✗ | → locomotion | 263,487 | feet planted per frame (knock-back drift kept) |
+| death | 8.33 (120) | ✗ | holds frame 10 until respawn | 259,487 | scale ×0.92; body planted per frame |
+
+## Runtime rules (game scene, `WorldViews.PlayerView`)
+- **Run** loops while moving with Shift held; playback speed follows real ground speed (as walk).
+- **Attack** plays once, then returns to idle/walk. The simulation sends the swing length (`motion`, ≤ attack interval) and the frames are played at the speed that fits it, so the `attack_impact` frame lands on the moment the simulation resolves damage (`balance.combat.attack_hit_delay` 0.45 s of `attack_motion_time` 0.9 s, both compressed together when attack speed is faster). Damage is never decided by the animation.
+- **Hit** plays once when standing, or during the recovery of an attack (after the impact frame). Before the impact frame, and while walking/running, only the red flash is shown (no frozen swing, no sliding feet).
+- **Death** cannot be interrupted, holds its last frame; the respawn panel appears 1.5 s later below the character so the animation is visible. Respawn → idle.
+- A state whose frames are missing entirely is ended by time; real one-shot frames end on the last frame.
 
 ## Speed sync
 Walk authored at 9.09 fps matches 135 px/s screen speed at scale 0.36 (measured from planted-foot travel ~37 src px/frame). Playback scales with real speed (clamped 0.6–1.6×). Remaining vertical foot slide on the diagonal is an art issue (KNOWN_ISSUES A5).
 
 ## Transitions
-No blending (frame-by-frame art). Idle↔Walk switches restart the new loop at frame 0; ground pivot constant. Attack damage timing will use the attack's `hit` event for visuals while the server decides the result.
+No blending (frame-by-frame art). Every switch restarts the new animation at frame 0 with a constant ground pivot. Continuity between animations depends on the art: the corrections above remove ground/scale jumps, but pose and proportion differences between packs (idle is drawn in a different style) still pop — see KNOWN_ISSUES AP-series.

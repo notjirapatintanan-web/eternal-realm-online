@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.1-actions] - 2026-12-12
+### Added
+- Male Novice SE action pack v0.1: run (8), attack_normal (10), hit (4), death (10) imported into `assets/characters/novice_male/` (pack archived in `_source/`, idle/walk untouched) and merged into the manifest with pack FPS, loop/one-shot/hold, pivots, per-frame ground offsets and size corrections.
+- Manifest fields `scale_correction` (per direction) and `hold_last_frame`; `attack_impact` event.
+- Tests `test_action_animations` and `test_action_animations_in_scene`; capture `tests/capture/capture_actions.tscn`; in-game GIF `docs/screenshots/game_novice_actions_se.gif`.
+### Changed
+- Player animation flow: attack frames are timed to the simulation's swing (impact frame = damage moment, compressed with attack speed); hit reaction rules (no hit pose while moving or before the impact frame); death holds the last frame, no grey tint when real frames exist; the placeholder slash only appears when attack frames are missing.
+- `balance.combat.attack_hit_delay` 0.30 → 0.45 s and `attack_motion_time` 0.55 → 0.90 s to match the delivered attack (10 × 90 ms, impact frame 6).
+- Respawn panel waits 1.5 s and sits below the character so the death animation is visible.
+- Tab with no monster within 10 tiles now says "No monster nearby" instead of "Invalid target"; the web smoke test walks into the field and requires EXP from combat (it could pass without fighting when spawns were far).
+### Fixed
+- `strict_gdscript.sh` failed when a tracked file was deleted in the working tree.
+
 ## [0.2.0-phase02] - 2026-12-12
 Phase 02 — Core Gameplay (local prototype). Phase 01 + W0 approved by the owner.
 ### Added

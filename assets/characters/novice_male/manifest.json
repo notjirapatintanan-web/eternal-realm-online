@@ -4,9 +4,28 @@
   "display_name": "Male Novice",
   "status": "prototype",
   "source": {
-    "pack": "_source/Eternal_Realm_Novice_SE_Animation_Pack.zip",
-    "original_manifest": "_source/Eternal_Realm_Novice_SE_Animation_Pack/manifest.json",
-    "note": "Converted from the owner's v0 pack manifest. Frames renamed to the project naming convention; pixels are untouched."
+    "packs": [
+      {
+        "pack": "_source/Eternal_Realm_Novice_SE_Animation_Pack.zip",
+        "original_manifest": "_source/Eternal_Realm_Novice_SE_Animation_Pack/manifest.json",
+        "animations": [
+          "idle",
+          "walk"
+        ]
+      },
+      {
+        "pack": "_source/Eternal_Realm_Novice_SE_Action_Animation_Pack.zip",
+        "original_manifest": "_source/Eternal_Realm_Novice_SE_Action_Animation_Pack/manifest.json",
+        "animations": [
+          "run",
+          "attack_normal",
+          "hit",
+          "death"
+        ],
+        "received": "2026-12-12"
+      }
+    ],
+    "note": "Converted from the owner's pack manifests. Frames renamed to the project naming convention; pixels are untouched. All alignment is done here (pivot, frame_offsets, scale_correction)."
   },
   "frame_width": 512,
   "frame_height": 512,
@@ -106,6 +125,254 @@
           }
         }
       ]
+    },
+    "run": {
+      "fps": 11.111111,
+      "loop": true,
+      "directions": {
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            265,
+            489
+          ],
+          "frames": [
+            "run/novice_male_run_se_001.png",
+            "run/novice_male_run_se_002.png",
+            "run/novice_male_run_se_003.png",
+            "run/novice_male_run_se_004.png",
+            "run/novice_male_run_se_005.png",
+            "run/novice_male_run_se_006.png",
+            "run/novice_male_run_se_007.png",
+            "run/novice_male_run_se_008.png"
+          ],
+          "sheet": {
+            "path": "sprites/novice_male_run_se_sheet.png",
+            "columns": 4,
+            "rows": 2
+          },
+          "pivot_note": "x: body mass centre aligned with idle (run centroid 267 vs idle 258); y: ground line of frame 1 (the only frame whose foot reaches the ground, 487-489). Frames 2-8 are drawn airborne with the head fixed (feet 20-75 px above ground) - art issue R1, not corrected here."
+        }
+      },
+      "events": [
+        {
+          "frame": 0,
+          "type": "footstep",
+          "data": {
+            "foot": "front"
+          }
+        },
+        {
+          "frame": 4,
+          "type": "footstep",
+          "data": {
+            "foot": "back"
+          }
+        }
+      ]
+    },
+    "attack_normal": {
+      "fps": 11.111111,
+      "loop": false,
+      "directions": {
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            277,
+            479
+          ],
+          "scale_correction": 1.12,
+          "frames": [
+            "attack/novice_male_attack_se_001.png",
+            "attack/novice_male_attack_se_002.png",
+            "attack/novice_male_attack_se_003.png",
+            "attack/novice_male_attack_se_004.png",
+            "attack/novice_male_attack_se_005.png",
+            "attack/novice_male_attack_se_006.png",
+            "attack/novice_male_attack_se_007.png",
+            "attack/novice_male_attack_se_008.png",
+            "attack/novice_male_attack_se_009.png",
+            "attack/novice_male_attack_se_010.png"
+          ],
+          "sheet": {
+            "path": "sprites/novice_male_attack_se_sheet.png",
+            "columns": 5,
+            "rows": 2
+          },
+          "frame_offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              21,
+              27
+            ],
+            [
+              27,
+              17
+            ],
+            [
+              32,
+              17
+            ],
+            [
+              37,
+              4
+            ],
+            [
+              43,
+              0
+            ],
+            [
+              48,
+              -9
+            ]
+          ],
+          "pivot_note": "Drawn ~12% smaller than idle (standing height 422 vs 476 px) -> scale_correction 1.12. x: frame 1 mass centre aligned with idle; the art drifts 48 px left between frame 1 and frame 10, compensated by a linear x ramp so the swing ends where it started. y: boots sit at 452-488 px in different frames; frame_offsets plant the lowest solid row of every frame on the ground."
+        }
+      },
+      "events": [
+        {
+          "frame": 5,
+          "type": "attack_impact",
+          "data": {
+            "source": "pack suggestion (zero-based frame 5), visual only - damage is decided by the simulation"
+          }
+        }
+      ]
+    },
+    "hit": {
+      "fps": 10.0,
+      "loop": false,
+      "directions": {
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            263,
+            487
+          ],
+          "frames": [
+            "hit/novice_male_hit_se_001.png",
+            "hit/novice_male_hit_se_002.png",
+            "hit/novice_male_hit_se_003.png",
+            "hit/novice_male_hit_se_004.png"
+          ],
+          "sheet": {
+            "path": "sprites/novice_male_hit_se_sheet.png",
+            "columns": 2,
+            "rows": 2
+          },
+          "frame_offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              29
+            ]
+          ],
+          "pivot_note": "x: frame 1 mass centre aligned with idle; the leftward knock-back drift (29 px) is kept. y: feet at 487/474/465/458 px, planted with frame_offsets."
+        }
+      },
+      "events": []
+    },
+    "death": {
+      "fps": 8.333333,
+      "loop": false,
+      "hold_last_frame": true,
+      "directions": {
+        "SE": {
+          "status": "prototype",
+          "pivot": [
+            259,
+            487
+          ],
+          "scale_correction": 0.92,
+          "frames": [
+            "death/novice_male_death_se_001.png",
+            "death/novice_male_death_se_002.png",
+            "death/novice_male_death_se_003.png",
+            "death/novice_male_death_se_004.png",
+            "death/novice_male_death_se_005.png",
+            "death/novice_male_death_se_006.png",
+            "death/novice_male_death_se_007.png",
+            "death/novice_male_death_se_008.png",
+            "death/novice_male_death_se_009.png",
+            "death/novice_male_death_se_010.png"
+          ],
+          "sheet": {
+            "path": "sprites/novice_male_death_se_sheet.png",
+            "columns": 5,
+            "rows": 2
+          },
+          "frame_offsets": [
+            [
+              0,
+              17
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              23
+            ],
+            [
+              0,
+              15
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              27
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              34
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "pivot_note": "Upscaled crop drawn ~8% larger than idle (head/boot size, estimated by eye) -> scale_correction 0.92. y: lowest solid row of every frame planted on the ground (body/sword resting on the floor). Last frame is held until respawn (loop false)."
+        }
+      },
+      "events": []
     }
   }
 }

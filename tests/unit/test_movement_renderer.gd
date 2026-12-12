@@ -35,9 +35,13 @@ func test_renderer_resolves_missing_without_mirroring() -> void:
 	check(b.missing, "walk NW flagged missing")
 	eq(b.dir, "SE", "shows real SE frames")
 	var c := r.resolve("run", "SE")
-	check(c.missing and c.anim == "walk", "run falls back to walk (flagged)")
+	check(not c.missing and c.anim == "run", "run SE delivered (action pack)")
+	var c2 := r.resolve("run", "NW")
+	check(c2.missing and c2.anim == "run" and c2.dir == "SE", "run NW flagged missing, real run SE shown")
 	var d := r.resolve("attack_heavy", "N")
-	check(d.missing and d.anim == "idle", "attack_heavy -> attack_normal -> idle chain: %s" % str(d))
+	check(d.missing and d.anim == "attack_normal" and d.dir == "SE", "attack_heavy -> attack_normal (SE, flagged): %s" % str(d))
+	var e := r.resolve("respawn", "SE")
+	check(e.missing and e.anim == "idle", "respawn has no frames -> idle (flagged)")
 	r.free()
 
 

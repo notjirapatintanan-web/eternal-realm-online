@@ -168,3 +168,48 @@ func test_game_scene_no_leak() -> void:
 	check(d_nodes <= 0, "no node leak")
 	check(d_objs <= 10, "no object leak (%+d)" % d_objs)
 	LocalSave.delete()
+
+
+func test_action_animations_in_scene() -> void:
+	# Real scene: attack frames play and the simulation's damage lands on the
+	# impact frame; death holds its last frame until respawn.
+	var g := await _open("new")
+	g.sim.cmd_move(Vector2(23.6, 12.0))
+	check(await _until(func() -> bool: return g.sim.map.id == "map_greenwood_outskirts", 25.0), "in the field")
+	await wait_frames(2)
+	var target: SimEntity = null
+	for e: SimEntity in g.sim.entities.values():
+		if e.kind == SimEntity.MONSTER and (target == null or e.pos.distance_to(g.sim.player.pos) < target.pos.distance_to(g.sim.player.pos)):
+			target = e
+	g._send("attack", [target.id])
+	var r := g.player_view.renderer
+	var saw_attack := await _until(func() -> bool: return r.shown_anim == "attack_normal", 15.0)
+	check(saw_attack, "attack frames shown in the game")
+	# Frame shown when each resolved hit reaches the monster.
+	var impact_frames: Array = []
+	var last_hp := target.hp
+	var end := Time.get_ticks_msec() + 6000
+	while Time.get_ticks_msec() < end and target.alive:
+		await tree().process_frame
+		if target.hp < last_hp and r.shown_anim == "attack_normal":
+			impact_frames.append(r.sprite.frame)
+		last_hp = target.hp
+	check(not impact_frames.is_empty(), "at least one hit landed during the swing")
+	var off := 0
+	for f: int in impact_frames:
+		if absi(f - 5) > 1:
+			off += 1
+	eq(off, 0, "damage lands on impact frame 6 (+-1): %s" % str(impact_frames))
+	# Death and respawn.
+	g.sim._kill(g.sim.player, g.sim.player)
+	await wait_frames(3)
+	eq(r.shown_anim, "death", "death animation in the scene")
+	await wait_seconds(1.6)
+	eq(r.sprite.frame, r.frame_count() - 1, "holds the last death frame")
+	check(not r.sprite.is_playing(), "death does not loop")
+	check(g.hud._death_panel.visible, "death panel shown")
+	g.sim.cmd_respawn()
+	await wait_frames(3)
+	eq(r.shown_anim, "idle", "respawn returns to idle")
+	await _close(g)
+	LocalSave.delete()

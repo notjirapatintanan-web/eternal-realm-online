@@ -1,6 +1,6 @@
 # Asset Requirements & Missing Asset List
 
-Status re-checked 2026-12-12 (Phase 02). Delivered: **14 / 368** core frames (idle SE 6, walk SE 8). Nothing new received since the first pack.
+Status re-checked 2026-12-12 (Phase 02). Delivered: **46 / 368** core frames — SE only: idle 6, walk 8 (pack 1), run 8, attack 10, hit 4, death 10 (action pack v0.1, 2026-12-12).
 
 Specs for every request: see ASSET_SPECIFICATION.md (512×512 master, transparent 8-bit-alpha PNG, pivot = ground centre between feet at the same pixel in every frame of an animation, same scale/lighting as the reference sheet, sword in RIGHT hand, pauldron on LEFT shoulder).
 Directions are screen directions; **each must be drawn** — no mirroring (asymmetric outfit).
@@ -10,24 +10,29 @@ Directions are screen directions; **each must be drawn** — no mirroring (asymm
 |---|---|---|
 | Idle SE, redrawn | Pauldron shoulder wrong (A2), proportions differ from walk (A3), 1-bit alpha (A1) | 6 |
 | Walk SE, fixes | Frame 3 support foot (A4); cycle travelling along the 2:1 diagonal (A5) | 8 (or frame 3 only + diagonal decision) |
+| **Decide the pauldron side** | Walk + reference sheet: LEFT shoulder; idle, run, attack, hit, death: RIGHT shoulder (AP2). Everything on the losing side must be redrawn | — |
+| Run SE, redraw | No ground contact in frames 2–8, character floats (AP1) | 8 |
+| Attack SE, redraw | 12 % smaller, drifts 48 px, boots lift mid-swing (AP3) — usable now thanks to manifest corrections | 10 |
+| Hit SE, redraw | Upscaled/blurry, light halo, sword missing in frames 2–3 (AP4) | 4 |
+| Death SE, redraw | Upscaled/blurry, ~8 % larger, pose jump 5→6, sword continuity (AP5) | 10 |
 
 ## B. Male Novice — core animation set (master spec section 08)
-Delivered: ✅ idle SE (6), ✅ walk SE (8) → **14 / 368**
+Delivered: ✅ idle SE (6), ✅ walk SE (8), ✅ run SE (8), ✅ attack SE (10), ✅ hit SE (4), ✅ death SE (10) → **46 / 368** (all prototype quality, see section A)
 
 | Animation | Frames/dir | N | NE | E | SE | S | SW | W | NW | Missing frames |
 |---|---:|---|---|---|---|---|---|---|---|---:|
 | idle | 6 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 42 |
 | walk | 8 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 56 |
-| run | 8 | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | 64 |
-| attack (normal) | 10 | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | 80 |
-| hit | 4 | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | 32 |
-| death | 10 | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | 80 |
-| **Total** | | | | | | | | | | **354** |
+| run | 8 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 56 |
+| attack (normal) | 10 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 70 |
+| hit | 4 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 28 |
+| death | 10 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 70 |
+| **Total** | | | | | | | | | | **322** |
 
-Suggested order (most visible first): idle+walk **S, E, SW** → **N, NE, NW, W** → run → attack → hit → death.
+Suggested order (most visible first): idle+walk **S, E, SW** → **N, NE, NW, W** → attack (every target direction) → run → hit → death. Please deliver every animation of a direction in **one consistent style and scale** (same proportions, pauldron side and sword hand as the chosen reference) and native 512 px (no upscaled crops).
 For each attack also state the **impact frame** (for the hit event) and for walk/run the **foot-contact frames**.
 
-**Stride per direction (so feet do not slide).** The character moves at the same ground speed in every direction, which on the 2:1 iso screen is: SE/NW/NE/SW **135 px/s**, E/W **170 px/s**, N/S **85 px/s** (at render scale 0.36, walk at 9.09 fps). In 512 px master pixels per frame, the planted foot should travel about: diagonals **41 px along the 2:1 diagonal** (≈37 px across, 18 px up/down), E/W **52 px horizontally**, N/S **26 px vertically**. Run: double these. The current walk SE travels 37 px across but 0 px vertically (A5).
+**Stride per direction (so feet do not slide).** The character moves at the same ground speed in every direction, which on the 2:1 iso screen is: SE/NW/NE/SW **135 px/s**, E/W **170 px/s**, N/S **85 px/s** (at render scale 0.36, walk at 9.09 fps). In 512 px master pixels per frame, the planted foot should travel about: diagonals **41 px along the 2:1 diagonal** (≈37 px across, 18 px up/down), E/W **52 px horizontally**, N/S **26 px vertically**. Run (270 px/s at the delivered 11.1 fps): diagonals ≈ 68 px per frame, E/W ≈ 85 px, N/S ≈ 43 px. The current walk SE travels 37 px across but 0 px vertically (A5).
 
 **Delivery format (browser build).** Keep delivering 512×512 masters; the project will generate 256 px trimmed atlases for the game (browser memory budget, WEB_PLATFORM_PLAN §2). No special export needed from the artist.
 

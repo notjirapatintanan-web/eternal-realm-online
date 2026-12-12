@@ -173,6 +173,26 @@ func pivot(anim: String, dir: String) -> Vector2:
 	return Vector2(float(p[0]), float(p[1]))
 
 
+## Size correction for art drawn at a different scale than the rest of the
+## set (multiplies the render scale; 1.0 = as drawn). No art edits needed.
+func scale_correction(anim: String, dir: String) -> float:
+	return clampf(float(direction_data(anim, dir).get("scale_correction", 1.0)), 0.25, 4.0)
+
+
+## One-shot animations stop on their last frame (death holds until respawn).
+func holds_last_frame(anim: String) -> bool:
+	var a: Dictionary = data.get("animations", {}).get(anim, {})
+	return bool(a.get("hold_last_frame", not bool(a.get("loop", true))))
+
+
+## Frame index of the first event of this type, or -1.
+func event_frame(anim: String, event_type: String) -> int:
+	for ev in events(anim):
+		if str(ev.get("type", "")) == event_type:
+			return int(ev.get("frame", -1))
+	return -1
+
+
 ## Optional per-frame pixel corrections [[dx,dy], ...] (no art edits needed).
 func frame_offsets(anim: String, dir: String) -> Array:
 	return direction_data(anim, dir).get("frame_offsets", [])

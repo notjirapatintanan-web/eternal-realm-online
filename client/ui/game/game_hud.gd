@@ -46,6 +46,8 @@ var _dlg_npc_entity := -1
 var _dlg_lines: Array = []
 var _dlg_i := 0
 var _death_panel: PanelContainer
+## Seconds between the player's death and the respawn panel (death animation length + a beat).
+const DEATH_PANEL_DELAY := 1.5
 var _death_text: Label
 var _menu_window: GameWindow
 var _context: PopupMenu
@@ -362,7 +364,9 @@ func _build_death() -> void:
 	_death_panel = PanelContainer.new()
 	_death_panel.custom_minimum_size = Vector2(400, 0)
 	add_child(_death_panel)
-	dock(_death_panel, Vector2(0.5, 0.5), Vector2.ZERO)
+	# Below the character (the camera keeps the player at the screen centre), so
+	# the death animation stays visible behind it.
+	dock(_death_panel, Vector2(0.5, 0.76), Vector2.ZERO)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	_death_panel.add_child(v)
@@ -518,8 +522,11 @@ func on_event(ev: Dictionary) -> void:
 		"death":
 			if int(ev.entity) == sim.player.id:
 				_death_text.text = tr("DEATH_TEXT")
-				_death_panel.visible = true
 				close_dialogue()
+				# Let the death animation play first (10 x 120 ms), then offer respawn.
+				get_tree().create_timer(DEATH_PANEL_DELAY).timeout.connect(func() -> void:
+					if sim != null and sim.player != null and not sim.player.alive:
+						_death_panel.visible = true)
 			elif int(ev.entity) == target_id:
 				target_id = -1
 		"player_respawn":

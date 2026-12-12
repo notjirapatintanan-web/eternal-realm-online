@@ -178,7 +178,7 @@ func play(state: String, dir: String, force_restart: bool = false) -> void:
 		shown_dir = r.dir
 		sprite.play(key)
 		sprite.frame = 0
-		_apply_offset()
+		_apply_scale()
 	_apply_speed()
 
 
@@ -245,7 +245,7 @@ func set_character_scale(v: float) -> void:
 func _apply_scale() -> void:
 	if sprite == null:
 		return
-	sprite.scale = Vector2.ONE * character_scale
+	sprite.scale = Vector2.ONE * character_scale * _scale_correction()
 	onion.scale = sprite.scale
 	if manifest:
 		var sc := manifest.shadow_config()
@@ -255,6 +255,12 @@ func _apply_scale() -> void:
 		shadow.modulate.a = float(sc.get("opacity", 0.45))
 	_apply_offset()
 	overlay.queue_redraw()
+
+
+func _scale_correction() -> float:
+	if manifest == null or shown_anim == "":
+		return 1.0
+	return manifest.scale_correction(shown_anim, shown_dir)
 
 
 func _apply_offset() -> void:
@@ -311,7 +317,7 @@ func current_frame_rect() -> Rect2:
 	var t := sprite.sprite_frames.get_frame_texture(current_key(), sprite.frame) if frame_count() > 0 else null
 	if t == null:
 		return Rect2()
-	return Rect2(sprite.offset * character_scale, t.get_size() * character_scale)
+	return Rect2(sprite.offset * sprite.scale.x, t.get_size() * sprite.scale.x)
 
 
 static func _make_shadow_texture() -> Texture2D:

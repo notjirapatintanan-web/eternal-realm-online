@@ -1,6 +1,6 @@
 # Known Issues
 
-Last verified: 2026-12-12 (Phase 02 test pass).
+Last verified: 2026-12-12 (Phase 02 test pass + action pack integration).
 
 ## Fixed in the verification pass
 | ID | Issue |
@@ -22,14 +22,27 @@ Last verified: 2026-12-12 (Phase 02 test pass).
 | A7 | Info | 2.gif (8-frame idle variant, 443 px) | Not in the pack; archived as `reference/novice_male_idle_se_alt_draft_8f.gif` and unused | — | Say if it should replace the 6-frame idle |
 | A8 | Info | pack status | Pack README calls the art an "animation draft, not approved production asset" | README.txt | Treat everything as prototype until approved |
 
-## Engineering
+## Action pack v0.1 (run / attack / hit / death SE, received 2026-12-12)
+Measured with `tools/asset_audit` and frame analysis; seen in the game captures (`docs/screenshots/game_novice_actions_se.gif`). Corrections that could be made without touching pixels are in the manifest (pivot, `frame_offsets`, `scale_correction`); the rest needs redrawn art.
+
+| ID | Severity | Asset | Issue | Handled in engine? | Request |
+|---|---|---|---|---|---|
+| AP1 | High | run SE | Only frame 1 touches the ground. Frames 2–8 are drawn with the head at a fixed height and both feet raised 20–75 px (7–27 px on screen) → the Novice looks like he floats/hops over his shadow while running. No foot-contact frames, so stride vs run speed (270 px/s) cannot be matched → feet slide | No (planting each frame would make the head bob up to 75 px) | Redraw run with 2 contact frames per cycle and body bob instead of lifted legs; planted foot travel ≈ 68 source px/frame along the 2:1 diagonal (270 px/s on screen at 11.1 fps, scale 0.36) |
+| AP2 | High | idle + run + attack + hit + death | **Pauldron on the character's RIGHT shoulder** (viewer's left). Walk SE and the reference sheet have it on the LEFT shoulder → the armour jumps sides on every walk↔other transition | No | Owner decides the canonical side; then redraw walk or the other five |
+| AP3 | Medium | attack SE | Drawn ≈12 % smaller than idle (standing height 422 vs 476 px); body drifts 48 px left from frame 1 to frame 10; boots rise 16–27 px in frames 5–7 | Yes: `scale_correction` 1.12, x ramp, per-frame ground offsets | Redraw at the reference scale with the start and end pose on the same spot |
+| AP4 | Medium | hit SE | Upscaled from a small crop → blurrier than other frames and a **light halo** around the outline (audit: 4/4 frames); sword missing in frames 2–3; feet rise 13–29 px | Feet planted per frame; halo/blur/sword: no | Native 512 px redraw, clean alpha, keep the sword |
+| AP5 | Medium | death SE | Upscaled crop, blurrier; drawn ≈8 % larger (estimated by eye); body jumps between frames 5 and 6 (lowest point 499 → 460 px); sword appears/disappears between poses | Scale ×0.92 and per-frame ground offsets; pose jump/sword: no | Native 512 px redraw, continuous fall, sword consistent |
+| AP6 | Medium | all transitions | Idle is chibi-proportioned (A3) while walk/run/attack/hit/death are semi-realistic → visible pop on every return to idle | No | Redraw idle in the semi-realistic proportions (also fixes A1/A2) |
+| AP7 | Info | all actions | SE only. Attacking a monster in another direction shows the SE swing (MISSING ASSET banner) – the sword points the wrong way | Shown honestly, never mirrored | Other 7 directions |
+| AP8 | Info | attack timing | Pack suggests impact on frame 6 (0-based 5); the simulation now resolves damage at 0.45 s of a 0.9 s swing to match. Verified in game: damage numbers appear on frame 6 (±1) | Yes | Confirm the impact frame when the attack is redrawn |
+
 | ID | Issue | Plan |
 |---|---|---|
 | V1 | Performance only measured with software rendering (llvmpipe 43 FPS with 1 character, 25 FPS with 50; SwiftShader browser 13.7 FPS). 60 FPS target unverified | owner PC run (TEST_PLAN P1) |
 | V2 | Ground speed is uniform in world space, so screen speed depends on direction (SE/NW 135 px/s, E/W 170 px/s, N/S 85 px/s). Walk art for each direction must match its screen speed or feet will slide | documented in ASSET_REQUIREMENTS B; playback speed already scales with real speed |
-| V3 | Running uses the walk frames at up to 1.6× speed (run art missing) → feet slide when running | run animation (ASSET_REQUIREMENTS B) |
+| V3 | ~~Running uses the walk frames~~ — run frames delivered 2026-12-12; feet still slide/float because the run art has no ground contact (AP1) | run redraw |
 | W1 | Full 8-direction set at 512 px would use ~368 MB of GPU memory per character type, too much for a browser | 256 px trimmed atlases (WEB_PLATFORM_PLAN §2) |
-| W2 | Web download is ~35 MB wasm (~9 MB gzip) | custom export template without unused modules (later) |
+| W2 | Web download is ~35 MB wasm (~9 MB gzip) + game data `index.pck` **14.9 MB** (was 5.3 MB before the action pack: 32 frames × 512 px PNG) | trimmed 256 px atlases before more directions arrive (W1); custom export template later |
 | W3 | Thai typing in LineEdit not yet tested in browsers | test in W1 (character names) |
 | W4 | GitHub Actions workflow written but not yet run on GitHub | needs repository |
 | E1 | Missing directions/animations fall back to SE / the fallback chain, with an on-screen warning. Intentional until art exists. | Remove when art is delivered |
@@ -45,7 +58,7 @@ Last verified: 2026-12-12 (Phase 02 test pass).
 | ID | Issue | Plan |
 |---|---|---|
 | G1 | Monster, NPCs, item icons, ground, props, portal, slash/hit effects, portrait, UI frames are **placeholders** (labelled PLACEHOLDER/PH on screen) | ASSET_REQUIREMENTS J–M |
-| G2 | No attack/hit/death frames for the Novice: the character keeps idle SE during attacks (slash effect PH) and lies as idle when dead (greyed + death panel) | Novice attack/hit/death art (ASSET_REQUIREMENTS B) |
+| G2 | ~~No attack/hit/death frames~~ — SE run/attack/hit/death delivered and used 2026-12-12 (quality issues AP1–AP6). Placeholder slash effect now only appears if attack frames are missing entirely | other directions |
 | G3 | Moving in any direction except SE shows idle/walk SE + MISSING ASSET banner (never mirrored) | other directions (ASSET_REQUIREMENTS B) |
 | G4 | Equipment changes stats only, not the character's look | modular layers (Phase 05, ASSET_REQUIREMENTS D) |
 | G5 | Save is local to this browser/computer (IndexedDB + localStorage). Clearing site data deletes it; a player can edit it (single-player prototype only) | Phase 03: server + Supabase are authoritative |

@@ -105,6 +105,7 @@ ERR_SAFE_ZONE,No fighting inside the village.,ห้ามต่อสู้ใ�
 ERR_NO_PATH,You cannot reach that spot.,ไปที่ตรงนั้นไม่ได้
 ERR_OUT_OF_MAP,That is outside the map.,ตรงนั้นอยู่นอกแผนที่
 ERR_INVALID_TARGET,Invalid target.,เป้าหมายไม่ถูกต้อง
+ERR_NO_MONSTER_NEARBY,No monster nearby (Tab reaches 10 tiles).,ไม่มีมอนสเตอร์อยู่ใกล้ (Tab ค้นหาในระยะ 10 ช่อง)
 ERR_COOLDOWN,Not ready yet.,ยังใช้ไม่ได้ (คูลดาวน์)
 ERR_ALREADY_FULL,HP is already full.,HP เต็มอยู่แล้ว
 ERR_NOT_USABLE,That item cannot be used like that.,ไอเทมนี้ใช้แบบนั้นไม่ได้

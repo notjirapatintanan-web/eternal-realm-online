@@ -15,13 +15,15 @@
   "animations": {
     "<anim>": {
       "fps": 9.09, "loop": true,
-      "events": [ { "frame": 0, "type": "footstep", "data": { "foot": "front" } } ],   // 0-based frame
+      "hold_last_frame": false,                 // one-shots stop on the last frame (death: until respawn)
+      "events": [ { "frame": 0, "type": "footstep", "data": { "foot": "front" } } ],   // 0-based frame; types: footstep, attack_impact
       "directions": {
         "<DIR>": {
           "status": "prototype",
           "pivot": [266, 488],
           "frames": ["walk/novice_male_walk_se_001.png", "..."],   // relative to manifest folder
           "frame_offsets": [[0,0], "..."],                          // optional per-frame px correction
+          "scale_correction": 1.0,                                  // optional: art drawn at another size
           "sheet": { "path": "sprites/...png", "columns": 4, "rows": 2, "count": 8 }  // optional
         }
       }

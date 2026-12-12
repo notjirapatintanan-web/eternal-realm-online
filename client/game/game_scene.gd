@@ -271,9 +271,10 @@ func _handle_event(ev: Dictionary) -> void:
 			var dst: SimEntity = sim.entity(int(ev.dst))
 			if src == sim.player.id:
 				player_view.play_action("attack_normal", str(ev.facing), float(ev.motion))
-				var dir := iso.world_to_screen_vector(Direction8.to_world_vector(str(ev.facing)))
-				var fx := WorldViews.SwingFx.new(dir)
-				player_view.add_child(fx)
+				if player_view.renderer.shown_anim != "attack_normal":
+					# No attack frames at all: placeholder slash so the swing is visible.
+					var dir := iso.world_to_screen_vector(Direction8.to_world_vector(str(ev.facing)))
+					player_view.add_child(WorldViews.SwingFx.new(dir))
 			elif views.has(src) and dst != null:
 				var a: SimEntity = sim.entity(src)
 				(views[src] as WorldViews.MonsterView).lunge(iso.world_to_screen_vector(dst.pos - a.pos))
@@ -336,8 +337,7 @@ func _on_damage(ev: Dictionary) -> void:
 		return
 	var amount := int(ev.amount)
 	if to_player:
-		player_view.flash()
-		player_view.play_action("hit", player_view.fsm.facing, 0.25)
+		player_view.play_hit(0.25)
 		_float_at(target, str(amount), Color("e0574f"), 18, -110)
 	else:
 		var mv := target as WorldViews.MonsterView
@@ -440,7 +440,7 @@ func _click(at: Vector2) -> void:
 func _target_nearest() -> void:
 	var id := sim.monster_near(sim.player.pos, 10.0)
 	if id < 0:
-		hud.show_error("invalid_target")
+		hud.show_error("no_monster_nearby")
 		return
 	_selected = id
 	_send("attack", [id])
