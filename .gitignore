@@ -1,9 +1,45 @@
+# --- Godot
 .godot/
+/android/
+# keep *.import files: Godot 4 needs them to import assets the same way everywhere
+
+# --- builds / exports (CI builds the web export itself)
 /build/
 /export/
-__pycache__/
-*.tmp
+/EternalRealmOnline_*.zip
+*.pck
+*.wasm
+
+# --- secrets: never commit (SECURITY.md). Use environment variables / host secret stores.
 .env
 .env.*
 !.env.example
-/EternalRealmOnline_*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+service_account*.json
+secrets.json
+secrets.yml
+secrets.yaml
+secrets.toml
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+
+# --- local tool state
+__pycache__/
+*.pyc
+node_modules/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json

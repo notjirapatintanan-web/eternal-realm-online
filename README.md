@@ -1,9 +1,11 @@
 # Eternal Realm Online
 
 Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-direction sprites, real-time combat, Thai/English). Plays in a web browser (Godot Web export, WebGL 2) — architecture: [docs/WEB_PLATFORM_PLAN.md](docs/WEB_PLATFORM_PLAN.md).
-**Current milestone: Phase 02 — Core Gameplay (local prototype)**: village + field map, Corrupted Slime with AI, real-time combat, EXP/levels, loot, inventory/equipment, NPCs, local save. Single-player; networking starts in Phase 03. Monster/NPC/environment art is placeholder.
+**Current state (v0.5.0, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)):** Phase 02 local prototype + **Greenwood Village G01–G04** — the 48×48 starting town built from the owner's hand-painted pack (NPCs with shops/heal/teleport, Training Ground with Corrupted Slimes, river and bridge, lantern/window light, smoke, leaves, mist, Day/Dusk/Night preview). Real-time combat, EXP/levels, loot, inventory/equipment, local save. Single-player; accounts and multiplayer start in Phase 03. NPC figures and the Outskirts field are still labelled placeholders.
 
-![Combat in Greenwood Outskirts](docs/screenshots/game_combat.jpg)
+**Repository:** https://github.com/notjirapatintanan-web/eternal-realm-online (private, branch `main`).
+
+![Greenwood Village at night](docs/screenshots/greenwood_g04_night.jpg)
 
 ## Requirements
 
@@ -81,11 +83,18 @@ node tools/web/smoke_test.js /tmp/er_web http://127.0.0.1:8060/index.html
 ```
 
 ### Deploy to GitHub Pages
-1. Push this repository to GitHub (`main` branch).
-2. Repository **Settings → Pages → Source: GitHub Actions**.
+1. Push this repository to GitHub (`main` branch) — done: `notjirapatintanan-web/eternal-realm-online`.
+2. Repository **Settings → Pages → Source: GitHub Actions**. **Note:** the repository is **private**; GitHub Pages for private repositories needs a paid plan (GitHub Pro/Team). On the free plan either make the repository public (the owner's art then becomes publicly visible) or keep testing with the downloadable web build (`START_WINDOWS.bat`). Until Pages is enabled the workflow's build/test steps still run and only the deploy step fails.
 3. Every push to `main` runs `.github/workflows/web.yml`: secret check → import → unit tests → Web export → deploy. The URL appears in the workflow summary (`https://<user>.github.io/<repo>/`).
 
 Supabase and the game server are not connected yet (milestones W1/W2). Server settings template: `.env.example` — never commit a real `.env` or any secret key.
+
+## Git / GitHub notes
+- `git clone https://github.com/notjirapatintanan-web/eternal-realm-online.git`, then open `project.godot` in Godot 4.3 (first import ~1 min).
+- **Commit `*.import` files** (Godot 4 needs them); `.godot/`, builds and zips are ignored (`.gitignore`).
+- **Secrets never go in git:** `.env*` (except `.env.example`), keys, certificates and credential files are ignored, and `tools/ci/check_secrets.sh` (run in CI and before every commit) fails on Supabase secret/service-role keys, private keys, GitHub/AWS/Google tokens and database URLs with passwords. The client may only contain the Supabase URL + publishable key.
+- **Git LFS: not used (checked 2026-12-12).** Largest file 10.7 MB (owner's animation pack zip), repository ≈ 150 MB, far below GitHub's 100 MB per-file limit; plain git keeps clones and the CI simple. Switch to LFS before adding files over ~50 MB or when the repository passes ~1 GB (e.g. many 8-direction 512 px frame sets).
+- Never force-push `main`.
 
 ## Tests
 
