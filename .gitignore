@@ -43,3 +43,6 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Godot binaries placed next to START_SERVER_WINDOWS.bat
+Godot_v*.exe

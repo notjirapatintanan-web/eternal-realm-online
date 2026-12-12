@@ -101,7 +101,7 @@ Three parts: the game client (browser or Godot), the **zone server** (Godot head
 GODOT=/path/to/godot server/run_server.sh
 ```
 
-   Windows: `set GODOT=C:\path\to\Godot_v4.3-stable_win64_console.exe` then `server\run_server_windows.bat`. It prints `listening on *:8765` and registers itself in `game_servers`.
+   Windows (easiest): put `Godot_v4.3-stable_win64.exe` and `Godot_v4.3-stable_win64_console.exe` in the project folder and double-click **`START_SERVER_WINDOWS.bat`** (creates `.env` on first run, imports once, then starts). Or manually: `set GODOT=C:\path\to\Godot_v4.3-stable_win64_console.exe` then `server\run_server_windows.bat`. It prints `listening on *:8765` and registers itself in `game_servers`.
 4. **Play:** run the web build (see below) or the project → *Play Online* → sign in / create account → create a character → choose *local-dev* → *Enter the world*. For a second player on the same PC open a second browser window in private/incognito mode (or a second Godot window) with another account.
 
 The client finds servers in `game_servers` (heartbeat < 2 min) and falls back to `ws://127.0.0.1:8765` (`data/config/online.json`). Server tunables: `data/config/server.json`. Over the internet the server needs `wss://` (TLS) — not set up yet (KNOWN_ISSUES MP2).

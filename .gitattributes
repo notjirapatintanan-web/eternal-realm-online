@@ -3,3 +3,4 @@
 *.gif binary
 *.zip binary
 *.ttf binary
+*.bat text eol=crlf
