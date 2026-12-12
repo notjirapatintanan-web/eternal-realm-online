@@ -39,12 +39,24 @@ func screen_bounds() -> Rect2:
 	return Rect2(r.position + global_position, r.size)
 
 
+## Nodes in this group (monsters, loot) also make the prop fade when hidden behind it.
+const OCCLUDABLE_GROUP := "occludable"
+
+
+func _hidden_behind(n: Node2D, body_offset: float) -> bool:
+	return n.global_position.y < global_position.y and screen_bounds().has_point(n.global_position - Vector2(0, body_offset))
+
+
 func _process(delta: float) -> void:
 	if player == null:
 		return
-	# Fade when the character stands behind (smaller y) and overlaps our silhouette.
-	var body_point := player.global_position - Vector2(0, 60)
-	var behind := player.global_position.y < global_position.y and screen_bounds().has_point(body_point)
+	# Fade when the character (or a monster / item) stands behind (smaller y) and overlaps our silhouette.
+	var behind := _hidden_behind(player, 60.0)
+	if not behind:
+		for n in get_tree().get_nodes_in_group(OCCLUDABLE_GROUP):
+			if n is Node2D and _hidden_behind(n as Node2D, 14.0):
+				behind = true
+				break
 	var target := occlusion_alpha if behind else 1.0
 	modulate.a = move_toward(modulate.a, target, delta * 4.0)
 

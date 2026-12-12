@@ -1,0 +1,28 @@
+{
+ "schema_version": 1,
+ "notes": "Item database. type: weapon|armor|shield|helmet|gloves|pants|boots|cape|accessory|consumable|material|quest|card|costume. equip_slot must be one of equipment_slots. stats are flat bonuses before the rarity multiplier. icon/visual_asset: when the file is missing the client shows a labelled placeholder.",
+ "equipment_slots": ["main_hand", "off_hand", "helmet", "chest", "shoulder", "gloves", "pants", "boots", "cape", "necklace", "ring_1", "ring_2"],
+ "items": [
+  { "id": "itm_red_potion", "type": "consumable", "name": { "en": "Red Potion", "th": "ยาแดง" },
+    "description": { "en": "Restores 45 HP.", "th": "ฟื้นฟู HP 45 หน่วย" },
+    "stack": 50, "weight": 7, "buy": 50, "sell": 12, "tradeable": true, "use": { "heal_hp": 45, "cooldown": 1.0 }, "icon": "res://assets/icons/items/itm_red_potion.png" },
+  { "id": "itm_slime_gel", "type": "material", "name": { "en": "Tainted Slime Gel", "th": "เจลสไลม์ปนเปื้อน" },
+    "description": { "en": "A sticky lump left by a corrupted slime. Crafters may want it.", "th": "ก้อนเหนียวจากสไลม์ต้องคำสาป ช่างฝีมืออาจต้องการ" },
+    "stack": 99, "weight": 1, "buy": 0, "sell": 3, "tradeable": true, "icon": "res://assets/icons/items/itm_slime_gel.png" },
+  { "id": "itm_novice_iron_sword", "type": "weapon", "equip_slot": "main_hand", "name": { "en": "Novice Iron Sword", "th": "ดาบเหล็กโนวิส" },
+    "description": { "en": "The plain iron sword every Novice carries.", "th": "ดาบเหล็กธรรมดาที่โนวิสทุกคนพกติดตัว" },
+    "stack": 1, "weight": 50, "buy": 0, "sell": 5, "tradeable": false, "bound": true, "required_level": 1, "stats": { "atk": 6 }, "icon": "res://assets/icons/items/itm_novice_iron_sword.png", "visual_asset": "built_in_full_body" },
+  { "id": "itm_worn_leather_coat", "type": "armor", "equip_slot": "chest", "name": { "en": "Worn Leather Coat", "th": "เสื้อคลุมหนังเก่า" },
+    "description": { "en": "An old brown leather coat. Better than nothing.", "th": "เสื้อคลุมหนังสีน้ำตาลเก่า ดีกว่าไม่มีอะไรเลย" },
+    "stack": 1, "weight": 40, "buy": 0, "sell": 4, "tradeable": false, "bound": true, "required_level": 1, "stats": { "def": 3 }, "icon": "res://assets/icons/items/itm_worn_leather_coat.png", "visual_asset": "built_in_full_body" },
+  { "id": "itm_sturdy_iron_sword", "type": "weapon", "equip_slot": "main_hand", "name": { "en": "Sturdy Iron Sword", "th": "ดาบเหล็กทนทาน" },
+    "description": { "en": "A well-balanced blade with a fresh edge.", "th": "ดาบสมดุลดี คมเพิ่งลับใหม่" },
+    "stack": 1, "weight": 60, "buy": 0, "sell": 40, "tradeable": true, "required_level": 3, "stats": { "atk": 11, "hit": 2 }, "icon": "res://assets/icons/items/itm_sturdy_iron_sword.png" },
+  { "id": "itm_padded_leather_gloves", "type": "gloves", "equip_slot": "gloves", "name": { "en": "Padded Leather Gloves", "th": "ถุงมือหนังบุนวม" },
+    "description": { "en": "Thick gloves that steady the grip.", "th": "ถุงมือหนาช่วยให้จับอาวุธมั่นคง" },
+    "stack": 1, "weight": 10, "buy": 0, "sell": 25, "tradeable": true, "required_level": 1, "stats": { "def": 1, "hit": 3 }, "icon": "res://assets/icons/items/itm_padded_leather_gloves.png" },
+  { "id": "itm_traveler_boots", "type": "boots", "equip_slot": "boots", "name": { "en": "Traveler's Boots", "th": "รองเท้าบูทนักเดินทาง" },
+    "description": { "en": "Light boots for long roads.", "th": "รองเท้าบูทเบาสำหรับการเดินทางไกล" },
+    "stack": 1, "weight": 20, "buy": 0, "sell": 25, "tradeable": true, "required_level": 1, "stats": { "def": 1, "flee": 3 }, "icon": "res://assets/icons/items/itm_traveler_boots.png" }
+ ]
+}

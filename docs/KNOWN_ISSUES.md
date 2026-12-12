@@ -1,6 +1,6 @@
 # Known Issues
 
-Last verified: 2026-12-11 (all issues below re-checked with the audit tool and the integration tests).
+Last verified: 2026-12-12 (Phase 02 test pass).
 
 ## Fixed in the verification pass
 | ID | Issue |
@@ -33,10 +33,24 @@ Last verified: 2026-12-11 (all issues below re-checked with the audit tool and t
 | W3 | Thai typing in LineEdit not yet tested in browsers | test in W1 (character names) |
 | W4 | GitHub Actions workflow written but not yet run on GitHub | needs repository |
 | E1 | Missing directions/animations fall back to SE / the fallback chain, with an on-screen warning. Intentional until art exists. | Remove when art is delivered |
-| E2 | Y-sort uses footprint centre; large multi-tile props may sort wrongly at their corners | Split big props into tile-sized pieces or add custom sort in Phase 02 |
+| E2 | Y-sort uses footprint centre; long multi-tile props (fences, ruin walls, houses) can sort wrongly at their ends; the fade makes it readable but not correct | Real environment art will be cut into tile-sized pieces (ASSET_REQUIREMENTS F) |
 | E3 | Occlusion = fade the prop; no character silhouette shader yet | Phase 02 polish |
-| E4 | Click-to-move is straight-line (no pathfinding); stops when blocked | Phase 02 pathfinding |
+| E4 | ~~Click-to-move is straight-line~~ — **fixed in Phase 02** for the game scene (A* NavGrid). The Phase 01 iso test scene keeps straight-line movement on purpose (unchanged test bed) | — |
 | E5 | Performance not measured on real GPU | Measure on owner PC (TEST_PLAN P1) |
 | E6 | Studio "Import Sprite Sheet" adds to memory only (preview), does not write a manifest | By design for Phase 01; write-back in Game Master Studio (Phase 10) |
 | E7 | Shadow is a static soft ellipse; no dynamic light yet | Lighting in Phase 02/06 |
 | E8 | UI uses flat styled boxes, not final leather/metal art | UI art request in ASSET_REQUIREMENTS.md |
+
+## Phase 02 (core gameplay prototype)
+| ID | Issue | Plan |
+|---|---|---|
+| G1 | Monster, NPCs, item icons, ground, props, portal, slash/hit effects, portrait, UI frames are **placeholders** (labelled PLACEHOLDER/PH on screen) | ASSET_REQUIREMENTS J–M |
+| G2 | No attack/hit/death frames for the Novice: the character keeps idle SE during attacks (slash effect PH) and lies as idle when dead (greyed + death panel) | Novice attack/hit/death art (ASSET_REQUIREMENTS B) |
+| G3 | Moving in any direction except SE shows idle/walk SE + MISSING ASSET banner (never mirrored) | other directions (ASSET_REQUIREMENTS B) |
+| G4 | Equipment changes stats only, not the character's look | modular layers (Phase 05, ASSET_REQUIREMENTS D) |
+| G5 | Save is local to this browser/computer (IndexedDB + localStorage). Clearing site data deletes it; a player can edit it (single-player prototype only) | Phase 03: server + Supabase are authoritative |
+| G6 | No job level, skills, MP use, shops, quests, chat, sound yet | Phases 03–06 per roadmap |
+| G7 | Balance numbers (EXP curve, slime stats, drop rates) are first guesses, not playtested | owner feedback → edit `data/content/*.json` |
+| G8 | Minimap is small and schematic (no map art) | polish with map art |
+| G9 | Simulation RNG seed is random per session (deterministic for a given seed; tests fix the seed) | server owns the seed in Phase 03 |
+| G10 | Performance only measured with software rendering in this container (llvmpipe ≈28 FPS game scene; SwiftShader ≈10 FPS) | owner PC measurement |

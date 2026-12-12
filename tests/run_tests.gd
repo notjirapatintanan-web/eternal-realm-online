@@ -1,6 +1,7 @@
 extends Node
 ## Headless test runner:
 ##   godot --headless --path . res://tests/run_tests.tscn
+##   ER_TEST_FILTER=content godot ... (only files whose name contains it)
 ## Runs every test_* method of every tests/unit/test_*.gd. Exit code 1 on failure.
 
 const DIR := "res://tests/unit"
@@ -13,8 +14,12 @@ func _ready() -> void:
 	var checks := 0
 	var files := DirAccess.get_files_at(DIR)
 	files.sort()
+	# Optional: ER_TEST_FILTER=content runs only files whose name contains "content".
+	var filter := OS.get_environment("ER_TEST_FILTER")
 	for f in files:
 		if not (f.begins_with("test_") and f.ends_with(".gd")):
+			continue
+		if filter != "" and not f.contains(filter):
 			continue
 		var script: GDScript = load(DIR.path_join(f))
 		for m in script.get_script_method_list():

@@ -1,0 +1,21 @@
+{
+ "schema_version": 1,
+ "notes": "Drop tables. items: each entry rolls independently (chance 0-1, qty [min,max]). equipment: ONE roll with 'chance' decides whether a piece of equipment drops; if it does, the piece is picked from 'pool' by weight and its rarity is rolled separately from balance.rarity.weights (master spec section 18). Global rates.drop multiplies every chance (capped at 1).",
+ "drop_tables": [
+  {
+   "id": "drop_corrupted_slime",
+   "items": [
+    { "item": "itm_slime_gel", "chance": 0.55, "qty": [1, 2] },
+    { "item": "itm_red_potion", "chance": 0.10, "qty": [1, 1] }
+   ],
+   "equipment": {
+    "chance": 0.06,
+    "pool": [
+     { "item": "itm_sturdy_iron_sword", "weight": 1.0 },
+     { "item": "itm_padded_leather_gloves", "weight": 2.0 },
+     { "item": "itm_traveler_boots", "weight": 2.0 }
+    ]
+   }
+  }
+ ]
+}

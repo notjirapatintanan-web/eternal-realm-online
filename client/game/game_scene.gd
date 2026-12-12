@@ -1,0 +1,492 @@
+class_name GameScene
+extends Node2D
+## Phase 02 playable prototype: Greenwood Village + Greenwood Outskirts.
+##
+## Architecture (server-ready): this scene owns NO game rules. Player input
+## becomes intents sent to WorldSim (cmd_*); WorldSim events drive the views
+## and HUD. In Phase 03 `sim` is replaced by a network proxy with the same
+## commands/events and WorldSim moves to the zone server.
+
+const MENU := "res://client/scenes/main_menu.tscn"
+const PLAYER_MANIFEST := "res://assets/characters/novice_male/manifest.json"
+const HOLD_MOVE_INTERVAL := 0.2
+const SAVE_SLOT := 1
+
+## Set by the main menu before changing scene: "continue" or "new".
+static var start_mode := "continue"
+
+var db: ContentDB
+var sim: WorldSim
+var iso: IsoProjection
+var world: Node2D
+var ground: Polygon2D
+var camera: Camera2D
+var hud: GameHud
+var player_view: WorldViews.PlayerView
+var views: Dictionary = {}        ## entity id -> EntityView (monsters, npcs)
+var loot_views: Dictionary = {}   ## loot id -> LootView
+var load_problems: Array = []
+var debug_overlay := false
+
+var _hover: WorldViews.EntityView
+var _selected := -1
+var _mouse_held := false
+var _hold_t := 0.0
+var _last_input := Vector2.ZERO
+var _autosave_t := 0.0
+var _autosave_interval := 30.0
+var _perf_frames := 0
+var _perf_time := 0.0
+var _perf_worst := 0.0
+var _ready_ok := false
+
+
+func _ready() -> void:
+	iso = GameData.iso
+	db = GameData.content
+	if not db.is_valid():
+		_show_fatal("Content errors:\n" + "\n".join(db.errors))
+		return
+	sim = WorldSim.new(db)
+	var data: Dictionary = {}
+	if start_mode != "new":
+		data = LocalSave.load_data(SAVE_SLOT)
+	var fresh := data.is_empty()
+	if fresh:
+		data = WorldSim.new_character_data(db, tr("DEFAULT_NAME"))
+	load_problems = sim.load_character(data)
+	_autosave_interval = float(db.b("save", "autosave_interval", 30.0))
+
+	ground = Polygon2D.new()
+	ground.name = "Ground"
+	ground.z_index = -10
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://client/scenes/placeholder_ground.gdshader")
+	mat.set_shader_parameter("tile_w", iso.tile_w)
+	mat.set_shader_parameter("tile_h", iso.tile_h)
+	ground.material = mat
+	add_child(ground)
+	world = Node2D.new()
+	world.name = "World"
+	world.y_sort_enabled = true
+	add_child(world)
+	player_view = WorldViews.PlayerView.new()
+	player_view.name = "PlayerView"
+	player_view.entity_id = sim.player.id
+	world.add_child(player_view)
+	player_view.setup(PLAYER_MANIFEST)
+	camera = Camera2D.new()
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 7.0
+	camera.zoom = Vector2(1.3, 1.3)
+	camera.offset = Vector2(0, -60)
+	player_view.add_child(camera)
+
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	hud = GameHud.new()
+	layer.add_child(hud)
+	var client_cfg: Dictionary = data.get("client", {})
+	var hb: Array = client_cfg.get("hotbar", [])
+	for i in mini(hb.size(), GameHud.HOTBAR_SIZE):
+		hud.hotbar_items[i] = str(hb[i]) if db.items.has(str(hb[i])) else ""
+	hud.setup(sim, _send)
+	hud.request_save.connect(func() -> void: save_game(true))
+	hud.request_main_menu.connect(_back_to_menu)
+	_rebuild_map()
+	sim.take_events()   # initial map_changed already applied
+	hud.log_msg(tr("MSG_WELCOME_NEW") if fresh else tr("MSG_WELCOME_BACK"), ErTheme.GOLD_BRIGHT)
+	hud.log_msg(tr("MSG_PROTOTYPE_NOTE"), ErTheme.STEEL)
+	hud.log_msg(tr("MSG_CONTROLS"), ErTheme.BEIGE)
+	for p in load_problems:
+		hud.log_msg("Save check: " + str(p), ErTheme.WARN)
+		push_warning("Save check: " + str(p))
+	_ready_ok = true
+
+
+func _show_fatal(text: String) -> void:
+	push_error(text)
+	var l := Label.new()
+	l.text = text
+	l.position = Vector2(40, 40)
+	var layer := CanvasLayer.new()
+	layer.add_child(l)
+	add_child(layer)
+
+
+## Intent gateway: the only way this scene changes game state.
+func _send(cmd: String, args: Array = []) -> Dictionary:
+	var res: Dictionary = sim.callv("cmd_" + cmd, args)
+	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
+		hud.show_error(str(res.error))
+	return res
+
+
+# ---------------------------------------------------------------- map views
+
+func _rebuild_map() -> void:
+	for c in world.get_children():
+		if c != player_view:
+			c.queue_free()
+	for c in get_children():
+		if c is WorldViews.PortalView:
+			c.queue_free()
+	views.clear()
+	loot_views.clear()
+	_hover = null
+	_selected = -1
+	var m := sim.map
+	var w := float(m.width)
+	var h := float(m.height)
+	ground.polygon = PackedVector2Array([iso.world_to_screen(Vector2(0, 0)), iso.world_to_screen(Vector2(w, 0)), iso.world_to_screen(Vector2(w, h)), iso.world_to_screen(Vector2(0, h))])
+	ground.modulate = Color(str(m.raw.get("ground", {}).get("tint", "#55603f"))).lightened(0.35)
+	for p in m.props:
+		var t := MapDef._v2(p.get("tile", [0, 0]))
+		var sz := MapDef._v2(p.get("size", [1, 1]))
+		var prop := PlaceholderProp.new()
+		prop.footprint = sz
+		prop.height_px = float(p.get("height", 100))
+		prop.label = str(p.get("label", ""))
+		prop.base_color = _prop_color(str(p.get("kind", "")))
+		prop.position = iso.world_to_screen(t + sz * 0.5)
+		prop.player = player_view
+		world.add_child(prop)
+	for p in m.portals:
+		var pv := WorldViews.PortalView.new()
+		pv.setup(p.rect, ContentDB.text(p.label))
+		add_child(pv)
+	for e: SimEntity in sim.entities.values():
+		_add_entity_view(e)
+	for l: Dictionary in sim.loot.values():
+		_add_loot_view(l)
+	_place_views(1.0)
+	camera.reset_smoothing()
+	hud.target_id = -1
+
+
+func _prop_color(kind: String) -> Color:
+	match kind:
+		"house": return Color("6a5040")
+		"tree": return Color("3f5232")
+		"rock": return Color("5d5a55")
+		"fence": return Color("6e5a40")
+		"well": return Color("5a5a60")
+		"ruin": return Color("595048")
+		"crate": return Color("6e4f33")
+	return Color("5b5148")
+
+
+func _add_entity_view(e: SimEntity) -> void:
+	if e.kind == SimEntity.PLAYER:
+		return
+	var v: WorldViews.EntityView
+	if e.kind == SimEntity.MONSTER:
+		var mv := WorldViews.MonsterView.new()
+		mv.setup(db.monster(e.def_id))
+		mv.set_hp(e.hp, e.max_hp())
+		if not e.alive:
+			mv.die()
+		v = mv
+	else:
+		var nv := WorldViews.NpcView.new()
+		nv.setup(db.npcs.get(e.def_id, {}))
+		v = nv
+	v.entity_id = e.id
+	if e.kind == SimEntity.MONSTER:
+		v.add_to_group(PlaceholderProp.OCCLUDABLE_GROUP)
+	world.add_child(v)
+	views[e.id] = v
+
+
+func _add_loot_view(l: Dictionary) -> void:
+	var lv := WorldViews.LootView.new()
+	lv.entity_id = int(l.id)
+	lv.setup(l.item)
+	lv.position = iso.world_to_screen(l.pos)
+	lv.add_to_group(PlaceholderProp.OCCLUDABLE_GROUP)
+	world.add_child(lv)
+	loot_views[int(l.id)] = lv
+
+
+func _place_views(alpha: float) -> void:
+	var p := sim.player
+	player_view.position = iso.world_to_screen(p.prev_pos.lerp(p.pos, alpha))
+	for id in views:
+		var e: SimEntity = sim.entity(id)
+		if e != null:
+			(views[id] as Node2D).position = iso.world_to_screen(e.prev_pos.lerp(e.pos, alpha))
+			if views[id] is WorldViews.MonsterView:
+				(views[id] as WorldViews.MonsterView).set_facing_world(e.facing)
+
+
+# ---------------------------------------------------------------- frame
+
+func _process(delta: float) -> void:
+	if not _ready_ok:
+		return
+	_perf_frames += 1
+	_perf_time += delta
+	_perf_worst = maxf(_perf_worst, delta)
+	_poll_keyboard()
+	if _mouse_held and not hud.is_dead_panel_visible():
+		_hold_t -= delta
+		if _hold_t <= 0.0 and sim.player.intent in ["", "move"]:
+			_hold_t = HOLD_MOVE_INTERVAL
+			sim.cmd_move(iso.screen_to_world(get_global_mouse_position()))
+	var alpha := sim.advance(delta)
+	for ev: Dictionary in sim.take_events():
+		_handle_event(ev)
+		hud.on_event(ev)
+	_place_views(alpha)
+	player_view.sync(sim.player, delta)
+	_update_hover()
+	for id in views:
+		views[id].selected = id == _selected
+	hud.target_id = _selected if views.has(_selected) and views[_selected] is WorldViews.MonsterView else -1
+	hud.set_missing_asset(("MISSING ASSET: " + player_view.renderer.missing_reason + " (showing " + player_view.renderer.current_key() + ", never mirrored)") if player_view.renderer.is_missing else "")
+	hud.update_frame()
+	_autosave_t += delta
+	if _autosave_t >= _autosave_interval:
+		save_game(false)
+
+
+func _poll_keyboard() -> void:
+	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		input = Vector2.ZERO
+	var w := iso.screen_to_world_vector(input).normalized() if input != Vector2.ZERO else Vector2.ZERO
+	if w != _last_input:
+		_last_input = w
+		sim.cmd_set_input(w)
+	sim.cmd_set_running(Input.is_action_pressed("run_modifier"))
+
+
+func _handle_event(ev: Dictionary) -> void:
+	match str(ev.type):
+		"map_changed":
+			_rebuild_map()
+			save_game(false)
+		"attack":
+			var src := int(ev.src)
+			var dst: SimEntity = sim.entity(int(ev.dst))
+			if src == sim.player.id:
+				player_view.play_action("attack_normal", str(ev.facing), float(ev.motion))
+				var dir := iso.world_to_screen_vector(Direction8.to_world_vector(str(ev.facing)))
+				var fx := WorldViews.SwingFx.new(dir)
+				player_view.add_child(fx)
+			elif views.has(src) and dst != null:
+				var a: SimEntity = sim.entity(src)
+				(views[src] as WorldViews.MonsterView).lunge(iso.world_to_screen_vector(dst.pos - a.pos))
+		"damage":
+			_on_damage(ev)
+		"heal":
+			if views.has(int(ev.entity)):
+				(views[int(ev.entity)] as WorldViews.MonsterView).set_hp(int(ev.hp), int(ev.max_hp))
+		"death":
+			var id := int(ev.entity)
+			if id == sim.player.id:
+				player_view.play_death()
+				_mouse_held = false
+			elif views.has(id):
+				(views[id] as WorldViews.MonsterView).die()
+				if _selected == id:
+					_selected = -1
+		"respawn":
+			var id2 := int(ev.entity)
+			if views.has(id2):
+				var e: SimEntity = sim.entity(id2)
+				var mv := views[id2] as WorldViews.MonsterView
+				mv.revive()
+				mv.set_hp(e.hp, e.max_hp())
+		"loot_spawn":
+			_add_loot_view(sim.loot.get(int(ev.loot), {"id": int(ev.loot), "item": ev.item, "pos": ev.pos}))
+		"loot_remove":
+			var lid := int(ev.loot)
+			if loot_views.has(lid):
+				loot_views[lid].queue_free()
+				loot_views.erase(lid)
+		"exp":
+			_float_at(player_view, "+%d EXP" % int(ev.amount), ErTheme.GOLD_BRIGHT, 15, -150)
+		"gold":
+			_float_at(player_view, "+%d %s" % [int(ev.amount), tr("GOLD")], ErTheme.GOLD, 14, -130)
+		"level_up":
+			_float_at(player_view, tr("LEVEL_UP"), ErTheme.GOLD_BRIGHT, 26, -175, 2.2)
+			save_game(false)
+		"item_used":
+			if int(ev.get("heal", 0)) > 0:
+				_float_at(player_view, "+%d" % int(ev.heal), ErTheme.GOOD, 18, -120)
+		"healed_by_npc":
+			_float_at(player_view, tr("HEALED"), ErTheme.GOOD, 18, -130)
+		"npc_dialogue":
+			hud.show_dialogue(int(ev.entity), str(ev.npc))
+		"player_respawn":
+			player_view.play_respawn()
+			save_game(false)
+
+
+func _on_damage(ev: Dictionary) -> void:
+	var dst := int(ev.dst)
+	var result := str(ev.result)
+	var to_player := dst == sim.player.id
+	var target: Node2D = player_view if to_player else views.get(dst, null)
+	if target == null:
+		return
+	if result == "miss" or result == "out_of_range":
+		_float_at(target, tr("MISS"), Color(ErTheme.STEEL, 0.9), 16, -90)
+		return
+	var amount := int(ev.amount)
+	if to_player:
+		player_view.flash()
+		player_view.play_action("hit", player_view.fsm.facing, 0.25)
+		_float_at(target, str(amount), Color("e0574f"), 18, -110)
+	else:
+		var mv := target as WorldViews.MonsterView
+		mv.flash()
+		mv.set_hp(int(ev.hp), int(ev.max_hp))
+		if result == "crit":
+			_float_at(target, "%d!" % amount, Color("ffd36a"), 26, -95, 1.3)
+		else:
+			_float_at(target, str(amount), Color.WHITE, 19, -90)
+
+
+func _float_at(target: Node2D, text: String, col: Color, size: int, dy: float, life: float = 1.1) -> void:
+	var f := WorldViews.FloatingText.new(text, col, size, life)
+	f.position = target.position + Vector2(0, dy)
+	world.add_child(f)
+
+
+# ---------------------------------------------------------------- input
+
+func _pick(screen_world_pos: Vector2) -> WorldViews.EntityView:
+	var best: WorldViews.EntityView = null
+	for v: WorldViews.EntityView in views.values():
+		if v is WorldViews.MonsterView and not (v as WorldViews.MonsterView).alive:
+			continue
+		if v.contains_screen_point(screen_world_pos) and (best == null or v.position.y > best.position.y):
+			best = v
+	for v: WorldViews.EntityView in loot_views.values():
+		if v.contains_screen_point(screen_world_pos) and (best == null or v.position.y > best.position.y or best.kind != "loot"):
+			best = v
+	return best
+
+
+func _update_hover() -> void:
+	var h := _pick(get_global_mouse_position())
+	if h != _hover:
+		if is_instance_valid(_hover):
+			_hover.hovered = false
+		_hover = h
+		if h:
+			h.hovered = true
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if _hover else Input.CURSOR_ARROW)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _ready_ok:
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed:
+				_click(get_global_mouse_position())
+			else:
+				_mouse_held = false
+		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			camera.zoom = (camera.zoom * 1.1).clamp(Vector2(0.6, 0.6), Vector2(2.5, 2.5))
+		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			camera.zoom = (camera.zoom / 1.1).clamp(Vector2(0.6, 0.6), Vector2(2.5, 2.5))
+	elif event is InputEventKey and event.pressed and not event.echo:
+		match (event as InputEventKey).keycode:
+			KEY_I: hud.toggle_inventory()
+			KEY_E: hud.toggle_equipment()
+			KEY_1: hud.use_hotbar(0)
+			KEY_2: hud.use_hotbar(1)
+			KEY_3: hud.use_hotbar(2)
+			KEY_4: hud.use_hotbar(3)
+			KEY_G: _toggle_debug()
+			KEY_TAB: _target_nearest()
+			KEY_ESCAPE:
+				if not hud.close_top_window():
+					hud.toggle_menu()
+
+
+## Click = target what is under the cursor, otherwise walk there.
+func _click(at: Vector2) -> void:
+	var v := _pick(at)
+	if v != null:
+		match v.kind:
+			"monster":
+				_selected = v.entity_id
+				_send("attack", [v.entity_id])
+				return
+			"loot":
+				_send("pickup", [v.entity_id])
+				return
+			"npc":
+				_selected = v.entity_id
+				_send("interact", [v.entity_id])
+				return
+	_selected = -1
+	_mouse_held = true
+	_hold_t = HOLD_MOVE_INTERVAL
+	var res := _send("move", [iso.screen_to_world(at)])
+	if bool(res.ok):
+		var marker := WorldViews.FloatingText.new("+", ErTheme.GOLD, 16, 0.4)
+		marker.position = at
+		world.add_child(marker)
+
+
+## Tab: select and attack the nearest living monster (within 10 tiles).
+func _target_nearest() -> void:
+	var id := sim.monster_near(sim.player.pos, 10.0)
+	if id < 0:
+		hud.show_error("invalid_target")
+		return
+	_selected = id
+	_send("attack", [id])
+
+
+func _toggle_debug() -> void:
+	debug_overlay = not debug_overlay
+	var r := player_view.renderer
+	r.show_pivot = debug_overlay
+	r.show_hitbox = debug_overlay
+	r.show_collision = debug_overlay
+
+
+# ---------------------------------------------------------------- save / exit
+
+## Set when _back_to_menu already saved, so _exit_tree does not save twice.
+var _exit_saved := false
+
+
+func save_game(manual: bool) -> void:
+	if sim == null or sim.player == null:
+		return
+	_autosave_t = 0.0
+	var data := sim.to_save()
+	data["client"] = {"hotbar": hud.hotbar_items.duplicate()}
+	var err := LocalSave.save(data, SAVE_SLOT)
+	print("[save] %s map=%s level=%d exp=%d gold=%d" % [error_string(err), sim.map.id, sim.player.level, int(sim.character.exp), int(sim.character.gold)])
+	if manual:
+		hud.log_msg(tr("MSG_SAVED") if err == OK else tr("MSG_SAVE_FAILED") % error_string(err), ErTheme.GOOD if err == OK else ErTheme.BAD)
+
+
+func _back_to_menu() -> void:
+	save_game(false)
+	_exit_saved = true
+	get_tree().change_scene_to_file(MENU)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and _ready_ok:
+		save_game(false)
+
+
+func _exit_tree() -> void:
+	if _ready_ok:
+		if not _exit_saved:
+			save_game(false)
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	if _perf_time > 0.0:
+		print("[perf] game_scene: %d frames in %.1fs, avg %.1f fps, worst frame %.1f ms, renderer %s" % [_perf_frames, _perf_time, _perf_frames / _perf_time, _perf_worst * 1000.0, RenderingServer.get_video_adapter_name()])

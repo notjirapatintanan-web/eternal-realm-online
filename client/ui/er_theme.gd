@@ -84,3 +84,21 @@ static func header(text: String, size: int = 17) -> Label:
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", GOLD_BRIGHT)
 	return l
+
+
+## Font with the bundled Thai fallback, for _draw() text in world views.
+static func font() -> Font:
+	return get_theme().default_font if get_theme().default_font else ThemeDB.fallback_font
+
+
+## Outlined text for world-space labels (names, damage numbers).
+static func draw_outlined(ci: CanvasItem, pos: Vector2, text: String, size: int, col: Color, align := HORIZONTAL_ALIGNMENT_CENTER, width := 220.0) -> void:
+	var f := font()
+	var p := pos - Vector2(width * 0.5, 0) if align == HORIZONTAL_ALIGNMENT_CENTER else pos
+	ci.draw_string_outline(f, p, text, align, width, size, 4, Color(0.05, 0.03, 0.02, col.a * 0.9))
+	ci.draw_string(f, p, text, align, width, size, col)
+
+
+static func rarity_color(rarity: String) -> Color:
+	var cols: Dictionary = GameData.content.balance.get("rarity", {}).get("colors", {})
+	return Color(str(cols.get(rarity, "#e6e1d6")))

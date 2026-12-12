@@ -15,6 +15,7 @@ var target := Vector2.ZERO
 var has_target := false
 var input_vector := Vector2.ZERO       ## world-space direction from keyboard (not normalised)
 var running := false
+var brake_at_target := true            ## false for intermediate path waypoints (no slow-down)
 
 
 ## Builds from data/config/movement.json (speeds there are SCREEN px/s along the
@@ -31,9 +32,10 @@ static func from_config(cfg: Dictionary, iso: IsoProjection) -> MovementModel:
 	return m
 
 
-func move_to(world_point: Vector2) -> void:
+func move_to(world_point: Vector2, brake: bool = true) -> void:
 	target = world_point
 	has_target = true
+	brake_at_target = brake
 
 
 func stop() -> void:
@@ -64,7 +66,7 @@ func step(position: Vector2, delta: float) -> Vector2:
 		else:
 			# Slow down near the target so the walk does not overshoot.
 			var stop_dist := (velocity.length() * velocity.length()) / (2.0 * deceleration)
-			var spd: float = max_speed() if dist > stop_dist else maxf(min_moving_speed * 2.0, sqrt(2.0 * deceleration * dist))
+			var spd: float = max_speed() if (dist > stop_dist or not brake_at_target) else maxf(min_moving_speed * 2.0, sqrt(2.0 * deceleration * dist))
 			desired = to_target / dist * minf(spd, max_speed())
 	var rate := acceleration if desired.length() >= velocity.length() else deceleration
 	velocity = velocity.move_toward(desired, rate * delta)

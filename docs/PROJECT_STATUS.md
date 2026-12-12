@@ -1,14 +1,97 @@
 # Project Status
 
 **Platform:** browser-based MMORPG (owner directive 2026-12-11) — see WEB_PLATFORM_PLAN.md.
-**Current milestone:** Phase 01 (character vertical slice) + W0 (Web foundation) — **verified 2026-12-11, waiting for owner sign-off.**
-**Next (proposed, NOT started):** W1 Accounts & characters (Supabase) → W2 Multiplayer foundation → W3 server-side core gameplay. Nothing starts until the owner approves.
-Last updated: 2026-12-11
+**Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
+**Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
+**Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
+Last updated: 2026-12-12 · version 0.2.0-phase02
 
-## Verdict
+## Phase 02 — what is playable
+Main menu → **Start / Continue — Greenwood** opens the game:
+- **Greenwood Village** (safe zone, 24×24 tiles): Old Bram (guide, dialogue), Sister Maren (heals to full), buildings/trees/fences with collision, portal to the field.
+- **Greenwood Outskirts** (32×28): 10 **Corrupted Slimes** in two spawn areas, rocks/ruins/trees, portal back.
+- Click-to-move with **A\* pathfinding** around obstacles, hold mouse to keep walking, WASD, Shift run, collision with props and map edges, depth sorting + fade of props in front of the player/monsters/loot.
+- **Combat:** click a monster (or Tab) → walk into range and auto-attack; hit/miss/critical from stats; damage numbers, target frame, monster HP bars; slime AI idle → wander → chase → attack → leash back home and heal → death → respawn 12 s.
+- **Progression:** EXP + Gold per kill, level-up (stats grow, full heal), EXP bar; death → 1 % EXP penalty → respawn in the village with 50 % HP.
+- **Loot:** drops on the ground (owner-only 10 s, disappear after 60 s), click to pick up; equipment drops roll rarity separately (Common 65 … Mythic 0.01 %, scaled stats).
+- **Inventory** (40 slots, I): drag & drop move/merge/swap, split, sort, use, equip, drop with confirmation for Rare+; tooltips compare with equipped gear. **Equipment + status** window (E). Hotbar 1–4 (drag items onto it).
+- **Save:** autosave every 30 s + on map change, level-up, respawn, leaving to menu, closing; Continue from the menu; New character (with confirmation). In the browser the save is kept in IndexedDB **and** localStorage (see bug B1 below).
+- EN/TH everywhere (121 strings).
+
+Everything lives in data: `data/content/` (balance, class, EXP table 1–99, monster, items, drop table, NPCs, 2 maps). Game rules run in `shared/sim/WorldSim` — a fixed-tick (30 Hz), deterministic, rendering-free simulation that takes player **intents** (`cmd_move`, `cmd_attack`, `cmd_pickup`, `cmd_equip` …) and emits events. The client only draws and sends intents, so Phase 03 can run the same WorldSim on the authoritative server unchanged.
+
+## Phase 02 test results (all run for real, 2026-12-12, this container)
+| Check | Result |
+|---|---|
+| Unit + integration tests (`tests/run_tests.tscn`) | **56 tests, 379 checks, 0 failed** (Phase 01's 27 tests still pass → no regression) |
+| New suites | content validation 8, WorldSim 11 (movement/path/collision, combat, AI leash, loot rights/expiry/no double pickup, level-up, death, inventory rules, save round trip, determinism), game scene 7 (real clicks → move/talk/attack/loot/UI/save/continue), LocalSave 3 |
+| Leak probe (5 game-scene reloads) | +0 nodes, +0 objects |
+| Strict GDScript lint (warnings = errors) | passed |
+| Secret scan | passed |
+| Desktop capture (Xvfb, llvmpipe) Phase 02 | 10 screenshots, no errors (docs/screenshots/game_*.jpg) |
+| Desktop capture Phase 01 (regression) | 57 screenshots, no errors |
+| Web export (single-thread) + Chromium smoke test | **all checks PASS, 0 console errors:** boots, walks through the portal, fights (level 2 reached), saves on return to menu, **reload → save restored**, Continue, Phase 01 test scene, Studio, Thai menu |
+
+Performance: in this container there is no GPU (software rendering: llvmpipe ≈28 FPS, SwiftShader browser ≈10 FPS) — **not representative**. Please measure on your PC as you did for Phase 01.
+
+### Bugs found and fixed during Phase 02 testing
+| ID | Bug | Fix |
+|---|---|---|
+| B1 | **Browser save lost if the page was reloaded/closed right after saving** (reproduced: reload 100 ms after save → old save loaded). Godot writes IndexedDB asynchronously. | Every save is also written to localStorage (synchronous); load takes the newest copy. Re-tested at 0 ms and 100 ms: saved values restored. Unit test added. |
+| B2 | Returning to the menu saved twice | single save |
+| B3 | Phase 01 capture tool failed to write the route frames when the folder did not exist yet | creates its folder |
+| B4 | HUD panels placed off-screen, loot hidden behind props, drag preview error in tests, double-pickup risk, leash test geometry | fixed during development (see CHANGELOG) |
+
+## Phase 02 scope vs roadmap
+| Roadmap item | Status |
+|---|---|
+| 8-direction movement when art exists | ✅ movement is 8-direction; **art only SE** → other directions show idle/walk SE with the MISSING ASSET banner (never mirrored) |
+| Pathfinding, collision, map portal | ✅ |
+| 1 town + 1 levelling map | ✅ Greenwood Village + Greenwood Outskirts |
+| Monster AI (1 monster) | ✅ Corrupted Slime — **placeholder art** |
+| Normal attack, HP/MP, damage, EXP, level up | ✅ (MP exists; no MP skills until Phase 04) |
+| Item drop, inventory, basic equipment | ✅ (equipment changes stats, **not visuals** — needs layer art) |
+| Basic NPC | ✅ dialogue + healer (placeholder art) |
+| Local save/load | ✅ browser/computer only; moves to the server + Supabase in Phase 03 |
+| Attack / hit / death animation | ⚠️ no frames delivered → the character keeps the idle pose with a slash effect (PH) |
+
+## Completed
+- Phase 02 (this milestone, awaiting review): see above.
+- Phase 01: asset intake, manifest v1, renderer, state machine, movement, iso test scene, Character Preview Studio, asset audit, docs.
+- W0: Web export (single-thread), web fixes, CI (secret scan, unit tests, strict lint, export, Pages deploy), browser smoke test, WEB_PLATFORM_PLAN.md.
+- Verification pass (this update): integration/leak/performance probes, strict lint, 5 bug fixes.
+
+## In progress
+Nothing — stopped for owner review of Phase 02.
+
+## Pending (needs approval)
+Phase 03 = W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WEB_PLATFORM_PLAN.md §5) and the owner decisions in §6 (GitHub repo, Supabase project, server hosting, slots/name rules).
+
+## Missing assets (summary — full list in ASSET_REQUIREMENTS.md)
+14 of 368 core frames delivered (idle + walk SE). Corrections needed for the delivered idle/walk (A1–A5). Phase 02 adds: Corrupted Slime sprites, 2 NPCs, 7 item icons, village/field ground + props, portal, hit/slash effects, portrait, UI frames, audio — all currently labelled placeholders.
+
+## How to check it yourself (owner)
+**Browser build (Option B, same as Phase 01):**
+1. Unzip `EternalRealmOnline_web_build.zip` (new version 0.2.0-phase02).
+2. Double-click `START_WINDOWS.bat` (Windows) / `START_MAC.command` (macOS: right-click → Open) / `./START_LINUX.sh`. It opens http://localhost:8060 (needs Python 3).
+3. Menu → **Start — Greenwood**.
+
+**Godot editor (Option A):** open `project.godot` in Godot 4.3-stable, F5.
+
+**Controls:** left click = move / attack monster / pick up / talk (hold = keep walking) · WASD move · Shift run · Tab nearest monster · 1–4 hotbar · I inventory · E equipment · G debug · mouse wheel zoom · Esc menu.
+
+Phase 02 checklist: TEST_PLAN.md → "Manual checklist — Phase 02". Please send back FPS in the field with several slimes, your CPU/GPU/browser, and anything that feels wrong (movement, combat feel, numbers).
+
+## Next recommended step
+1. Owner review of Phase 02 (play test + balance feedback: EXP curve, slime difficulty, drop rates — all editable in `data/content/`).
+2. Answer WEB_PLATFORM_PLAN.md §6 (GitHub repo, Supabase project, server hosting, character slots/name rules) so Phase 03 (W1 accounts → W2 multiplayer, WorldSim moved to the server) can start.
+3. Art: corrected idle/walk SE, then other directions + attack/hit/death for the Novice, and Corrupted Slime sprites (ASSET_REQUIREMENTS.md).
+
+## Phase 01 + W0 record (approved 2026-12-12)
+### Phase 01 verdict
 Phase 01 software is complete and tested. 16 of 18 acceptance criteria pass fully. 2 pass partially (AC 9, AC 15) **because of problems in the delivered art**, not the code; they cannot be closed until corrected frames arrive (KNOWN_ISSUES A2–A5). The character is SE-only: **8-direction animation is not complete.**
 
-## Verification run (2026-12-11, this container)
+#### Verification run (2026-12-11, this container)
 Machine: 4-core Intel Xeon @ 2.10 GHz, no GPU → software rendering only (Mesa llvmpipe for desktop, SwiftShader for Chromium). Godot 4.3-stable official.
 
 | Check | Command / tool | Result |
@@ -45,7 +128,7 @@ Browser (SwiftShader CPU WebGL): 13.7 FPS average in the test scene. The 60 FPS 
 | 4 | 12 GDScript warnings (integer division, shadowed names, `log` built-in) | fixed; strict lint added to CI |
 | 5 | Web build: UI symbols drawn as boxes, F-keys taken by browsers, file dialogs useless (found in W0) | ASCII glyphs, 1/2/3 aliases, file import disabled on web |
 
-## Phase 01 acceptance criteria (master prompt section 40) — evidence
+#### Phase 01 acceptance criteria (master prompt section 40) — evidence
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
 | 1 | Project opens and displays | ✅ | clean-clone import; desktop + web screenshots |
@@ -69,33 +152,3 @@ Browser (SwiftShader CPU WebGL): 13.7 FPS average in the test scene. The 60 FPS 
 
 Also verified: collision with props and map edges (`test_collision_props_and_map_bounds`), Y-sort depth and occlusion fade (`test_depth_sort_and_occlusion`), missing directions never mirrored (`test_missing_direction_never_mirrored`).
 
-## Completed
-- Phase 01: asset intake, manifest v1, renderer, state machine, movement, iso test scene, Character Preview Studio, asset audit, docs.
-- W0: Web export (single-thread), web fixes, CI (secret scan, unit tests, strict lint, export, Pages deploy), browser smoke test, WEB_PLATFORM_PLAN.md.
-- Verification pass (this update): integration/leak/performance probes, strict lint, 5 bug fixes.
-
-## In progress
-Nothing — stopped for owner review.
-
-## Pending (needs approval)
-W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WEB_PLATFORM_PLAN.md §5) and the owner decisions in §6 (GitHub repo, Supabase project, server hosting, slots/name rules).
-
-## Missing assets (summary — full list in ASSET_REQUIREMENTS.md)
-14 of 368 core frames delivered (idle + walk SE). Corrections needed for the delivered idle/walk (A1–A5). No portrait, environment, UI or audio art yet (labelled placeholders in use).
-
-## How to check it yourself (owner)
-**Option A — Godot editor (recommended, includes the desktop-only Studio import):**
-1. Install Godot **4.3-stable** (standard, not .NET).
-2. Unzip `EternalRealmOnline_phase01_verified.zip`, open Godot → Import → select `project.godot` → Import & Edit (first open imports assets, ~30 s).
-3. Press **F5**. Menu → *Character Preview Studio* or *Isometric Test Scene*.
-
-**Option B — browser build (what players will get):**
-1. Unzip `EternalRealmOnline_web_build.zip`.
-2. Double-click the launcher in that folder: `START_WINDOWS.bat` (Windows), `START_MAC.command` (macOS: right-click → Open the first time) or `./START_LINUX.sh`. It starts a local server and opens http://localhost:8060. Needs Python 3 (Windows: tick "Add python.exe to PATH"). Manual alternative: `python3 -m http.server 8060` in that folder. Opening `index.html` directly from disk does not work in browsers. Thai instructions: `README_TH.txt` in the zip.
-
-Then follow the manual checklist in TEST_PLAN.md and please send back: FPS shown in the scene HUD, your CPU/GPU, and anything that looks wrong.
-
-## Next recommended step
-1. Owner play test (both options) and sign-off of Phase 01 + W0.
-2. Art: decide the canonical look (recommend reference-sheet proportions, pauldron on the left shoulder) and commission corrected idle/walk SE, then the remaining directions.
-3. Approve WEB_PLATFORM_PLAN.md and answer its §6 questions so W1 can start.

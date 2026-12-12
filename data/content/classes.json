@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "notes": "Per-class base stats and growth per base level. stat(level) = base + growth * (level - 1). Primary stats (STR/AGI/...) and job levels arrive in Phase 04; these derived values are the Phase 02 stand-in. move_speed is tiles/s (1.0 tile/s = 90.5 screen px/s on the diagonal).",
+ "classes": [
+  {
+   "id": "cls_novice",
+   "name": { "en": "Novice", "th": "โนวิส" },
+   "base": { "max_hp": 70, "max_mp": 20, "atk": 9, "def": 2, "hit": 10, "flee": 6, "crit": 3, "crit_damage": 1.5, "aspd": 1.0, "attack_range": 1.15 },
+   "growth": { "max_hp": 14, "max_mp": 3, "atk": 1.2, "def": 0.4, "hit": 1.0, "flee": 1.0, "crit": 0.1, "aspd": 0.01 },
+   "starting_items": [
+    { "item": "itm_novice_iron_sword", "equip": true },
+    { "item": "itm_worn_leather_coat", "equip": true },
+    { "item": "itm_red_potion", "qty": 5 }
+   ],
+   "starting_map": "map_greenwood_village",
+   "starting_spawn": "default"
+  }
+ ]
+}

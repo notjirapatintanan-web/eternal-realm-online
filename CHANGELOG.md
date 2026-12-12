@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0-phase02] - 2026-12-12
+Phase 02 — Core Gameplay (local prototype). Phase 01 + W0 approved by the owner.
+### Added
+- Data-driven content in `data/content/` with validation (`ContentDB`): balance, class Novice, EXP table 1–99 (`tools/content/gen_exp_table.py`), Corrupted Slime, 7 items, drop table, 2 NPCs, maps Greenwood Village + Greenwood Outskirts.
+- `shared/` gameplay (no rendering, reusable by the Phase 03 server): `WorldSim` (fixed 30 Hz tick, deterministic seeded RNG, intent commands + events), `NavGrid` (A* + collision + sliding), `MapDef`, `StatBlock` (base/equipment/buff/final with limits), `CombatRules` (hit/miss/crit/damage), `Progression`, `Inventory`, `LootRoller` (drop chance separate from rarity).
+- Monster AI idle/wander/chase/attack/return(leash)/dead/respawn; portals; NPC dialogue + healer; loot owner protection, expiry and atomic pickup; death penalty + respawn.
+- Game scene + HUD: status, target frame, minimap, hotbar + EXP bar, system log, inventory (drag & drop, split, sort, tooltips with comparison, Rare+ drop confirmation), equipment/status, dialogue, death and menu windows. EN/TH strings (121).
+- Local save (`LocalSave`): autosave + Continue / New character on the main menu.
+- Tests: content rules, WorldSim, game-scene integration, LocalSave (56 tests / 379 checks total); `tests/capture/capture_game.tscn`; web smoke test now plays the game and checks save persistence across a page reload.
+### Changed
+- `MovementModel.move_to(point, brake)` for path waypoints; props fade for monsters/loot too; main menu gains Play/Continue, save info and New character.
+### Fixed
+- Browser save lost when the page was reloaded right after saving (IndexedDB is asynchronous) → saves are mirrored to localStorage and the newest copy is loaded.
+- Phase 01 capture tool did not create its `route/` folder.
+
 ## [0.1.3-launchers] - 2026-12-12
 ### Added
 - Double-click launchers in the web build (`START_WINDOWS.bat`, `START_MAC.command`, `START_LINUX.sh`, `README_TH.txt`) for testing Option B without typing commands.

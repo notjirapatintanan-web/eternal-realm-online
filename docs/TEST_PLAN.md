@@ -16,7 +16,14 @@ godot --headless --path . res://tests/run_tests.tscn
 | test_scene_acceptance | real iso scene: idle 6 frames + loop, SE route (8 walk frames, loop, constant pivot, 135 px/s, straight line, idle→walk→idle, footsteps), collision with props and map edge, Y-sort + occlusion fade, missing direction shown unmirrored with HUD banner |
 | test_studio_acceptance | Studio FPS/scale/zoom/backgrounds/toggles/frame step, Idle→Walk→Idle transition test, 30-scene-load leak probe |
 
-Last run 2026-12-11: **27 tests, 185 checks, 0 failed.** Leak probe: +0 nodes, +0 objects, +0.0 KB.
+| test_content_rules | content files load and validate; duplicate ids, broken references, bad ranges are rejected; EXP table; rarity weights |
+| test_world_sim | click/path movement around obstacles, collision, portals, combat hit/miss/crit, monster AI + leash, kill rewards, loot owner rights/expiry/no double pickup, level-up, death + respawn, inventory/equipment rules, save round trip, determinism |
+| test_game_scene | the real game scene driven by clicks/keys: HUD on screen, move + NPC dialogue, attack + kill, loot pickup, inventory/equipment UI, save + Continue, 5-reload leak probe |
+| test_local_save | save/load/delete, newest copy wins (browser mirror vs stale file), corrupt main file → backup |
+
+Filter one suite: `ER_TEST_FILTER=world_sim godot --headless --path . res://tests/run_tests.tscn`.
+
+Last run 2026-12-12: **56 tests, 379 checks, 0 failed** (Phase 01's 27 included). Leak probes: +0 nodes, +0 objects.
 
 ## Strict lint
 ```bash
@@ -40,14 +47,14 @@ Exit code 1 on errors (wrong canvas, non-transparent background, missing file).
 ```bash
 xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 --resolution 1600x900 --fixed-fps 30 res://tests/capture/capture.tscn -- /tmp/er_captures
 ```
-Produces Studio and scene screenshots plus `route/route_NNN.png` (SE walk). Copies are in `docs/screenshots/`.
+Produces Studio and scene screenshots plus `route/route_NNN.png` (SE walk). Phase 02: `res://tests/capture/capture_game.tscn` → g01–g10 (village, dialogue, inventory, field, combat, rewards, loot, death, respawn). Copies are in `docs/screenshots/`. Last run 2026-12-12: both clean (57 + 10 images, no errors).
 
 ## Web export (run after every major system)
 ```bash
 GODOT=godot tools/web/export_web.sh && python3 tools/web/serve.py &
 node tools/web/smoke_test.js /tmp/er_web http://127.0.0.1:8060/index.html
 ```
-Passes when the engine boots and the console has no errors. Last run 2026-12-11: ✅ booted in 723 ms, 0 errors.
+Checks: engine boots; Start → two clicks walk through the east portal (autosave on map change); Tab combat; Esc → "Save and return to main menu"; **immediate page reload restores that save**; Continue; Phase 01 test scene, Studio and Thai menu still work; 0 console errors. Last run 2026-12-12: ✅ all checks PASS, 0 errors.
 CI also runs `tools/ci/check_secrets.sh` (✅ verified to fail on a planted fake key).
 
 ## Manual checklist for the owner (Phase 01 sign-off)
@@ -60,6 +67,20 @@ CI also runs `tools/ci/check_secrets.sh` (✅ verified to fail on a planted fake
 7. Studio: Import Sprite Sheet → `sprites/novice_male_walk_se_sheet.png`, 4×2 → 8 frames.
 8. Test scene: click to move; WASD; Shift; F3 SE route; walk behind and in front of the wall and pillars; F1 overlays; F2 shadow; zoom.
 9. Note FPS shown in the HUD and your CPU/GPU (P1).
+
+## Manual checklist for the owner (Phase 02)
+1. Menu → Start — Greenwood. Village loads; welcome + controls in the system log.
+2. Click around: the Novice walks around houses/well/fences (pathfinding), never through them. Hold the mouse to keep walking. WASD and Shift also work.
+3. Click Old Bram (west of spawn) → dialogue, Next/Close. Click Sister Maren (north) → "Heal" restores HP/MP.
+4. Walk east through the fence gap to the glowing portal → Greenwood Outskirts.
+5. Click a slime (or Tab): the Novice walks into range and attacks; damage numbers, misses and criticals; target frame shows its HP. Slimes fight back when hit; run far away → it gives up and goes home.
+6. Kill slimes: EXP + Gold in the log, EXP bar; level up at 32 EXP (HP/MP full, stats up). Loot appears on the ground; click to pick up; another player's loot would be locked 10 s; loot disappears after 60 s.
+7. I: drag items to move/merge/swap; right-click → use/equip/split/drop; Sort; hover for tooltip + comparison with equipped. Drop a Rare item → confirmation. Drag a potion onto hotbar slot 2, press 2.
+8. E: equip a dropped sword/gloves/boots → ATK/DEF/HIT/FLEE change (look stays the same — G4).
+9. Let slimes kill you: death panel → Respawn in the village with half HP, −1 % EXP.
+10. Esc → Save and return to main menu → menu shows your level/map → Continue restores everything. Close the tab and reopen → still there. "New character" asks before deleting.
+11. Switch language to Thai in the menu or Esc menu; all game text is Thai.
+12. Note FPS in the field with several slimes on screen and your CPU/GPU/browser.
 
 ## Performance (P1 — open)
 Target 60 FPS on the owner's PC, desktop and browser. Not yet measured on real hardware (container had only software rendering). Owner: run `tests/perf/perf_probe.tscn` from the editor (F6 on that scene) and send the `[perf]` lines from the Output panel; in the browser, open DevTools → Console, enter and leave the test scene, and send the `[perf]` line.

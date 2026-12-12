@@ -1,9 +1,9 @@
 # Eternal Realm Online
 
 Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-direction sprites, real-time combat, Thai/English). Plays in a web browser (Godot Web export, WebGL 2) — architecture: [docs/WEB_PLATFORM_PLAN.md](docs/WEB_PLATFORM_PLAN.md).
-**Current milestone: Phase 01 — Character & Visual Vertical Slice** (prototype art, single-player, no networking yet).
+**Current milestone: Phase 02 — Core Gameplay (local prototype)**: village + field map, Corrupted Slime with AI, real-time combat, EXP/levels, loot, inventory/equipment, NPCs, local save. Single-player; networking starts in Phase 03. Monster/NPC/environment art is placeholder.
 
-![SE route](docs/screenshots/scene_se_route.gif)
+![Combat in Greenwood Outskirts](docs/screenshots/game_combat.jpg)
 
 ## Requirements
 
@@ -15,6 +15,8 @@ Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-
 1. Open Godot 4.3 → **Import** → select `project.godot` in this folder → **Import & Edit**
    (first open imports textures and translations, takes ~10–30 s).
 2. Press **F5** (Run Project). The main menu offers:
+   - **Start / Continue — Greenwood** — play the Phase 02 prototype (local save)
+   - **New character** — deletes the local save (asks first)
    - **Character Preview Studio** — inspect Male Novice animations
    - **Isometric Test Scene** — walk the Novice on a test map
    - **Language** — English / ไทย
@@ -30,6 +32,16 @@ godot --path .
 ```
 
 ## Controls / การควบคุม
+
+| Game (Phase 02) | |
+|---|---|
+| Left click | Move / attack monster / pick up loot / talk to NPC (hold = keep walking) |
+| WASD | Move · Shift run |
+| Tab | Target the nearest monster |
+| 1–4 | Hotbar (drag items onto it) |
+| I / E | Inventory / Equipment + status |
+| Right click on an item | Use / equip / split / drop |
+| Wheel | Zoom · G debug overlay · Esc menu (save, language, return) |
 
 | Isometric Test Scene | |
 |---|---|

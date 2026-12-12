@@ -1,6 +1,6 @@
 # Asset Requirements & Missing Asset List
 
-Status re-checked 2026-12-11 (asset audit + integration tests). Delivered: **14 / 368** core frames (idle SE 6, walk SE 8). Nothing new received since the first pack.
+Status re-checked 2026-12-12 (Phase 02). Delivered: **14 / 368** core frames (idle SE 6, walk SE 8). Nothing new received since the first pack.
 
 Specs for every request: see ASSET_SPECIFICATION.md (512×512 master, transparent 8-bit-alpha PNG, pivot = ground centre between feet at the same pixel in every frame of an animation, same scale/lighting as the reference sheet, sword in RIGHT hand, pauldron on LEFT shoulder).
 Directions are screen directions; **each must be drawn** — no mirroring (asymmetric outfit).
@@ -51,6 +51,22 @@ Dark leather panel 9-slice, antique-gold frame/border 9-slice, buttons (normal/h
 
 ## H. Audio (Phase 02)
 Footsteps (dirt, stone; 4 variations each), UI click/hover, ambient village loop, test-area music. Licensed or original only.
+
+## J. Phase 02 gameplay — monster (now placeholder)
+**Corrupted Slime** (`mon_corrupted_slime`, `assets/monsters/corrupted_slime/` + manifest v1, same spec as the Novice; slime is roughly symmetric but please still draw 8 directions or state which may be shared): idle 6, move 8, attack 8 (mark the impact frame), hit 4, death 8. Portrait for the target frame (128×128). Size on screen ≈ 0.45× the Novice's height.
+
+## K. Phase 02 — NPCs (now placeholder)
+- **Old Bram** — village guide (`npc_village_guide`): idle 6 frames, facing SE and SW at least; 256×256 portrait for the dialogue window.
+- **Sister Maren** — healer (`npc_healer`): idle 6 frames (SE, SW); portrait; a short heal effect (6–8 frames).
+
+## L. Phase 02 — item icons (now "PH" boxes)
+64×64 hand-painted, transparent, readable at 48 px: red potion, tainted slime gel, novice iron sword, worn leather coat, sturdy iron sword, padded leather gloves, traveler boots. Rarity is shown by the frame colour, so icons must not include a frame.
+
+## M. Phase 02 — world, effects, UI, audio
+- Greenwood Village: ground tiles (grass, dirt path, cobble square), 3 houses + chapel + warehouse, well, fences (tile-sized pieces), trees, crates; Greenwood Outskirts: grass/mud tiles, rocks, ruined wall pieces, trees, fences.
+- Portal effect (looping, ≈1×4 tiles), slash effect (normal / critical), hit spark, level-up effect, loot sparkle per rarity, click-to-move marker.
+- HUD/UI art (see G) + 128×128 Novice portrait (see E).
+- Audio (see H) + sword swing/impact, slime hit/death, pickup, level-up, potion.
 
 ## I. Licensing
 Confirm in writing that all delivered art (and the AI/tool pipeline used, if any) can be used commercially in the game. Record in ASSET_SPECIFICATION.md → Asset registry.

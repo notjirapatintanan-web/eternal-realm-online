@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "id": "map_greenwood_outskirts",
+ "name": { "en": "Greenwood Outskirts", "th": "ชานเมืองกรีนวูด" },
+ "notes": "First field map (Lv 1-10), east of the village. Every visual here is PLACEHOLDER until hand-painted environment art arrives.",
+ "size": [32, 28],
+ "level_range": [1, 10],
+ "safe_zone": false,
+ "pvp": false,
+ "ground": { "tint": "#4a5a34", "style": "field" },
+ "music": null, "lighting": "day", "weather": "clear",
+ "spawns": { "default": [3.0, 12.0], "from_village": [3.0, 12.0] },
+ "props": [
+  { "kind": "rock", "tile": [7, 5], "size": [2, 2], "height": 70, "label": "ROCK (PH)" },
+  { "kind": "rock", "tile": [18, 20], "size": [2, 1], "height": 60, "label": "" },
+  { "kind": "tree", "tile": [11, 9], "size": [1, 1], "height": 220, "label": "TREE (PH)" },
+  { "kind": "tree", "tile": [12, 17], "size": [1, 1], "height": 220, "label": "" },
+  { "kind": "tree", "tile": [22, 7], "size": [1, 1], "height": 220, "label": "" },
+  { "kind": "tree", "tile": [25, 15], "size": [1, 1], "height": 220, "label": "" },
+  { "kind": "ruin", "tile": [16, 11], "size": [3, 1], "height": 110, "label": "RUIN WALL (PH)" },
+  { "kind": "ruin", "tile": [16, 12], "size": [1, 3], "height": 110, "label": "" },
+  { "kind": "fence", "tile": [1, 3], "size": [4, 1], "height": 60, "label": "FENCE (PH)" },
+  { "kind": "fence", "tile": [1, 21], "size": [4, 1], "height": 60, "label": "" }
+ ],
+ "blocked": [],
+ "portals": [
+  { "id": "portal_outskirts_west", "rect": [0, 10, 1, 4], "to_map": "map_greenwood_village", "to_spawn": "from_outskirts",
+    "label": { "en": "To Greenwood Village", "th": "ไปหมู่บ้านกรีนวูด" } }
+ ],
+ "npcs": [],
+ "monster_spawns": [
+  { "id": "spawn_slime_north", "monster": "mon_corrupted_slime", "count": 5, "area": [8, 2, 20, 8] },
+  { "id": "spawn_slime_south", "monster": "mon_corrupted_slime", "count": 5, "area": [8, 15, 20, 11] }
+ ]
+}

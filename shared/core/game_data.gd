@@ -11,6 +11,7 @@ var animation_states: Dictionary = {}
 var layer_order: Dictionary = {}
 var movement: Dictionary = {}
 var iso: IsoProjection
+var content: ContentDB          ## Phase 02 game content (data/content), validated
 var load_errors: Array = []
 
 
@@ -24,6 +25,9 @@ func reload() -> void:
 	layer_order = JsonUtil.read_dict(LAYER_ORDER_PATH, load_errors)
 	movement = JsonUtil.read_dict(MOVEMENT_PATH, load_errors)
 	iso = IsoProjection.from_config(JsonUtil.read_dict(ISO_PATH, load_errors))
+	content = ContentDB.load_dir()
+	for e in content.errors:
+		load_errors.append("content: " + e)
 	for e in load_errors:
 		push_error("GameData: " + str(e))
 

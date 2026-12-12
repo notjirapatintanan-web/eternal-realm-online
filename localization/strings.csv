@@ -1,8 +1,122 @@
 keys,en,th
 APP_TITLE,Eternal Realm Online,Eternal Realm Online
 MENU_STUDIO,Character Preview Studio,สตูดิโอพรีวิวตัวละคร
-MENU_TEST_SCENE,Isometric Test Scene,ฉากทดสอบไอโซเมตริก
+MENU_TEST_SCENE,Isometric Test Scene (Phase 01),ฉากทดสอบไอโซเมตริก (เฟส 01)
 MENU_QUIT,Quit,ออก
 MENU_LANGUAGE,Language: English,ภาษา: ไทย
-MENU_PHASE,Phase 01 — Character & Visual Vertical Slice (prototype art),เฟส 01 — ตัวละครและงานภาพ (อาร์ตต้นแบบ)
+MENU_PHASE,"Phase 02 — Core Gameplay (local prototype, placeholder environment art)",เฟส 02 — ระบบเกมหลัก (ต้นแบบออฟไลน์ ฉากยังเป็นภาพชั่วคราว)
+MENU_PLAY_CONTINUE,Continue — Greenwood,เล่นต่อ — กรีนวูด
+MENU_PLAY_NEW,Start — Greenwood,เริ่มเล่น — กรีนวูด
+MENU_NEW_CHARACTER,New character (erase local save),สร้างตัวละครใหม่ (ลบเซฟในเครื่อง)
+MENU_CONFIRM_NEW,Erase the local save and start a new Novice?,ลบเซฟในเครื่องแล้วเริ่มโนวิสใหม่หรือไม่?
+MENU_SAVE_INFO,Local save: %s  Lv %d  (%s),เซฟในเครื่อง: %s  Lv %d  (%s)
+MENU_NO_SAVE,No local save yet,ยังไม่มีเซฟในเครื่อง
 BACK,Back to menu,กลับเมนู
+DEFAULT_NAME,Novice,โนวิส
+LV,Lv,Lv
+GOLD,Gold,Gold
+COORD,Pos,พิกัด
+LOG_TITLE,System messages,ข้อความระบบ
+HOTBAR_EMPTY,Empty — drag a consumable here,ว่าง — ลากไอเทมใช้แล้วหมดมาวางที่นี่
+BTN_INVENTORY,Inventory (I),กระเป๋า (I)
+BTN_EQUIPMENT,Equipment (E),อุปกรณ์ (E)
+BTN_SAVE,Save,บันทึก
+BTN_MENU,Menu (Esc),เมนู (Esc)
+BTN_SORT,Sort,จัดเรียง
+BTN_RESPAWN,Return to Greenwood Village,กลับหมู่บ้านกรีนวูด
+BTN_RESUME,Resume,เล่นต่อ
+BTN_MAIN_MENU,Save and return to main menu,บันทึกแล้วกลับเมนูหลัก
+BTN_NEXT,Next,ถัดไป
+BTN_CLOSE,Close,ปิด
+WIN_INVENTORY,Inventory,กระเป๋า
+WIN_EQUIPMENT,Equipment,อุปกรณ์
+WIN_STATUS,Status,สถานะ
+WIN_MENU,Menu,เมนู
+INV_HINT,"Double-click: use / equip   Right-click: more   Drag: move, equip or put on the hotbar",ดับเบิลคลิก: ใช้/สวมใส่   คลิกขวา: เพิ่มเติม   ลาก: ย้าย สวมใส่ หรือวางบนแถบลัด
+EQ_VISUAL_NOTE,"The character is one full-body sprite, so equipment does not change the look yet (needs layered equipment art).",ตัวละครยังเป็นภาพเต็มตัวชิ้นเดียว อุปกรณ์จึงยังไม่เปลี่ยนรูปลักษณ์ (ต้องมีภาพอุปกรณ์แยกเลเยอร์)
+SLOT_MAIN_HAND,Main hand,มือหลัก
+SLOT_OFF_HAND,Off hand,มือรอง
+SLOT_HELMET,Helmet,หมวก
+SLOT_CHEST,Chest,เสื้อเกราะ
+SLOT_SHOULDER,Shoulder,บ่า
+SLOT_GLOVES,Gloves,ถุงมือ
+SLOT_PANTS,Pants,กางเกง
+SLOT_BOOTS,Boots,รองเท้า
+SLOT_CAPE,Cape,ผ้าคลุม
+SLOT_NECKLACE,Necklace,สร้อยคอ
+SLOT_RING_1,Ring 1,แหวน 1
+SLOT_RING_2,Ring 2,แหวน 2
+STAT_MAX_HP,Max HP,HP สูงสุด
+STAT_MAX_MP,Max MP,MP สูงสุด
+STAT_ATK,ATK,ATK
+STAT_DEF,DEF,DEF
+STAT_HIT,HIT,HIT
+STAT_FLEE,FLEE,FLEE
+STAT_CRIT,CRIT,CRIT
+STAT_ASPD,Attacks / s,โจมตี / วินาที
+STAT_ATTACK_RANGE,Range (tiles),ระยะโจมตี (ช่อง)
+STAT_HEAL_HP,Restores HP,ฟื้นฟู HP
+RARITY_COMMON,Common,ธรรมดา
+RARITY_UNCOMMON,Uncommon,ไม่ธรรมดา
+RARITY_RARE,Rare,หายาก
+RARITY_EPIC,Epic,มหากาพย์
+RARITY_LEGENDARY,Legendary,ตำนาน
+RARITY_MYTHIC,Mythic,เทพนิยาย
+TYPE_WEAPON,Weapon,อาวุธ
+TYPE_ARMOR,Armor,เกราะ
+TYPE_GLOVES,Gloves,ถุงมือ
+TYPE_BOOTS,Boots,รองเท้า
+TYPE_CONSUMABLE,Consumable,ไอเทมใช้แล้วหมด
+TYPE_MATERIAL,Material,วัตถุดิบ
+REQ_LEVEL,Required level,เลเวลที่ต้องการ
+COMPARE_WITH,Compared with equipped:,เทียบกับที่สวมอยู่:
+BOUND,Bound — cannot be dropped or traded,ผูกมัด — ทิ้งหรือแลกเปลี่ยนไม่ได้
+SELL_PRICE,Sell price,ราคาขาย
+CTX_USE,Use,ใช้
+CTX_EQUIP,Equip,สวมใส่
+CTX_SPLIT,Split stack in half,แบ่งครึ่งกอง
+CTX_DROP,Drop on the ground,ทิ้งลงพื้น
+CTX_HOTBAR,Put on hotbar slot %d,วางบนแถบลัดช่อง %d
+CONFIRM_DROP,Drop %s? Anyone can pick it up.,ทิ้ง %s หรือไม่? ใครก็เก็บไปได้
+SERVICE_HEAL_FULL,Heal me,ช่วยรักษาด้วย
+HINT_TALK,Click to talk,คลิกเพื่อพูดคุย
+DEATH_TITLE,You have fallen,คุณพ่ายแพ้แล้ว
+DEATH_TEXT,Your strength fades... Return to the village to recover. (Outside towns you lose 1% of this level's EXP.),พลังของคุณเลือนหาย... กลับหมู่บ้านเพื่อฟื้นตัว (นอกเมืองจะเสีย EXP 1% ของเลเวลนี้)
+MSG_EXP,Gained %d EXP,ได้รับ %d EXP
+MSG_GOLD,Gained %d Gold,ได้รับ %d Gold
+MSG_LEVEL_UP,Level up! You are now level %d.,เลเวลอัป! ตอนนี้คุณเลเวล %d
+MSG_PICKUP,Picked up %s x%d,เก็บ %s x%d
+MSG_ITEM_USED,Used %s,ใช้ %s
+MSG_EXP_LOST,Lost %d EXP,เสีย %d EXP
+MSG_HEALED,Sister Maren restores your HP and MP.,ซิสเตอร์มาเรนฟื้นฟู HP และ MP ให้คุณ
+MSG_ENTER_MAP,Entered %s,เข้าสู่ %s
+MSG_RESPAWNED,You wake up in Greenwood Village.,คุณตื่นขึ้นที่หมู่บ้านกรีนวูด
+MSG_SAVED,Game saved.,บันทึกเกมแล้ว
+MSG_SAVE_FAILED,Save failed: %s,บันทึกไม่สำเร็จ: %s
+MSG_WELCOME_NEW,"A new Novice arrives in Greenwood Village. Talk to Old Bram, then head east.",โนวิสคนใหม่มาถึงหมู่บ้านกรีนวูด ลองคุยกับบรัมผู้เฒ่า แล้วมุ่งหน้าไปทางตะวันออก
+MSG_WELCOME_BACK,Welcome back. Progress loaded from this browser/computer.,ยินดีต้อนรับกลับ โหลดความคืบหน้าจากเบราว์เซอร์/เครื่องนี้แล้ว
+MSG_PROTOTYPE_NOTE,"Local prototype: progress is saved in this browser only. Environment, monster, NPC and icon art are PLACEHOLDERS.",ต้นแบบออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ภาพฉาก มอนสเตอร์ NPC และไอคอนยังเป็นภาพชั่วคราว
+MSG_LANGUAGE_NEXT,Language changed. Some panels update when reopened.,เปลี่ยนภาษาแล้ว บางหน้าต่างจะอัปเดตเมื่อเปิดใหม่
+LEVEL_UP,LEVEL UP!,เลเวลอัป!
+MISS,MISS,พลาด
+HEALED,Healed,ฟื้นฟูแล้ว
+ERR_DEAD,You cannot do that while dead.,ทำไม่ได้ขณะตาย
+ERR_SAFE_ZONE,No fighting inside the village.,ห้ามต่อสู้ในหมู่บ้าน
+ERR_NO_PATH,You cannot reach that spot.,ไปที่ตรงนั้นไม่ได้
+ERR_OUT_OF_MAP,That is outside the map.,ตรงนั้นอยู่นอกแผนที่
+ERR_INVALID_TARGET,Invalid target.,เป้าหมายไม่ถูกต้อง
+ERR_COOLDOWN,Not ready yet.,ยังใช้ไม่ได้ (คูลดาวน์)
+ERR_ALREADY_FULL,HP is already full.,HP เต็มอยู่แล้ว
+ERR_NOT_USABLE,That item cannot be used like that.,ไอเทมนี้ใช้แบบนั้นไม่ได้
+ERR_LEVEL_TOO_LOW,Your level is too low for that item.,เลเวลไม่ถึงสำหรับไอเทมนี้
+ERR_NOT_EQUIPMENT,That is not equipment.,นี่ไม่ใช่อุปกรณ์สวมใส่
+ERR_INVENTORY_FULL,Your inventory is full.,กระเป๋าเต็ม
+ERR_BOUND,Bound items cannot be dropped.,ไอเทมผูกมัดทิ้งไม่ได้
+ERR_WRONG_SLOT,That item does not go in that slot.,ไอเทมนี้ใส่ช่องนั้นไม่ได้
+ERR_NONE_LEFT,You have none left.,ไม่มีเหลือแล้ว
+ERR_TOO_FAR,Too far away.,อยู่ไกลเกินไป
+ERR_LOOT_PROTECTED,That item belongs to someone else for a few seconds.,ไอเทมนี้ยังเป็นของคนอื่นอีกสักครู่
+ERR_INVALID_SLOT,Invalid slot.,ช่องไม่ถูกต้อง
+ERR_INVALID_AMOUNT,Invalid amount.,จำนวนไม่ถูกต้อง
+ERR_NOTHING_EQUIPPED,Nothing is equipped there.,ไม่มีอะไรสวมใส่อยู่
+MSG_CONTROLS,Controls: left click move / attack / pick up / talk (hold to keep walking) · WASD move · Shift run · Tab nearest monster · 1-4 hotbar · I inventory · E equipment · G debug · Esc menu,การควบคุม: คลิกซ้าย เดิน/โจมตี/เก็บของ/คุย (กดค้างเพื่อเดินต่อ) · WASD เดิน · Shift วิ่ง · Tab มอนสเตอร์ใกล้สุด · 1-4 แถบลัด · I กระเป๋า · E อุปกรณ์ · G ดีบัก · Esc เมนู

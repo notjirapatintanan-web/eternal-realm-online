@@ -1,0 +1,16 @@
+{
+ "schema_version": 1,
+ "notes": "NPC database. type: general|quest|merchant|blacksmith|class_trainer|skill_trainer|storage|teleport|guild|event. services are executed and validated by the simulation (server later). Dialogue lines are shown in order.",
+ "npcs": [
+  { "id": "npc_village_guide", "type": "general", "name": { "en": "Old Bram, Village Guide", "th": "บรัมผู้เฒ่า ผู้นำทางหมู่บ้าน" },
+    "dialogue": [
+     { "en": "Welcome to Greenwood, traveler. Not many walk out of the Cataclysm lands alive.", "th": "ยินดีต้อนรับสู่กรีนวูด นักเดินทาง ไม่ค่อยมีใครรอดออกมาจากดินแดนแห่งมหาวิบัติได้หรอก" },
+     { "en": "East of the village the fields are crawling with corrupted slimes. Thin them out and you will grow stronger.", "th": "ทางตะวันออกของหมู่บ้าน ทุ่งหญ้าเต็มไปด้วยสไลม์ต้องคำสาป ลองไปกำจัดพวกมันดู แล้วเจ้าจะแข็งแกร่งขึ้น" },
+     { "en": "If you are hurt, Sister Maren by the well will tend to you.", "th": "ถ้าบาดเจ็บ ซิสเตอร์มาเรนข้างบ่อน้ำจะช่วยรักษาให้" }
+    ], "services": [], "visual_asset": "res://assets/npcs/npc_village_guide/manifest.json" },
+  { "id": "npc_healer", "type": "general", "name": { "en": "Sister Maren", "th": "ซิสเตอร์มาเรน" },
+    "dialogue": [
+     { "en": "Rest a moment, child. The light still answers here.", "th": "พักสักครู่เถิด แสงสว่างยังตอบรับที่นี่" }
+    ], "services": ["heal_full"], "visual_asset": "res://assets/npcs/npc_healer/manifest.json" }
+ ]
+}

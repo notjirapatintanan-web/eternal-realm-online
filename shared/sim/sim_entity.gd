@@ -1,0 +1,64 @@
+class_name SimEntity
+extends RefCounted
+## State of one actor inside WorldSim (player, monster or NPC). Data only;
+## WorldSim owns all rules.
+
+const PLAYER := "player"
+const MONSTER := "monster"
+const NPC := "npc"
+
+var id := 0
+var kind := ""
+var def_id := ""           ## class / monster / npc id from ContentDB
+var pos := Vector2.ZERO    ## world tiles
+var prev_pos := Vector2.ZERO
+var velocity := Vector2.ZERO
+var facing := Direction8.SE
+var radius := 0.25
+var level := 1
+var stats: StatBlock
+var hp := 1
+var mp := 0
+var alive := true
+
+# Movement / intent
+var mover: MovementModel   ## players only (acceleration model shared with Phase 01)
+var speed := 1.0           ## monsters: tiles / s
+var path := PackedVector2Array()
+var path_i := 0
+var intent := ""           ## "" | move | attack | pickup | interact
+var target_id := -1
+var target_last_pos := Vector2.ZERO
+var repath_at := 0.0
+var stuck_time := 0.0
+
+# Combat
+var attack_ready_at := 0.0
+var pending_hit: Dictionary = {}   ## {"target": id, "at": time}
+var last_combat := -1000.0
+var last_regen := 0.0
+
+# Monster AI
+var ai_state := "idle"     ## idle | wander | chase | return | dead
+var ai_timer := 0.0
+var home := Vector2.ZERO
+var area := Rect2()
+var spawn_id := ""
+var respawn_at := 0.0
+
+
+func max_hp() -> int:
+	return maxi(1, stats.get_int("max_hp")) if stats else 1
+
+
+func max_mp() -> int:
+	return maxi(0, stats.get_int("max_mp")) if stats else 0
+
+
+func has_path() -> bool:
+	return path_i < path.size()
+
+
+func clear_path() -> void:
+	path = PackedVector2Array()
+	path_i = 0
