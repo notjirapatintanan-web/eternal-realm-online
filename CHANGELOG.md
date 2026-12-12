@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.3-launchers] - 2026-12-12
+### Added
+- Double-click launchers in the web build (`START_WINDOWS.bat`, `START_MAC.command`, `START_LINUX.sh`, `README_TH.txt`) for testing Option B without typing commands.
+### Fixed
+- `export_web.sh` writes `build/.gdignore` so Godot no longer imports files inside `build/web`.
+
 ## 0.1.2-verify — 2026-12-11
 Phase 01 + W0 verification pass (no new phase started)
 

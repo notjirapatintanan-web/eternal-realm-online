@@ -91,7 +91,7 @@ W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WEB_PLATFORM_
 
 **Option B — browser build (what players will get):**
 1. Unzip `EternalRealmOnline_web_build.zip`.
-2. In that folder run `python3 -m http.server 8060` (Python 3), open http://localhost:8060 in Chrome/Edge/Firefox. (Opening `index.html` directly from disk does not work in browsers.)
+2. Double-click the launcher in that folder: `START_WINDOWS.bat` (Windows), `START_MAC.command` (macOS: right-click → Open the first time) or `./START_LINUX.sh`. It starts a local server and opens http://localhost:8060. Needs Python 3 (Windows: tick "Add python.exe to PATH"). Manual alternative: `python3 -m http.server 8060` in that folder. Opening `index.html` directly from disk does not work in browsers. Thai instructions: `README_TH.txt` in the zip.
 
 Then follow the manual checklist in TEST_PLAN.md and please send back: FPS shown in the scene HUD, your CPU/GPU, and anything that looks wrong.
 

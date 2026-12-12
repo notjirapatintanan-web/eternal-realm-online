@@ -60,7 +60,9 @@ GODOT=/path/to/godot tools/web/export_web.sh
 python3 tools/web/serve.py
 ```
 
-Open http://localhost:8060. Browser smoke test (needs Node + Playwright with Chromium):
+Open http://localhost:8060. The exported folder (and `build/EternalRealmOnline_web_build.zip`) also contains double-click launchers for testers: `START_WINDOWS.bat`, `START_MAC.command`, `START_LINUX.sh` (need Python 3; see `README_TH.txt`).
+
+Browser smoke test (needs Node + Playwright with Chromium):
 
 ```bash
 node tools/web/smoke_test.js /tmp/er_web http://127.0.0.1:8060/index.html
