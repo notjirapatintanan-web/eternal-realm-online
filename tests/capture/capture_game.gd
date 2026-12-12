@@ -61,7 +61,7 @@ func _run() -> void:
 	game.hud.toggle_inventory()
 	game.hud.toggle_equipment()
 	# Walk to the east portal.
-	game._send("move", [Vector2(23.6, 12.0)])
+	game._send("move", [Vector2(23.5, 47.7)])
 	await _until(func() -> bool: return sim.map.id == "map_greenwood_outskirts", 900)
 	await _wait(30)
 	await _shot("g04_outskirts_arrival")

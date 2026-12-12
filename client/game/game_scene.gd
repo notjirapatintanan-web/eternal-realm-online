@@ -20,6 +20,9 @@ var sim: WorldSim
 var iso: IsoProjection
 var world: Node2D
 var ground: Polygon2D
+var ground_tiles: GroundLayer       ## hand-painted ground (maps with "ground_layer")
+var env_props: Array[EnvProp] = []
+var map_debug: MapDebugOverlay
 var camera: Camera2D
 var hud: GameHud
 var player_view: WorldViews.PlayerView
@@ -66,6 +69,9 @@ func _ready() -> void:
 	mat.set_shader_parameter("tile_h", iso.tile_h)
 	ground.material = mat
 	add_child(ground)
+	ground_tiles = GroundLayer.new()
+	ground_tiles.name = "GroundTiles"
+	add_child(ground_tiles)
 	world = Node2D.new()
 	world.name = "World"
 	world.y_sort_enabled = true
@@ -81,6 +87,9 @@ func _ready() -> void:
 	camera.zoom = Vector2(1.3, 1.3)
 	camera.offset = Vector2(0, -60)
 	player_view.add_child(camera)
+	map_debug = MapDebugOverlay.new()
+	map_debug.name = "MapDebug"
+	add_child(map_debug)
 
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -129,8 +138,9 @@ func _rebuild_map() -> void:
 		if c != player_view:
 			c.queue_free()
 	for c in get_children():
-		if c is WorldViews.PortalView:
+		if c is WorldViews.PortalView or c is EnvProp:
 			c.queue_free()
+	env_props.clear()
 	views.clear()
 	loot_views.clear()
 	_hover = null
@@ -140,6 +150,22 @@ func _rebuild_map() -> void:
 	var h := float(m.height)
 	ground.polygon = PackedVector2Array([iso.world_to_screen(Vector2(0, 0)), iso.world_to_screen(Vector2(w, 0)), iso.world_to_screen(Vector2(w, h)), iso.world_to_screen(Vector2(0, h))])
 	ground.modulate = Color(str(m.raw.get("ground", {}).get("tint", "#55603f"))).lightened(0.35)
+	var layer_def: Dictionary = m.raw.get("ground_layer", {})
+	var tiled := not layer_def.is_empty() and ground_tiles.setup(layer_def, m.width, m.height)
+	ground_tiles.visible = tiled
+	ground.visible = not tiled
+	for o in m.objects:
+		var ep := EnvProp.new()
+		if not ep.setup(o):
+			continue
+		ep.player = player_view
+		if ep.sort_mode == "ground":
+			add_child(ep)
+		else:
+			world.add_child(ep)
+		env_props.append(ep)
+	map_debug.setup(m)
+	map_debug.visible = debug_overlay
 	for p in m.props:
 		var t := MapDef._v2(p.get("tile", [0, 0]))
 		var sz := MapDef._v2(p.get("size", [1, 1]))
@@ -467,6 +493,7 @@ func _toggle_debug() -> void:
 	r.show_pivot = debug_overlay
 	r.show_hitbox = debug_overlay
 	r.show_collision = debug_overlay
+	map_debug.visible = debug_overlay
 	for id in views:
 		_apply_debug(views[id])
 

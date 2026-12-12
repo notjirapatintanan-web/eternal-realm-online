@@ -15,6 +15,10 @@ var portals: Array[Dictionary] = []  ## {id, rect: Rect2, to_map, to_spawn, labe
 var npc_placements: Array[Dictionary] = []   ## {npc, pos: Vector2, facing}
 var monster_spawns: Array[Dictionary] = []   ## {id, monster, count, area: Rect2}
 var props: Array[Dictionary] = []    ## raw prop records (tile, size, height, kind, label)
+var objects: Array[Dictionary] = []  ## art objects (G02 maps): asset, texture, footprint [x,y,w,h], blocks, sort, ...
+var safe_rects: Array[Rect2] = []    ## zones with safe=true (if a map has zones, safety is per position)
+var has_zones := false
+var revision := 1                    ## bumped when cell coordinates change meaning (old saved positions dropped)
 var nav: NavGrid
 
 
@@ -38,7 +42,26 @@ static func from_dict(d: Dictionary) -> MapDef:
 		m.monster_spawns.append({"id": str(ms.get("id", "")), "monster": str(ms.get("monster", "")), "count": int(ms.get("count", 0)), "area": _rect(ms.get("area", [0, 0, 1, 1]))})
 	for p in d.get("props", []):
 		m.props.append(p)
+	for o in d.get("objects", []):
+		m.objects.append(o)
+	m.revision = int(d.get("revision", 1))
+	var zones: Array = d.get("zones", [])
+	m.has_zones = not zones.is_empty()
+	for z in zones:
+		if bool(z.get("safe", false)):
+			m.safe_rects.append(_rect(z.get("rect", [0, 0, 0, 0])))
 	m.nav = NavGrid.new(m.width, m.height)
+	# collision_rows ([y][x], '#' blocked) is the authored collision grid of G02 maps.
+	var rows: Array = d.get("collision_rows", [])
+	for y in mini(rows.size(), m.height):
+		var row := str(rows[y])
+		for x in mini(row.length(), m.width):
+			if row[x] == "#":
+				m.nav.block_rect(Rect2i(x, y, 1, 1))
+	for o in m.objects:
+		if bool(o.get("blocks", false)):
+			var fp := _rect(o.get("footprint", [0, 0, 0, 0]))
+			m.nav.block_rect(Rect2i(Vector2i(fp.position), Vector2i(fp.size)))
 	for p in m.props:
 		var t := _v2(p.get("tile", [0, 0]))
 		var sz := _v2(p.get("size", [1, 1]))
@@ -74,6 +97,17 @@ func portal_at(pos: Vector2) -> Dictionary:
 		if (p.rect as Rect2).has_point(pos):
 			return p
 	return {}
+
+
+## Safe (no PvE damage / death penalty / aggro): per zone when the map defines
+## zones, otherwise the map-wide flag.
+func is_safe_at(pos: Vector2) -> bool:
+	if not has_zones:
+		return safe_zone
+	for r in safe_rects:
+		if r.has_point(pos):
+			return true
+	return false
 
 
 func contains(pos: Vector2) -> bool:

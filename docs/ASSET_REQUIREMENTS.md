@@ -47,6 +47,7 @@ Per direction & frame, aligned to the same canvas/pivot: base_body, head, hair, 
 - Female Novice (full set as above) — character creation, Phase 03.
 
 ## F. Environment (Phase 01 uses labelled placeholders)
+> **Greenwood Village art delivered 2026-12-12** (Complete Pack V1.0) and used in the game. Remaining gaps and fixes: **docs/greenwood/MISSING_ASSETS.md** (water tiles, 2:1 tiles, dirt/grass variants, transitions, higher-resolution buildings, dedicated shop buildings, bridge split, NPC sprites, effects).
 - Hand-painted isometric ground tiles 128×64 (grass, dirt path, stone road, mud) with transitions.
 - Props: stone pillar, low stone wall segment (1 tile), wooden crates, tree, rock, fence; transparent PNG, footprint-centre pivot.
 - Greenwood Village building set (Phase 02).
@@ -68,7 +69,7 @@ Footsteps (dirt, stone; 4 variations each), UI click/hover, ambient village loop
 64×64 hand-painted, transparent, readable at 48 px: red potion, tainted slime gel, novice iron sword, worn leather coat, sturdy iron sword, padded leather gloves, traveler boots. Rarity is shown by the frame colour, so icons must not include a frame.
 
 ## M. Phase 02 — world, effects, UI, audio
-- Greenwood Village: ground tiles (grass, dirt path, cobble square), 3 houses + chapel + warehouse, well, fences (tile-sized pieces), trees, crates; Greenwood Outskirts: grass/mud tiles, rocks, ruined wall pieces, trees, fences.
+- Greenwood Village: delivered (see F and docs/greenwood/MISSING_ASSETS.md). Greenwood Outskirts (still placeholder): grass/mud tiles, rocks, ruined wall pieces, trees, fences.
 - Portal effect (looping, ≈1×4 tiles), slash effect (normal / critical), hit spark, level-up effect, loot sparkle per rarity, click-to-move marker.
 - HUD/UI art (see G) + 128×128 Novice portrait (see E).
 - Audio (see H) + sword swing/impact, slime hit/death, pickup, level-up, potion.

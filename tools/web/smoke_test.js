@@ -1,5 +1,5 @@
 // Web smoke test: loads the Godot web export in Chromium (software WebGL 2),
-// plays the Phase 02 prototype (village -> portal -> field -> Tab combat ->
+// plays the prototype (Greenwood Village G02 -> bridge -> South Entrance link -> field -> Tab combat ->
 // save), reloads the page to prove the save persists in IndexedDB, then checks
 // the Phase 01 tools and the Thai menu. Records console output + screenshots.
 // Usage: node tools/web/smoke_test.js <out_dir> http://127.0.0.1:8060/index.html
@@ -38,17 +38,24 @@ const check = (ok, msg) => { checks.push(`[check] ${ok ? 'PASS' : 'FAIL'} ${msg}
   await page.mouse.click(800, 329); // Start / Continue - Greenwood
   await page.waitForTimeout(7000);
   await shot('web_game_village');
-  // Walk to the east portal with two click-to-move orders. Camera: zoom 1.3,
+  // Greenwood Village G02 (48x48): spawn (24.5,27.5) -> straight south along
+  // x~24 through the square, over the stone bridge, to the South Entrance
+  // prototype link (rect [22,47,4,1]) -> Greenwood Outskirts. Camera zoom 1.3,
   // offset -60 px, so the player's feet sit at (800, 528). Each click is the
-  // screen offset of a world step of (+6, -0.75) tiles: spawn (11.5,13.5) ->
-  // (17.5,12.75) -> (23.5,12) = inside portal rect [23,10,1,4].
-  const toField = waitLog(/^\[save\] OK map=map_greenwood_outskirts/, 30000);
-  await page.mouse.click(1362, 746);
-  await page.waitForTimeout(6000);
-  await shot('web_game_walking');
-  await page.mouse.click(1362, 746);
-  const arrived = await toField;
-  check(!!arrived, 'walked through the east portal to Greenwood Outskirts (autosave on map change)');
+  // screen offset of a world step of (0, +2) tiles: (-166, +83) -> (634, 611),
+  // clear of the HUD message log (bottom-left) and the hotbar. 27.5 + 2k
+  // reaches y = 47.5 (inside the link rect, still on the map) at k = 10.
+  const toField = waitLog(/^\[save\] OK map=map_greenwood_outskirts/, 90000);
+  let arrived = null;
+  toField.then(v => { arrived = v; });
+  for (let i = 0; i < 14 && !arrived; i++) {
+    await page.mouse.click(634, 611);
+    await page.waitForTimeout(3000);
+    if (i === 2) await shot('web_game_walking');
+    if (i === 5) await shot('web_game_bridge');
+  }
+  await toField;
+  check(!!arrived, 'walked over the bridge to the South Entrance link -> Greenwood Outskirts (autosave on map change)');
   await page.waitForTimeout(2500);
   await shot('web_game_field');
   // Walk into the field (monster spawns are random per session), then fight with Tab.

@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "notes": "Documented deviations from the owner's 05_Map_Layout.json. Every entry needs a reason; tools/asset_validator re-runs reachability on the result.",
+ "cells": [
+  {
+   "rect": [
+    22,
+    35,
+    1,
+    5
+   ],
+   "terrain": "w",
+   "collision": "#",
+   "reason": "bridge art deck is ~2 cells wide at character-consistent scale; outer bridge columns would let the player walk on water beside the deck"
+  },
+  {
+   "rect": [
+    25,
+    35,
+    1,
+    5
+   ],
+   "terrain": "w",
+   "collision": "#",
+   "reason": "same as above (east side)"
+  }
+ ],
+ "legacy_link": {
+  "reason": "Keeps the existing Phase 02 combat loop reachable (Greenwood Outskirts with Corrupted Slimes) until G03 spawns slimes in this map's Training Ground. Uses the South Entrance; it is NOT one of the two layout portals (both stay disabled).",
+  "portal": {
+   "id": "portal_village_south_legacy",
+   "rect": [
+    22,
+    47,
+    4,
+    1
+   ],
+   "to_map": "map_greenwood_outskirts",
+   "to_spawn": "from_village",
+   "label": {
+    "en": "To Greenwood Outskirts (prototype link)",
+    "th": "ไปชานเมืองกรีนวูด (ทางเชื่อมชั่วคราว)"
+   }
+  },
+  "arrival": [
+   23.5,
+   45.5
+  ]
+ },
+ "functional_npcs": [
+  {
+   "npc": "npc_village_guide",
+   "pos": [
+    21.5,
+    19.5
+   ],
+   "facing": "SE",
+   "marker": "village_elder",
+   "reason": "existing Phase 02 NPC (Old Bram) placed on the Village Elder marker"
+  },
+  {
+   "npc": "npc_healer",
+   "pos": [
+    31.5,
+    17.5
+   ],
+   "facing": "S",
+   "marker": "potion_merchant",
+   "reason": "existing Phase 02 NPC (Sister Maren, heals) placed on the Potion Merchant marker"
+  }
+ ]
+}

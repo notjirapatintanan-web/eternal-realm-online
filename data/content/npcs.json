@@ -5,7 +5,7 @@
   { "id": "npc_village_guide", "type": "general", "name": { "en": "Old Bram, Village Guide", "th": "บรัมผู้เฒ่า ผู้นำทางหมู่บ้าน" },
     "dialogue": [
      { "en": "Welcome to Greenwood, traveler. Not many walk out of the Cataclysm lands alive.", "th": "ยินดีต้อนรับสู่กรีนวูด นักเดินทาง ไม่ค่อยมีใครรอดออกมาจากดินแดนแห่งมหาวิบัติได้หรอก" },
-     { "en": "East of the village the fields are crawling with corrupted slimes. Thin them out and you will grow stronger.", "th": "ทางตะวันออกของหมู่บ้าน ทุ่งหญ้าเต็มไปด้วยสไลม์ต้องคำสาป ลองไปกำจัดพวกมันดู แล้วเจ้าจะแข็งแกร่งขึ้น" },
+     { "en": "Cross the stone bridge south and leave by the South Entrance: the fields beyond are crawling with corrupted slimes. Thin them out and you will grow stronger.", "th": "ข้ามสะพานหินไปทางใต้แล้วออกทางประตูใต้ ทุ่งหญ้าข้างนอกเต็มไปด้วยสไลม์ต้องคำสาป ลองไปกำจัดพวกมันดู แล้วเจ้าจะแข็งแกร่งขึ้น" },
      { "en": "If you are hurt, Sister Maren by the well will tend to you.", "th": "ถ้าบาดเจ็บ ซิสเตอร์มาเรนข้างบ่อน้ำจะช่วยรักษาให้" }
     ], "services": [], "visual_asset": "res://assets/npcs/npc_village_guide/manifest.json" },
   { "id": "npc_healer", "type": "general", "name": { "en": "Sister Maren", "th": "ซิสเตอร์มาเรน" },

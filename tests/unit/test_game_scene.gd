@@ -53,7 +53,7 @@ func test_scene_starts_with_hud_on_screen() -> void:
 
 func test_click_to_move_and_npc_dialogue() -> void:
 	var g := await _open("new")
-	var goal := Vector2(13.5, 14.5)
+	var goal := Vector2(20.5, 23.5)
 	g._click(_screen_of(g, goal))
 	g._mouse_held = false
 	var arrived := await _until(func() -> bool: return g.sim.player.pos.distance_to(goal) < 0.2 and g.sim.player.intent == "", 12.0)
@@ -72,8 +72,8 @@ func test_click_to_move_and_npc_dialogue() -> void:
 
 func test_safe_zone_and_field_combat_through_clicks() -> void:
 	var g := await _open("new")
-	g.sim.cmd_move(Vector2(23.6, 12.0))
-	var moved := await _until(func() -> bool: return g.sim.map.id == "map_greenwood_outskirts", 25.0)
+	g.sim.cmd_move(Vector2(23.5, 47.7))
+	var moved := await _until(func() -> bool: return g.sim.map.id == "map_greenwood_outskirts", 45.0)
 	check(moved, "portal reached")
 	await wait_frames(2)
 	eq(g.views.size(), 10, "monster views rebuilt for the new map")
@@ -126,7 +126,7 @@ func test_save_and_continue() -> void:
 	var g := await _open("new")
 	g.sim.character.gold = 77
 	g.sim.inventory.add("itm_slime_gel", 9)
-	g.sim.player.pos = Vector2(14.5, 14.5)
+	g.sim.player.pos = Vector2(20.5, 23.5)
 	g.hud.hotbar_items[2] = "itm_slime_gel"
 	g.save_game(true)
 	check(LocalSave.exists(), "save written")
@@ -134,7 +134,7 @@ func test_save_and_continue() -> void:
 	var g2 := await _open("continue")
 	eq(int(g2.sim.character.gold), 77, "gold restored")
 	eq(g2.sim.inventory.count("itm_slime_gel"), 9, "items restored")
-	near(g2.sim.player.pos.distance_to(Vector2(14.5, 14.5)), 0.0, 0.05, "position restored")
+	near(g2.sim.player.pos.distance_to(Vector2(20.5, 23.5)), 0.0, 0.05, "position restored")
 	eq(g2.hud.hotbar_items[2], "itm_slime_gel", "hotbar restored")
 	await _close(g2)
 	LocalSave.delete()
@@ -174,8 +174,8 @@ func test_action_animations_in_scene() -> void:
 	# Real scene: attack frames play and the simulation's damage lands on the
 	# impact frame; death holds its last frame until respawn.
 	var g := await _open("new")
-	g.sim.cmd_move(Vector2(23.6, 12.0))
-	check(await _until(func() -> bool: return g.sim.map.id == "map_greenwood_outskirts", 25.0), "in the field")
+	g.sim.cmd_move(Vector2(23.5, 47.7))
+	check(await _until(func() -> bool: return g.sim.map.id == "map_greenwood_outskirts", 45.0), "in the field")
 	await wait_frames(2)
 	var target: SimEntity = null
 	for e: SimEntity in g.sim.entities.values():

@@ -85,13 +85,20 @@ func get_field(id: String, key: String) -> Variant:
 ## Sets a field on the draft (clamped to the field's range). Returns the stored value.
 func set_field(id: String, key: String, value: float) -> Variant:
 	var spec: Array = FIELDS[key]
-	var v: Variant = clampi(roundi(value), int(spec[2]), int(spec[3])) if spec[1] == "int" else clampf(value, float(spec[2]), float(spec[3]))
+	var v: Variant
+	if spec[1] == "int":
+		v = clampi(roundi(value), int(spec[2]), int(spec[3]))
+	else:
+		v = clampf(value, float(spec[2]), float(spec[3]))
 	var path: Array = spec[0]
 	var node: Variant = monster(id)
 	for i in path.size() - 1:
 		var k: Variant = path[i]
 		if (node as Dictionary).get(k, null) == null:
-			(node as Dictionary)[k] = [0, 0] if (path[i + 1] is int) else {}
+			if path[i + 1] is int:
+				(node as Dictionary)[k] = [0, 0]
+			else:
+				(node as Dictionary)[k] = {}
 		node = (node as Dictionary)[k]
 	var last: Variant = path[path.size() - 1]
 	if node is Array:

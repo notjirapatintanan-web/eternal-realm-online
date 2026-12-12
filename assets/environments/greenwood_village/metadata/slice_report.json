@@ -1,0 +1,4455 @@
+{
+ "generator": "tools/asset_importer/greenwood_slice.py",
+ "objects": [
+  {
+   "asset_id": "gv_bld_cottage_stone_a",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_cottage_stone_a.png",
+   "source_rect": [
+    12,
+    0,
+    248,
+    282
+   ],
+   "trim_offset": [
+    9,
+    15
+   ],
+   "width": 229,
+   "height": 261,
+   "ground_pivot": [
+    95,
+    257
+   ],
+   "status": "Prototype",
+   "notes": "stone-roof cottage, chimney smoke",
+   "halo_edge_px_before": 2755,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 1,
+   "halo_px_removed": 2755,
+   "noise_px_removed": 4929,
+   "alpha_snapped_px": 31157
+  },
+  {
+   "asset_id": "gv_bld_cottage_thatch_a",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_cottage_thatch_a.png",
+   "source_rect": [
+    258,
+    0,
+    228,
+    282
+   ],
+   "trim_offset": [
+    6,
+    17
+   ],
+   "width": 215,
+   "height": 259,
+   "ground_pivot": [
+    93,
+    255
+   ],
+   "status": "Prototype",
+   "notes": "thatch cottage, chimney smoke",
+   "halo_edge_px_before": 3673,
+   "halo_edge_px_after": 1,
+   "neighbour_px_dropped": 17,
+   "halo_px_removed": 3672,
+   "noise_px_removed": 5336,
+   "alpha_snapped_px": 29100
+  },
+  {
+   "asset_id": "gv_bld_cottage_ivy_a",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_cottage_ivy_a.png",
+   "source_rect": [
+    486,
+    30,
+    244,
+    252
+   ],
+   "trim_offset": [
+    1,
+    10
+   ],
+   "width": 237,
+   "height": 237,
+   "ground_pivot": [
+    103,
+    233
+   ],
+   "status": "Prototype",
+   "notes": "red-tile cottage with ivy",
+   "halo_edge_px_before": 2386,
+   "halo_edge_px_after": 5,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2381,
+   "noise_px_removed": 5500,
+   "alpha_snapped_px": 35421
+  },
+  {
+   "asset_id": "gv_bld_tavern",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_tavern.png",
+   "source_rect": [
+    736,
+    0,
+    388,
+    292
+   ],
+   "trim_offset": [
+    5,
+    7
+   ],
+   "width": 379,
+   "height": 281,
+   "ground_pivot": [
+    179,
+    276
+   ],
+   "status": "Prototype",
+   "notes": "tavern / inn with terrace",
+   "halo_edge_px_before": 3737,
+   "halo_edge_px_after": 11,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 3726,
+   "noise_px_removed": 8259,
+   "alpha_snapped_px": 68718
+  },
+  {
+   "asset_id": "gv_bld_blacksmith",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_blacksmith.png",
+   "source_rect": [
+    1121,
+    0,
+    327,
+    283
+   ],
+   "trim_offset": [
+    6,
+    22
+   ],
+   "width": 315,
+   "height": 255,
+   "ground_pivot": [
+    147,
+    251
+   ],
+   "status": "Prototype",
+   "notes": "blacksmith forge, chimney smoke",
+   "halo_edge_px_before": 2526,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 9,
+   "halo_px_removed": 2526,
+   "noise_px_removed": 6095,
+   "alpha_snapped_px": 43943
+  },
+  {
+   "asset_id": "gv_bld_potion_shop",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_potion_shop.png",
+   "source_rect": [
+    7,
+    276,
+    314,
+    262
+   ],
+   "trim_offset": [
+    4,
+    6
+   ],
+   "width": 303,
+   "height": 254,
+   "ground_pivot": [
+    147,
+    246
+   ],
+   "status": "Prototype",
+   "notes": "potion shop with awning",
+   "halo_edge_px_before": 2067,
+   "halo_edge_px_after": 12,
+   "neighbour_px_dropped": 81,
+   "halo_px_removed": 2055,
+   "noise_px_removed": 7832,
+   "alpha_snapped_px": 47250
+  },
+  {
+   "asset_id": "gv_mkt_stall_produce",
+   "category": "market",
+   "file_path": "assets/environments/greenwood_village/market/gv_mkt_stall_produce.png",
+   "source_rect": [
+    319,
+    309,
+    229,
+    209
+   ],
+   "trim_offset": [
+    6,
+    6
+   ],
+   "width": 217,
+   "height": 197,
+   "ground_pivot": [
+    79,
+    193
+   ],
+   "status": "Prototype",
+   "notes": "market stall: fruit and vegetables",
+   "halo_edge_px_before": 6757,
+   "halo_edge_px_after": 22,
+   "neighbour_px_dropped": 14,
+   "halo_px_removed": 6735,
+   "noise_px_removed": 6705,
+   "alpha_snapped_px": 22723
+  },
+  {
+   "asset_id": "gv_mkt_stall_bakery",
+   "category": "market",
+   "file_path": "assets/environments/greenwood_village/market/gv_mkt_stall_bakery.png",
+   "source_rect": [
+    541,
+    318,
+    177,
+    198
+   ],
+   "trim_offset": [
+    6,
+    6
+   ],
+   "width": 165,
+   "height": 185,
+   "ground_pivot": [
+    102,
+    181
+   ],
+   "status": "Prototype",
+   "notes": "market stall: bread",
+   "halo_edge_px_before": 5584,
+   "halo_edge_px_after": 58,
+   "neighbour_px_dropped": 83,
+   "halo_px_removed": 5526,
+   "noise_px_removed": 4113,
+   "alpha_snapped_px": 14935
+  },
+  {
+   "asset_id": "gv_str_well",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_well.png",
+   "source_rect": [
+    718,
+    309,
+    184,
+    219
+   ],
+   "trim_offset": [
+    5,
+    7
+   ],
+   "width": 177,
+   "height": 205,
+   "ground_pivot": [
+    88,
+    201
+   ],
+   "status": "Prototype",
+   "notes": "roofed stone well",
+   "halo_edge_px_before": 4397,
+   "halo_edge_px_after": 27,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 4370,
+   "noise_px_removed": 6223,
+   "alpha_snapped_px": 20024
+  },
+  {
+   "asset_id": "gv_lgt_lantern_post_a",
+   "category": "lighting",
+   "file_path": "assets/environments/greenwood_village/lighting/gv_lgt_lantern_post_a.png",
+   "source_rect": [
+    896,
+    315,
+    96,
+    207
+   ],
+   "trim_offset": [
+    4,
+    7
+   ],
+   "width": 86,
+   "height": 196,
+   "ground_pivot": [
+    32,
+    190
+   ],
+   "status": "Prototype",
+   "notes": "lantern post",
+   "halo_edge_px_before": 4402,
+   "halo_edge_px_after": 37,
+   "neighbour_px_dropped": 26,
+   "halo_px_removed": 4365,
+   "noise_px_removed": 4815,
+   "alpha_snapped_px": 4477
+  },
+  {
+   "asset_id": "gv_lgt_lantern_post_b",
+   "category": "lighting",
+   "file_path": "assets/environments/greenwood_village/lighting/gv_lgt_lantern_post_b.png",
+   "source_rect": [
+    991,
+    335,
+    100,
+    189
+   ],
+   "trim_offset": [
+    3,
+    6
+   ],
+   "width": 93,
+   "height": 177,
+   "ground_pivot": [
+    31,
+    173
+   ],
+   "status": "Prototype",
+   "notes": "lantern post (short arm)",
+   "halo_edge_px_before": 5239,
+   "halo_edge_px_after": 31,
+   "neighbour_px_dropped": 47,
+   "halo_px_removed": 5208,
+   "noise_px_removed": 3926,
+   "alpha_snapped_px": 4344
+  },
+  {
+   "asset_id": "gv_dec_signpost",
+   "category": "decorations",
+   "file_path": "assets/environments/greenwood_village/decorations/gv_dec_signpost.png",
+   "source_rect": [
+    1099,
+    325,
+    97,
+    201
+   ],
+   "trim_offset": [
+    1,
+    6
+   ],
+   "width": 91,
+   "height": 189,
+   "ground_pivot": [
+    51,
+    185
+   ],
+   "status": "Prototype",
+   "notes": "wooden signpost",
+   "halo_edge_px_before": 5426,
+   "halo_edge_px_after": 19,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 5407,
+   "noise_px_removed": 2380,
+   "alpha_snapped_px": 5751
+  },
+  {
+   "asset_id": "gv_str_stone_archway",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_stone_archway.png",
+   "source_rect": [
+    1192,
+    303,
+    248,
+    224
+   ],
+   "trim_offset": [
+    3,
+    6
+   ],
+   "width": 239,
+   "height": 212,
+   "ground_pivot": [
+    62,
+    208
+   ],
+   "status": "Prototype",
+   "notes": "ivy stone archway with banner",
+   "halo_edge_px_before": 12117,
+   "halo_edge_px_after": 80,
+   "neighbour_px_dropped": 1,
+   "halo_px_removed": 12037,
+   "noise_px_removed": 6785,
+   "alpha_snapped_px": 20394
+  },
+  {
+   "asset_id": "gv_str_stone_bridge",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_stone_bridge.png",
+   "source_rect": [
+    7,
+    527,
+    343,
+    184
+   ],
+   "trim_offset": [
+    4,
+    3
+   ],
+   "width": 332,
+   "height": 175,
+   "ground_pivot": [
+    233,
+    170
+   ],
+   "status": "Prototype",
+   "notes": "stone bridge with banner",
+   "halo_edge_px_before": 3808,
+   "halo_edge_px_after": 12,
+   "neighbour_px_dropped": 96,
+   "halo_px_removed": 3796,
+   "noise_px_removed": 6960,
+   "alpha_snapped_px": 29546
+  },
+  {
+   "asset_id": "gv_mkt_hay_cart",
+   "category": "market",
+   "file_path": "assets/environments/greenwood_village/market/gv_mkt_hay_cart.png",
+   "source_rect": [
+    355,
+    535,
+    207,
+    159
+   ],
+   "trim_offset": [
+    7,
+    6
+   ],
+   "width": 194,
+   "height": 146,
+   "ground_pivot": [
+    69,
+    142
+   ],
+   "status": "Prototype",
+   "notes": "hay cart",
+   "halo_edge_px_before": 5742,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 5742,
+   "noise_px_removed": 4242,
+   "alpha_snapped_px": 14894
+  },
+  {
+   "asset_id": "gv_fur_crate_large",
+   "category": "furniture",
+   "file_path": "assets/environments/greenwood_village/furniture/gv_fur_crate_large.png",
+   "source_rect": [
+    589,
+    548,
+    128,
+    131
+   ],
+   "trim_offset": [
+    6,
+    7
+   ],
+   "width": 116,
+   "height": 117,
+   "ground_pivot": [
+    54,
+    113
+   ],
+   "status": "Prototype",
+   "notes": "",
+   "halo_edge_px_before": 2971,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2971,
+   "noise_px_removed": 1237,
+   "alpha_snapped_px": 9146
+  },
+  {
+   "asset_id": "gv_fur_crate_medium",
+   "category": "furniture",
+   "file_path": "assets/environments/greenwood_village/furniture/gv_fur_crate_medium.png",
+   "source_rect": [
+    714,
+    576,
+    92,
+    99
+   ],
+   "trim_offset": [
+    6,
+    7
+   ],
+   "width": 80,
+   "height": 85,
+   "ground_pivot": [
+    40,
+    81
+   ],
+   "status": "Prototype",
+   "notes": "",
+   "halo_edge_px_before": 2254,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2254,
+   "noise_px_removed": 852,
+   "alpha_snapped_px": 4461
+  },
+  {
+   "asset_id": "gv_fur_crate_small",
+   "category": "furniture",
+   "file_path": "assets/environments/greenwood_village/furniture/gv_fur_crate_small.png",
+   "source_rect": [
+    800,
+    597,
+    75,
+    78
+   ],
+   "trim_offset": [
+    6,
+    6
+   ],
+   "width": 62,
+   "height": 65,
+   "ground_pivot": [
+    31,
+    61
+   ],
+   "status": "Prototype",
+   "notes": "",
+   "halo_edge_px_before": 1501,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1501,
+   "noise_px_removed": 761,
+   "alpha_snapped_px": 2426
+  },
+  {
+   "asset_id": "gv_fur_barrel_large",
+   "category": "furniture",
+   "file_path": "assets/environments/greenwood_village/furniture/gv_fur_barrel_large.png",
+   "source_rect": [
+    887,
+    553,
+    89,
+    122
+   ],
+   "trim_offset": [
+    7,
+    7
+   ],
+   "width": 75,
+   "height": 108,
+   "ground_pivot": [
+    37,
+    104
+   ],
+   "status": "Prototype",
+   "notes": "",
+   "halo_edge_px_before": 630,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 630,
+   "noise_px_removed": 1828,
+   "alpha_snapped_px": 5890
+  },
+  {
+   "asset_id": "gv_fur_barrel_small",
+   "category": "furniture",
+   "file_path": "assets/environments/greenwood_village/furniture/gv_fur_barrel_small.png",
+   "source_rect": [
+    975,
+    576,
+    78,
+    100
+   ],
+   "trim_offset": [
+    6,
+    6
+   ],
+   "width": 65,
+   "height": 87,
+   "ground_pivot": [
+    32,
+    84
+   ],
+   "status": "Prototype",
+   "notes": "",
+   "halo_edge_px_before": 1325,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1325,
+   "noise_px_removed": 1559,
+   "alpha_snapped_px": 3754
+  },
+  {
+   "asset_id": "gv_fur_sacks",
+   "category": "furniture",
+   "file_path": "assets/environments/greenwood_village/furniture/gv_fur_sacks.png",
+   "source_rect": [
+    1054,
+    568,
+    140,
+    106
+   ],
+   "trim_offset": [
+    7,
+    6
+   ],
+   "width": 126,
+   "height": 93,
+   "ground_pivot": [
+    67,
+    90
+   ],
+   "status": "Prototype",
+   "notes": "grain sacks",
+   "halo_edge_px_before": 3709,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 3709,
+   "noise_px_removed": 1446,
+   "alpha_snapped_px": 6166
+  },
+  {
+   "asset_id": "gv_fur_bench",
+   "category": "furniture",
+   "file_path": "assets/environments/greenwood_village/furniture/gv_fur_bench.png",
+   "source_rect": [
+    1208,
+    564,
+    229,
+    118
+   ],
+   "trim_offset": [
+    7,
+    5
+   ],
+   "width": 215,
+   "height": 106,
+   "ground_pivot": [
+    49,
+    103
+   ],
+   "status": "Prototype",
+   "notes": "wooden bench",
+   "halo_edge_px_before": 3288,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 3288,
+   "noise_px_removed": 1906,
+   "alpha_snapped_px": 9112
+  },
+  {
+   "asset_id": "gv_bld_part_roof_moss",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_part_roof_moss.png",
+   "source_rect": [
+    7,
+    703,
+    205,
+    149
+   ],
+   "trim_offset": [
+    6,
+    7
+   ],
+   "width": 199,
+   "height": 135,
+   "ground_pivot": [
+    104,
+    131
+   ],
+   "status": "Prototype",
+   "notes": "modular roof piece",
+   "halo_edge_px_before": 185,
+   "halo_edge_px_after": 1,
+   "neighbour_px_dropped": 23,
+   "halo_px_removed": 184,
+   "noise_px_removed": 4627,
+   "alpha_snapped_px": 13109
+  },
+  {
+   "asset_id": "gv_bld_part_roof_red",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_part_roof_red.png",
+   "source_rect": [
+    205,
+    707,
+    197,
+    144
+   ],
+   "trim_offset": [
+    2,
+    7
+   ],
+   "width": 193,
+   "height": 131,
+   "ground_pivot": [
+    112,
+    127
+   ],
+   "status": "Prototype",
+   "notes": "modular roof piece",
+   "halo_edge_px_before": 2556,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 153,
+   "halo_px_removed": 2556,
+   "noise_px_removed": 5519,
+   "alpha_snapped_px": 13083
+  },
+  {
+   "asset_id": "gv_bld_part_roof_thatch",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_part_roof_thatch.png",
+   "source_rect": [
+    394,
+    709,
+    176,
+    140
+   ],
+   "trim_offset": [
+    0,
+    5
+   ],
+   "width": 170,
+   "height": 131,
+   "ground_pivot": [
+    94,
+    125
+   ],
+   "status": "Prototype",
+   "notes": "modular roof piece",
+   "halo_edge_px_before": 3548,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 35,
+   "halo_px_removed": 3548,
+   "noise_px_removed": 2291,
+   "alpha_snapped_px": 10351
+  },
+  {
+   "asset_id": "gv_bld_part_door_arch",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_part_door_arch.png",
+   "source_rect": [
+    572,
+    691,
+    134,
+    164
+   ],
+   "trim_offset": [
+    7,
+    6
+   ],
+   "width": 120,
+   "height": 151,
+   "ground_pivot": [
+    22,
+    147
+   ],
+   "status": "Prototype",
+   "notes": "modular stone door",
+   "halo_edge_px_before": 2643,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2643,
+   "noise_px_removed": 1987,
+   "alpha_snapped_px": 14274
+  },
+  {
+   "asset_id": "gv_bld_part_window_lit",
+   "category": "buildings",
+   "file_path": "assets/environments/greenwood_village/buildings/gv_bld_part_window_lit.png",
+   "source_rect": [
+    714,
+    724,
+    118,
+    104
+   ],
+   "trim_offset": [
+    7,
+    6
+   ],
+   "width": 105,
+   "height": 93,
+   "ground_pivot": [
+    28,
+    88
+   ],
+   "status": "Prototype",
+   "notes": "modular lit window",
+   "halo_edge_px_before": 2343,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2343,
+   "noise_px_removed": 1453,
+   "alpha_snapped_px": 7257
+  },
+  {
+   "asset_id": "gv_str_stone_wall",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_stone_wall.png",
+   "source_rect": [
+    841,
+    700,
+    130,
+    145
+   ],
+   "trim_offset": [
+    4,
+    7
+   ],
+   "width": 121,
+   "height": 134,
+   "ground_pivot": [
+    25,
+    128
+   ],
+   "status": "Prototype",
+   "notes": "stone wall segment",
+   "halo_edge_px_before": 2384,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2384,
+   "noise_px_removed": 1738,
+   "alpha_snapped_px": 11670
+  },
+  {
+   "asset_id": "gv_str_fence_long",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_fence_long.png",
+   "source_rect": [
+    982,
+    715,
+    174,
+    120
+   ],
+   "trim_offset": [
+    3,
+    7
+   ],
+   "width": 167,
+   "height": 106,
+   "ground_pivot": [
+    21,
+    102
+   ],
+   "status": "Prototype",
+   "notes": "wooden fence, long",
+   "halo_edge_px_before": 4592,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 4592,
+   "noise_px_removed": 3200,
+   "alpha_snapped_px": 5651
+  },
+  {
+   "asset_id": "gv_str_fence_short",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_fence_short.png",
+   "source_rect": [
+    1167,
+    723,
+    109,
+    109
+   ],
+   "trim_offset": [
+    4,
+    6
+   ],
+   "width": 100,
+   "height": 98,
+   "ground_pivot": [
+    22,
+    93
+   ],
+   "status": "Prototype",
+   "notes": "wooden fence, short",
+   "halo_edge_px_before": 1463,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1463,
+   "noise_px_removed": 2618,
+   "alpha_snapped_px": 3681
+  },
+  {
+   "asset_id": "gv_str_fence_corner",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_fence_corner.png",
+   "source_rect": [
+    1279,
+    718,
+    165,
+    116
+   ],
+   "trim_offset": [
+    6,
+    6
+   ],
+   "width": 158,
+   "height": 103,
+   "ground_pivot": [
+    137,
+    99
+   ],
+   "status": "Prototype",
+   "notes": "wooden fence, corner",
+   "halo_edge_px_before": 1908,
+   "halo_edge_px_after": 3,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1905,
+   "noise_px_removed": 3349,
+   "alpha_snapped_px": 5986
+  },
+  {
+   "asset_id": "gv_veg_bush_berry",
+   "category": "vegetation",
+   "file_path": "assets/environments/greenwood_village/vegetation/gv_veg_bush_berry.png",
+   "source_rect": [
+    3,
+    932,
+    112,
+    115
+   ],
+   "trim_offset": [
+    4,
+    6
+   ],
+   "width": 107,
+   "height": 102,
+   "ground_pivot": [
+    49,
+    98
+   ],
+   "status": "Prototype",
+   "notes": "berry bush",
+   "halo_edge_px_before": 885,
+   "halo_edge_px_after": 53,
+   "neighbour_px_dropped": 86,
+   "halo_px_removed": 832,
+   "noise_px_removed": 2837,
+   "alpha_snapped_px": 3676
+  },
+  {
+   "asset_id": "gv_veg_bush_flower",
+   "category": "vegetation",
+   "file_path": "assets/environments/greenwood_village/vegetation/gv_veg_bush_flower.png",
+   "source_rect": [
+    105,
+    956,
+    86,
+    90
+   ],
+   "trim_offset": [
+    3,
+    4
+   ],
+   "width": 77,
+   "height": 80,
+   "ground_pivot": [
+    38,
+    76
+   ],
+   "status": "Prototype",
+   "notes": "flowering bush",
+   "halo_edge_px_before": 783,
+   "halo_edge_px_after": 5,
+   "neighbour_px_dropped": 199,
+   "halo_px_removed": 778,
+   "noise_px_removed": 2275,
+   "alpha_snapped_px": 2260
+  },
+  {
+   "asset_id": "gv_veg_tree_red",
+   "category": "vegetation",
+   "file_path": "assets/environments/greenwood_village/vegetation/gv_veg_tree_red.png",
+   "source_rect": [
+    180,
+    862,
+    205,
+    203
+   ],
+   "trim_offset": [
+    5,
+    6
+   ],
+   "width": 194,
+   "height": 195,
+   "ground_pivot": [
+    78,
+    191
+   ],
+   "status": "Prototype",
+   "notes": "red-leaf tree",
+   "halo_edge_px_before": 7092,
+   "halo_edge_px_after": 559,
+   "neighbour_px_dropped": 86,
+   "halo_px_removed": 6531,
+   "noise_px_removed": 7785,
+   "alpha_snapped_px": 8752
+  },
+  {
+   "asset_id": "gv_veg_tree_autumn",
+   "category": "vegetation",
+   "file_path": "assets/environments/greenwood_village/vegetation/gv_veg_tree_autumn.png",
+   "source_rect": [
+    373,
+    868,
+    183,
+    193
+   ],
+   "trim_offset": [
+    6,
+    6
+   ],
+   "width": 171,
+   "height": 184,
+   "ground_pivot": [
+    69,
+    180
+   ],
+   "status": "Prototype",
+   "notes": "autumn (orange) tree",
+   "halo_edge_px_before": 7554,
+   "halo_edge_px_after": 735,
+   "neighbour_px_dropped": 54,
+   "halo_px_removed": 6818,
+   "noise_px_removed": 6321,
+   "alpha_snapped_px": 5589
+  },
+  {
+   "asset_id": "gv_veg_tree_dead",
+   "category": "vegetation",
+   "file_path": "assets/environments/greenwood_village/vegetation/gv_veg_tree_dead.png",
+   "source_rect": [
+    550,
+    889,
+    174,
+    179
+   ],
+   "trim_offset": [
+    0,
+    0
+   ],
+   "width": 174,
+   "height": 174,
+   "ground_pivot": [
+    45,
+    170
+   ],
+   "status": "Prototype",
+   "notes": "bare dead tree",
+   "halo_edge_px_before": 2233,
+   "halo_edge_px_after": 2,
+   "neighbour_px_dropped": 429,
+   "halo_px_removed": 2231,
+   "noise_px_removed": 13372,
+   "alpha_snapped_px": 3884
+  },
+  {
+   "asset_id": "gv_veg_stump",
+   "category": "vegetation",
+   "file_path": "assets/environments/greenwood_village/vegetation/gv_veg_stump.png",
+   "source_rect": [
+    699,
+    955,
+    132,
+    101
+   ],
+   "trim_offset": [
+    4,
+    5
+   ],
+   "width": 124,
+   "height": 91,
+   "ground_pivot": [
+    74,
+    86
+   ],
+   "status": "Prototype",
+   "notes": "tree stump with mushrooms",
+   "halo_edge_px_before": 1250,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 83,
+   "halo_px_removed": 1250,
+   "noise_px_removed": 3777,
+   "alpha_snapped_px": 5164
+  },
+  {
+   "asset_id": "gv_rck_boulders",
+   "category": "rocks",
+   "file_path": "assets/environments/greenwood_village/rocks/gv_rck_boulders.png",
+   "source_rect": [
+    825,
+    921,
+    171,
+    146
+   ],
+   "trim_offset": [
+    3,
+    6
+   ],
+   "width": 165,
+   "height": 135,
+   "ground_pivot": [
+    98,
+    131
+   ],
+   "status": "Prototype",
+   "notes": "mossy boulders",
+   "halo_edge_px_before": 2151,
+   "halo_edge_px_after": 3,
+   "neighbour_px_dropped": 97,
+   "halo_px_removed": 2148,
+   "noise_px_removed": 4034,
+   "alpha_snapped_px": 11534
+  },
+  {
+   "asset_id": "gv_str_ancient_shrine",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_ancient_shrine.png",
+   "source_rect": [
+    983,
+    857,
+    222,
+    222
+   ],
+   "trim_offset": [
+    2,
+    7
+   ],
+   "width": 217,
+   "height": 208,
+   "ground_pivot": [
+    70,
+    204
+   ],
+   "status": "Prototype",
+   "notes": "ancient hooded-figure shrine",
+   "halo_edge_px_before": 7137,
+   "halo_edge_px_after": 99,
+   "neighbour_px_dropped": 1090,
+   "halo_px_removed": 7021,
+   "noise_px_removed": 5747,
+   "alpha_snapped_px": 22378
+  },
+  {
+   "asset_id": "gv_str_stream_waterfall",
+   "category": "structures",
+   "file_path": "assets/environments/greenwood_village/structures/gv_str_stream_waterfall.png",
+   "source_rect": [
+    1171,
+    883,
+    277,
+    180
+   ],
+   "trim_offset": [
+    3,
+    6
+   ],
+   "width": 272,
+   "height": 168,
+   "ground_pivot": [
+    160,
+    163
+   ],
+   "status": "Prototype",
+   "notes": "small stream with waterfall",
+   "halo_edge_px_before": 5136,
+   "halo_edge_px_after": 73,
+   "neighbour_px_dropped": 1263,
+   "halo_px_removed": 5017,
+   "noise_px_removed": 5993,
+   "alpha_snapped_px": 22853
+  }
+ ],
+ "tiles": [
+  {
+   "tile_id": "gv_tile_grass_01",
+   "terrain_type": "grass",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    16,
+    22,
+    176,
+    115
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1781,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1781,
+   "noise_px_removed": 2033,
+   "alpha_snapped_px": 8428,
+   "master_diamond_w": 162,
+   "master_face_h_est": 92,
+   "diamond_ratio": 1.761,
+   "runtime_scale": 0.7901,
+   "runtime_size": [
+    136,
+    83
+   ],
+   "runtime_anchor": [
+    69,
+    38
+   ],
+   "issues": [
+    "top face is 1.76:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    0,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_02",
+   "terrain_type": "grass",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    189,
+    22,
+    174,
+    114
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 608,
+   "halo_edge_px_after": 3,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 605,
+   "noise_px_removed": 3929,
+   "alpha_snapped_px": 8400,
+   "master_diamond_w": 162,
+   "master_face_h_est": 92,
+   "diamond_ratio": 1.761,
+   "runtime_scale": 0.7901,
+   "runtime_size": [
+    136,
+    82
+   ],
+   "runtime_anchor": [
+    70,
+    38
+   ],
+   "issues": [
+    "top face is 1.76:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_03",
+   "terrain_type": "grass",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    364,
+    23,
+    173,
+    113
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 92,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 92,
+   "noise_px_removed": 3345,
+   "alpha_snapped_px": 8103,
+   "master_diamond_w": 160,
+   "master_face_h_est": 90,
+   "diamond_ratio": 1.778,
+   "runtime_scale": 0.8,
+   "runtime_size": [
+    134,
+    83
+   ],
+   "runtime_anchor": [
+    66,
+    38
+   ],
+   "issues": [
+    "top face is 1.78:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    320,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_04",
+   "terrain_type": "grass",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    544,
+    23,
+    178,
+    114
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 120,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 120,
+   "noise_px_removed": 2749,
+   "alpha_snapped_px": 8410,
+   "master_diamond_w": 167,
+   "master_face_h_est": 94,
+   "diamond_ratio": 1.777,
+   "runtime_scale": 0.7665,
+   "runtime_size": [
+    133,
+    80
+   ],
+   "runtime_anchor": [
+    67,
+    38
+   ],
+   "issues": [
+    "top face is 1.78:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    480,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_05",
+   "terrain_type": "grass",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    723,
+    23,
+    180,
+    114
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 99,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 99,
+   "noise_px_removed": 3083,
+   "alpha_snapped_px": 8661,
+   "master_diamond_w": 168,
+   "master_face_h_est": 92,
+   "diamond_ratio": 1.826,
+   "runtime_scale": 0.7619,
+   "runtime_size": [
+    136,
+    81
+   ],
+   "runtime_anchor": [
+    68,
+    37
+   ],
+   "issues": [
+    "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_flowers_01",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    907,
+    21,
+    177,
+    116
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 426,
+   "halo_edge_px_after": 8,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 418,
+   "noise_px_removed": 3208,
+   "alpha_snapped_px": 8775,
+   "master_diamond_w": 166,
+   "master_face_h_est": 92,
+   "diamond_ratio": 1.804,
+   "runtime_scale": 0.7711,
+   "runtime_size": [
+    133,
+    83
+   ],
+   "runtime_anchor": [
+    67,
+    38
+   ],
+   "issues": [
+    "top face is 1.80:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    800,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_flowers_02",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1088,
+    21,
+    178,
+    116
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 344,
+   "halo_edge_px_after": 11,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 333,
+   "noise_px_removed": 3112,
+   "alpha_snapped_px": 8698,
+   "master_diamond_w": 164,
+   "master_face_h_est": 90,
+   "diamond_ratio": 1.822,
+   "runtime_scale": 0.7805,
+   "runtime_size": [
+    135,
+    82
+   ],
+   "runtime_anchor": [
+    68,
+    37
+   ],
+   "issues": [
+    "top face is 1.82:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    960,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_stones_01",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1265,
+    22,
+    174,
+    115
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 63,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 63,
+   "noise_px_removed": 2892,
+   "alpha_snapped_px": 8361,
+   "master_diamond_w": 162,
+   "master_face_h_est": 100,
+   "diamond_ratio": 1.62,
+   "runtime_scale": 0.7901,
+   "runtime_size": [
+    134,
+    85
+   ],
+   "runtime_anchor": [
+    66,
+    40
+   ],
+   "issues": [
+    "top face is 1.62:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    1120,
+    0
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_01",
+   "terrain_type": "dirt",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    16,
+    158,
+    157,
+    108
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2187,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2187,
+   "noise_px_removed": 923,
+   "alpha_snapped_px": 6732,
+   "master_diamond_w": 145,
+   "master_face_h_est": 88,
+   "diamond_ratio": 1.648,
+   "runtime_scale": 0.8828,
+   "runtime_size": [
+    136,
+    87
+   ],
+   "runtime_anchor": [
+    69,
+    40
+   ],
+   "issues": [
+    "top face is 1.65:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    0,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_path_ne",
+   "terrain_type": "dirt",
+   "transition_type": "path_straight",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    172,
+    156,
+    156,
+    109
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2970,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2970,
+   "noise_px_removed": 990,
+   "alpha_snapped_px": 6822,
+   "master_diamond_w": 144,
+   "master_face_h_est": 88,
+   "diamond_ratio": 1.636,
+   "runtime_scale": 0.8889,
+   "runtime_size": [
+    137,
+    88
+   ],
+   "runtime_anchor": [
+    68,
+    40
+   ],
+   "issues": [
+    "top face is 1.64:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_path_nw",
+   "terrain_type": "dirt",
+   "transition_type": "path_straight",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    325,
+    154,
+    151,
+    110
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3176,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 3,
+   "halo_px_removed": 3176,
+   "noise_px_removed": 975,
+   "alpha_snapped_px": 6716,
+   "master_diamond_w": 138,
+   "master_face_h_est": 88,
+   "diamond_ratio": 1.568,
+   "runtime_scale": 0.9275,
+   "runtime_size": [
+    137,
+    95
+   ],
+   "runtime_anchor": [
+    72,
+    44
+   ],
+   "issues": [
+    "top face is 1.57:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    320,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_path_curve",
+   "terrain_type": "dirt",
+   "transition_type": "path_curve",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    474,
+    155,
+    144,
+    107
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3049,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 20,
+   "halo_px_removed": 3049,
+   "noise_px_removed": 1009,
+   "alpha_snapped_px": 6094,
+   "master_diamond_w": 130,
+   "master_face_h_est": 82,
+   "diamond_ratio": 1.585,
+   "runtime_scale": 0.9846,
+   "runtime_size": [
+    137,
+    96
+   ],
+   "runtime_anchor": [
+    66,
+    41
+   ],
+   "issues": [
+    "top face is 1.59:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    480,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_path_t",
+   "terrain_type": "dirt",
+   "transition_type": "path_t",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    612,
+    159,
+    161,
+    110
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3050,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 28,
+   "halo_px_removed": 3050,
+   "noise_px_removed": 1471,
+   "alpha_snapped_px": 7841,
+   "master_diamond_w": 148,
+   "master_face_h_est": 50,
+   "diamond_ratio": 2.96,
+   "runtime_scale": 0.8649,
+   "runtime_size": [
+    135,
+    86
+   ],
+   "runtime_anchor": [
+    68,
+    23
+   ],
+   "issues": [
+    "top face is 2.96:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_path_cross",
+   "terrain_type": "dirt",
+   "transition_type": "path_cross",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    768,
+    152,
+    163,
+    116
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2687,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 12,
+   "halo_px_removed": 2687,
+   "noise_px_removed": 1114,
+   "alpha_snapped_px": 7907,
+   "master_diamond_w": 150,
+   "master_face_h_est": 96,
+   "diamond_ratio": 1.562,
+   "runtime_scale": 0.8533,
+   "runtime_size": [
+    135,
+    90
+   ],
+   "runtime_anchor": [
+    68,
+    42
+   ],
+   "issues": [
+    "top face is 1.56:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    800,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_stepstones_01",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    932,
+    159,
+    129,
+    97
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2272,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2272,
+   "noise_px_removed": 1182,
+   "alpha_snapped_px": 4938,
+   "master_diamond_w": 118,
+   "master_face_h_est": 78,
+   "diamond_ratio": 1.513,
+   "runtime_scale": 1.0847,
+   "runtime_size": [
+    137,
+    94
+   ],
+   "runtime_anchor": [
+    71,
+    43
+   ],
+   "issues": [
+    "top face is 1.51:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    960,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_stepstones_02",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1061,
+    156,
+    126,
+    106
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1990,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 4,
+   "halo_px_removed": 1990,
+   "noise_px_removed": 1600,
+   "alpha_snapped_px": 5414,
+   "master_diamond_w": 113,
+   "master_face_h_est": 74,
+   "diamond_ratio": 1.527,
+   "runtime_scale": 1.1327,
+   "runtime_size": [
+    136,
+    109
+   ],
+   "runtime_anchor": [
+    70,
+    43
+   ],
+   "issues": [
+    "top face is 1.53:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    1120,
+    160
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_stepstones_03",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1183,
+    158,
+    124,
+    97
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1273,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 7,
+   "halo_px_removed": 1273,
+   "noise_px_removed": 1654,
+   "alpha_snapped_px": 4806,
+   "master_diamond_w": 112,
+   "master_face_h_est": 76,
+   "diamond_ratio": 1.474,
+   "runtime_scale": 1.1429,
+   "runtime_size": [
+    139,
+    98
+   ],
+   "runtime_anchor": [
+    73,
+    45
+   ],
+   "issues": [
+    "top face is 1.47:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    0,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_stepstones_04",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1307,
+    159,
+    131,
+    97
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 711,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 711,
+   "noise_px_removed": 1707,
+   "alpha_snapped_px": 4993,
+   "master_diamond_w": 120,
+   "master_face_h_est": 76,
+   "diamond_ratio": 1.579,
+   "runtime_scale": 1.0667,
+   "runtime_size": [
+    134,
+    93
+   ],
+   "runtime_anchor": [
+    68,
+    42
+   ],
+   "issues": [
+    "top face is 1.58:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_01",
+   "terrain_type": "cobblestone",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    13,
+    285,
+    181,
+    121
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2512,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2512,
+   "noise_px_removed": 931,
+   "alpha_snapped_px": 9638,
+   "master_diamond_w": 167,
+   "master_face_h_est": 94,
+   "diamond_ratio": 1.777,
+   "runtime_scale": 0.7665,
+   "runtime_size": [
+    133,
+    84
+   ],
+   "runtime_anchor": [
+    69,
+    37
+   ],
+   "issues": [
+    "top face is 1.78:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    320,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_02",
+   "terrain_type": "cobblestone",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    193,
+    286,
+    174,
+    117
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2490,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2490,
+   "noise_px_removed": 834,
+   "alpha_snapped_px": 8975,
+   "master_diamond_w": 161,
+   "master_face_h_est": 88,
+   "diamond_ratio": 1.83,
+   "runtime_scale": 0.795,
+   "runtime_size": [
+    132,
+    84
+   ],
+   "runtime_anchor": [
+    67,
+    36
+   ],
+   "issues": [
+    "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    480,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_curve_01",
+   "terrain_type": "cobblestone",
+   "transition_type": "path_curve",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    371,
+    286,
+    152,
+    127
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2628,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2628,
+   "noise_px_removed": 1031,
+   "alpha_snapped_px": 9174,
+   "master_diamond_w": 132,
+   "master_face_h_est": 82,
+   "diamond_ratio": 1.61,
+   "runtime_scale": 0.9697,
+   "runtime_size": [
+    141,
+    112
+   ],
+   "runtime_anchor": [
+    66,
+    41
+   ],
+   "issues": [
+    "top face is 1.61:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_03",
+   "terrain_type": "cobblestone",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    525,
+    286,
+    170,
+    112
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2901,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2901,
+   "noise_px_removed": 868,
+   "alpha_snapped_px": 8116,
+   "master_diamond_w": 156,
+   "master_face_h_est": 84,
+   "diamond_ratio": 1.857,
+   "runtime_scale": 0.8205,
+   "runtime_size": [
+    133,
+    82
+   ],
+   "runtime_anchor": [
+    66,
+    35
+   ],
+   "atlas_position": [
+    800,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_curve_02",
+   "terrain_type": "cobblestone",
+   "transition_type": "path_curve",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    691,
+    288,
+    159,
+    123
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 2586,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2586,
+   "noise_px_removed": 922,
+   "alpha_snapped_px": 8817,
+   "master_diamond_w": 131,
+   "master_face_h_est": 76,
+   "diamond_ratio": 1.724,
+   "runtime_scale": 0.9771,
+   "runtime_size": [
+    148,
+    109
+   ],
+   "runtime_anchor": [
+    84,
+    38
+   ],
+   "issues": [
+    "top face is 1.72:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    960,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_curve_03",
+   "terrain_type": "cobblestone",
+   "transition_type": "path_curve",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    855,
+    288,
+    138,
+    120
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2546,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2546,
+   "noise_px_removed": 701,
+   "alpha_snapped_px": 6801,
+   "master_diamond_w": 125,
+   "master_face_h_est": 72,
+   "diamond_ratio": 1.736,
+   "runtime_scale": 1.024,
+   "runtime_size": [
+    133,
+    112
+   ],
+   "runtime_anchor": [
+    65,
+    38
+   ],
+   "issues": [
+    "top face is 1.74:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    1120,
+    320
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_curve_04",
+   "terrain_type": "cobblestone",
+   "transition_type": "path_curve",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    992,
+    287,
+    140,
+    121
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3563,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 3563,
+   "noise_px_removed": 845,
+   "alpha_snapped_px": 7124,
+   "master_diamond_w": 127,
+   "master_face_h_est": 76,
+   "diamond_ratio": 1.671,
+   "runtime_scale": 1.0079,
+   "runtime_size": [
+    134,
+    111
+   ],
+   "runtime_anchor": [
+    69,
+    39
+   ],
+   "issues": [
+    "top face is 1.67:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    0,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_cross",
+   "terrain_type": "cobblestone",
+   "transition_type": "path_cross",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1130,
+    289,
+    176,
+    119
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3323,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 37,
+   "halo_px_removed": 3323,
+   "noise_px_removed": 1236,
+   "alpha_snapped_px": 11353,
+   "master_diamond_w": 164,
+   "master_face_h_est": 60,
+   "diamond_ratio": 2.733,
+   "runtime_scale": 0.7805,
+   "runtime_size": [
+    133,
+    84
+   ],
+   "runtime_anchor": [
+    67,
+    24
+   ],
+   "issues": [
+    "top face is 2.73:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_t",
+   "terrain_type": "cobblestone",
+   "transition_type": "path_t",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1298,
+    287,
+    144,
+    116
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 2394,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 45,
+   "halo_px_removed": 2394,
+   "noise_px_removed": 966,
+   "alpha_snapped_px": 8261,
+   "master_diamond_w": 133,
+   "master_face_h_est": 144,
+   "diamond_ratio": 0.924,
+   "runtime_scale": 0.9624,
+   "runtime_size": [
+    131,
+    101
+   ],
+   "runtime_anchor": [
+    66,
+    70
+   ],
+   "issues": [
+    "top face is 0.92:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    320,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_plaza_01",
+   "terrain_type": "plaza",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    8,
+    407,
+    218,
+    137
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3149,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 3149,
+   "noise_px_removed": 1753,
+   "alpha_snapped_px": 13260,
+   "master_diamond_w": 205,
+   "master_face_h_est": 112,
+   "diamond_ratio": 1.83,
+   "runtime_scale": 0.6244,
+   "runtime_size": [
+    132,
+    79
+   ],
+   "runtime_anchor": [
+    66,
+    36
+   ],
+   "issues": [
+    "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    480,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_plaza_circle",
+   "terrain_type": "plaza",
+   "transition_type": "feature",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    226,
+    408,
+    210,
+    135
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3894,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 3894,
+   "noise_px_removed": 1097,
+   "alpha_snapped_px": 12582,
+   "master_diamond_w": 199,
+   "master_face_h_est": 108,
+   "diamond_ratio": 1.843,
+   "runtime_scale": 0.6432,
+   "runtime_size": [
+    132,
+    79
+   ],
+   "runtime_anchor": [
+    66,
+    35
+   ],
+   "issues": [
+    "top face is 1.84:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_plaza_02",
+   "terrain_type": "plaza",
+   "transition_type": "full",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    435,
+    405,
+    234,
+    141
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 3508,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 29,
+   "halo_px_removed": 3508,
+   "noise_px_removed": 1356,
+   "alpha_snapped_px": 14795,
+   "master_diamond_w": 220,
+   "master_face_h_est": 114,
+   "diamond_ratio": 1.93,
+   "runtime_scale": 0.5818,
+   "runtime_size": [
+    133,
+    76
+   ],
+   "runtime_anchor": [
+    67,
+    34
+   ],
+   "atlas_position": [
+    800,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_edge_grass_01",
+   "terrain_type": "cobblestone",
+   "transition_type": "edge_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    669,
+    419,
+    187,
+    121
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1703,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1703,
+   "noise_px_removed": 3041,
+   "alpha_snapped_px": 9764,
+   "master_diamond_w": 175,
+   "master_face_h_est": 96,
+   "diamond_ratio": 1.823,
+   "runtime_scale": 0.7314,
+   "runtime_size": [
+    132,
+    80
+   ],
+   "runtime_anchor": [
+    65,
+    36
+   ],
+   "issues": [
+    "top face is 1.82:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    960,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_edge_grass_02",
+   "terrain_type": "cobblestone",
+   "transition_type": "edge_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    867,
+    425,
+    169,
+    107
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1352,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1352,
+   "noise_px_removed": 2385,
+   "alpha_snapped_px": 7573,
+   "master_diamond_w": 155,
+   "master_face_h_est": 82,
+   "diamond_ratio": 1.89,
+   "runtime_scale": 0.8258,
+   "runtime_size": [
+    133,
+    80
+   ],
+   "runtime_anchor": [
+    68,
+    35
+   ],
+   "atlas_position": [
+    1120,
+    480
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_edge_grass_03",
+   "terrain_type": "cobblestone",
+   "transition_type": "edge_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1050,
+    424,
+    159,
+    104
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2349,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2349,
+   "noise_px_removed": 1501,
+   "alpha_snapped_px": 6772,
+   "master_diamond_w": 148,
+   "master_face_h_est": 80,
+   "diamond_ratio": 1.85,
+   "runtime_scale": 0.8649,
+   "runtime_size": [
+    135,
+    80
+   ],
+   "runtime_anchor": [
+    68,
+    35
+   ],
+   "atlas_position": [
+    0,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_edge_grass_04",
+   "terrain_type": "cobblestone",
+   "transition_type": "edge_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1213,
+    427,
+    230,
+    97
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2597,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2597,
+   "noise_px_removed": 1863,
+   "alpha_snapped_px": 10242,
+   "master_diamond_w": 216,
+   "master_face_h_est": 70,
+   "diamond_ratio": 3.086,
+   "runtime_scale": 0.5926,
+   "runtime_size": [
+    132,
+    52
+   ],
+   "runtime_anchor": [
+    68,
+    23
+   ],
+   "issues": [
+    "top face is 3.09:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cobble_to_grass_01",
+   "terrain_type": "cobblestone",
+   "transition_type": "transition_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    11,
+    551,
+    144,
+    99
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1294,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1294,
+   "noise_px_removed": 931,
+   "alpha_snapped_px": 5739,
+   "master_diamond_w": 130,
+   "master_face_h_est": 80,
+   "diamond_ratio": 1.625,
+   "runtime_scale": 0.9846,
+   "runtime_size": [
+    135,
+    89
+   ],
+   "runtime_anchor": [
+    70,
+    41
+   ],
+   "issues": [
+    "top face is 1.62:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    320,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_to_grass_01",
+   "terrain_type": "dirt",
+   "transition_type": "transition_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    155,
+    552,
+    137,
+    95
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2384,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2384,
+   "noise_px_removed": 764,
+   "alpha_snapped_px": 5110,
+   "master_diamond_w": 125,
+   "master_face_h_est": 78,
+   "diamond_ratio": 1.603,
+   "runtime_scale": 1.024,
+   "runtime_size": [
+    135,
+    88
+   ],
+   "runtime_anchor": [
+    66,
+    41
+   ],
+   "issues": [
+    "top face is 1.60:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    480,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_to_grass_02",
+   "terrain_type": "dirt",
+   "transition_type": "transition_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    291,
+    552,
+    145,
+    98
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2905,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2905,
+   "noise_px_removed": 958,
+   "alpha_snapped_px": 5596,
+   "master_diamond_w": 131,
+   "master_face_h_est": 78,
+   "diamond_ratio": 1.679,
+   "runtime_scale": 0.9771,
+   "runtime_size": [
+    136,
+    87
+   ],
+   "runtime_anchor": [
+    67,
+    39
+   ],
+   "issues": [
+    "top face is 1.68:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_to_grass_03",
+   "terrain_type": "dirt",
+   "transition_type": "transition_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    434,
+    550,
+    135,
+    98
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1834,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1834,
+   "noise_px_removed": 1167,
+   "alpha_snapped_px": 5218,
+   "master_diamond_w": 125,
+   "master_face_h_est": 86,
+   "diamond_ratio": 1.453,
+   "runtime_scale": 1.024,
+   "runtime_size": [
+    133,
+    92
+   ],
+   "runtime_anchor": [
+    67,
+    45
+   ],
+   "issues": [
+    "top face is 1.45:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    800,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_to_grass_04",
+   "terrain_type": "dirt",
+   "transition_type": "transition_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    570,
+    552,
+    156,
+    101
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2184,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2184,
+   "noise_px_removed": 2027,
+   "alpha_snapped_px": 6371,
+   "master_diamond_w": 142,
+   "master_face_h_est": 84,
+   "diamond_ratio": 1.69,
+   "runtime_scale": 0.9014,
+   "runtime_size": [
+    136,
+    85
+   ],
+   "runtime_anchor": [
+    69,
+    40
+   ],
+   "issues": [
+    "top face is 1.69:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    960,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_dirt_to_grass_05",
+   "terrain_type": "dirt",
+   "transition_type": "transition_grass",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    730,
+    554,
+    177,
+    103
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2044,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2044,
+   "noise_px_removed": 2083,
+   "alpha_snapped_px": 7364,
+   "master_diamond_w": 164,
+   "master_face_h_est": 80,
+   "diamond_ratio": 2.05,
+   "runtime_scale": 0.7805,
+   "runtime_size": [
+    136,
+    73
+   ],
+   "runtime_anchor": [
+    67,
+    34
+   ],
+   "atlas_position": [
+    1120,
+    640
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_rocky_01",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.2,
+   "source_rect": [
+    914,
+    550,
+    182,
+    108
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1022,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1022,
+   "noise_px_removed": 3359,
+   "alpha_snapped_px": 8066,
+   "master_diamond_w": 169,
+   "master_face_h_est": 82,
+   "diamond_ratio": 2.061,
+   "runtime_scale": 0.7574,
+   "runtime_size": [
+    136,
+    75
+   ],
+   "runtime_anchor": [
+    68,
+    33
+   ],
+   "atlas_position": [
+    0,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_rocky_02",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.2,
+   "source_rect": [
+    1099,
+    550,
+    167,
+    109
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1379,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1379,
+   "noise_px_removed": 2568,
+   "alpha_snapped_px": 7503,
+   "master_diamond_w": 154,
+   "master_face_h_est": 86,
+   "diamond_ratio": 1.791,
+   "runtime_scale": 0.8312,
+   "runtime_size": [
+    134,
+    82
+   ],
+   "runtime_anchor": [
+    67,
+    37
+   ],
+   "issues": [
+    "top face is 1.79:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_grass_rocky_03",
+   "terrain_type": "grass",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.2,
+   "source_rect": [
+    1268,
+    547,
+    173,
+    113
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 944,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 944,
+   "noise_px_removed": 2303,
+   "alpha_snapped_px": 8159,
+   "master_diamond_w": 160,
+   "master_face_h_est": 92,
+   "diamond_ratio": 1.739,
+   "runtime_scale": 0.8,
+   "runtime_size": [
+    135,
+    82
+   ],
+   "runtime_anchor": [
+    69,
+    38
+   ],
+   "issues": [
+    "top face is 1.74:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    320,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_01",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    11,
+    661,
+    178,
+    141
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 1459,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1459,
+   "noise_px_removed": 2624,
+   "alpha_snapped_px": 13362,
+   "master_diamond_w": 165,
+   "master_face_h_est": 90,
+   "diamond_ratio": 1.833,
+   "runtime_scale": 0.7758,
+   "runtime_size": [
+    136,
+    102
+   ],
+   "runtime_anchor": [
+    68,
+    36
+   ],
+   "issues": [
+    "top face is 1.83:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    480,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_02",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    196,
+    659,
+    165,
+    138
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2016,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2016,
+   "noise_px_removed": 3143,
+   "alpha_snapped_px": 11880,
+   "master_diamond_w": 152,
+   "master_face_h_est": 130,
+   "diamond_ratio": 1.169,
+   "runtime_scale": 0.8421,
+   "runtime_size": [
+    136,
+    107
+   ],
+   "runtime_anchor": [
+    69,
+    56
+   ],
+   "issues": [
+    "top face is 1.17:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_03",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    368,
+    661,
+    159,
+    135
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 1703,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 1703,
+   "noise_px_removed": 2711,
+   "alpha_snapped_px": 11406,
+   "master_diamond_w": 148,
+   "master_face_h_est": 132,
+   "diamond_ratio": 1.121,
+   "runtime_scale": 0.8649,
+   "runtime_size": [
+    135,
+    109
+   ],
+   "runtime_anchor": [
+    66,
+    58
+   ],
+   "issues": [
+    "top face is 1.12:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    800,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_04",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    533,
+    662,
+    171,
+    123
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 2300,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 2300,
+   "noise_px_removed": 2634,
+   "alpha_snapped_px": 11709,
+   "master_diamond_w": 159,
+   "master_face_h_est": 90,
+   "diamond_ratio": 1.767,
+   "runtime_scale": 0.805,
+   "runtime_size": [
+    134,
+    92
+   ],
+   "runtime_anchor": [
+    66,
+    37
+   ],
+   "issues": [
+    "top face is 1.77:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    960,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_05",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    708,
+    662,
+    152,
+    125
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 794,
+   "halo_edge_px_after": 2,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 792,
+   "noise_px_removed": 2423,
+   "alpha_snapped_px": 10774,
+   "master_diamond_w": 139,
+   "master_face_h_est": 84,
+   "diamond_ratio": 1.655,
+   "runtime_scale": 0.9209,
+   "runtime_size": [
+    136,
+    106
+   ],
+   "runtime_anchor": [
+    69,
+    41
+   ],
+   "issues": [
+    "top face is 1.65:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    1120,
+    800
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_06",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    864,
+    659,
+    142,
+    127
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 390,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 390,
+   "noise_px_removed": 2513,
+   "alpha_snapped_px": 9138,
+   "master_diamond_w": 129,
+   "master_face_h_est": 118,
+   "diamond_ratio": 1.093,
+   "runtime_scale": 0.9922,
+   "runtime_size": [
+    135,
+    116
+   ],
+   "runtime_anchor": [
+    68,
+    60
+   ],
+   "issues": [
+    "top face is 1.09:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    0,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_07",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    1010,
+    676,
+    140,
+    112
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 193,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 193,
+   "noise_px_removed": 3136,
+   "alpha_snapped_px": 7913,
+   "master_diamond_w": 128,
+   "master_face_h_est": 96,
+   "diamond_ratio": 1.333,
+   "runtime_scale": 1.0,
+   "runtime_size": [
+    134,
+    104
+   ],
+   "runtime_anchor": [
+    67,
+    50
+   ],
+   "issues": [
+    "top face is 1.33:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_08",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    1155,
+    673,
+    144,
+    117
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 99,
+   "halo_edge_px_after": 1,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 98,
+   "noise_px_removed": 3481,
+   "alpha_snapped_px": 7162,
+   "master_diamond_w": 130,
+   "master_face_h_est": 116,
+   "diamond_ratio": 1.121,
+   "runtime_scale": 0.9846,
+   "runtime_size": [
+    135,
+    104
+   ],
+   "runtime_anchor": [
+    69,
+    58
+   ],
+   "issues": [
+    "top face is 1.12:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    320,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_cliff_09",
+   "terrain_type": "rock_cliff",
+   "transition_type": "block",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    1301,
+    666,
+    140,
+    126
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 320,
+   "halo_edge_px_after": 1,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 319,
+   "noise_px_removed": 3010,
+   "alpha_snapped_px": 7585,
+   "master_diamond_w": 130,
+   "master_face_h_est": 132,
+   "diamond_ratio": 0.985,
+   "runtime_scale": 0.9846,
+   "runtime_size": [
+    134,
+    112
+   ],
+   "runtime_anchor": [
+    68,
+    66
+   ],
+   "issues": [
+    "top face is 0.98:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    480,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_riverbank_01",
+   "terrain_type": "riverbank",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    5,
+    812,
+    164,
+    125
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 27,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 27,
+   "noise_px_removed": 3365,
+   "alpha_snapped_px": 9774,
+   "master_diamond_w": 153,
+   "master_face_h_est": 108,
+   "diamond_ratio": 1.417,
+   "runtime_scale": 0.8366,
+   "runtime_size": [
+    135,
+    97
+   ],
+   "runtime_anchor": [
+    68,
+    48
+   ],
+   "issues": [
+    "top face is 1.42:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_riverbank_02",
+   "terrain_type": "riverbank",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    170,
+    811,
+    151,
+    122
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 187,
+   "halo_edge_px_after": 7,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 180,
+   "noise_px_removed": 4449,
+   "alpha_snapped_px": 7988,
+   "master_diamond_w": 137,
+   "master_face_h_est": 108,
+   "diamond_ratio": 1.269,
+   "runtime_scale": 0.9343,
+   "runtime_size": [
+    135,
+    109
+   ],
+   "runtime_anchor": [
+    66,
+    51
+   ],
+   "issues": [
+    "top face is 1.27:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    800,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_riverbank_03",
+   "terrain_type": "riverbank",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    321,
+    805,
+    123,
+    130
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 43,
+   "halo_edge_px_after": 2,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 41,
+   "noise_px_removed": 3429,
+   "alpha_snapped_px": 7816,
+   "master_diamond_w": 112,
+   "master_face_h_est": 102,
+   "diamond_ratio": 1.098,
+   "runtime_scale": 1.1429,
+   "runtime_size": [
+    136,
+    137
+   ],
+   "runtime_anchor": [
+    67,
+    59
+   ],
+   "issues": [
+    "top face is 1.10:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    960,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_water_rocks_01",
+   "terrain_type": "water",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    445,
+    813,
+    137,
+    126
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 24,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 24,
+   "noise_px_removed": 3723,
+   "alpha_snapped_px": 8543,
+   "master_diamond_w": 125,
+   "master_face_h_est": 102,
+   "diamond_ratio": 1.225,
+   "runtime_scale": 1.024,
+   "runtime_size": [
+    136,
+    119
+   ],
+   "runtime_anchor": [
+    70,
+    54
+   ],
+   "issues": [
+    "top face is 1.23:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    1120,
+    960
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_water_rocks_02",
+   "terrain_type": "water",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    581,
+    811,
+    142,
+    130
+   ],
+   "status": "Needs Alignment",
+   "halo_edge_px_before": 35,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 117,
+   "halo_px_removed": 35,
+   "noise_px_removed": 4476,
+   "alpha_snapped_px": 8430,
+   "master_diamond_w": 130,
+   "master_face_h_est": 148,
+   "diamond_ratio": 0.878,
+   "runtime_scale": 0.9846,
+   "runtime_size": [
+    136,
+    120
+   ],
+   "runtime_anchor": [
+    67,
+    76
+   ],
+   "issues": [
+    "top face is 0.88:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically",
+    "runtime tile larger than its atlas cell; clipped"
+   ],
+   "atlas_position": [
+    0,
+    1120
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_riverbank_04",
+   "terrain_type": "riverbank",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    712,
+    813,
+    135,
+    127
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 45,
+   "halo_edge_px_after": 5,
+   "neighbour_px_dropped": 56,
+   "halo_px_removed": 40,
+   "noise_px_removed": 3500,
+   "alpha_snapped_px": 8147,
+   "master_diamond_w": 124,
+   "master_face_h_est": 78,
+   "diamond_ratio": 1.59,
+   "runtime_scale": 1.0323,
+   "runtime_size": [
+    136,
+    121
+   ],
+   "runtime_anchor": [
+    68,
+    42
+   ],
+   "issues": [
+    "top face is 1.59:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    160,
+    1120
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_riverbank_05",
+   "terrain_type": "riverbank",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    847,
+    810,
+    143,
+    131
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 96,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 96,
+   "noise_px_removed": 3310,
+   "alpha_snapped_px": 9891,
+   "master_diamond_w": 131,
+   "master_face_h_est": 84,
+   "diamond_ratio": 1.56,
+   "runtime_scale": 0.9771,
+   "runtime_size": [
+    140,
+    119
+   ],
+   "runtime_anchor": [
+    70,
+    43
+   ],
+   "issues": [
+    "top face is 1.56:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    320,
+    1120
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_riverbank_06",
+   "terrain_type": "riverbank",
+   "transition_type": "edge_water",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    991,
+    806,
+    147,
+    131
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 25,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 25,
+   "noise_px_removed": 3303,
+   "alpha_snapped_px": 9208,
+   "master_diamond_w": 135,
+   "master_face_h_est": 100,
+   "diamond_ratio": 1.35,
+   "runtime_scale": 0.9481,
+   "runtime_size": [
+    137,
+    116
+   ],
+   "runtime_anchor": [
+    68,
+    48
+   ],
+   "issues": [
+    "top face is 1.35:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    480,
+    1120
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_waterfall_01",
+   "terrain_type": "waterfall",
+   "transition_type": "feature",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    1138,
+    811,
+    147,
+    126
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 237,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 237,
+   "noise_px_removed": 2954,
+   "alpha_snapped_px": 9584,
+   "master_diamond_w": 135,
+   "master_face_h_est": 92,
+   "diamond_ratio": 1.467,
+   "runtime_scale": 0.9481,
+   "runtime_size": [
+    138,
+    114
+   ],
+   "runtime_anchor": [
+    70,
+    46
+   ],
+   "issues": [
+    "top face is 1.47:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    640,
+    1120
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  },
+  {
+   "tile_id": "gv_tile_waterfall_02",
+   "terrain_type": "waterfall",
+   "transition_type": "feature",
+   "walkable": false,
+   "movement_cost": 0.0,
+   "source_rect": [
+    1285,
+    808,
+    160,
+    127
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 155,
+   "halo_edge_px_after": 10,
+   "neighbour_px_dropped": 2,
+   "halo_px_removed": 145,
+   "noise_px_removed": 3665,
+   "alpha_snapped_px": 9441,
+   "master_diamond_w": 145,
+   "master_face_h_est": 96,
+   "diamond_ratio": 1.51,
+   "runtime_scale": 0.8828,
+   "runtime_size": [
+    139,
+    105
+   ],
+   "runtime_anchor": [
+    72,
+    43
+   ],
+   "issues": [
+    "top face is 1.51:1, not 2:1 - uniform scale keeps the art, so the tile overlaps its neighbours vertically"
+   ],
+   "atlas_position": [
+    800,
+    1120
+   ],
+   "atlas_cell": [
+    160,
+    160
+   ],
+   "atlas_anchor": [
+    80,
+    56
+   ]
+  }
+ ],
+ "decor": [
+  {
+   "tile_id": "gv_gdec_rock_mound",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    20,
+    976,
+    120,
+    73
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 235,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 235,
+   "noise_px_removed": 1406,
+   "alpha_snapped_px": 3766,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_rock_mound.png",
+   "width": 115,
+   "height": 64,
+   "ground_pivot": [
+    50,
+    62
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_pebbles_01",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    154,
+    998,
+    52,
+    38
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 137,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 1,
+   "halo_px_removed": 137,
+   "noise_px_removed": 478,
+   "alpha_snapped_px": 521,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_pebbles_01.png",
+   "width": 45,
+   "height": 38,
+   "ground_pivot": [
+    35,
+    37
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_pebbles_02",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    240,
+    985,
+    70,
+    50
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 506,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 506,
+   "noise_px_removed": 398,
+   "alpha_snapped_px": 674,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_pebbles_02.png",
+   "width": 58,
+   "height": 33,
+   "ground_pivot": [
+    11,
+    31
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_pebbles_03",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    322,
+    981,
+    145,
+    57
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 825,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 1638,
+   "halo_px_removed": 825,
+   "noise_px_removed": 1502,
+   "alpha_snapped_px": 1330,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_pebbles_03.png",
+   "width": 48,
+   "height": 32,
+   "ground_pivot": [
+    38,
+    30
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_grass_tuft_01",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    505,
+    1003,
+    50,
+    36
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 23,
+   "halo_edge_px_after": 8,
+   "neighbour_px_dropped": 3,
+   "halo_px_removed": 15,
+   "noise_px_removed": 904,
+   "alpha_snapped_px": 2,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_grass_tuft_01.png",
+   "width": 44,
+   "height": 32,
+   "ground_pivot": [
+    23,
+    30
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_grass_tuft_02",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    588,
+    992,
+    42,
+    48
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 43,
+   "halo_edge_px_after": 3,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 40,
+   "noise_px_removed": 734,
+   "alpha_snapped_px": 55,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_grass_tuft_02.png",
+   "width": 42,
+   "height": 43,
+   "ground_pivot": [
+    25,
+    41
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_grass_tuft_03",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    675,
+    986,
+    62,
+    57
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 62,
+   "halo_edge_px_after": 13,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 49,
+   "noise_px_removed": 1224,
+   "alpha_snapped_px": 233,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_grass_tuft_03.png",
+   "width": 61,
+   "height": 48,
+   "ground_pivot": [
+    30,
+    47
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_fern_01",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    776,
+    986,
+    75,
+    65
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 50,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 50,
+   "noise_px_removed": 1653,
+   "alpha_snapped_px": 351,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_fern_01.png",
+   "width": 75,
+   "height": 55,
+   "ground_pivot": [
+    46,
+    53
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_fern_02",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    876,
+    986,
+    78,
+    65
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 63,
+   "halo_edge_px_after": 3,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 60,
+   "noise_px_removed": 2244,
+   "alpha_snapped_px": 10,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_fern_02.png",
+   "width": 73,
+   "height": 60,
+   "ground_pivot": [
+    48,
+    57
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_flowers_white_01",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    985,
+    972,
+    84,
+    76
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 718,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 718,
+   "noise_px_removed": 1642,
+   "alpha_snapped_px": 22,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_flowers_white_01.png",
+   "width": 66,
+   "height": 61,
+   "ground_pivot": [
+    35,
+    58
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_flowers_white_02",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1069,
+    973,
+    70,
+    74
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 816,
+   "halo_edge_px_after": 9,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 807,
+   "noise_px_removed": 1075,
+   "alpha_snapped_px": 39,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_flowers_white_02.png",
+   "width": 62,
+   "height": 60,
+   "ground_pivot": [
+    29,
+    58
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_flowers_red",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1146,
+    976,
+    84,
+    72
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 829,
+   "halo_edge_px_after": 102,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 727,
+   "noise_px_removed": 1683,
+   "alpha_snapped_px": 130,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_flowers_red.png",
+   "width": 70,
+   "height": 66,
+   "ground_pivot": [
+    36,
+    64
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_flowers_pink",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1238,
+    978,
+    82,
+    70
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 621,
+   "halo_edge_px_after": 1,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 620,
+   "noise_px_removed": 1381,
+   "alpha_snapped_px": 458,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_flowers_pink.png",
+   "width": 74,
+   "height": 61,
+   "ground_pivot": [
+    38,
+    59
+   ]
+  },
+  {
+   "tile_id": "gv_gdec_shrub",
+   "terrain_type": "decor",
+   "transition_type": "decor",
+   "walkable": true,
+   "movement_cost": 1.0,
+   "source_rect": [
+    1343,
+    976,
+    80,
+    69
+   ],
+   "status": "Prototype",
+   "halo_edge_px_before": 57,
+   "halo_edge_px_after": 0,
+   "neighbour_px_dropped": 0,
+   "halo_px_removed": 57,
+   "noise_px_removed": 1552,
+   "alpha_snapped_px": 330,
+   "file_path": "assets/environments/greenwood_village/decorations/gv_gdec_shrub.png",
+   "width": 80,
+   "height": 61,
+   "ground_pivot": [
+    33,
+    59
+   ]
+  }
+ ],
+ "source_sha256": {
+  "02_Environment_Assets.png": "2b8514b4e27628b9f19c98b93a10c7df0ff218be08a3f6e633ae2ab00f53de95",
+  "03_Ground_Tileset.png": "df1d76a121623a0458dab017f9a5b47d9c9576ae60870512586deeddc0b5c01f"
+ }
+}

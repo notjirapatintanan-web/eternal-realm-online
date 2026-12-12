@@ -165,8 +165,8 @@ func _sim(seed_value: int = 77, ai: String = "") -> WorldSim:
 		db.monsters["mon_corrupted_slime"]["ai"] = ai
 	var s := WorldSim.new(db, seed_value)
 	s.load_character(WorldSim.new_character_data(db, "Tester"))
-	s.cmd_move(Vector2(23.6, 12.0))
-	_run(s, 30.0, func() -> bool: return s.map.id == "map_greenwood_outskirts")
+	s.cmd_move(Vector2(23.5, 47.7))
+	_run(s, 60.0, func() -> bool: return s.map.id == "map_greenwood_outskirts")
 	return s
 
 
@@ -297,7 +297,7 @@ func test_safe_zone_never_detects() -> void:
 	var db := ContentDB.load_dir()
 	var s := WorldSim.new(db, 5)
 	s.load_character(WorldSim.new_character_data(db, "Tester"))
-	check(s.map.safe_zone, "village is a safe zone")
+	check(s.map.is_safe_at(s.player.pos), "village spawn is in a safe zone")
 	for e: SimEntity in s.entities.values():
 		check(e.kind != SimEntity.MONSTER or e.ai_state != "detect", "no detection in a safe zone")
 

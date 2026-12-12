@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0-greenwood-g02] - 2026-12-12
+### Added
+- Greenwood Village Complete Pack V1.0: sources archived unchanged; importer `tools/asset_importer/greenwood_slice.py` (40 objects, 14 decor, 62-tile atlas), world builder `tools/world_builder/build_greenwood.py`, validator `tools/asset_validator/validate_greenwood.py`; ASSET_MANIFEST, slice/validation reports, previews and 10×10 tile tests.
+- 48×48 Greenwood Village from `05_Map_Layout.json` (map revision 2): `GroundLayer`, `EnvProp` (footprint depth sort + fade), `MapDebugOverlay` (G key: collision, zones, footprints, NPC/spawn/portal markers).
+- `MapDef`: collision rows, blocking footprints, zones (`is_safe_at`), revision; saves store `map_rev`.
+- Docs `docs/greenwood/*` (7 files); tests `test_greenwood_village` (9), capture `capture_greenwood`, perf `perf_greenwood`.
+### Changed
+- Old 24×24 placeholder village archived (`docs/archive/`); safe zone checked per position; NPCs moved to layout markers; South Entrance prototype link to the Outskirts; welcome/guide texts; minimap baked into one mesh (draw calls 813 → ~70); smoke test walks over the bridge.
+### Fixed
+- Strict-lint ternary type error in `monster_editor_model.gd` (already failing before); test lambdas that captured counters by value.
+
+
 ## [0.2.3-icons] - 2026-12-12
 ### Added
 - World & Equipment pack v0.1: 24 item icons in `assets/icons/items/` + `icon_registry.json`; 18 icon-backed item records; `data/content/monster_registry.json` (10 IDs, 9 concept-only); monster concepts archived per monster; `data/animation/equipment_layers.json` (slot → layer → attachment point, no layer art yet); pack docs/concepts in `assets/_packs/world_equipment_v01/` (not imported/exported); test `test_world_equipment_pack`.

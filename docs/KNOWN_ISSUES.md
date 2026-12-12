@@ -1,6 +1,6 @@
 # Known Issues
 
-Last verified: 2026-12-12 (Phase 02 test pass + action pack integration).
+Last verified: 2026-12-12 (Phase 02 test pass + action pack + Greenwood G01/G02).
 
 ## Fixed in the verification pass
 | ID | Issue |
@@ -21,6 +21,27 @@ Last verified: 2026-12-12 (Phase 02 test pass + action pack integration).
 | A6 | Low | idle SE | Body sways ~13 px horizontally at the head across the loop | audit head-x spread | Acceptable for breathing; confirm intent |
 | A7 | Info | 2.gif (8-frame idle variant, 443 px) | Not in the pack; archived as `reference/novice_male_idle_se_alt_draft_8f.gif` and unused | — | Say if it should replace the 6-frame idle |
 | A8 | Info | pack status | Pack README calls the art an "animation draft, not approved production asset" | README.txt | Treat everything as prototype until approved |
+
+## Greenwood Village G01/G02 (received 2026-12-12) — art issues, owner action needed
+| ID | Issue | Effect in game | Needed |
+|---|---|---|---|
+| GV1 | Ground tiles are 1.5–1.8:1 diamonds, not 2:1 | scaled uniformly (never squashed) → tiles overlap slightly, faint seams | 2:1 tiles (256×128 master) |
+| GV2 | No seamless open-water tile, no south bank / corners | river built from riverbank tiles, reads as a rocky stream | water + bank set |
+| GV3 | Only one plain dirt tile | Training Ground shows a repeating grid | 3+ dirt variants |
+| GV4 | Grass variants differ in brightness | checker pattern on large lawns | matched grass set |
+| GV5 | Building art is ~1/3 of the resolution needed next to the 512 px Novice | buildings upscaled ×2.1–3.5 look soft | higher-resolution buildings |
+| GV6 | Layout's 3×3 house footprints force small cottages (doors ~92 px vs 170 px character) | houses look too small for the character | bigger footprints or redrawn houses (owner decision) |
+| GV7 | Bridge is one sprite, drawn under entities | the front railing never covers the character | bridge split into deck + front railing |
+| GV8 | Bridge in the sheet runs along the other axis | mirrored horizontally (environment only, symmetric art; characters are never mirrored) | bridge drawn for this orientation (optional) |
+| GV9 | Merchant, Warehouse, Class Trainer, Inn have no own art | visual reuse of cottages (06 §05 allows for prototypes) | dedicated buildings |
+| GV10 | 8 tiles are not diamond-shaped (cliffs, cobble T, …) | Needs Alignment, not used | re-cut / redraw |
+| GV11 | Residual red/yellow edge pixels (1848 px, mostly real red leaves) | barely visible on some trees | cleaner source sheet with real alpha |
+
+## Greenwood Village G01/G02 — engineering notes
+- GV-E1: the layout's 2 portals are disabled (06 §16); a **prototype link** at the South Entrance leads to the old Greenwood Outskirts until G03. NPC markers beyond Old Bram / Sister Maren are metadata only (G key).
+- GV-E2: saves from the old 24×24 village keep level/items but the position is reset to the spawn (map revision check).
+- GV-E3: web data grew to 25.5 MB `index.pck` (+6.3 MB). Texture atlases/streaming are needed before more maps.
+- GV-E4: performance measured only with software rendering here (avg 23 FPS llvmpipe) — needs a real-PC measurement.
 
 ## World & Equipment pack v0.1 (received 2026-12-12)
 | ID | Severity | Issue | Request |

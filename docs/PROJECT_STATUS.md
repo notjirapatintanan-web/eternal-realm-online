@@ -4,7 +4,8 @@
 **Current milestone:** **Phase 02 — Core Gameplay (local prototype)** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0 (owner, 2026-12-12; owner measured 60 FPS in the browser build).
 **Next (NOT started):** Phase 03 Multiplayer foundation = W1 accounts/characters (Supabase) + W2 multiplayer (WEB_PLATFORM_PLAN.md §5). Needs owner approval and the §6 answers.
-Last updated: 2026-12-12 · version 0.2.3-icons (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons)
+Last updated: 2026-12-12 · version 0.3.0-greenwood-g02 (Phase 02 + Novice action pack + Corrupted Slime + GM monster editor + World & Equipment icons + **Greenwood Village G01/G02**)
+**Greenwood Village G01 + G02 built and tested 2026-12-12 — waiting for owner review. G03 (NPCs, Training Ground slimes, portals, minimap markers) NOT started.**
 
 ## Phase 02 — what is playable
 Main menu → **Start / Continue — Greenwood** opens the game:
@@ -43,6 +44,18 @@ README, CLAUDE_IMPORT_PROMPT_TH.txt and manifest.json read first. What was done 
 - **Weapon / armor concept sheets** archived as the visual standard; `data/animation/equipment_layers.json` prepares slot → layer → attachment point. **Equipment still changes stats only** — no layer art exists, so nothing claims a visual change (test enforces `visual_asset` is null or built-in).
 - **Village concept + environment reference sheet** archived in `assets/_packs/world_equipment_v01/`. The village concept is byte-identical to `01_Concept_Art.png` of the Greenwood Village Complete Pack, which supersedes this part (see the Greenwood section).
 - Tests: `test_world_equipment_pack` (4 tests). Full suite 83 tests, 871 checks, 0 failed.
+
+## Greenwood Village — G01 Asset Preparation + G02 Playable Map (2026-12-12, owner request)
+Input: `Greenwood_Village_Complete_Pack_V1.0.zip` (01–07 read first; 06 followed as the spec). Kept unchanged in
+`assets/environments/greenwood_village/source/`. The second zip (`Eternal_Realm_Greenwood_Village_Asset_Pack.zip`) holds the same 3 images (identical sha256).
+Full documentation: `docs/greenwood/` (GREENWOOD_VILLAGE_DESIGN, ENVIRONMENT_ASSET_SPEC, TILESET_SPECIFICATION, MAP_ARCHITECTURE, MAP_COLLISION_GUIDE, MISSING_ASSETS, WORLD_BUILDER_PLAN) and `assets/environments/greenwood_village/metadata/ASSET_MANIFEST.json`.
+- **G01:** re-runnable importer (eye-checked crop rects, halo cleanup that keeps fire/red cloth/leaves, largest-silhouette isolate, trim, ground pivots) → **40 objects + 14 decor + 62 ground tiles** in an atlas; manifest with every 06 §19 field; validator (paths, alpha, bounds, ids); 10×10 tile tests. Status: all **Prototype**, 8 tiles **Needs Alignment** — nothing Ready (tile ratio 1.5–1.8:1 not 2:1, no open-water tile, one dirt tile, buildings ~1/3 of needed resolution).
+- **G02:** the old 24×24 placeholder village is replaced by the **48×48 layout from 05_Map_Layout.json** (same map id `map_greenwood_village`, revision 2): hand-painted ground, square + well, roads, blacksmith, potion shop, tavern, market, houses, shrine, gates, trees, lanterns, river and stone bridge, Training Ground south of the river. Collision from `collision_rows` + footprints, A* with no corner cutting, exact footprint depth sort + fade, G-key metadata overlay (10 NPC, 3 slime spawn, 2 portal markers — **both layout portals disabled**). Male Novice spawns at [24,27] with the existing controller and animations.
+- **Kept working:** Old Bram and Sister Maren stand on the Elder / Potion Merchant markers; a documented **prototype link at the South Entrance** leads to the existing Greenwood Outskirts so the slime combat loop still works until G03. Old saves made on the old map fall back to the spawn (map revision check).
+- **Deviations from the layout** (with reasons, `layout_overrides.json`): bridge narrowed to the 2 cells the deck art covers; the South link above.
+- **Results:** validator 1575/1575 walkable cells reachable, 21/21 targets, 0 errors; unit suite **92 tests, 1659 checks, 0 failed**; strict lint + secret scan passed; real-scene capture: 0 frames inside blocked cells on 8 walks, front/behind blacksmith correct (alpha 1.0 / 0.42), tree fade, well stop, bridge crossed, deck edge stop at x 24.74, river click → nearest walkable; web export + Chromium smoke **6/6 PASS, 0 console errors** (walk over the bridge → South link → Outskirts → combat → save → reload).
+- **Web size/memory:** `index.pck` 25.5 MB (was 19.2), `index.wasm` 35.4 MB. Desktop probe (Xvfb llvmpipe, Xeon 2.1 GHz × 4, **not representative**): scene ready ~435 ms, walk avg 23 FPS, ≤ 80 draw calls (minimap now one mesh; was 813), texture memory 85.9 MB (mostly the 512 px Novice frames). Please measure FPS on your PC.
+- Screenshots: `docs/screenshots/greenwood_*.jpg`.
 
 ## Phase 02 test results (all run for real, 2026-12-12, this container)
 | Check | Result |
@@ -88,9 +101,10 @@ Performance: in this container there is no GPU (software rendering: llvmpipe ≈
 - Verification pass (this update): integration/leak/performance probes, strict lint, 5 bug fixes.
 
 ## In progress
-World Equipment Asset Pack import (owner approved 2026-12-12) — next task after the slime commit.
+None — Greenwood G01/G02 delivered, waiting for owner review.
 
 ## Pending (needs approval)
+Greenwood **G03** (10 NPCs, Training Ground slimes, portals to real scenes, safe-zone checks, minimap markers), G04 (lighting/effects), G05 (World Builder Studio) — see docs/greenwood/.
 Phase 03 = W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WEB_PLATFORM_PLAN.md §5) and the owner decisions in §6 (GitHub repo, Supabase project, server hosting, slots/name rules).
 
 ## Missing assets (summary — full list in ASSET_REQUIREMENTS.md)
@@ -98,7 +112,7 @@ Phase 03 = W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WE
 
 ## How to check it yourself (owner)
 **Browser build (Option B, same as Phase 01):**
-1. Unzip `EternalRealmOnline_web_build.zip` (new version 0.2.0-phase02).
+1. Unzip `EternalRealmOnline_web_build.zip` (version 0.3.0-greenwood-g02).
 2. Double-click `START_WINDOWS.bat` (Windows) / `START_MAC.command` (macOS: right-click → Open) / `./START_LINUX.sh`. It opens http://localhost:8060 (needs Python 3).
 3. Menu → **Start — Greenwood**.
 
@@ -109,6 +123,7 @@ Phase 03 = W1 accounts & characters, W2 multiplayer, W3 server-side gameplay (WE
 Phase 02 checklist: TEST_PLAN.md → "Manual checklist — Phase 02". Please send back FPS in the field with several slimes, your CPU/GPU/browser, and anything that feels wrong (movement, combat feel, numbers).
 
 ## Next recommended step
+0. Owner review of Greenwood G01/G02 (walk the town, cross the bridge, press G for metadata) and decisions on MISSING_ASSETS.md (water tiles, building resolution, house size), then approve G03.
 1. Owner review of Phase 02 (play test + balance feedback: EXP curve, slime difficulty, drop rates — all editable in `data/content/`).
 2. Answer WEB_PLATFORM_PLAN.md §6 (GitHub repo, Supabase project, server hosting, character slots/name rules) so Phase 03 (W1 accounts → W2 multiplayer, WorldSim moved to the server) can start.
 3. Art: corrected idle/walk SE, then other directions + attack/hit/death for the Novice, and Corrupted Slime sprites (ASSET_REQUIREMENTS.md).

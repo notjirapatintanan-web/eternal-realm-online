@@ -1,0 +1,36 @@
+{
+ "schema_version": 1,
+ "id": "map_greenwood_village",
+ "name": { "en": "Greenwood Village", "th": "หมู่บ้านกรีนวูด" },
+ "notes": "Starting village (Lv 1-10). Coordinates are world tiles; props: tile = top-left cell, size = cells covered (all blocked). Every visual here is PLACEHOLDER until hand-painted environment art arrives (ASSET_REQUIREMENTS.md).",
+ "size": [24, 24],
+ "level_range": [1, 10],
+ "safe_zone": true,
+ "pvp": false,
+ "ground": { "tint": "#55603f", "style": "village" },
+ "music": null, "lighting": "day", "weather": "clear",
+ "spawns": { "default": [11.5, 13.5], "from_outskirts": [20.5, 12.0] },
+ "props": [
+  { "kind": "house", "tile": [3, 3], "size": [4, 3], "height": 190, "label": "HOUSE (PH)" },
+  { "kind": "house", "tile": [3, 15], "size": [3, 4], "height": 170, "label": "HOUSE (PH)" },
+  { "kind": "house", "tile": [15, 3], "size": [4, 4], "height": 210, "label": "CHAPEL (PH)" },
+  { "kind": "house", "tile": [15, 17], "size": [4, 3], "height": 180, "label": "WAREHOUSE (PH)" },
+  { "kind": "well", "tile": [11, 9], "size": [1, 1], "height": 55, "label": "WELL (PH)" },
+  { "kind": "tree", "tile": [8, 19], "size": [1, 1], "height": 210, "label": "TREE (PH)" },
+  { "kind": "tree", "tile": [9, 4], "size": [1, 1], "height": 210, "label": "" },
+  { "kind": "tree", "tile": [20, 20], "size": [1, 1], "height": 210, "label": "" },
+  { "kind": "fence", "tile": [22, 2], "size": [1, 7], "height": 60, "label": "FENCE (PH)" },
+  { "kind": "fence", "tile": [22, 16], "size": [1, 6], "height": 60, "label": "" },
+  { "kind": "crate", "tile": [13, 15], "size": [1, 1], "height": 55, "label": "CRATE (PH)" }
+ ],
+ "blocked": [],
+ "portals": [
+  { "id": "portal_village_east", "rect": [23, 10, 1, 4], "to_map": "map_greenwood_outskirts", "to_spawn": "from_village",
+    "label": { "en": "To Greenwood Outskirts", "th": "ไปชานเมืองกรีนวูด" } }
+ ],
+ "npcs": [
+  { "npc": "npc_village_guide", "pos": [9.5, 12.5], "facing": "SE" },
+  { "npc": "npc_healer", "pos": [12.5, 8.5], "facing": "S" }
+ ],
+ "monster_spawns": []
+}

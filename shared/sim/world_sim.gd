@@ -124,6 +124,10 @@ func load_character(data: Dictionary) -> Array:
 			errors.append("unknown map '%s'" % map_id)
 		map_id = str(cls.get("starting_map", ""))
 	var pos: Variant = c.get("pos", null)
+	if pos != null and map_id == str(c.get("map", "")) and int(c.get("map_rev", 1)) != int(db.maps[map_id].get("revision", 1)):
+		# The map was rebuilt with a new cell layout: the saved position means something else now.
+		errors.append("map '%s' layout changed (rev %d -> %d), starting at its spawn" % [map_id, int(c.get("map_rev", 1)), int(db.maps[map_id].get("revision", 1))])
+		pos = null
 	if int(c.get("hp", 1)) <= 0:
 		# Saved while dead: come back at the respawn point, as cmd_respawn would.
 		var dd: Dictionary = db.balance.get("death", {})
@@ -141,7 +145,7 @@ func to_save() -> Dictionary:
 	return {
 		"format": "eternal_realm_character", "version": 1,
 		"character": {"name": character.name, "class_id": character.class_id, "level": player.level, "exp": character.exp,
-			"gold": character.gold, "hp": player.hp if player.alive else 0, "mp": player.mp, "map": map.id,
+			"gold": character.gold, "hp": player.hp if player.alive else 0, "mp": player.mp, "map": map.id, "map_rev": map.revision,
 			"pos": [snappedf(player.pos.x, 0.01), snappedf(player.pos.y, 0.01)], "facing": player.facing},
 		"inventory": inventory.to_dict(),
 	}
@@ -423,7 +427,7 @@ func _kill(t: SimEntity, killer: SimEntity) -> void:
 	elif t == player:
 		player.intent = ""
 		player.mover.stop()
-		if not map.safe_zone:
+		if not map.is_safe_at(player.pos):
 			var before := int(character.exp)
 			character.exp = Progression.apply_death_penalty(db, player.level, before, float(db.b("death", "exp_penalty_pct", 0.0)))
 			if before != int(character.exp):
@@ -510,7 +514,7 @@ func _tick_monster(m: SimEntity, dt: float) -> void:
 	var rec := db.monster(m.def_id)
 	match m.ai_state:
 		"idle", "wander":
-			if str(rec.get("ai", "passive")) == "aggressive" and player.alive and not map.safe_zone and m.pos.distance_to(player.pos) <= float(rec.get("aggro_range", 0.0)):
+			if str(rec.get("ai", "passive")) == "aggressive" and player.alive and not map.is_safe_at(player.pos) and m.pos.distance_to(player.pos) <= float(rec.get("aggro_range", 0.0)):
 				_begin_detect(m, player)
 			elif m.ai_state == "idle" and time >= m.ai_timer:
 				var w: Dictionary = rec.get("wander", {})
@@ -716,7 +720,7 @@ func cmd_attack(entity_id: int) -> Dictionary:
 	var t: SimEntity = entities.get(entity_id, null)
 	if t == null or t.kind != SimEntity.MONSTER or not t.alive:
 		return _fail("invalid_target")
-	if map.safe_zone:
+	if map.is_safe_at(player.pos) or map.is_safe_at(t.pos):
 		return _fail("safe_zone")
 	player.intent = "attack"
 	player.target_id = entity_id

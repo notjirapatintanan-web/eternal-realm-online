@@ -119,7 +119,7 @@ func _combat() -> void:
 	add_child(game)
 	await _wait(30)
 	var sim := game.sim
-	sim.cmd_move(Vector2(23.6, 12.0))
+	sim.cmd_move(Vector2(23.5, 47.7))
 	await _until(func() -> bool: return sim.map.id == "map_greenwood_outskirts", 900)
 	await _wait(20)
 	var target: SimEntity = null

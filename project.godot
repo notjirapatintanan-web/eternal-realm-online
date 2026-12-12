@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Eternal Realm Online"
 config/description="Classic fantasy 2.5D isometric MMORPG — Phase 01 Character & Visual Vertical Slice"
-config/version="0.2.3-icons"
+config/version="0.3.0-greenwood-g02"
 run/main_scene="res://client/scenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 

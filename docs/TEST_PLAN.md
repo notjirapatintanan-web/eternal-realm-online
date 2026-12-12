@@ -55,7 +55,7 @@ Produces Studio and scene screenshots plus `route/route_NNN.png` (SE walk). Phas
 GODOT=godot tools/web/export_web.sh && python3 tools/web/serve.py &
 node tools/web/smoke_test.js /tmp/er_web http://127.0.0.1:8060/index.html
 ```
-Checks: engine boots; Start → two clicks walk through the east portal (autosave on map change); Tab combat; Esc → "Save and return to main menu"; **immediate page reload restores that save**; Continue; Phase 01 test scene, Studio and Thai menu still work; 0 console errors. Last run 2026-12-12: ✅ all checks PASS, 0 errors.
+Checks (updated for Greenwood G02): engine boots; Start → clicks walk south over the river bridge to the South Entrance link (autosave on map change); Tab combat; Esc → "Save and return to main menu"; **immediate page reload restores that save**; Continue; Phase 01 test scene, Studio and Thai menu still work; 0 console errors. Last run 2026-12-12 (0.3.0-greenwood-g02): ✅ 6/6 checks PASS, 0 console errors.
 CI also runs `tools/ci/check_secrets.sh` (✅ verified to fail on a planted fake key).
 
 ## Manual checklist for the owner (Phase 01 sign-off)
@@ -96,3 +96,21 @@ Automated: `test_corrupted_slime` (in `tests/run_tests.tscn`), captures `tests/c
 
 ## Performance (P1 — open)
 Target 60 FPS on the owner's PC, desktop and browser. Not yet measured on real hardware (container had only software rendering). Owner: run `tests/perf/perf_probe.tscn` from the editor (F6 on that scene) and send the `[perf]` lines from the Output panel; in the browser, open DevTools → Console, enter and leave the test scene, and send the `[perf]` line.
+
+## Greenwood Village G01/G02 (2026-12-12)
+Automated:
+```bash
+python3 tools/asset_importer/greenwood_slice.py && python3 tools/world_builder/build_greenwood.py && python3 tools/asset_validator/validate_greenwood.py
+godot --path . --rendering-driver opengl3 res://tests/capture/capture_greenwood.tscn -- /tmp/gv   # screenshots + runtime collision/depth checks
+godot --path . res://tests/perf/perf_greenwood.tscn
+```
+Last run: validator 0 errors (1575/1575 reachable, 21/21 targets); `test_greenwood_village` 9/9; capture: 0 frames inside blocked cells, depth/fade/bridge/river checks as in docs/greenwood/MAP_COLLISION_GUIDE.md.
+
+Manual checklist for the owner:
+1. Start → the Novice appears on the south side of the square, camera follows.
+2. Walk around the square, into the well, into buildings, trees, the river → always stopped at the edge, never inside.
+3. Walk behind the blacksmith / a tree → it fades; walk in front → the character is drawn in front.
+4. Cross the stone bridge south; the river beside the deck is blocked.
+5. Press **G** → blocked cells, zones, footprints, NPC / slime spawn / disabled portal markers; press G again to hide.
+6. Talk to Old Bram and Sister Maren; walk to the South Entrance → Greenwood Outskirts → fight a slime → return.
+7. Report FPS (HUD) while walking in the square.

@@ -27,8 +27,8 @@ func _types(evs: Array, t: String) -> Array:
 
 
 func _go_to_outskirts(s: WorldSim) -> void:
-	s.cmd_move(Vector2(23.6, 12.0))
-	_run(s, 30.0, func() -> bool: return s.map.id == "map_greenwood_outskirts")
+	s.cmd_move(Vector2(23.5, 47.7))   # South Entrance prototype link (over the bridge)
+	_run(s, 60.0, func() -> bool: return s.map.id == "map_greenwood_outskirts")
 
 
 func _nearest_slime(s: WorldSim) -> SimEntity:
@@ -58,14 +58,16 @@ func test_new_character_starts_in_village_equipped() -> void:
 
 func test_click_move_paths_around_props_and_portal_changes_map() -> void:
 	var s := _sim()
-	var blocked_hits := 0
-	s.cmd_move(Vector2(17.0, 9.0))   # chapel (15..19, 3..7) and well are in the way-ish
-	var evs := _run(s, 20.0, func() -> bool:
+	var hits := {"blocked": 0, "samples": 0}   # dict: lambdas capture locals by value
+	s.cmd_move(Vector2(17.0, 9.5))   # blacksmith (13..20, 12..17) and its fence-line are in the way
+	var evs := _run(s, 30.0, func() -> bool:
+		hits.samples += 1
 		if not s.map.nav.is_walkable_circle(s.player.pos, s.player.radius - 0.01):
-			blocked_hits += 1
+			hits.blocked += 1
 		return s.player.intent == "")
-	eq(blocked_hits, 0, "never inside a blocked cell")
-	near(s.player.pos.distance_to(Vector2(17.0, 9.0)), 0.0, 0.15, "arrived at click point")
+	check(int(hits.samples) > 30, "position sampled while walking (%d)" % int(hits.samples))
+	eq(int(hits.blocked), 0, "never inside a blocked cell")
+	near(s.player.pos.distance_to(Vector2(17.0, 9.5)), 0.0, 0.15, "arrived at click point")
 	_go_to_outskirts(s)
 	eq(s.map.id, "map_greenwood_outskirts", "portal took us to the field")
 	near(s.player.pos.distance_to(s.map.spawn_point("from_village")), 0.0, 0.01, "arrived at from_village spawn")
@@ -78,11 +80,11 @@ func test_click_move_paths_around_props_and_portal_changes_map() -> void:
 
 func test_keyboard_movement_blocked_by_prop() -> void:
 	var s := _sim()
-	# Well occupies cell (11, 9). Walk north into it from (11.5, 11.5).
-	s.player.pos = Vector2(11.5, 11.0)
+	# Village well footprint covers cells (23..24, 21..22). Walk north into it.
+	s.player.pos = Vector2(23.5, 24.5)
 	s.cmd_set_input(Vector2(0, -1))
 	_run(s, 3.0, func() -> bool: return false)
-	check(s.player.pos.y >= 10.0 + s.player.radius - 0.01, "stopped at the well: y=%.3f" % s.player.pos.y)
+	check(s.player.pos.y >= 23.0 + s.player.radius - 0.01, "stopped at the well: y=%.3f" % s.player.pos.y)
 	s.cmd_set_input(Vector2.ZERO)
 
 

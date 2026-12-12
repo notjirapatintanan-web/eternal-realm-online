@@ -1,0 +1,178 @@
+{
+ "errors": [],
+ "warnings": [],
+ "walkable_cells": 1575,
+ "reachable_cells": 1575,
+ "targets": [
+  {
+   "target": "npc village_elder",
+   "tile": [
+    21,
+    19
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc blacksmith",
+   "tile": [
+    16,
+    17
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc general_merchant",
+   "tile": [
+    41,
+    21
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc potion_merchant",
+   "tile": [
+    31,
+    17
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc warehouse_keeper",
+   "tile": [
+    16,
+    31
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc class_trainer",
+   "tile": [
+    16,
+    7
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc innkeeper",
+   "tile": [
+    31,
+    31
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc village_guard",
+   "tile": [
+    24,
+    3
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc teleport_master",
+   "tile": [
+    35,
+    42
+   ],
+   "reachable": true
+  },
+  {
+   "target": "npc adventurer_guild_officer",
+   "tile": [
+    27,
+    19
+   ],
+   "reachable": true
+  },
+  {
+   "target": "monster spawn corrupted_slime",
+   "tile": [
+    8,
+    43
+   ],
+   "reachable": true
+  },
+  {
+   "target": "monster spawn corrupted_slime",
+   "tile": [
+    12,
+    44
+   ],
+   "reachable": true
+  },
+  {
+   "target": "monster spawn corrupted_slime",
+   "tile": [
+    16,
+    43
+   ],
+   "reachable": true
+  },
+  {
+   "target": "portal marker mystic_forest",
+   "tile": [
+    35,
+    44
+   ],
+   "reachable": true
+  },
+  {
+   "target": "portal marker forgotten_mine",
+   "tile": [
+    24,
+    1
+   ],
+   "reachable": true
+  },
+  {
+   "target": "north gate",
+   "tile": [
+    22,
+    0
+   ],
+   "reachable": true
+  },
+  {
+   "target": "south gate",
+   "tile": [
+    22,
+    47
+   ],
+   "reachable": true
+  },
+  {
+   "target": "bridge north",
+   "tile": [
+    23,
+    35
+   ],
+   "reachable": true
+  },
+  {
+   "target": "bridge south",
+   "tile": [
+    24,
+    39
+   ],
+   "reachable": true
+  },
+  {
+   "target": "legacy link portal",
+   "tile": [
+    23,
+    47
+   ],
+   "reachable": true
+  },
+  {
+   "target": "training ground centre",
+   "tile": [
+    12,
+    43
+   ],
+   "reachable": true
+  }
+ ],
+ "assets_checked": 54,
+ "tiles_checked": 62
+}

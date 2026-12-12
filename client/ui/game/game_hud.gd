@@ -777,9 +777,14 @@ class GameWindow extends PanelContainer:
 
 ## Map overview drawn from the navigation grid (no art needed).
 class Minimap extends Control:
+	## Static layer (terrain, blocked cells, portals) is baked into one ArrayMesh
+	## on rebuild -> one draw call, whatever the map size (48x48 Greenwood had
+	## ~750 polygons = ~750 draw calls per frame before).
+	const TERRAIN_COLORS := {"g": Color("3f4c30"), "c": Color("7a6d5c"), "d": Color("6e5a42"), "w": Color("2f5566"), "b": Color("8a7a5e")}
 	var sim: WorldSim
 	var _scale := 1.0
 	var _origin := Vector2.ZERO
+	var _mesh: ArrayMesh
 
 	func _init() -> void:
 		custom_minimum_size = Vector2(200, 150)
@@ -795,28 +800,49 @@ class Minimap extends Control:
 			r = r.expand(p)
 		_scale = minf(custom_minimum_size.x / r.size.x, custom_minimum_size.y / r.size.y) * 0.95
 		_origin = -r.position * _scale + (custom_minimum_size - r.size * _scale) * 0.5
+		_bake()
 		queue_redraw()
 
 	func _to_mm(world: Vector2) -> Vector2:
 		return GameData.iso.world_to_screen(world) * _scale + _origin
 
-	func _cell(c: Vector2, col: Color) -> void:
-		draw_colored_polygon(PackedVector2Array([_to_mm(c), _to_mm(c + Vector2(1, 0)), _to_mm(c + Vector2(1, 1)), _to_mm(c + Vector2(0, 1))]), col)
-
-	func _draw() -> void:
-		if sim == null:
-			return
+	func _bake() -> void:
 		var m := sim.map
-		draw_colored_polygon(PackedVector2Array([_to_mm(Vector2.ZERO), _to_mm(Vector2(m.width, 0)), _to_mm(Vector2(m.width, m.height)), _to_mm(Vector2(0, m.height))]), Color("2f3a24"))
+		var verts := PackedVector2Array()
+		var cols := PackedColorArray()
+		var add_cell := func(c: Vector2, col: Color) -> void:
+			var a := _to_mm(c)
+			var b := _to_mm(c + Vector2(1, 0))
+			var cc := _to_mm(c + Vector2(1, 1))
+			var d := _to_mm(c + Vector2(0, 1))
+			verts.append_array(PackedVector2Array([a, b, cc, a, cc, d]))
+			for i in 6:
+				cols.append(col)
+		var rows: Array = m.raw.get("terrain_rows", [])
 		for y in m.height:
+			var row := str(rows[y]) if y < rows.size() else ""
 			for x in m.width:
+				var col: Color = TERRAIN_COLORS.get(row[x], Color("2f3a24")) if x < row.length() else Color("2f3a24")
 				if m.nav.blocked[y * m.width + x] == 1:
-					_cell(Vector2(x, y), Color("6a5a46"))
+					col = Color("6a5a46") if not (x < row.length() and row[x] == "w") else col.darkened(0.2)
+				add_cell.call(Vector2(x, y), col)
 		for p in m.portals:
 			var rr: Rect2 = p.rect
 			for y in range(int(rr.position.y), int(rr.end.y)):
 				for x in range(int(rr.position.x), int(rr.end.x)):
-					_cell(Vector2(x, y), Color(0.55, 0.75, 1.0, 0.8))
+					add_cell.call(Vector2(x, y), Color(0.55, 0.75, 1.0, 0.8))
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		arrays[Mesh.ARRAY_COLOR] = cols
+		_mesh = ArrayMesh.new()
+		_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+
+	func _draw() -> void:
+		if sim == null:
+			return
+		if _mesh != null:
+			draw_mesh(_mesh, null)
 		for e: SimEntity in sim.entities.values():
 			if e.kind == SimEntity.MONSTER and e.alive:
 				draw_circle(_to_mm(e.pos), 2.0, Color("d0504a"))

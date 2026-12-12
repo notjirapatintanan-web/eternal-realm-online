@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "notes": "Terrain letter -> runtime ground tiles (ids from the G01 atlas). Variants are picked by a stable hash of the cell so the map is identical on every build/client. 'rows' rules override by y (river banks). Missing tile types are listed in docs/MISSING_ASSETS.md.",
+ "seed": 4801,
+ "terrain": {
+  "g": {
+   "variants": [
+    [
+     "gv_tile_grass_01",
+     5
+    ],
+    [
+     "gv_tile_grass_02",
+     5
+    ],
+    [
+     "gv_tile_grass_03",
+     4
+    ],
+    [
+     "gv_tile_grass_04",
+     4
+    ],
+    [
+     "gv_tile_grass_05",
+     4
+    ],
+    [
+     "gv_tile_grass_flowers_01",
+     1
+    ],
+    [
+     "gv_tile_grass_flowers_02",
+     1
+    ],
+    [
+     "gv_tile_grass_stones_01",
+     1
+    ]
+   ]
+  },
+  "c": {
+   "variants": [
+    [
+     "gv_tile_cobble_01",
+     4
+    ],
+    [
+     "gv_tile_cobble_02",
+     4
+    ],
+    [
+     "gv_tile_cobble_03",
+     3
+    ]
+   ]
+  },
+  "d": {
+   "variants": [
+    [
+     "gv_tile_dirt_01",
+     1
+    ]
+   ]
+  },
+  "w": {
+   "variants": [
+    [
+     "gv_tile_riverbank_05",
+     1
+    ],
+    [
+     "gv_tile_water_rocks_01",
+     1
+    ]
+   ],
+   "rows": {
+    "35": [
+     [
+      "gv_tile_riverbank_01",
+      1
+     ],
+     [
+      "gv_tile_riverbank_02",
+      1
+     ]
+    ]
+   },
+   "note": "No seamless open-water tile and no south-bank tile exist in 03_Ground_Tileset.png: interior river rows use the most water-heavy bank tiles (Prototype). See docs/MISSING_ASSETS.md W1-W3."
+  },
+  "b": {
+   "same_as": "w"
+  }
+ }
+}
