@@ -1,0 +1,110 @@
+{
+ "pack": "Eternal_Realm_Male_Novice_Walk_7_Directions_V2",
+ "animations": {
+  "walk": {
+   "se_reference_height": 477.0,
+   "median_scale": 0.986,
+   "directions": {
+    "N": {
+     "frames": 8,
+     "target": 8,
+     "pivot": [
+      256,
+      490
+     ],
+     "pivot_source": "pack [256, 490] (measured 258,493 within 6 px)",
+     "scale_correction": 0.998,
+     "height_px": [
+      463,
+      478
+     ]
+    },
+    "NE": {
+     "frames": 8,
+     "target": 8,
+     "pivot": [
+      256,
+      490
+     ],
+     "pivot_source": "pack [256, 490] (measured 256,492 within 6 px)",
+     "scale_correction": 0.984,
+     "height_px": [
+      457,
+      485
+     ]
+    },
+    "E": {
+     "frames": 8,
+     "target": 8,
+     "pivot": [
+      256,
+      490
+     ],
+     "pivot_source": "pack [256, 490] (measured 255,494 within 6 px)",
+     "scale_correction": 1.0,
+     "height_px": [
+      455,
+      477
+     ]
+    },
+    "S": {
+     "frames": 8,
+     "target": 8,
+     "pivot": [
+      256,
+      490
+     ],
+     "pivot_source": "pack [256, 490] (measured 256,494 within 6 px)",
+     "scale_correction": 0.973,
+     "height_px": [
+      463,
+      490
+     ]
+    },
+    "SW": {
+     "frames": 8,
+     "target": 8,
+     "pivot": [
+      256,
+      490
+     ],
+     "pivot_source": "pack [256, 490] (measured 258,494 within 6 px)",
+     "scale_correction": 0.968,
+     "height_px": [
+      463,
+      493
+     ]
+    },
+    "W": {
+     "frames": 8,
+     "target": 8,
+     "pivot": [
+      256,
+      490
+     ],
+     "pivot_source": "pack [256, 490] (measured 259,494 within 6 px)",
+     "scale_correction": 0.998,
+     "height_px": [
+      455,
+      478
+     ]
+    },
+    "NW": {
+     "frames": 8,
+     "target": 8,
+     "pivot": [
+      256,
+      490
+     ],
+     "pivot_source": "pack [256, 490] (measured 258,493 within 6 px)",
+     "scale_correction": 0.986,
+     "height_px": [
+      452,
+      484
+     ]
+    }
+   }
+  }
+ },
+ "not_imported": {}
+}

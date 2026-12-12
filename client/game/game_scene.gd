@@ -355,6 +355,7 @@ func _process(delta: float) -> void:
 		else:
 			miss_text = "MISSING ASSET: " + rr.missing_reason
 	hud.set_missing_asset(miss_text)
+	hud.set_anim_debug(anim_debug_text(miss_text) if debug_overlay else "")
 	hud.update_frame()
 	_autosave_t += delta
 	if _autosave_t >= _autosave_interval and not online:
@@ -604,6 +605,32 @@ func _apply_camera_bounds() -> void:
 func _apply_effects() -> void:
 	effects.setup(sim.map, env_props, camera)
 	hud.set_display_settings(UserSettings.effects_quality, effects.preset_id)
+
+
+## The animation debug panel (G key, pack START_CLAUDE_TH step 6): what the
+## state machine asked for and what the renderer shows, so system behaviour can
+## be checked separately from art completeness.
+func anim_debug_text(miss_text: String = "") -> String:
+	var rr := player_view.renderer
+	var fsm := player_view.fsm
+	var pe: SimEntity = sim.player if sim != null else null
+	var status := "-"
+	var pv := Vector2.ZERO
+	var sc := 1.0
+	if rr.manifest != null and rr.manifest.has_direction(rr.shown_anim, rr.shown_dir):
+		status = str(rr.manifest.direction_data(rr.shown_anim, rr.shown_dir).get("status", "?"))
+		pv = rr.manifest.pivot(rr.shown_anim, rr.shown_dir)
+		sc = rr.manifest.scale_correction(rr.shown_anim, rr.shown_dir)
+	var lines := PackedStringArray([
+		"ANIMATION DEBUG (G)",
+		"state: %s   locomotion: %s" % [fsm.current_state, fsm.locomotion_state],
+		"facing: %s%s   move: %s" % [fsm.facing, "  (locked)" if fsm.is_facing_locked() else "", "%.2f" % pe.velocity.length() if pe != null else "-"],
+		"requested: %s_%s" % [rr.requested_state, rr.requested_dir],
+		"shown: %s   frame %d/%d   x%.2f" % [rr.current_key(), rr.sprite.frame + 1, rr.frame_count(), rr.sprite.speed_scale],
+		"art: %s   pivot (%d,%d)   scale %.3f" % [status, int(pv.x), int(pv.y), sc],
+		"missing: %s" % (miss_text if not miss_text.is_empty() else "-"),
+	])
+	return "\n".join(lines)
 
 
 func _toggle_debug() -> void:

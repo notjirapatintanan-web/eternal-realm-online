@@ -70,7 +70,7 @@ func test_se_route_walk_and_return_to_idle() -> void:
 			if last >= 0 and f < last:
 				wraps += 1
 			last = f
-			offsets_ok = offsets_ok and r.sprite.offset == -Vector2(266, 488)
+			offsets_ok = offsets_ok and (r.sprite.offset * r.tex_ratio).is_equal_approx(-Vector2(266, 488))
 			if s.player.mover.velocity.length() > s.player.mover.walk_speed * 0.98:
 				speeds.append(s.player.velocity.length())
 		max_dev = maxf(max_dev, absf(_world(s).y - start.y))
@@ -91,7 +91,7 @@ func test_se_route_walk_and_return_to_idle() -> void:
 	near(avg, float(GameData.movement.walk_speed), 2.0, "cruise screen speed px/s")
 	check(steps[0] >= 2, "footstep events fired (%d)" % steps[0])
 	eq(r.current_key(), "idle_SE", "idle SE after arrival")
-	eq(r.sprite.offset, -Vector2(256, 490), "idle pivot restored")
+	eq(r.sprite.offset * r.tex_ratio, -Vector2(256, 490), "idle pivot restored")
 	s.queue_free()
 
 
@@ -153,6 +153,14 @@ func test_missing_direction_never_mirrored() -> void:
 	await wait_seconds(0.4)
 	var r: CharacterRenderer = s.player.renderer
 	eq(s.player.fsm.facing, "N", "facing N")
+	# Walk V2 delivered N: real frames, never mirrored, nothing missing.
+	eq(r.current_key(), "walk_N", "walk N shows its own frames")
+	check(not r.is_missing, "walk N not missing")
+	check(not r.sprite.flip_h and not r.sprite.flip_v and r.sprite.scale.x > 0.0, "not mirrored")
+	# The missing-direction path, on a manifest without walk N.
+	r.setup(novice_manifest_without({"walk": ["N"]}), GameData.animation_states)
+	s.player.move_to_screen(iso.world_to_screen(Vector2(0.5, 0.5)))
+	await wait_seconds(0.4)
 	check(r.is_missing, "flagged missing")
 	eq(r.current_key(), "still_N", "shows the N placeholder still (owner-approved), never a mirrored frame")
 	check(not r.sprite.flip_h and not r.sprite.flip_v and r.sprite.scale.x > 0.0, "not mirrored")

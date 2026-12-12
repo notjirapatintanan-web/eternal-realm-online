@@ -11,12 +11,15 @@ func _studio() -> Node:
 func test_validation_matrix() -> void:
 	var s = _studio()
 	var r: Dictionary = s.validate(s.manifest)
-	eq(r.delivered, 6, "idle, walk, run, attack_normal, hit, death SE delivered")
-	eq(r.frames, 46, "46 frames (6+8+8+10+4+10)")
-	for k in ["idle/SE", "walk/SE", "run/SE", "attack_normal/SE", "hit/SE", "death/SE"]:
+	# SE sets + 7-direction draft pack (idle/run/attack/hit) + Walk V2; death SE only.
+	eq(r.delivered, 41, "5 animations x 8 directions + death SE")
+	eq(r.frames, 277, "277 frames (idle 48, walk 64, run 50, attack 73, hit 32, death 10)")
+	for k in ["idle/SE", "walk/SE", "run/SE", "attack_normal/SE", "hit/SE", "death/SE", "walk/N", "idle/W", "hit/NE"]:
 		eq(r.cells[k].state, "ok", k)
-	eq(r.cells["run/N"].state, "missing")
-	eq(r.cells["walk/N"].state, "missing")
+	eq(r.cells["run/N"].state, "count", "run N: 6 of 8 target frames (draft)")
+	eq(r.cells["attack_normal/W"].state, "count", "attack W: 9 of 10 target frames (draft)")
+	check(r.cells["walk/N"].draft and not r.cells["walk/SE"].draft, "draft flag per cell")
+	eq(r.cells["death/N"].state, "missing")
 	check(r.errors.is_empty(), "no errors: %s" % str(r.errors))
 	check(str(r.warnings).contains("1-bit alpha"), "1-bit alpha warning surfaced")
 	s.free()

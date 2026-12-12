@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.3] - 2026-12-12
+### Added — Male Novice in 8 directions (owner packs, draft status)
+- **7-direction draft pack** (`Eternal_Realm_Novice_7_Direction_Animation_Draft_V1`): idle 6, run 6, attack 9, hit 4 frames for N, NE, E, S, SW, W, NW (real delivered counts, no frame duplicated). Imported byte-for-byte by `tools/assets/import_novice_direction_pack.py` as manifest status `draft`; per-direction pivot (median torso axis + ground line) and `scale_correction` (the drafts are drawn 12–16 % smaller than SE; matched to the tallest SE frame of the same animation, clamped ±6 % of the animation median). Death is **not** in the pack as frames (source sheet only) → SE death for every direction, still listed as missing.
+- **Walk V2** (`Eternal_Realm_Male_Novice_Walk_7_Directions_V2`): 8 frames for each of the 7 directions (56 unique frames), replaces the 7-frame draft walk; pivot (256, 490) from the pack (measured within 6 px); scale 0.97–1.00 (already matches SE). Walk is now complete in 8 directions (64 frames, SE unchanged).
+- Pack documents, source sheets and previews archived in `assets/characters/novice_male/_source/<pack>/` with the zip sha256 (zips not committed: GitHub file limit / duplicates).
+- **Animation debug panel** (G key, left of the screen): state, locomotion, facing (+ lock), requested and shown animation key, frame n/N, playback speed, art status (draft / prototype), pivot, scale, missing asset.
+- Character Preview Studio marks draft cells with `d`; size checks use the delivered master, not the runtime copy.
+- Tests: `test_player_facing_8dir` (+3: every direction walks with its own frames, stops on the idle of that direction and never restarts mid-cycle; run + attack in 8 directions in the real game; per-direction size vs SE and feet on the pivot line), updated manifest / renderer / studio / scene tests. Capture `tests/capture/capture_8dir_actions.tscn`.
+### Fixed
+- **Attack / hit playback length used the first direction listed in the manifest** (was always SE; would have been N with the new packs) — it now uses the direction actually shown, so the 9-frame draft swings and the 10-frame SE swing both fit the simulation's attack time.
+- Alpha-quality check (1-bit edges) and frame-size validation now read the delivered master, not the resampled runtime copy (`FrameLoader.master_image`, `source_size`, `source_alpha` in `data/animation/frame_trim.json`).
+### Changed
+- Male Novice frames use trimmed **384 px runtime copies** (`tools/assets/trim_runtime_frames.py`; masters untouched and excluded from the web export). Without this the 277 frames would need ≈390 MB of texture memory; measured in Greenwood (llvmpipe): **113 → 155 MB**. `index.pck` 25.8 → 47.2 MB (lossless, quality first).
+- The direction stills (0.7.2) are no longer shown for idle/walk/run/attack/hit; they remain the fallback if a direction is removed.
+
 ## [0.7.2] - 2026-12-12
 ### Added (owner approval: use the 8-direction draft for now)
 - **Placeholder stills for the 7 missing directions** of the Male Novice (N, NE, E, S, SW, W, NW), cut from the owner's `reference/novice_male_8dir_turnaround_draft.webp` (already transparent) by `tools/assets/make_direction_stills.py`: crop, scale to the idle SE height (474 px), ground pivot (256, 490); 512×512 PNG in `assets/characters/novice_male/still/`. The draft file is untouched. Manifest animation `still` with `"placeholder": true`.

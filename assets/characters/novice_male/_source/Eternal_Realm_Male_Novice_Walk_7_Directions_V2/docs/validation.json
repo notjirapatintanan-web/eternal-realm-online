@@ -1,0 +1,908 @@
+{
+  "frame_count": 56,
+  "directions": {
+    "N": {
+      "frame_count": 8,
+      "source_scale": 3.163265306122449,
+      "source_frames": [
+        {
+          "source_bbox": [
+            58,
+            13,
+            85,
+            147
+          ],
+          "runtime_alpha_bbox": [
+            139,
+            19,
+            411,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            185,
+            12,
+            71,
+            149
+          ],
+          "runtime_alpha_bbox": [
+            145,
+            16,
+            373,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            315,
+            13,
+            64,
+            148
+          ],
+          "runtime_alpha_bbox": [
+            155,
+            16,
+            364,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            438,
+            10,
+            69,
+            150
+          ],
+          "runtime_alpha_bbox": [
+            148,
+            9,
+            369,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            58,
+            170,
+            81,
+            145
+          ],
+          "runtime_alpha_bbox": [
+            139,
+            28,
+            405,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            185,
+            170,
+            67,
+            146
+          ],
+          "runtime_alpha_bbox": [
+            148,
+            25,
+            366,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            313,
+            170,
+            65,
+            146
+          ],
+          "runtime_alpha_bbox": [
+            152,
+            25,
+            364,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            442,
+            170,
+            66,
+            147
+          ],
+          "runtime_alpha_bbox": [
+            155,
+            22,
+            367,
+            493
+          ],
+          "touches_canvas_edge": false
+        }
+      ],
+      "gif_frames": 8
+    },
+    "NE": {
+      "frame_count": 8,
+      "source_scale": 3.3333333333333335,
+      "source_frames": [
+        {
+          "source_bbox": [
+            564,
+            15,
+            86,
+            139
+          ],
+          "runtime_alpha_bbox": [
+            133,
+            20,
+            426,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            688,
+            17,
+            88,
+            136
+          ],
+          "runtime_alpha_bbox": [
+            129,
+            33,
+            429,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            815,
+            15,
+            80,
+            138
+          ],
+          "runtime_alpha_bbox": [
+            136,
+            27,
+            413,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            934,
+            12,
+            77,
+            140
+          ],
+          "runtime_alpha_bbox": [
+            129,
+            17,
+            392,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            561,
+            173,
+            91,
+            142
+          ],
+          "runtime_alpha_bbox": [
+            119,
+            13,
+            422,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            688,
+            174,
+            84,
+            144
+          ],
+          "runtime_alpha_bbox": [
+            133,
+            3,
+            420,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            813,
+            174,
+            79,
+            138
+          ],
+          "runtime_alpha_bbox": [
+            133,
+            23,
+            400,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            934,
+            171,
+            79,
+            142
+          ],
+          "runtime_alpha_bbox": [
+            129,
+            13,
+            399,
+            493
+          ],
+          "touches_canvas_edge": false
+        }
+      ],
+      "gif_frames": 8
+    },
+    "E": {
+      "frame_count": 8,
+      "source_scale": 3.3096085409252667,
+      "source_frames": [
+        {
+          "source_bbox": [
+            1061,
+            15,
+            106,
+            142
+          ],
+          "runtime_alpha_bbox": [
+            110,
+            17,
+            467,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1194,
+            18,
+            98,
+            141
+          ],
+          "runtime_alpha_bbox": [
+            120,
+            20,
+            448,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1320,
+            19,
+            91,
+            136
+          ],
+          "runtime_alpha_bbox": [
+            129,
+            37,
+            437,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1438,
+            14,
+            93,
+            141
+          ],
+          "runtime_alpha_bbox": [
+            110,
+            17,
+            428,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1066,
+            172,
+            90,
+            142
+          ],
+          "runtime_alpha_bbox": [
+            137,
+            13,
+            441,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1190,
+            177,
+            91,
+            136
+          ],
+          "runtime_alpha_bbox": [
+            120,
+            37,
+            428,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1317,
+            176,
+            87,
+            136
+          ],
+          "runtime_alpha_bbox": [
+            134,
+            33,
+            425,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1443,
+            172,
+            72,
+            140
+          ],
+          "runtime_alpha_bbox": [
+            127,
+            20,
+            372,
+            493
+          ],
+          "touches_canvas_edge": false
+        }
+      ],
+      "gif_frames": 8
+    },
+    "S": {
+      "frame_count": 8,
+      "source_scale": 3.2862190812720846,
+      "source_frames": [
+        {
+          "source_bbox": [
+            41,
+            358,
+            90,
+            146
+          ],
+          "runtime_alpha_bbox": [
+            82,
+            7,
+            384,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            174,
+            362,
+            77,
+            139
+          ],
+          "runtime_alpha_bbox": [
+            128,
+            27,
+            384,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            298,
+            360,
+            72,
+            141
+          ],
+          "runtime_alpha_bbox": [
+            138,
+            23,
+            378,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            414,
+            360,
+            77,
+            140
+          ],
+          "runtime_alpha_bbox": [
+            121,
+            23,
+            381,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            41,
+            518,
+            85,
+            146
+          ],
+          "runtime_alpha_bbox": [
+            92,
+            4,
+            375,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            175,
+            516,
+            72,
+            142
+          ],
+          "runtime_alpha_bbox": [
+            131,
+            20,
+            371,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            297,
+            521,
+            73,
+            141
+          ],
+          "runtime_alpha_bbox": [
+            131,
+            20,
+            371,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            413,
+            514,
+            75,
+            142
+          ],
+          "runtime_alpha_bbox": [
+            118,
+            17,
+            371,
+            494
+          ],
+          "touches_canvas_edge": false
+        }
+      ],
+      "gif_frames": 8
+    },
+    "SW": {
+      "frame_count": 8,
+      "source_scale": 3.4444444444444446,
+      "source_frames": [
+        {
+          "source_bbox": [
+            555,
+            364,
+            93,
+            140
+          ],
+          "runtime_alpha_bbox": [
+            49,
+            1,
+            376,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            676,
+            364,
+            89,
+            133
+          ],
+          "runtime_alpha_bbox": [
+            67,
+            28,
+            380,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            796,
+            363,
+            83,
+            134
+          ],
+          "runtime_alpha_bbox": [
+            77,
+            25,
+            370,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            913,
+            363,
+            85,
+            134
+          ],
+          "runtime_alpha_bbox": [
+            80,
+            22,
+            380,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            554,
+            521,
+            92,
+            136
+          ],
+          "runtime_alpha_bbox": [
+            60,
+            15,
+            377,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            675,
+            517,
+            90,
+            138
+          ],
+          "runtime_alpha_bbox": [
+            80,
+            8,
+            393,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            792,
+            524,
+            92,
+            132
+          ],
+          "runtime_alpha_bbox": [
+            80,
+            28,
+            400,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            912,
+            516,
+            84,
+            140
+          ],
+          "runtime_alpha_bbox": [
+            98,
+            4,
+            394,
+            493
+          ],
+          "touches_canvas_edge": false
+        }
+      ],
+      "gif_frames": 8
+    },
+    "W": {
+      "frame_count": 8,
+      "source_scale": 3.4444444444444446,
+      "source_frames": [
+        {
+          "source_bbox": [
+            1051,
+            364,
+            100,
+            135
+          ],
+          "runtime_alpha_bbox": [
+            36,
+            22,
+            387,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1179,
+            365,
+            103,
+            136
+          ],
+          "runtime_alpha_bbox": [
+            53,
+            18,
+            411,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1304,
+            368,
+            98,
+            133
+          ],
+          "runtime_alpha_bbox": [
+            60,
+            25,
+            401,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1427,
+            368,
+            93,
+            131
+          ],
+          "runtime_alpha_bbox": [
+            60,
+            32,
+            387,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1055,
+            522,
+            102,
+            136
+          ],
+          "runtime_alpha_bbox": [
+            53,
+            15,
+            411,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1184,
+            523,
+            97,
+            135
+          ],
+          "runtime_alpha_bbox": [
+            60,
+            22,
+            401,
+            494
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1304,
+            525,
+            101,
+            132
+          ],
+          "runtime_alpha_bbox": [
+            63,
+            28,
+            414,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            1427,
+            521,
+            93,
+            137
+          ],
+          "runtime_alpha_bbox": [
+            60,
+            15,
+            384,
+            494
+          ],
+          "touches_canvas_edge": false
+        }
+      ],
+      "gif_frames": 8
+    },
+    "NW": {
+      "frame_count": 8,
+      "source_scale": 3.3453237410071943,
+      "source_frames": [
+        {
+          "source_bbox": [
+            41,
+            712,
+            93,
+            139
+          ],
+          "runtime_alpha_bbox": [
+            79,
+            18,
+            397,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            173,
+            710,
+            85,
+            139
+          ],
+          "runtime_alpha_bbox": [
+            102,
+            18,
+            390,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            298,
+            707,
+            81,
+            139
+          ],
+          "runtime_alpha_bbox": [
+            112,
+            22,
+            393,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            418,
+            707,
+            84,
+            144
+          ],
+          "runtime_alpha_bbox": [
+            109,
+            2,
+            397,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            44,
+            866,
+            91,
+            140
+          ],
+          "runtime_alpha_bbox": [
+            92,
+            18,
+            406,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            172,
+            870,
+            92,
+            133
+          ],
+          "runtime_alpha_bbox": [
+            105,
+            38,
+            419,
+            490
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            296,
+            870,
+            87,
+            133
+          ],
+          "runtime_alpha_bbox": [
+            112,
+            38,
+            406,
+            493
+          ],
+          "touches_canvas_edge": false
+        },
+        {
+          "source_bbox": [
+            419,
+            867,
+            83,
+            135
+          ],
+          "runtime_alpha_bbox": [
+            109,
+            32,
+            393,
+            494
+          ],
+          "touches_canvas_edge": false
+        }
+      ],
+      "gif_frames": 8
+    }
+  },
+  "checks": {
+    "png_rgba": true,
+    "frame_dimensions": true,
+    "all_have_transparent_pixels": true,
+    "all_nonempty": true,
+    "unique_frame_hashes": true,
+    "engine_tested": false
+  },
+  "source_component_count": 56,
+  "known_limitations": [
+    "Gait and frame timing are approximate, not verified as a biomechanically correct walk cycle.",
+    "Native art height approximately 130–150 px; resampling does not add detail.",
+    "Appearance and angle can differ from the existing SE and idle sets."
+  ]
+}

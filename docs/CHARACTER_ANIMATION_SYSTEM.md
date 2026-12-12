@@ -25,8 +25,12 @@
 ## Manifest-driven parameters
 fps, loop, `hold_last_frame`, per-direction pivot, optional `frame_offsets` (per-frame px), optional `scale_correction` (for art drawn at another size), events `[{frame, type, data}]` (`footstep`, `attack_impact`). Spec targets: Idle 6, Walk 8, Run 8, Attack 10, Hit 4, Death 10 = 46/direction, 368 total.
 
-## Current asset status (2026-12-12)
-**SE only, all six core animations:** idle 6, walk 8 (first pack) + run 8, attack_normal 10, hit 4, death 10 (action pack v0.1) = 46 / 368 frames. Other directions render the SE frames with a visible MISSING ASSET warning (never mirrored). 8-direction animation is not complete.
+## Current asset status (2026-12-12, version 0.7.3)
+**8 directions for idle / walk / run / attack_normal / hit; death SE only.** SE = prototype set (46 frames, table below). N, NE, E, S, SW, W, NW = owner **draft** packs (status `draft` in the manifest): idle 6, walk 8 (Walk V2), run 6, attack 9, hit 4 per direction — real delivered counts, never padded. Total 277 / 368 frames. Death in the 7 other directions is missing (SE death shown, HUD notice). Details and quality notes: ASSET_REQUIREMENTS B, KNOWN_ISSUES D7–D12. **Not production art.**
+
+Draft directions: pivot = median torso axis + ground line (Walk V2: the pack's 256,490, measured within 6 px); `scale_correction` per direction (V1 drafts ≈1.07–1.20, Walk V2 0.97–1.00) so every direction matches the SE height. fps and loop are the SE values (the packs use the same). The `attack_impact` event is frame 5 (0-based) in every direction: frame 6 of 10 (SE) / of 9 (drafts) — the sword-forward frame in both.
+
+Runtime copies: the game loads 384 px trimmed copies of the 512 px masters (`data/animation/frame_trim.json`, `FrameLoader`); `sprite.offset × tex_ratio` = manifest pivot. Audits use `FrameLoader.master_image()`.
 
 | Anim | fps (ms/frame) | Loop | End | Pivot (SE) | Corrections in manifest |
 |---|---|---|---|---|---|
@@ -40,6 +44,8 @@ fps, loop, `hold_last_frame`, per-direction pivot, optional `frame_offsets` (per
 ## Runtime rules (game scene, `WorldViews.PlayerView`)
 - **Facing (8 directions, screen space):** the simulation sets facing from the real movement on the ground (`Direction8.from_world_vector`, 45° sectors on the ground plane, which map to N = up the monitor, SE = bottom-right…), for WASD, click-to-move and every path segment; pressing into a wall still turns toward the key; stopping keeps the last facing (idle never resets to SE); attacking faces the target (`from_world_vector(target - self)`), also behind. Online the server sends facing in every snapshot.
 - **Facing lock:** states with `lock_facing` (attack_normal/heavy/skill, dodge; monster attack) keep their direction for the whole swing; a facing asked for meanwhile is applied when the state ends. A new action aims at its own target (`set_facing(dir, true)`).
+- **Per-direction frames:** the state + direction key (`walk_NW`, `attack_normal_S` …) comes from the manifest; the renderer only restarts an animation when the key changes (state or direction), never every frame. One-shot actions are timed with the frame count of the direction shown (`PlayerView.action_length(state, dir)`), so a 9-frame draft swing and the 10-frame SE swing both fit the simulation's attack time.
+- **Debug panel (G key):** state, locomotion, facing (+ lock), requested and shown key, frame n/N, playback speed, art status, pivot, scale, missing asset.
 - **Missing directions:** `CharacterRenderer.resolve()` maps (state, direction) from the manifest. A direction that is not delivered shows the **placeholder still of that direction** (manifest animation `still`, from the owner's 8-direction draft) for states with `use_direction_still`; others (death) show the SE frames. Never mirrored. "PLACEHOLDER (still)" is drawn under the feet and the HUD names the missing animation. Without a still, a gold ground arrow shows the real facing.
 - **Run** loops while moving with Shift held; playback speed follows real ground speed (as walk).
 - **Attack** plays once, then returns to idle/walk. The simulation sends the swing length (`motion`, ≤ attack interval) and the frames are played at the speed that fits it, so the `attack_impact` frame lands on the moment the simulation resolves damage (`balance.combat.attack_hit_delay` 0.45 s of `attack_motion_time` 0.9 s, both compressed together when attack speed is faster). Damage is never decided by the animation.

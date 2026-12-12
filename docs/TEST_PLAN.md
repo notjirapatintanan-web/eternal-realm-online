@@ -180,3 +180,21 @@ Owner checklist: walk with W, A, S, D and diagonals → the gold arrow under the
 ## Placeholder direction stills (0.7.2, 2026-12-12)
 Automated: `test_player_facing_8dir` (8 tests / 126 checks: every direction shows its still in the real scene with the PH label and HUD notice; stills 512×512, transparent, feet on the pivot line; death never uses a still; without stills the SE fallback remains). Full suite 137 tests / 2752 checks / 0 failed; strict lint; web smoke 6/6, 0 console errors. Capture: `capture_facing.tscn` → docs/screenshots/novice_direction_stills.jpg.
 Owner checklist: walk in all 8 directions → the Novice faces the way he walks ("PLACEHOLDER (still)" under the feet except SE, which animates); stop → keeps facing; attack a slime on another side → he faces it; die → death animation (SE).
+
+## Male Novice 8 directions — draft pack + Walk V2 (0.7.3, 2026-12-12)
+**Run in this container (results are real):**
+- Unit/integration suite **139 tests / 4387 checks / 0 failed**; strict GDScript lint passed; secret check passed.
+- `test_player_facing_8dir` (10 tests): WASD 8 directions; click path turns per segment; attack turns to a target behind; **every direction walks with its own frames (walk_<DIR>), cycles ≥ 4 frames, never restarts mid-cycle, stops on idle_<DIR>, debug panel shows the key**; **run_<DIR> in all 8 directions; attack_normal_<DIR> toward a slime in all 8 directions, facing set before the swing, every frame of that direction shown (or cut by a hit only after the impact frame)**; per-direction height within 7 % of SE and feet on the pivot line; delivered counts (idle 6, walk 8, run 6/8, attack 9/10, hit 4; death SE only; no file listed twice; walk SE untouched).
+- Real game capture in Greenwood (`tests/capture/capture_8dir_actions.tscn`): 40 shots (idle / 2 walk frames / run / attack at the impact frame × 8 directions), all showing the requested key → `docs/screenshots/novice_8dir_idle_walk_run_attack.jpg`; debug panel → `docs/screenshots/novice_anim_debug_panel.jpg`.
+- Web export + Chromium smoke **6/6 PASS, 0 console errors**. `index.pck` 47.2 MB.
+- Perf (Xvfb llvmpipe, **not representative**): Greenwood texture memory 155 MB (was 113), walk avg 15.5 FPS on the software renderer.
+- **Not tested:** a person playing on real hardware (FPS, feel of the gait per direction, foot sliding per direction — KNOWN_ISSUES D12).
+
+**Owner checklist (web link or START_WINDOWS.bat):**
+1. Walk with WASD in all 8 directions (W = up = back to the camera, S = face, A/D = profile, diagonals): the character turns and animates every time; stopping keeps the direction.
+2. Click-to-move around a building: the character turns at each corner.
+3. Hold Shift: run in all 8 directions.
+4. Attack slimes in the Training Ground from every side (also behind you): the character turns to the slime before swinging.
+5. Press **G**: the panel on the left shows state / facing / animation / frame / art status. Press G again to hide it.
+6. Look for: size jumps when stopping or attacking, feet sliding, sword or pauldron switching sides (known: Walk E pauldron, D11), the softer look of the draft frames when zoomed in (D10).
+7. Let a slime kill you facing N: SE death is shown (death in other directions is still missing — D9).

@@ -505,7 +505,7 @@ func validate(m: CharacterManifest) -> Dictionary:
 		for d in Direction8.ALL:
 			out.combos += 1
 			out.target_frames += target
-			var cell := {"state": "missing", "n": 0, "target": target}
+			var cell := {"state": "missing", "n": 0, "target": target, "draft": str(m.direction_data(a, d).get("status", "")) == "draft"}
 			if m.has_direction(a, d):
 				var paths := m.frame_paths(a, d)
 				var dd := m.direction_data(a, d)
@@ -525,8 +525,9 @@ func validate(m: CharacterManifest) -> Dictionary:
 						out.errors.append("%s/%s: cannot load %s" % [a, d, p.get_file()])
 						cell.state = "error"
 						continue
-					if Vector2i(t.get_size()) != fsize:
-						out.errors.append("%s/%s: %s is %dx%d, manifest says %dx%d" % [a, d, p.get_file(), t.get_width(), t.get_height(), fsize.x, fsize.y])
+					var src_size := FrameLoader.source_size(p)   # the delivered master, not the trimmed runtime copy
+					if src_size != fsize:
+						out.errors.append("%s/%s: %s is %dx%d, manifest says %dx%d" % [a, d, p.get_file(), src_size.x, src_size.y, fsize.x, fsize.y])
 						cell.state = "error"
 					if FrameLoader.alpha_mode(p) == Image.ALPHA_BIT:
 						bit += 1
@@ -563,11 +564,11 @@ func _refresh_validation() -> void:
 				continue
 			var c: Dictionary = r.cells["%s/%s" % [a, d]]
 			match c.state:
-				"ok": t += "[cell][color=#7fb069]ok%d[/color] [/cell]" % c.n
-				"count": t += "[cell][color=#e0a040]%d/%d[/color] [/cell]" % [c.n, c.target]
+				"ok": t += "[cell][color=#7fb069]ok%d%s[/color] [/cell]" % [c.n, "d" if c.draft else ""]
+				"count": t += "[cell][color=#e0a040]%d/%d%s[/color] [/cell]" % [c.n, c.target, "d" if c.draft else ""]
 				"error": t += "[cell][color=#d0504a]X[/color] [/cell]"
 				_: t += "[cell][color=#5a5048]·[/color] [/cell]"
-	t += "[/table]\n[color=#7fb069]okn[/color] delivered  [color=#e0a040]n/t[/color] wrong count  [color=#d0504a]X[/color] error  [color=#5a5048]·[/color] missing  [color=#6fa8dc]PH[/color] placeholder still (not counted)\n\n"
+	t += "[/table]\n[color=#7fb069]okn[/color] delivered  [color=#e0a040]n/t[/color] wrong count  [color=#d0504a]X[/color] error  [color=#5a5048]·[/color] missing  [color=#6fa8dc]PH[/color] placeholder still (not counted)  d = draft pack (review required, not final art)\n\n"
 	if r.errors.is_empty() and r.warnings.is_empty():
 		t += "[color=#7fb069]No errors or warnings in delivered sets.[/color]\n"
 	for e in r.errors:

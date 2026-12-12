@@ -35,9 +35,9 @@ func test_every_new_frame_loads_at_512() -> void:
 		var n := 0
 		for p in m.frame_paths(anim, "SE"):
 			var t := FrameLoader.load_texture(p)
-			if t != null and t.get_size() == Vector2(512, 512):
+			if t != null and FrameLoader.source_size(p) == Vector2i(512, 512):
 				n += 1
-		eq(n, m.frame_count(anim, "SE"), "%s: all frames load as 512x512" % anim)
+		eq(n, m.frame_count(anim, "SE"), "%s: all frames load, 512x512 masters" % anim)
 		eq((m.frame_offsets(anim, "SE") as Array).size() in [0, m.frame_count(anim, "SE")], true, "%s: offsets cover every frame or none" % anim)
 
 
@@ -63,7 +63,7 @@ func test_feet_planted_after_corrections() -> void:
 		var worst := 0.0
 		var paths := m.frame_paths(anim, "SE")
 		for i in paths.size():
-			var img := FrameLoader.load_texture(paths[i]).get_image()
+			var img := FrameLoader.master_image(paths[i])
 			var ground_px := pv.y - (float(fo[i][1]) if i < fo.size() else 0.0)
 			worst = maxf(worst, absf(_ground_row(img) - ground_px))
 		check(worst <= 3.0, "%s: worst foot/ground gap %.0f px" % [anim, worst])
@@ -74,7 +74,7 @@ func test_scale_matches_idle_after_correction() -> void:
 	var m := _manifest()
 	var h := {}
 	for anim in ["idle", "attack_normal", "hit"]:
-		var img := FrameLoader.load_texture(m.frame_paths(anim, "SE")[0]).get_image()
+		var img := FrameLoader.master_image(m.frame_paths(anim, "SE")[0])
 		var used := img.get_used_rect()
 		h[anim] = used.size.y * m.scale_correction(anim, "SE")
 	for anim in ["attack_normal", "hit"]:

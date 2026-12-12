@@ -37,3 +37,21 @@ func wait_seconds(t: float) -> void:
 func wait_frames(n: int) -> void:
 	for i in n:
 		await tree().process_frame
+
+
+const NOVICE_MANIFEST := "res://assets/characters/novice_male/manifest.json"
+
+
+## The Novice manifest with some directions removed, e.g. {"walk": ["NW"]} -
+## for testing the missing-direction rules now that the real set is complete.
+## An empty list removes every direction except SE.
+static func novice_manifest_without(drop: Dictionary) -> CharacterManifest:
+	var raw := JsonUtil.read_dict(NOVICE_MANIFEST, [])
+	for a: String in drop:
+		var dirs: Dictionary = raw["animations"][a]["directions"]
+		var gone: Array = drop[a]
+		if gone.is_empty():
+			gone = dirs.keys().filter(func(k: String) -> bool: return k != "SE")
+		for d: String in gone:
+			dirs.erase(d)
+	return CharacterManifest.from_dict(raw, NOVICE_MANIFEST.get_base_dir())

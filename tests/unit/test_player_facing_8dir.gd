@@ -101,11 +101,13 @@ func test_attack_turns_to_target_behind() -> void:
 
 ## When the artist delivers a direction, adding it to manifest.json is enough:
 ## the renderer maps state + direction from the manifest (no code change).
-## Fixture only: the NW entry reuses SE file paths purely as test data.
+## Fixture: idle/walk NW removed from the manifest, then idle NW re-added
+## pointing at SE file paths purely as test data.
 func test_new_direction_in_manifest_is_used_without_code_change() -> void:
-	var path := "res://assets/characters/novice_male/manifest.json"
+	var path := NOVICE_MANIFEST
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var idle: Dictionary = raw.animations.idle
+	(raw.animations.walk.directions as Dictionary).erase("NW")
 	idle.directions["NW"] = (idle.directions["SE"] as Dictionary).duplicate(true)
 	var m := CharacterManifest.from_dict(raw, path.get_base_dir())
 	var r := CharacterRenderer.new()
@@ -120,11 +122,10 @@ func test_new_direction_in_manifest_is_used_without_code_change() -> void:
 	r.play("death", "NW")
 	eq(r.current_key(), "death_SE", "death never uses a standing still: SE death frames")
 	check(r.is_missing and not r.is_placeholder, "death flagged missing, not placeholder")
-	var raw2: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	(raw2.animations as Dictionary).erase("still")
+	(raw.animations as Dictionary).erase("still")
 	var r2 := CharacterRenderer.new()
 	tree().root.add_child(r2)
-	r2.setup(CharacterManifest.from_dict(raw2, path.get_base_dir()), GameData.animation_states)
+	r2.setup(CharacterManifest.from_dict(raw, path.get_base_dir()), GameData.animation_states)
 	r2.play("walk", "NW")
 	eq(r2.current_key(), "walk_SE", "without stills in the manifest -> SE frames (never mirrored)")
 	r2.queue_free()
@@ -135,34 +136,61 @@ func test_new_direction_in_manifest_is_used_without_code_change() -> void:
 	await wait_frames(1)
 
 
-## What exists today: only SE for every state (the reason the Novice looks the same way in game).
+## What exists (2026-12-12): idle/run/attack/hit = SE + 7-direction draft pack,
+## walk = SE + Walk V2 (8 frames each), death = SE only. Real counts, no padding.
 func test_delivered_directions_report() -> void:
-	var m := CharacterManifest.load_from_file("res://assets/characters/novice_male/manifest.json")
-	for a: String in ["idle", "walk", "run", "attack_normal", "hit", "death"]:
-		var dirs := m.directions_for(a)
-		eq(dirs, ["SE"] as Array[String], "%s directions delivered: %s" % [a, str(dirs)])
+	var m := CharacterManifest.load_from_file(NOVICE_MANIFEST)
+	var expect := {"idle": [6, 6], "walk": [8, 8], "run": [8, 6], "attack_normal": [10, 9], "hit": [4, 4]}
+	for a: String in expect:
+		eq(m.directions_for(a).size(), 8, "%s: 8 directions" % a)
+		for d: String in Direction8.ALL:
+			var want: int = expect[a][0] if d == "SE" else expect[a][1]
+			eq(m.frame_count(a, d), want, "%s %s frame count" % [a, d])
+			if d != "SE":
+				eq(str(m.direction_data(a, d).get("status", "")), "draft", "%s %s is marked draft" % [a, d])
+			# no frame file listed twice (frames are never duplicated to reach a count)
+			var seen := {}
+			for p in m.frame_paths(a, d):
+				check(not seen.has(p), "%s %s: %s listed once" % [a, d, p.get_file()])
+				seen[p] = true
+	eq(m.directions_for("death"), ["SE"] as Array[String], "death: SE only (7 directions missing)")
+	eq(str(m.direction_data("walk", "SE").get("status", "")), "prototype", "walk SE kept (the original set)")
+	eq(m.frame_paths("walk", "SE")[0].get_file(), "novice_male_walk_se_001.png", "walk SE frames untouched")
 
 
-func test_missing_direction_is_visible_in_game() -> void:
+## Every direction walks with its own frames (Walk V2), stops on the idle of
+## the last direction, and the animation is not restarted every frame.
+func test_every_direction_walks_with_its_own_frames_in_game() -> void:
 	var g := await _open()
-	var want := {"N": Vector2(0, -1), "NE": Vector2(1, -1), "E": Vector2(1, 0), "S": Vector2(0, 1),
-		"SW": Vector2(-1, 1), "W": Vector2(-1, 0), "NW": Vector2(-1, -1)}
-	for d: String in want:
+	g._toggle_debug()
+	for d: String in SCREEN_CASES:
 		g.sim.player.pos = Vector2(24.5, 34.5)
-		g.sim.cmd_set_input(g.iso.screen_to_world_vector(want[d]).normalized())
-		await wait_seconds(0.25)
-		eq(g.player_view.renderer.current_key(), "still_%s" % d, "walking %s shows the %s placeholder still" % [d, d])
-		eq(g.player_view.facing_hint, "", "no arrow needed: the still faces %s" % d)
-		check(g.player_view._still_shown, "PLACEHOLDER label on screen (%s)" % d)
-		check(g.hud._missing_label.text.contains(d), "HUD says still for %s: %s" % [d, g.hud._missing_label.text])
-	g.sim.cmd_set_input(g.iso.screen_to_world_vector(Vector2(1, 1)).normalized())
-	await wait_seconds(0.25)
-	eq(g.player_view.renderer.current_key(), "walk_SE", "SE uses the real walk frames")
-	g.sim.cmd_set_input(Vector2.ZERO)
-	await wait_seconds(0.25)
-	eq(g.player_view.renderer.current_key(), "idle_SE", "SE idle real frames")
-	check(not g.player_view._still_shown, "no placeholder label for SE")
-	eq(g.hud._missing_label.text, "", "no HUD warning for SE")
+		g.sim.cmd_set_input(g.iso.screen_to_world_vector(SCREEN_CASES[d]).normalized())
+		await wait_seconds(0.2)
+		eq(g.player_view.renderer.current_key(), "walk_%s" % d, "walking %s shows walk_%s" % [d, d])
+		check(not g.player_view.renderer.is_missing, "walk %s not missing" % d)
+		check(not g.player_view._still_shown, "no placeholder label walking %s" % d)
+		eq(g.hud._missing_label.text, "", "no HUD warning walking %s" % d)
+		var frames := {}
+		var restarts := 0
+		var last := -1
+		var until := Time.get_ticks_msec() + 900   # ~8 frames at 9.09 fps
+		while Time.get_ticks_msec() < until:
+			await tree().process_frame
+			g.sim.player.pos = Vector2(24.5, 34.5)   # keep walking in place, away from obstacles
+			var f: int = g.player_view.renderer.sprite.frame
+			if f < last and not (last == g.player_view.renderer.frame_count() - 1 and f == 0):
+				restarts += 1
+			frames[f] = true
+			last = f
+		check(frames.size() >= 4, "walk %s cycles through its frames (%d seen)" % [d, frames.size()])
+		eq(restarts, 0, "walk %s never restarts mid-cycle" % d)
+		var dbg: String = g.hud.anim_debug_text()
+		check(dbg.contains("walk_%s" % d) and dbg.contains("facing: %s" % d), "debug panel shows walk_%s: %s" % [d, dbg])
+		g.sim.cmd_set_input(Vector2.ZERO)
+		await wait_seconds(0.2)
+		eq(g.player_view.renderer.current_key(), "idle_%s" % d, "stopping keeps %s: idle_%s" % [d, d])
+		eq(g.sim.player.facing, d, "last facing remembered (%s)" % d)
 	await _close(g)
 
 
@@ -196,3 +224,91 @@ func test_pressing_into_a_wall_still_turns() -> void:
 	eq(g.sim.player.facing, "S", "turns to face the pressed direction even when blocked")
 	g.sim.cmd_set_input(Vector2.ZERO)
 	await _close(g)
+
+
+## Run and attack use their own frames in every direction in the real game;
+## the swing plays every frame of the direction shown, exactly once.
+func test_run_and_attack_in_every_direction_in_game() -> void:
+	var g := await _open()
+	var slime: SimEntity = null
+	for e: SimEntity in g.sim.entities.values():
+		if e.kind == SimEntity.MONSTER and e.alive:
+			slime = e
+			break
+	check(slime != null, "a training-ground slime exists in the village")
+	Input.action_press("run_modifier")   # the scene polls Shift every frame
+	for d: String in SCREEN_CASES:
+		g.sim.player.pos = Vector2(24.5, 34.5)
+		g.sim.cmd_set_input(g.iso.screen_to_world_vector(SCREEN_CASES[d]).normalized())
+		var until_run := Time.get_ticks_msec() + 250
+		while Time.get_ticks_msec() < until_run:
+			await tree().process_frame
+			g.sim.player.pos = Vector2(24.5, 34.5)   # run in place: no lamp post / wall slide changes the heading
+		eq(g.player_view.renderer.current_key(), "run_%s" % d, "running %s shows run_%s" % [d, d])
+		g.sim.cmd_set_input(Vector2.ZERO)
+		await wait_seconds(0.15)
+	Input.action_release("run_modifier")
+	var anchor := slime.pos   # inside the training ground (outside the safe zone)
+	for d: String in SCREEN_CASES:
+		g.sim.player.hp = g.sim.player.max_hp()
+		g.sim.player.pos = anchor
+		slime.alive = true
+		slime.hp = 999999
+		slime.pos = anchor + Direction8.to_world_vector(d) * 1.0
+		slime.home = slime.pos
+		var res: Dictionary = g.sim.cmd_attack(slime.id)
+		check(bool(res.get("ok", true)), "attack command accepted (%s): %s" % [d, str(res)])
+		var frames := {}
+		var seq: Array[String] = []
+		var started := false
+		var until := Time.get_ticks_msec() + 2500
+		while Time.get_ticks_msec() < until:
+			await tree().process_frame
+			var r := g.player_view.renderer
+			if r.shown_anim == "attack_normal":
+				if not started:
+					started = true
+					eq(r.current_key(), "attack_normal_%s" % d, "target %s: swing shown as attack_normal_%s" % [d, d])
+					eq(g.sim.player.facing, d, "turned to the target (%s) before the swing" % d)
+				frames[r.sprite.frame] = true
+				var tag := "%d@%.2f" % [r.sprite.frame, r.sprite.speed_scale]
+				if seq.is_empty() or seq.back() != tag:
+					seq.append(tag)
+			elif started:
+				seq.append("->" + r.current_key() + " " + g.player_view.fsm.current_state)
+				break
+		check(started, "attack %s started" % d)
+		var total := g.player_view.renderer.manifest.frame_count("attack_normal", d)
+		var impact := g.player_view.renderer.manifest.event_frame("attack_normal", "attack_impact")
+		if not seq.is_empty() and seq.back().contains("hit"):
+			# the slime struck back: a hit may cut the swing only after its impact frame (combat rule)
+			check(frames.size() > impact, "attack %s: impact frame shown before the hit reaction %s" % [d, str(seq)])
+		else:
+			eq(frames.size(), total, "attack %s: every frame of that direction shown once %s" % [d, str(seq)])
+		g.sim.cmd_stop()
+		await wait_seconds(0.2)
+	await _close(g)
+
+
+## On-screen size per direction stays close to the SE set (scale_correction).
+func test_every_direction_matches_se_size() -> void:
+	var m := CharacterManifest.load_from_file(NOVICE_MANIFEST)
+	for a: String in ["idle", "walk", "run", "attack_normal", "hit"]:
+		var ref := _tallest(m, a, "SE")
+		for d: String in Direction8.ALL:
+			if d == "SE":
+				continue
+			var h := _tallest(m, a, d)
+			near(h / ref, 1.0, 0.07, "%s %s tallest frame on screen vs SE" % [a, d])
+			var bottom := 0
+			var img := FrameLoader.master_image(m.frame_paths(a, d)[0])
+			bottom = img.get_used_rect().end.y
+			near(float(bottom), m.pivot(a, d).y, 6.0, "%s %s feet on the pivot line" % [a, d])
+
+
+func _tallest(m: CharacterManifest, a: String, d: String) -> float:
+	var best := 0.0
+	for p in m.frame_paths(a, d):
+		var img := FrameLoader.master_image(p)
+		best = maxf(best, float(img.get_used_rect().size.y))
+	return best * m.scale_correction(a, d)

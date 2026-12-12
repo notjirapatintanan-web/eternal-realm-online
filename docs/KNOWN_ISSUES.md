@@ -143,9 +143,15 @@ Measured with `tools/asset_audit` and frame analysis; seen in the game captures 
 ## 8-direction check (2026-12-12, owner report)
 | ID | Severity | Issue | Status |
 |---|---|---|---|
-| D1 | High (art) | Male Novice faced SE in every direction on screen | **Cause: only SE frames delivered (322 frames missing, ASSET_REQUIREMENTS B).** Code verified for all 8 directions. Since 0.7.2 the 7 missing directions show a labelled **still** from the 8-direction draft (faces correctly, no walk/attack motion in those directions) |
+| D1 | Fixed 0.7.3 (draft art) | Male Novice faced SE in every direction on screen | Cause was missing art. Since 0.7.3 idle / walk / run / attack / hit play their own frames in all 8 directions (draft packs). **Death is still SE-only** (D9) |
 | D2 | Fixed | Attack could restart in a new direction if the target crossed a sector boundary mid-swing | facing lock (`lock_facing`) |
 | D3 | Fixed | Holding a direction into a wall kept the old facing | turns toward the input |
 | D4 | Info | The 8-direction draft is used as labelled stills (owner approval 2026-12-12) | replaced automatically when animated frames arrive |
 | D5 | Low (art) | Draft quirks visible in game: **SW** head turned toward the viewer's right while the body faces down-left; **NW** feet point NW but head and torso are turned toward NE; stills are a little slimmer / lighter than the SE frames (same mismatch as A3) | fix in the animated frames |
-| D6 | Low | In the 7 placeholder directions the character slides without leg motion, and attacks show the still + the placeholder swing arc (damage timing unchanged, server-decided) | needs animated frames |
+| D6 | Fixed 0.7.3 | In the 7 placeholder directions the character slid without leg motion | animated draft frames |
+| D7 | Info | Texture memory / download grew with 224 + 56 new frames | 384 px trimmed runtime copies: Greenwood texture memory 113 → 155 MB (llvmpipe), `index.pck` 47 MB (lossless). Option: lossy WebP for runtime copies (~4× smaller download) — owner decision, quality trade-off |
+| D8 | Medium (art) | **Draft frame counts below target:** run 6/8, attack 9/10 in the 7 non-SE directions (walk V2 is 8/8) | real counts kept, never padded; the swing is timed per direction so the impact still lines up. Needs final frames |
+| D9 | Medium (art) | **Death has frames only for SE** (pack: one unsliced source sheet, overlapping rows, a direction missing) | SE death frames shown in every direction, HUD "missing" notice; 70 frames needed |
+| D10 | Medium (art) | **Upscaled drafts:** every draft/V2 frame is a 3–3.5× upscale of a ~130–150 px source → softer than SE at max zoom; some halo pixels on attack edges | final 512 px art |
+| D11 | Medium (art) | **Outfit consistency across sets:** Walk V2 **E** shows the pauldron on the near (right) shoulder — reference: LEFT shoulder; V2 faces/hair are cleaner and younger-looking than the V1 draft idle/run (visible when stopping); V1 draft quirks from D5 (SW head, NW torso) are in idle/hit too | artist pass on the final set (one model sheet for all directions) |
+| D12 | Low (tuning) | Walk/run playback speed per direction uses the SE stride reference (screen speed N/S 85, diagonals 135, E/W 171 px/s): foot sliding per direction not measured yet | measure strides on the final art, then set per-direction reference speeds in data |

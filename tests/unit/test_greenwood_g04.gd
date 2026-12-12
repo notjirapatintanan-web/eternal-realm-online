@@ -143,7 +143,11 @@ func test_camera_zoom_and_bounds() -> void:
 
 func test_trimmed_slime_frames_keep_canvas_and_pivot() -> void:
 	var reg := JsonUtil.read_dict("res://data/animation/frame_trim.json", [])
-	var frames: Dictionary = reg.get("frames", {})
+	var all_frames: Dictionary = reg.get("frames", {})
+	var frames := {}
+	for path: String in all_frames:
+		if path.contains("/corrupted_slime/"):
+			frames[path] = all_frames[path]
 	eq(frames.size(), 288, "all 288 slime frames trimmed")
 	check(int(reg.pixels_after) < int(reg.pixels_before) / 2, "trimmed area below half (memory)")
 	var n := 0

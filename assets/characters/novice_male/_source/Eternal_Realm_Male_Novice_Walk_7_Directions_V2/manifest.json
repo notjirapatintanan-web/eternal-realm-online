@@ -1,0 +1,202 @@
+{
+  "character": "novice_male",
+  "pack_version": "2.0",
+  "status": "prototype_review_required",
+  "frame_size": [
+    512,
+    512
+  ],
+  "pivot_suggested": [
+    256,
+    490
+  ],
+  "direction_convention": "screen-space, N up, E right; direction labels based on visible orientation",
+  "scope": "walk only; preserves existing SE sequence",
+  "notes": "56 different AI-drawn source poses, not mirrored or repeated. Source sprites approximately 130–150 px high, resampled to existing 512px frame convention. Pivot and body scale are approximate. Gait, weapon handedness and artwork consistency need engine/artist review.",
+  "animations": {
+    "walk": {
+      "N": {
+        "frames": [
+          "frames/walk/N/walk_N_01.png",
+          "frames/walk/N/walk_N_02.png",
+          "frames/walk/N/walk_N_03.png",
+          "frames/walk/N/walk_N_04.png",
+          "frames/walk/N/walk_N_05.png",
+          "frames/walk/N/walk_N_06.png",
+          "frames/walk/N/walk_N_07.png",
+          "frames/walk/N/walk_N_08.png"
+        ],
+        "frame_count": 8,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_N.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_N.gif",
+        "status": "prototype_review_required",
+        "pivot": [
+          256,
+          490
+        ]
+      },
+      "NE": {
+        "frames": [
+          "frames/walk/NE/walk_NE_01.png",
+          "frames/walk/NE/walk_NE_02.png",
+          "frames/walk/NE/walk_NE_03.png",
+          "frames/walk/NE/walk_NE_04.png",
+          "frames/walk/NE/walk_NE_05.png",
+          "frames/walk/NE/walk_NE_06.png",
+          "frames/walk/NE/walk_NE_07.png",
+          "frames/walk/NE/walk_NE_08.png"
+        ],
+        "frame_count": 8,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_NE.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_NE.gif",
+        "status": "prototype_review_required",
+        "pivot": [
+          256,
+          490
+        ]
+      },
+      "E": {
+        "frames": [
+          "frames/walk/E/walk_E_01.png",
+          "frames/walk/E/walk_E_02.png",
+          "frames/walk/E/walk_E_03.png",
+          "frames/walk/E/walk_E_04.png",
+          "frames/walk/E/walk_E_05.png",
+          "frames/walk/E/walk_E_06.png",
+          "frames/walk/E/walk_E_07.png",
+          "frames/walk/E/walk_E_08.png"
+        ],
+        "frame_count": 8,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_E.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_E.gif",
+        "status": "prototype_review_required",
+        "pivot": [
+          256,
+          490
+        ]
+      },
+      "S": {
+        "frames": [
+          "frames/walk/S/walk_S_01.png",
+          "frames/walk/S/walk_S_02.png",
+          "frames/walk/S/walk_S_03.png",
+          "frames/walk/S/walk_S_04.png",
+          "frames/walk/S/walk_S_05.png",
+          "frames/walk/S/walk_S_06.png",
+          "frames/walk/S/walk_S_07.png",
+          "frames/walk/S/walk_S_08.png"
+        ],
+        "frame_count": 8,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_S.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_S.gif",
+        "status": "prototype_review_required",
+        "pivot": [
+          256,
+          490
+        ]
+      },
+      "SW": {
+        "frames": [
+          "frames/walk/SW/walk_SW_01.png",
+          "frames/walk/SW/walk_SW_02.png",
+          "frames/walk/SW/walk_SW_03.png",
+          "frames/walk/SW/walk_SW_04.png",
+          "frames/walk/SW/walk_SW_05.png",
+          "frames/walk/SW/walk_SW_06.png",
+          "frames/walk/SW/walk_SW_07.png",
+          "frames/walk/SW/walk_SW_08.png"
+        ],
+        "frame_count": 8,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_SW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_SW.gif",
+        "status": "prototype_review_required",
+        "pivot": [
+          256,
+          490
+        ]
+      },
+      "W": {
+        "frames": [
+          "frames/walk/W/walk_W_01.png",
+          "frames/walk/W/walk_W_02.png",
+          "frames/walk/W/walk_W_03.png",
+          "frames/walk/W/walk_W_04.png",
+          "frames/walk/W/walk_W_05.png",
+          "frames/walk/W/walk_W_06.png",
+          "frames/walk/W/walk_W_07.png",
+          "frames/walk/W/walk_W_08.png"
+        ],
+        "frame_count": 8,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_W.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_W.gif",
+        "status": "prototype_review_required",
+        "pivot": [
+          256,
+          490
+        ]
+      },
+      "NW": {
+        "frames": [
+          "frames/walk/NW/walk_NW_01.png",
+          "frames/walk/NW/walk_NW_02.png",
+          "frames/walk/NW/walk_NW_03.png",
+          "frames/walk/NW/walk_NW_04.png",
+          "frames/walk/NW/walk_NW_05.png",
+          "frames/walk/NW/walk_NW_06.png",
+          "frames/walk/NW/walk_NW_07.png",
+          "frames/walk/NW/walk_NW_08.png"
+        ],
+        "frame_count": 8,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_NW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_NW.gif",
+        "status": "prototype_review_required",
+        "pivot": [
+          256,
+          490
+        ]
+      }
+    }
+  }
+}

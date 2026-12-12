@@ -1,0 +1,528 @@
+{
+ "pack": "Eternal_Realm_Novice_7_Direction_Animation_Draft_V1",
+ "animations": {
+  "idle": {
+   "se_reference_height": 489.0,
+   "median_scale": 1.148,
+   "directions": {
+    "N": {
+     "frames": 6,
+     "target": 6,
+     "pivot": [
+      241,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.137,
+     "height_px": [
+      427,
+      430
+     ]
+    },
+    "NE": {
+     "frames": 6,
+     "target": 6,
+     "pivot": [
+      232,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.148,
+     "height_px": [
+      422,
+      426
+     ]
+    },
+    "E": {
+     "frames": 6,
+     "target": 6,
+     "pivot": [
+      258,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.162,
+     "height_px": [
+      417,
+      421
+     ]
+    },
+    "S": {
+     "frames": 6,
+     "target": 6,
+     "pivot": [
+      271,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.148,
+     "height_px": [
+      422,
+      426
+     ]
+    },
+    "SW": {
+     "frames": 6,
+     "target": 6,
+     "pivot": [
+      282,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.164,
+     "height_px": [
+      415,
+      420
+     ]
+    },
+    "W": {
+     "frames": 6,
+     "target": 6,
+     "pivot": [
+      266,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.135,
+     "height_px": [
+      427,
+      431
+     ]
+    },
+    "NW": {
+     "frames": 6,
+     "target": 6,
+     "pivot": [
+      250,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.143,
+     "height_px": [
+      421,
+      428
+     ]
+    }
+   }
+  },
+  "walk": {
+   "se_reference_height": 477.0,
+   "median_scale": 1.144,
+   "directions": {
+    "N": {
+     "frames": 7,
+     "target": 8,
+     "pivot": [
+      245,
+      490
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.075,
+     "height_px": [
+      439,
+      451
+     ]
+    },
+    "NE": {
+     "frames": 7,
+     "target": 8,
+     "pivot": [
+      226,
+      489
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.128,
+     "height_px": [
+      413,
+      423
+     ]
+    },
+    "E": {
+     "frames": 7,
+     "target": 8,
+     "pivot": [
+      273,
+      490
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.144,
+     "height_px": [
+      407,
+      417
+     ]
+    },
+    "S": {
+     "frames": 7,
+     "target": 8,
+     "pivot": [
+      263,
+      490
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.161,
+     "height_px": [
+      407,
+      411
+     ]
+    },
+    "SW": {
+     "frames": 7,
+     "target": 8,
+     "pivot": [
+      272,
+      488
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.178,
+     "height_px": [
+      390,
+      405
+     ]
+    },
+    "W": {
+     "frames": 7,
+     "target": 8,
+     "pivot": [
+      237,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.178,
+     "height_px": [
+      399,
+      405
+     ]
+    },
+    "NW": {
+     "frames": 7,
+     "target": 8,
+     "pivot": [
+      241,
+      488
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.133,
+     "height_px": [
+      404,
+      421
+     ]
+    }
+   }
+  },
+  "run": {
+   "se_reference_height": 468.0,
+   "median_scale": 1.136,
+   "directions": {
+    "N": {
+     "frames": 6,
+     "target": 8,
+     "pivot": [
+      257,
+      489
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.068,
+     "height_px": [
+      431,
+      439
+     ]
+    },
+    "NE": {
+     "frames": 6,
+     "target": 8,
+     "pivot": [
+      255,
+      490
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.128,
+     "height_px": [
+      411,
+      415
+     ]
+    },
+    "E": {
+     "frames": 6,
+     "target": 8,
+     "pivot": [
+      272,
+      488
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.136,
+     "height_px": [
+      406,
+      412
+     ]
+    },
+    "S": {
+     "frames": 6,
+     "target": 8,
+     "pivot": [
+      272,
+      488
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.122,
+     "height_px": [
+      412,
+      417
+     ]
+    },
+    "SW": {
+     "frames": 6,
+     "target": 8,
+     "pivot": [
+      266,
+      490
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.139,
+     "height_px": [
+      407,
+      411
+     ]
+    },
+    "W": {
+     "frames": 6,
+     "target": 8,
+     "pivot": [
+      256,
+      484
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.204,
+     "height_px": [
+      361,
+      388
+     ]
+    },
+    "NW": {
+     "frames": 6,
+     "target": 8,
+     "pivot": [
+      249,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.15,
+     "height_px": [
+      371,
+      407
+     ]
+    }
+   }
+  },
+  "attack_normal": {
+   "se_reference_height": 495.0,
+   "median_scale": 1.133,
+   "directions": {
+    "N": {
+     "frames": 9,
+     "target": 10,
+     "pivot": [
+      267,
+      489
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.125,
+     "height_px": [
+      362,
+      440
+     ]
+    },
+    "NE": {
+     "frames": 9,
+     "target": 10,
+     "pivot": [
+      279,
+      488
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.133,
+     "height_px": [
+      360,
+      437
+     ]
+    },
+    "E": {
+     "frames": 9,
+     "target": 10,
+     "pivot": [
+      268,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.112,
+     "height_px": [
+      340,
+      445
+     ]
+    },
+    "S": {
+     "frames": 9,
+     "target": 10,
+     "pivot": [
+      283,
+      487
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.123,
+     "height_px": [
+      335,
+      441
+     ]
+    },
+    "SW": {
+     "frames": 9,
+     "target": 10,
+     "pivot": [
+      284,
+      488
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.199,
+     "height_px": [
+      327,
+      413
+     ]
+    },
+    "W": {
+     "frames": 9,
+     "target": 10,
+     "pivot": [
+      281,
+      484
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.179,
+     "height_px": [
+      308,
+      420
+     ]
+    },
+    "NW": {
+     "frames": 9,
+     "target": 10,
+     "pivot": [
+      286,
+      484
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.135,
+     "height_px": [
+      331,
+      436
+     ]
+    }
+   }
+  },
+  "hit": {
+   "se_reference_height": 464.0,
+   "median_scale": 1.094,
+   "directions": {
+    "N": {
+     "frames": 4,
+     "target": 4,
+     "pivot": [
+      254,
+      489
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.074,
+     "height_px": [
+      387,
+      432
+     ]
+    },
+    "NE": {
+     "frames": 4,
+     "target": 4,
+     "pivot": [
+      236,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.087,
+     "height_px": [
+      385,
+      427
+     ]
+    },
+    "E": {
+     "frames": 4,
+     "target": 4,
+     "pivot": [
+      255,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.094,
+     "height_px": [
+      388,
+      424
+     ]
+    },
+    "S": {
+     "frames": 4,
+     "target": 4,
+     "pivot": [
+      263,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.11,
+     "height_px": [
+      384,
+      418
+     ]
+    },
+    "SW": {
+     "frames": 4,
+     "target": 4,
+     "pivot": [
+      281,
+      485
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.134,
+     "height_px": [
+      372,
+      409
+     ]
+    },
+    "W": {
+     "frames": 4,
+     "target": 4,
+     "pivot": [
+      287,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.115,
+     "height_px": [
+      379,
+      416
+     ]
+    },
+    "NW": {
+     "frames": 4,
+     "target": 4,
+     "pivot": [
+      265,
+      486
+     ],
+     "pivot_source": "measured",
+     "scale_correction": 1.077,
+     "height_px": [
+      373,
+      431
+     ]
+    }
+   }
+  }
+ },
+ "not_imported": {
+  "death": "pack ships only source/male_novice_death_fall_sprite_sheet.png (unsliced, overlapping rows, one direction missing) - kept as reference, SE death is used for every direction"
+ }
+}

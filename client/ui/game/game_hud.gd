@@ -35,6 +35,7 @@ var _exp_text: Label
 var _hotbar: Array[ItemSlot] = []
 var _log: RichTextLabel
 var _missing_label: Label
+var _anim_debug: Label   ## G key: animation debug panel (state / facing / clip / frame / art status)
 var _inv_window: GameWindow
 var _inv_slots: Array[ItemSlot] = []
 var _gold_label: Label
@@ -347,6 +348,20 @@ func _build_buttons() -> void:
 	_missing_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_missing_label)
 	dock(_missing_label, Vector2(1, 1), Vector2(-14, -66))
+	_anim_debug = Label.new()
+	_anim_debug.name = "AnimDebug"
+	_anim_debug.add_theme_font_size_override("font_size", 12)
+	_anim_debug.add_theme_color_override("font_color", ErTheme.BEIGE)
+	var dbg_bg := StyleBoxFlat.new()
+	dbg_bg.bg_color = Color(ErTheme.CHARCOAL, 0.85)
+	dbg_bg.border_color = Color(ErTheme.GOLD, 0.6)
+	dbg_bg.set_border_width_all(1)
+	dbg_bg.set_content_margin_all(6)
+	_anim_debug.add_theme_stylebox_override("normal", dbg_bg)
+	_anim_debug.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_anim_debug.visible = false
+	add_child(_anim_debug)
+	dock(_anim_debug, Vector2(0, 0.5), Vector2(14, -70))
 
 
 func _build_inventory() -> void:
@@ -636,6 +651,17 @@ func update_frame() -> void:
 
 func set_missing_asset(text: String) -> void:
 	_missing_label.text = text
+
+
+## Animation debug panel; empty text hides it.
+func set_anim_debug(text: String) -> void:
+	_anim_debug.visible = not text.is_empty()
+	if _anim_debug.visible:
+		_anim_debug.text = text
+
+
+func anim_debug_text() -> String:
+	return _anim_debug.text if _anim_debug.visible else ""
 
 
 # ---------------------------------------------------------------- log & events

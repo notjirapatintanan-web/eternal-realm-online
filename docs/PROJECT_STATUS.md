@@ -4,7 +4,13 @@
 **Current milestone:** **Phase 03 — Multiplayer foundation** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0, Phase 02, Greenwood G01–G05, Phase 03 start (owner, 2026-12-12). Repository made public by the owner on 2026-12-12; GitHub Pages deploy succeeded (https://notjirapatintanan-web.github.io/eternal-realm-online/). Online play from Pages still needs a reachable wss game server (KNOWN_ISSUES MP2).
 **Next (NOT started):** Phase 04 — RPG & Class system (stats, job level, class change, Swordsman/Mage/Archer, skills). Needs owner approval.
-Last updated: 2026-12-12 · version 0.7.2 (direction stills). Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
+Last updated: 2026-12-12 · version 0.7.3 (Novice 8 directions: draft pack + Walk V2). Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
+
+## Male Novice 8 directions (0.7.3, 2026-12-12) — waiting for owner review
+Two owner packs imported (both "review required" drafts): **7-direction draft V1** (idle 6, run 6, attack 9, hit 4 per direction) and **Walk V2** (8 per direction, replaces the draft walk). The Novice now **turns and animates in all 8 directions** for idle, walk, run, attack and hit; death is SE only. SE frames untouched. No frame mirrored, rotated, redrawn or duplicated; per-direction pivot and size corrections live in `manifest.json` (tool: `tools/assets/import_novice_direction_pack.py`). New: animation debug panel (G). Fixed: attack/hit playback length now uses the direction shown.
+Tests: 139 / 4387 / 0 failed, strict lint, secret check, web smoke 6/6 (0 console errors), real-game capture of 8 directions × idle/walk/run/attack (TEST_PLAN "Male Novice 8 directions").
+**Missing art:** death × 7 directions (70 frames), run 2 and attack 1 more frame per non-SE direction (21), final-quality pass of all non-SE directions (drafts are 3× upscales; Walk E pauldron on the wrong shoulder; V1/V2 face style differs) — ASSET_REQUIREMENTS B, KNOWN_ISSUES D7–D12. **Not production ready.**
+Cost: `index.pck` 25.8 → 47.2 MB, Greenwood texture memory 113 → 155 MB (lossless 384 px runtime copies).
 
 ## 8-direction facing check (2026-12-12, owner report)
 The Novice "always faces the same way" because **only SE frames exist**; the facing logic is correct in every layer (tests `test_player_facing_8dir`). Added: facing lock during attacks, turning when pressing into a wall, a gold ground arrow + HUD notice for directions without art. The remaining 7 directions (322 frames) are drop-in (ASSET_REQUIREMENTS B). **0.7.2 (owner approval):** until then each missing direction shows a labelled still cut from the owner's 8-direction draft, so the Novice faces the right way (no leg motion in those directions). Full suite 137 / 2752 / 0 failed; strict lint; web smoke 6/6.

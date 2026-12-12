@@ -26,7 +26,13 @@ REGISTRY = ROOT / "data/animation/frame_trim.json"
 PAD = 2   # transparent pixels kept around the body (filtering / alpha border)
 
 # character dir -> runtime canvas size (the size the importer used to cap at)
-TARGETS = {"assets/monsters/corrupted_slime": 256}
+TARGETS = {
+    "assets/monsters/corrupted_slime": 256,
+    # Male Novice: 512 masters -> 384 runtime (on screen the character is at most
+    # 512*0.36*2.2 = 405 px at max zoom, ~240 px at the default zoom). Needed once
+    # the 7-direction draft pack added 224 frames (KNOWN_ISSUES D7).
+    "assets/characters/novice_male": 384,
+}
 
 
 def frames_of(manifest: dict) -> list[str]:
@@ -55,6 +61,12 @@ def main() -> int:
         manifest = json.loads((base / "manifest.json").read_text())
         for rel in frames_of(manifest):
             src = base / rel
+            master = Image.open(src).convert("RGBA")
+            alpha = master.getchannel("A")
+            lo, hi = alpha.getextrema()
+            partial = any(alpha.histogram()[1:255])
+            # same classes as Godot's Image.detect_alpha(): validation reports the master, not the resampled copy
+            source_alpha = "blend" if partial else ("bit" if lo == 0 else "none")
             im = runtime_image(src, size)
             bbox = im.getchannel("A").getbbox()
             if bbox is None:
@@ -72,6 +84,8 @@ def main() -> int:
                 "canvas": [im.width, im.height],
                 "offset": [x0, y0],
                 "size": [cut.width, cut.height],
+                "source_size": [master.width, master.height],
+                "source_alpha": source_alpha,
             }
     registry["pixels_before"] = total_before
     registry["pixels_after"] = total_after

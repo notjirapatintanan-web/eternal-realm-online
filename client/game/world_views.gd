@@ -126,18 +126,22 @@ class PlayerView extends EntityView:
 			return
 		_action_left = duration
 		renderer.play(fsm.current_state, fsm.facing, true)
-		var length := action_length(state)
+		# Measure the frames actually on screen: directions differ in frame count
+		# (SE attack 10, draft directions 9), so the impact frame lines up per direction.
+		var length := action_length(state, renderer.shown_dir if renderer.shown_anim == state else fsm.facing)
 		renderer.set_speed_scale(length / duration if length > 0.0 and duration > 0.0 else 1.0)
 
-	## Authored length in seconds of an animation's real frames (0 if missing).
-	func action_length(state: String) -> float:
+	## Authored length in seconds of an animation's real frames in `dir`
+	## (the SE set when `dir` has none; 0 if the animation is missing).
+	func action_length(state: String, dir: String = "") -> float:
 		var m := renderer.manifest
 		if m == null or not m.has_animation(state):
 			return 0.0
 		var dirs := m.directions_for(state)
 		if dirs.is_empty():
 			return 0.0
-		return float(m.frame_count(state, dirs[0])) / maxf(0.01, m.fps(state))
+		var d := dir if m.has_direction(state, dir) else (CharacterRenderer.PREFERRED_FALLBACK_DIRECTION if m.has_direction(state, CharacterRenderer.PREFERRED_FALLBACK_DIRECTION) else dirs[0])
+		return float(m.frame_count(state, d)) / maxf(0.01, m.fps(state))
 
 	## Hit reaction: played when standing, or during the recovery part of an
 	## attack (after its impact frame). While walking/running only the red flash
@@ -153,7 +157,7 @@ class PlayerView extends EntityView:
 			var impact := renderer.manifest.event_frame("attack_normal", "attack_impact")
 			if renderer.sprite.frame <= impact:
 				return
-		var length := action_length("hit")
+		var length := action_length("hit", fsm.facing)
 		play_action("hit", fsm.facing, length if length > 0.0 else duration)
 
 	func flash() -> void:

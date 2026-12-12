@@ -12,20 +12,30 @@ func test_novice_manifest_loads() -> void:
 	eq(m.frame_count("idle", "SE"), 6, "idle SE frames")
 	eq(m.frame_count("walk", "SE"), 8, "walk SE frames")
 	check(m.loops("idle") and m.loops("walk"), "idle/walk loop")
-	eq(m.directions_for("idle"), ["SE"] as Array[String], "only SE delivered for idle")
-	check(not m.has_direction("walk", "N"), "walk N is missing")
-	for p in m.frame_paths("idle", "SE") + m.frame_paths("walk", "SE"):
-		check(FileAccess.file_exists(p), "frame file exists " + p)
+	# 2026-12-12: 7-direction draft pack (idle/run/attack/hit) + Walk V2 -> 8 directions; death SE only.
+	for a in ["idle", "walk", "run", "attack_normal", "hit"]:
+		eq(m.directions_for(a).size(), 8, a + " delivered in 8 directions")
+	eq(m.directions_for("death"), ["SE"] as Array[String], "death: SE only (7 directions missing)")
+	for d in Direction8.ALL:
+		eq(m.frame_count("walk", d), 8, "walk %s: 8 frames (V2)" % d)
+	for a in m.animations():
+		for d in m.directions_for(a):
+			for p in m.frame_paths(a, d):
+				check(FileAccess.file_exists(p), "frame file exists " + p)
 
 
 func test_frames_load_as_512_textures() -> void:
+	# Masters are 512x512; the game loads trimmed 384 px runtime copies
+	# (tools/assets/trim_runtime_frames.py) rebuilt to their full canvas.
 	var m := CharacterManifest.load_from_file(NOVICE)
-	for a in ["idle", "walk"]:
-		for p in m.frame_paths(a, "SE"):
-			var t := FrameLoader.load_texture(p)
-			check(t != null, "texture loads " + p)
-			if t:
-				eq(Vector2i(t.get_size()), Vector2i(512, 512), "size " + p.get_file())
+	for a in m.animations():
+		for d in m.directions_for(a):
+			for p in m.frame_paths(a, d):
+				var t := FrameLoader.load_texture(p)
+				check(t != null, "texture loads " + p)
+				eq(FrameLoader.source_size(p), Vector2i(512, 512), "master size " + p.get_file())
+				if t:
+					eq(Vector2i(t.get_size()), Vector2i(384, 384), "runtime canvas " + p.get_file())
 
 
 func test_alpha_quality_detected() -> void:

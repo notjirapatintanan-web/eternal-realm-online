@@ -77,6 +77,132 @@
             "rows": 2
           },
           "pivot_note": "x aligned to body axis (head centre 261), y = ground line from audit"
+        },
+        "N": {
+          "status": "draft",
+          "pivot": [
+            241,
+            485
+          ],
+          "scale_correction": 1.137,
+          "frames": [
+            "idle/novice_male_idle_n_001.png",
+            "idle/novice_male_idle_n_002.png",
+            "idle/novice_male_idle_n_003.png",
+            "idle/novice_male_idle_n_004.png",
+            "idle/novice_male_idle_n_005.png",
+            "idle/novice_male_idle_n_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/idle/N",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 483-484); scale: tallest frame 430 px -> SE reference 489 px (raw 1.137, clamped to median 1.148 +-6 %)"
+        },
+        "NE": {
+          "status": "draft",
+          "pivot": [
+            232,
+            485
+          ],
+          "scale_correction": 1.148,
+          "frames": [
+            "idle/novice_male_idle_ne_001.png",
+            "idle/novice_male_idle_ne_002.png",
+            "idle/novice_male_idle_ne_003.png",
+            "idle/novice_male_idle_ne_004.png",
+            "idle/novice_male_idle_ne_005.png",
+            "idle/novice_male_idle_ne_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/idle/NE",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 483-484); scale: tallest frame 426 px -> SE reference 489 px (raw 1.148, clamped to median 1.148 +-6 %)"
+        },
+        "E": {
+          "status": "draft",
+          "pivot": [
+            258,
+            486
+          ],
+          "scale_correction": 1.162,
+          "frames": [
+            "idle/novice_male_idle_e_001.png",
+            "idle/novice_male_idle_e_002.png",
+            "idle/novice_male_idle_e_003.png",
+            "idle/novice_male_idle_e_004.png",
+            "idle/novice_male_idle_e_005.png",
+            "idle/novice_male_idle_e_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/idle/E",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 482-485); scale: tallest frame 421 px -> SE reference 489 px (raw 1.162, clamped to median 1.148 +-6 %)"
+        },
+        "S": {
+          "status": "draft",
+          "pivot": [
+            271,
+            485
+          ],
+          "scale_correction": 1.148,
+          "frames": [
+            "idle/novice_male_idle_s_001.png",
+            "idle/novice_male_idle_s_002.png",
+            "idle/novice_male_idle_s_003.png",
+            "idle/novice_male_idle_s_004.png",
+            "idle/novice_male_idle_s_005.png",
+            "idle/novice_male_idle_s_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/idle/S",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 483-484); scale: tallest frame 426 px -> SE reference 489 px (raw 1.148, clamped to median 1.148 +-6 %)"
+        },
+        "SW": {
+          "status": "draft",
+          "pivot": [
+            282,
+            486
+          ],
+          "scale_correction": 1.164,
+          "frames": [
+            "idle/novice_male_idle_sw_001.png",
+            "idle/novice_male_idle_sw_002.png",
+            "idle/novice_male_idle_sw_003.png",
+            "idle/novice_male_idle_sw_004.png",
+            "idle/novice_male_idle_sw_005.png",
+            "idle/novice_male_idle_sw_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/idle/SW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 483-485); scale: tallest frame 420 px -> SE reference 489 px (raw 1.164, clamped to median 1.148 +-6 %)"
+        },
+        "W": {
+          "status": "draft",
+          "pivot": [
+            266,
+            486
+          ],
+          "scale_correction": 1.135,
+          "frames": [
+            "idle/novice_male_idle_w_001.png",
+            "idle/novice_male_idle_w_002.png",
+            "idle/novice_male_idle_w_003.png",
+            "idle/novice_male_idle_w_004.png",
+            "idle/novice_male_idle_w_005.png",
+            "idle/novice_male_idle_w_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/idle/W",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 482-485); scale: tallest frame 431 px -> SE reference 489 px (raw 1.135, clamped to median 1.148 +-6 %)"
+        },
+        "NW": {
+          "status": "draft",
+          "pivot": [
+            250,
+            485
+          ],
+          "scale_correction": 1.143,
+          "frames": [
+            "idle/novice_male_idle_nw_001.png",
+            "idle/novice_male_idle_nw_002.png",
+            "idle/novice_male_idle_nw_003.png",
+            "idle/novice_male_idle_nw_004.png",
+            "idle/novice_male_idle_nw_005.png",
+            "idle/novice_male_idle_nw_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/idle/NW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 482-484); scale: tallest frame 428 px -> SE reference 489 px (raw 1.143, clamped to median 1.148 +-6 %)"
         }
       },
       "events": []
@@ -107,6 +233,146 @@
             "rows": 2
           },
           "pivot_note": "x shifted +10 so the body axis matches idle (audit head-x delta +10.2); y = walk ground line 488"
+        },
+        "N": {
+          "status": "draft",
+          "pivot": [
+            256,
+            490
+          ],
+          "scale_correction": 0.998,
+          "frames": [
+            "walk/novice_male_walk_n_001.png",
+            "walk/novice_male_walk_n_002.png",
+            "walk/novice_male_walk_n_003.png",
+            "walk/novice_male_walk_n_004.png",
+            "walk/novice_male_walk_n_005.png",
+            "walk/novice_male_walk_n_006.png",
+            "walk/novice_male_walk_n_007.png",
+            "walk/novice_male_walk_n_008.png"
+          ],
+          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/N",
+          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,493 within 6 px); x = median torso centre, y = ground line (feet 489-492); scale: tallest frame 478 px -> SE reference 477 px (raw 0.998, clamped to median 0.986 +-6 %)"
+        },
+        "NE": {
+          "status": "draft",
+          "pivot": [
+            256,
+            490
+          ],
+          "scale_correction": 0.984,
+          "frames": [
+            "walk/novice_male_walk_ne_001.png",
+            "walk/novice_male_walk_ne_002.png",
+            "walk/novice_male_walk_ne_003.png",
+            "walk/novice_male_walk_ne_004.png",
+            "walk/novice_male_walk_ne_005.png",
+            "walk/novice_male_walk_ne_006.png",
+            "walk/novice_male_walk_ne_007.png",
+            "walk/novice_male_walk_ne_008.png"
+          ],
+          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/NE",
+          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 256,492 within 6 px); x = median torso centre, y = ground line (feet 489-491); scale: tallest frame 485 px -> SE reference 477 px (raw 0.984, clamped to median 0.986 +-6 %)"
+        },
+        "E": {
+          "status": "draft",
+          "pivot": [
+            256,
+            490
+          ],
+          "scale_correction": 1.0,
+          "frames": [
+            "walk/novice_male_walk_e_001.png",
+            "walk/novice_male_walk_e_002.png",
+            "walk/novice_male_walk_e_003.png",
+            "walk/novice_male_walk_e_004.png",
+            "walk/novice_male_walk_e_005.png",
+            "walk/novice_male_walk_e_006.png",
+            "walk/novice_male_walk_e_007.png",
+            "walk/novice_male_walk_e_008.png"
+          ],
+          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/E",
+          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 255,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 477 px -> SE reference 477 px (raw 1.000, clamped to median 0.986 +-6 %)"
+        },
+        "S": {
+          "status": "draft",
+          "pivot": [
+            256,
+            490
+          ],
+          "scale_correction": 0.973,
+          "frames": [
+            "walk/novice_male_walk_s_001.png",
+            "walk/novice_male_walk_s_002.png",
+            "walk/novice_male_walk_s_003.png",
+            "walk/novice_male_walk_s_004.png",
+            "walk/novice_male_walk_s_005.png",
+            "walk/novice_male_walk_s_006.png",
+            "walk/novice_male_walk_s_007.png",
+            "walk/novice_male_walk_s_008.png"
+          ],
+          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/S",
+          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 256,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 490 px -> SE reference 477 px (raw 0.973, clamped to median 0.986 +-6 %)"
+        },
+        "SW": {
+          "status": "draft",
+          "pivot": [
+            256,
+            490
+          ],
+          "scale_correction": 0.968,
+          "frames": [
+            "walk/novice_male_walk_sw_001.png",
+            "walk/novice_male_walk_sw_002.png",
+            "walk/novice_male_walk_sw_003.png",
+            "walk/novice_male_walk_sw_004.png",
+            "walk/novice_male_walk_sw_005.png",
+            "walk/novice_male_walk_sw_006.png",
+            "walk/novice_male_walk_sw_007.png",
+            "walk/novice_male_walk_sw_008.png"
+          ],
+          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/SW",
+          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 493 px -> SE reference 477 px (raw 0.968, clamped to median 0.986 +-6 %)"
+        },
+        "W": {
+          "status": "draft",
+          "pivot": [
+            256,
+            490
+          ],
+          "scale_correction": 0.998,
+          "frames": [
+            "walk/novice_male_walk_w_001.png",
+            "walk/novice_male_walk_w_002.png",
+            "walk/novice_male_walk_w_003.png",
+            "walk/novice_male_walk_w_004.png",
+            "walk/novice_male_walk_w_005.png",
+            "walk/novice_male_walk_w_006.png",
+            "walk/novice_male_walk_w_007.png",
+            "walk/novice_male_walk_w_008.png"
+          ],
+          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/W",
+          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 259,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 478 px -> SE reference 477 px (raw 0.998, clamped to median 0.986 +-6 %)"
+        },
+        "NW": {
+          "status": "draft",
+          "pivot": [
+            256,
+            490
+          ],
+          "scale_correction": 0.986,
+          "frames": [
+            "walk/novice_male_walk_nw_001.png",
+            "walk/novice_male_walk_nw_002.png",
+            "walk/novice_male_walk_nw_003.png",
+            "walk/novice_male_walk_nw_004.png",
+            "walk/novice_male_walk_nw_005.png",
+            "walk/novice_male_walk_nw_006.png",
+            "walk/novice_male_walk_nw_007.png",
+            "walk/novice_male_walk_nw_008.png"
+          ],
+          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/NW",
+          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,493 within 6 px); x = median torso centre, y = ground line (feet 489-492); scale: tallest frame 484 px -> SE reference 477 px (raw 0.986, clamped to median 0.986 +-6 %)"
         }
       },
       "events": [
@@ -152,6 +418,132 @@
             "rows": 2
           },
           "pivot_note": "x: body mass centre aligned with idle (run centroid 267 vs idle 258); y: ground line of frame 1 (the only frame whose foot reaches the ground, 487-489). Frames 2-8 are drawn airborne with the head fixed (feet 20-75 px above ground) - art issue R1, not corrected here."
+        },
+        "N": {
+          "status": "draft",
+          "pivot": [
+            257,
+            489
+          ],
+          "scale_correction": 1.068,
+          "frames": [
+            "run/novice_male_run_n_001.png",
+            "run/novice_male_run_n_002.png",
+            "run/novice_male_run_n_003.png",
+            "run/novice_male_run_n_004.png",
+            "run/novice_male_run_n_005.png",
+            "run/novice_male_run_n_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/run/N",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 487-488); scale: tallest frame 439 px -> SE reference 468 px (raw 1.066, clamped to median 1.136 +-6 %)"
+        },
+        "NE": {
+          "status": "draft",
+          "pivot": [
+            255,
+            490
+          ],
+          "scale_correction": 1.128,
+          "frames": [
+            "run/novice_male_run_ne_001.png",
+            "run/novice_male_run_ne_002.png",
+            "run/novice_male_run_ne_003.png",
+            "run/novice_male_run_ne_004.png",
+            "run/novice_male_run_ne_005.png",
+            "run/novice_male_run_ne_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/run/NE",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 488-489); scale: tallest frame 415 px -> SE reference 468 px (raw 1.128, clamped to median 1.136 +-6 %)"
+        },
+        "E": {
+          "status": "draft",
+          "pivot": [
+            272,
+            488
+          ],
+          "scale_correction": 1.136,
+          "frames": [
+            "run/novice_male_run_e_001.png",
+            "run/novice_male_run_e_002.png",
+            "run/novice_male_run_e_003.png",
+            "run/novice_male_run_e_004.png",
+            "run/novice_male_run_e_005.png",
+            "run/novice_male_run_e_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/run/E",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 481-487); scale: tallest frame 412 px -> SE reference 468 px (raw 1.136, clamped to median 1.136 +-6 %)"
+        },
+        "S": {
+          "status": "draft",
+          "pivot": [
+            272,
+            488
+          ],
+          "scale_correction": 1.122,
+          "frames": [
+            "run/novice_male_run_s_001.png",
+            "run/novice_male_run_s_002.png",
+            "run/novice_male_run_s_003.png",
+            "run/novice_male_run_s_004.png",
+            "run/novice_male_run_s_005.png",
+            "run/novice_male_run_s_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/run/S",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 484-487); scale: tallest frame 417 px -> SE reference 468 px (raw 1.122, clamped to median 1.136 +-6 %)"
+        },
+        "SW": {
+          "status": "draft",
+          "pivot": [
+            266,
+            490
+          ],
+          "scale_correction": 1.139,
+          "frames": [
+            "run/novice_male_run_sw_001.png",
+            "run/novice_male_run_sw_002.png",
+            "run/novice_male_run_sw_003.png",
+            "run/novice_male_run_sw_004.png",
+            "run/novice_male_run_sw_005.png",
+            "run/novice_male_run_sw_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/run/SW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 482-489); scale: tallest frame 411 px -> SE reference 468 px (raw 1.139, clamped to median 1.136 +-6 %)"
+        },
+        "W": {
+          "status": "draft",
+          "pivot": [
+            256,
+            484
+          ],
+          "scale_correction": 1.204,
+          "frames": [
+            "run/novice_male_run_w_001.png",
+            "run/novice_male_run_w_002.png",
+            "run/novice_male_run_w_003.png",
+            "run/novice_male_run_w_004.png",
+            "run/novice_male_run_w_005.png",
+            "run/novice_male_run_w_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/run/W",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 482-483); scale: tallest frame 388 px -> SE reference 468 px (raw 1.206, clamped to median 1.136 +-6 %)"
+        },
+        "NW": {
+          "status": "draft",
+          "pivot": [
+            249,
+            485
+          ],
+          "scale_correction": 1.15,
+          "frames": [
+            "run/novice_male_run_nw_001.png",
+            "run/novice_male_run_nw_002.png",
+            "run/novice_male_run_nw_003.png",
+            "run/novice_male_run_nw_004.png",
+            "run/novice_male_run_nw_005.png",
+            "run/novice_male_run_nw_006.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/run/NW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 481-484); scale: tallest frame 407 px -> SE reference 468 px (raw 1.150, clamped to median 1.136 +-6 %)"
         }
       },
       "events": [
@@ -242,6 +634,153 @@
             ]
           ],
           "pivot_note": "Drawn ~12% smaller than idle (standing height 422 vs 476 px) -> scale_correction 1.12. x: frame 1 mass centre aligned with idle; the art drifts 48 px left between frame 1 and frame 10, compensated by a linear x ramp so the swing ends where it started. y: boots sit at 452-488 px in different frames; frame_offsets plant the lowest solid row of every frame on the ground."
+        },
+        "N": {
+          "status": "draft",
+          "pivot": [
+            267,
+            489
+          ],
+          "scale_correction": 1.125,
+          "frames": [
+            "attack/novice_male_attack_n_001.png",
+            "attack/novice_male_attack_n_002.png",
+            "attack/novice_male_attack_n_003.png",
+            "attack/novice_male_attack_n_004.png",
+            "attack/novice_male_attack_n_005.png",
+            "attack/novice_male_attack_n_006.png",
+            "attack/novice_male_attack_n_007.png",
+            "attack/novice_male_attack_n_008.png",
+            "attack/novice_male_attack_n_009.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/attack/N",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 487-488); scale: tallest frame 440 px -> SE reference 495 px (raw 1.125, clamped to median 1.133 +-6 %)"
+        },
+        "NE": {
+          "status": "draft",
+          "pivot": [
+            279,
+            488
+          ],
+          "scale_correction": 1.133,
+          "frames": [
+            "attack/novice_male_attack_ne_001.png",
+            "attack/novice_male_attack_ne_002.png",
+            "attack/novice_male_attack_ne_003.png",
+            "attack/novice_male_attack_ne_004.png",
+            "attack/novice_male_attack_ne_005.png",
+            "attack/novice_male_attack_ne_006.png",
+            "attack/novice_male_attack_ne_007.png",
+            "attack/novice_male_attack_ne_008.png",
+            "attack/novice_male_attack_ne_009.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/attack/NE",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 482-487); scale: tallest frame 437 px -> SE reference 495 px (raw 1.133, clamped to median 1.133 +-6 %)"
+        },
+        "E": {
+          "status": "draft",
+          "pivot": [
+            268,
+            485
+          ],
+          "scale_correction": 1.112,
+          "frames": [
+            "attack/novice_male_attack_e_001.png",
+            "attack/novice_male_attack_e_002.png",
+            "attack/novice_male_attack_e_003.png",
+            "attack/novice_male_attack_e_004.png",
+            "attack/novice_male_attack_e_005.png",
+            "attack/novice_male_attack_e_006.png",
+            "attack/novice_male_attack_e_007.png",
+            "attack/novice_male_attack_e_008.png",
+            "attack/novice_male_attack_e_009.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/attack/E",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 480-484); scale: tallest frame 445 px -> SE reference 495 px (raw 1.112, clamped to median 1.133 +-6 %)"
+        },
+        "S": {
+          "status": "draft",
+          "pivot": [
+            283,
+            487
+          ],
+          "scale_correction": 1.123,
+          "frames": [
+            "attack/novice_male_attack_s_001.png",
+            "attack/novice_male_attack_s_002.png",
+            "attack/novice_male_attack_s_003.png",
+            "attack/novice_male_attack_s_004.png",
+            "attack/novice_male_attack_s_005.png",
+            "attack/novice_male_attack_s_006.png",
+            "attack/novice_male_attack_s_007.png",
+            "attack/novice_male_attack_s_008.png",
+            "attack/novice_male_attack_s_009.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/attack/S",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 482-486); scale: tallest frame 441 px -> SE reference 495 px (raw 1.123, clamped to median 1.133 +-6 %)"
+        },
+        "SW": {
+          "status": "draft",
+          "pivot": [
+            284,
+            488
+          ],
+          "scale_correction": 1.199,
+          "frames": [
+            "attack/novice_male_attack_sw_001.png",
+            "attack/novice_male_attack_sw_002.png",
+            "attack/novice_male_attack_sw_003.png",
+            "attack/novice_male_attack_sw_004.png",
+            "attack/novice_male_attack_sw_005.png",
+            "attack/novice_male_attack_sw_006.png",
+            "attack/novice_male_attack_sw_007.png",
+            "attack/novice_male_attack_sw_008.png",
+            "attack/novice_male_attack_sw_009.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/attack/SW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 480-487); scale: tallest frame 413 px -> SE reference 495 px (raw 1.199, clamped to median 1.133 +-6 %)"
+        },
+        "W": {
+          "status": "draft",
+          "pivot": [
+            281,
+            484
+          ],
+          "scale_correction": 1.179,
+          "frames": [
+            "attack/novice_male_attack_w_001.png",
+            "attack/novice_male_attack_w_002.png",
+            "attack/novice_male_attack_w_003.png",
+            "attack/novice_male_attack_w_004.png",
+            "attack/novice_male_attack_w_005.png",
+            "attack/novice_male_attack_w_006.png",
+            "attack/novice_male_attack_w_007.png",
+            "attack/novice_male_attack_w_008.png",
+            "attack/novice_male_attack_w_009.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/attack/W",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 480-483); scale: tallest frame 420 px -> SE reference 495 px (raw 1.179, clamped to median 1.133 +-6 %)"
+        },
+        "NW": {
+          "status": "draft",
+          "pivot": [
+            286,
+            484
+          ],
+          "scale_correction": 1.135,
+          "frames": [
+            "attack/novice_male_attack_nw_001.png",
+            "attack/novice_male_attack_nw_002.png",
+            "attack/novice_male_attack_nw_003.png",
+            "attack/novice_male_attack_nw_004.png",
+            "attack/novice_male_attack_nw_005.png",
+            "attack/novice_male_attack_nw_006.png",
+            "attack/novice_male_attack_nw_007.png",
+            "attack/novice_male_attack_nw_008.png",
+            "attack/novice_male_attack_nw_009.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/attack/NW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 480-483); scale: tallest frame 436 px -> SE reference 495 px (raw 1.135, clamped to median 1.133 +-6 %)"
         }
       },
       "events": [
@@ -294,6 +833,118 @@
             ]
           ],
           "pivot_note": "x: frame 1 mass centre aligned with idle; the leftward knock-back drift (29 px) is kept. y: feet at 487/474/465/458 px, planted with frame_offsets."
+        },
+        "N": {
+          "status": "draft",
+          "pivot": [
+            254,
+            489
+          ],
+          "scale_correction": 1.074,
+          "frames": [
+            "hit/novice_male_hit_n_001.png",
+            "hit/novice_male_hit_n_002.png",
+            "hit/novice_male_hit_n_003.png",
+            "hit/novice_male_hit_n_004.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/hit/N",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 485-488); scale: tallest frame 432 px -> SE reference 464 px (raw 1.074, clamped to median 1.094 +-6 %)"
+        },
+        "NE": {
+          "status": "draft",
+          "pivot": [
+            236,
+            486
+          ],
+          "scale_correction": 1.087,
+          "frames": [
+            "hit/novice_male_hit_ne_001.png",
+            "hit/novice_male_hit_ne_002.png",
+            "hit/novice_male_hit_ne_003.png",
+            "hit/novice_male_hit_ne_004.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/hit/NE",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 484-485); scale: tallest frame 427 px -> SE reference 464 px (raw 1.087, clamped to median 1.094 +-6 %)"
+        },
+        "E": {
+          "status": "draft",
+          "pivot": [
+            255,
+            486
+          ],
+          "scale_correction": 1.094,
+          "frames": [
+            "hit/novice_male_hit_e_001.png",
+            "hit/novice_male_hit_e_002.png",
+            "hit/novice_male_hit_e_003.png",
+            "hit/novice_male_hit_e_004.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/hit/E",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 483-485); scale: tallest frame 424 px -> SE reference 464 px (raw 1.094, clamped to median 1.094 +-6 %)"
+        },
+        "S": {
+          "status": "draft",
+          "pivot": [
+            263,
+            486
+          ],
+          "scale_correction": 1.11,
+          "frames": [
+            "hit/novice_male_hit_s_001.png",
+            "hit/novice_male_hit_s_002.png",
+            "hit/novice_male_hit_s_003.png",
+            "hit/novice_male_hit_s_004.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/hit/S",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 484-485); scale: tallest frame 418 px -> SE reference 464 px (raw 1.110, clamped to median 1.094 +-6 %)"
+        },
+        "SW": {
+          "status": "draft",
+          "pivot": [
+            281,
+            485
+          ],
+          "scale_correction": 1.134,
+          "frames": [
+            "hit/novice_male_hit_sw_001.png",
+            "hit/novice_male_hit_sw_002.png",
+            "hit/novice_male_hit_sw_003.png",
+            "hit/novice_male_hit_sw_004.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/hit/SW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 483-484); scale: tallest frame 409 px -> SE reference 464 px (raw 1.134, clamped to median 1.094 +-6 %)"
+        },
+        "W": {
+          "status": "draft",
+          "pivot": [
+            287,
+            486
+          ],
+          "scale_correction": 1.115,
+          "frames": [
+            "hit/novice_male_hit_w_001.png",
+            "hit/novice_male_hit_w_002.png",
+            "hit/novice_male_hit_w_003.png",
+            "hit/novice_male_hit_w_004.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/hit/W",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 484-485); scale: tallest frame 416 px -> SE reference 464 px (raw 1.115, clamped to median 1.094 +-6 %)"
+        },
+        "NW": {
+          "status": "draft",
+          "pivot": [
+            265,
+            486
+          ],
+          "scale_correction": 1.077,
+          "frames": [
+            "hit/novice_male_hit_nw_001.png",
+            "hit/novice_male_hit_nw_002.png",
+            "hit/novice_male_hit_nw_003.png",
+            "hit/novice_male_hit_nw_004.png"
+          ],
+          "source": "_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/ frames/hit/NW",
+          "pivot_note": "draft pack (draft_review_required); pivot measured; x = median torso centre, y = ground line (feet 484-485); scale: tallest frame 431 px -> SE reference 464 px (raw 1.077, clamped to median 1.094 +-6 %)"
         }
       },
       "events": []
@@ -453,5 +1104,9 @@
       },
       "events": []
     }
-  }
+  },
+  "draft_packs": [
+    "Eternal_Realm_Male_Novice_Walk_7_Directions_V2",
+    "Eternal_Realm_Novice_7_Direction_Animation_Draft_V1"
+  ]
 }

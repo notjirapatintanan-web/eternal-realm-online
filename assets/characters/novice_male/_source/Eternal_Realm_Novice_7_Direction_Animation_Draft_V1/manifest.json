@@ -1,0 +1,793 @@
+{
+  "character": "novice_male",
+  "status": "draft_review_required",
+  "frame_size": [
+    512,
+    512
+  ],
+  "pivot_suggested": [
+    256,
+    490
+  ],
+  "direction_convention": "screen-space, N up, E right; labels provisional from visible poses",
+  "animations": {
+    "idle": {
+      "N": {
+        "frames": [
+          "frames/idle/N/idle_N_01.png",
+          "frames/idle/N/idle_N_02.png",
+          "frames/idle/N/idle_N_03.png",
+          "frames/idle/N/idle_N_04.png",
+          "frames/idle/N/idle_N_05.png",
+          "frames/idle/N/idle_N_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 6,
+        "frame_duration_ms": 140,
+        "fps": 7.142857142857143,
+        "loop": true,
+        "sheet": "sheets/idle_N.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/idle_N.gif",
+        "status": "draft_review_required",
+        "source_row": 1
+      },
+      "NE": {
+        "frames": [
+          "frames/idle/NE/idle_NE_01.png",
+          "frames/idle/NE/idle_NE_02.png",
+          "frames/idle/NE/idle_NE_03.png",
+          "frames/idle/NE/idle_NE_04.png",
+          "frames/idle/NE/idle_NE_05.png",
+          "frames/idle/NE/idle_NE_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 6,
+        "frame_duration_ms": 140,
+        "fps": 7.142857142857143,
+        "loop": true,
+        "sheet": "sheets/idle_NE.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/idle_NE.gif",
+        "status": "draft_review_required",
+        "source_row": 2
+      },
+      "E": {
+        "frames": [
+          "frames/idle/E/idle_E_01.png",
+          "frames/idle/E/idle_E_02.png",
+          "frames/idle/E/idle_E_03.png",
+          "frames/idle/E/idle_E_04.png",
+          "frames/idle/E/idle_E_05.png",
+          "frames/idle/E/idle_E_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 6,
+        "frame_duration_ms": 140,
+        "fps": 7.142857142857143,
+        "loop": true,
+        "sheet": "sheets/idle_E.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/idle_E.gif",
+        "status": "draft_review_required",
+        "source_row": 3
+      },
+      "S": {
+        "frames": [
+          "frames/idle/S/idle_S_01.png",
+          "frames/idle/S/idle_S_02.png",
+          "frames/idle/S/idle_S_03.png",
+          "frames/idle/S/idle_S_04.png",
+          "frames/idle/S/idle_S_05.png",
+          "frames/idle/S/idle_S_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 6,
+        "frame_duration_ms": 140,
+        "fps": 7.142857142857143,
+        "loop": true,
+        "sheet": "sheets/idle_S.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/idle_S.gif",
+        "status": "draft_review_required",
+        "source_row": 4
+      },
+      "SW": {
+        "frames": [
+          "frames/idle/SW/idle_SW_01.png",
+          "frames/idle/SW/idle_SW_02.png",
+          "frames/idle/SW/idle_SW_03.png",
+          "frames/idle/SW/idle_SW_04.png",
+          "frames/idle/SW/idle_SW_05.png",
+          "frames/idle/SW/idle_SW_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 6,
+        "frame_duration_ms": 140,
+        "fps": 7.142857142857143,
+        "loop": true,
+        "sheet": "sheets/idle_SW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/idle_SW.gif",
+        "status": "draft_review_required",
+        "source_row": 5
+      },
+      "W": {
+        "frames": [
+          "frames/idle/W/idle_W_01.png",
+          "frames/idle/W/idle_W_02.png",
+          "frames/idle/W/idle_W_03.png",
+          "frames/idle/W/idle_W_04.png",
+          "frames/idle/W/idle_W_05.png",
+          "frames/idle/W/idle_W_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 6,
+        "frame_duration_ms": 140,
+        "fps": 7.142857142857143,
+        "loop": true,
+        "sheet": "sheets/idle_W.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/idle_W.gif",
+        "status": "draft_review_required",
+        "source_row": 6
+      },
+      "NW": {
+        "frames": [
+          "frames/idle/NW/idle_NW_01.png",
+          "frames/idle/NW/idle_NW_02.png",
+          "frames/idle/NW/idle_NW_03.png",
+          "frames/idle/NW/idle_NW_04.png",
+          "frames/idle/NW/idle_NW_05.png",
+          "frames/idle/NW/idle_NW_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 6,
+        "frame_duration_ms": 140,
+        "fps": 7.142857142857143,
+        "loop": true,
+        "sheet": "sheets/idle_NW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/idle_NW.gif",
+        "status": "draft_review_required",
+        "source_row": 7
+      }
+    },
+    "walk": {
+      "N": {
+        "frames": [
+          "frames/walk/N/walk_N_01.png",
+          "frames/walk/N/walk_N_02.png",
+          "frames/walk/N/walk_N_03.png",
+          "frames/walk/N/walk_N_04.png",
+          "frames/walk/N/walk_N_05.png",
+          "frames/walk/N/walk_N_06.png",
+          "frames/walk/N/walk_N_07.png"
+        ],
+        "frame_count": 7,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_N.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_N.gif",
+        "status": "draft_review_required",
+        "source_row": 1
+      },
+      "NE": {
+        "frames": [
+          "frames/walk/NE/walk_NE_01.png",
+          "frames/walk/NE/walk_NE_02.png",
+          "frames/walk/NE/walk_NE_03.png",
+          "frames/walk/NE/walk_NE_04.png",
+          "frames/walk/NE/walk_NE_05.png",
+          "frames/walk/NE/walk_NE_06.png",
+          "frames/walk/NE/walk_NE_07.png"
+        ],
+        "frame_count": 7,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_NE.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_NE.gif",
+        "status": "draft_review_required",
+        "source_row": 2
+      },
+      "E": {
+        "frames": [
+          "frames/walk/E/walk_E_01.png",
+          "frames/walk/E/walk_E_02.png",
+          "frames/walk/E/walk_E_03.png",
+          "frames/walk/E/walk_E_04.png",
+          "frames/walk/E/walk_E_05.png",
+          "frames/walk/E/walk_E_06.png",
+          "frames/walk/E/walk_E_07.png"
+        ],
+        "frame_count": 7,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_E.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_E.gif",
+        "status": "draft_review_required",
+        "source_row": 3
+      },
+      "S": {
+        "frames": [
+          "frames/walk/S/walk_S_01.png",
+          "frames/walk/S/walk_S_02.png",
+          "frames/walk/S/walk_S_03.png",
+          "frames/walk/S/walk_S_04.png",
+          "frames/walk/S/walk_S_05.png",
+          "frames/walk/S/walk_S_06.png",
+          "frames/walk/S/walk_S_07.png"
+        ],
+        "frame_count": 7,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_S.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_S.gif",
+        "status": "draft_review_required",
+        "source_row": 4
+      },
+      "SW": {
+        "frames": [
+          "frames/walk/SW/walk_SW_01.png",
+          "frames/walk/SW/walk_SW_02.png",
+          "frames/walk/SW/walk_SW_03.png",
+          "frames/walk/SW/walk_SW_04.png",
+          "frames/walk/SW/walk_SW_05.png",
+          "frames/walk/SW/walk_SW_06.png",
+          "frames/walk/SW/walk_SW_07.png"
+        ],
+        "frame_count": 7,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_SW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_SW.gif",
+        "status": "draft_review_required",
+        "source_row": 5
+      },
+      "W": {
+        "frames": [
+          "frames/walk/W/walk_W_01.png",
+          "frames/walk/W/walk_W_02.png",
+          "frames/walk/W/walk_W_03.png",
+          "frames/walk/W/walk_W_04.png",
+          "frames/walk/W/walk_W_05.png",
+          "frames/walk/W/walk_W_06.png",
+          "frames/walk/W/walk_W_07.png"
+        ],
+        "frame_count": 7,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_W.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_W.gif",
+        "status": "draft_review_required",
+        "source_row": 6
+      },
+      "NW": {
+        "frames": [
+          "frames/walk/NW/walk_NW_01.png",
+          "frames/walk/NW/walk_NW_02.png",
+          "frames/walk/NW/walk_NW_03.png",
+          "frames/walk/NW/walk_NW_04.png",
+          "frames/walk/NW/walk_NW_05.png",
+          "frames/walk/NW/walk_NW_06.png",
+          "frames/walk/NW/walk_NW_07.png"
+        ],
+        "frame_count": 7,
+        "target_frame_count": 8,
+        "frame_duration_ms": 110,
+        "fps": 9.090909090909092,
+        "loop": true,
+        "sheet": "sheets/walk_NW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/walk_NW.gif",
+        "status": "draft_review_required",
+        "source_row": 7
+      }
+    },
+    "run": {
+      "N": {
+        "frames": [
+          "frames/run/N/run_N_01.png",
+          "frames/run/N/run_N_02.png",
+          "frames/run/N/run_N_03.png",
+          "frames/run/N/run_N_04.png",
+          "frames/run/N/run_N_05.png",
+          "frames/run/N/run_N_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 8,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": true,
+        "sheet": "sheets/run_N.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/run_N.gif",
+        "status": "draft_review_required",
+        "source_row": 1
+      },
+      "NE": {
+        "frames": [
+          "frames/run/NE/run_NE_01.png",
+          "frames/run/NE/run_NE_02.png",
+          "frames/run/NE/run_NE_03.png",
+          "frames/run/NE/run_NE_04.png",
+          "frames/run/NE/run_NE_05.png",
+          "frames/run/NE/run_NE_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 8,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": true,
+        "sheet": "sheets/run_NE.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/run_NE.gif",
+        "status": "draft_review_required",
+        "source_row": 2
+      },
+      "E": {
+        "frames": [
+          "frames/run/E/run_E_01.png",
+          "frames/run/E/run_E_02.png",
+          "frames/run/E/run_E_03.png",
+          "frames/run/E/run_E_04.png",
+          "frames/run/E/run_E_05.png",
+          "frames/run/E/run_E_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 8,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": true,
+        "sheet": "sheets/run_E.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/run_E.gif",
+        "status": "draft_review_required",
+        "source_row": 3
+      },
+      "S": {
+        "frames": [
+          "frames/run/S/run_S_01.png",
+          "frames/run/S/run_S_02.png",
+          "frames/run/S/run_S_03.png",
+          "frames/run/S/run_S_04.png",
+          "frames/run/S/run_S_05.png",
+          "frames/run/S/run_S_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 8,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": true,
+        "sheet": "sheets/run_S.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/run_S.gif",
+        "status": "draft_review_required",
+        "source_row": 4
+      },
+      "SW": {
+        "frames": [
+          "frames/run/SW/run_SW_01.png",
+          "frames/run/SW/run_SW_02.png",
+          "frames/run/SW/run_SW_03.png",
+          "frames/run/SW/run_SW_04.png",
+          "frames/run/SW/run_SW_05.png",
+          "frames/run/SW/run_SW_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 8,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": true,
+        "sheet": "sheets/run_SW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/run_SW.gif",
+        "status": "draft_review_required",
+        "source_row": 5
+      },
+      "W": {
+        "frames": [
+          "frames/run/W/run_W_01.png",
+          "frames/run/W/run_W_02.png",
+          "frames/run/W/run_W_03.png",
+          "frames/run/W/run_W_04.png",
+          "frames/run/W/run_W_05.png",
+          "frames/run/W/run_W_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 8,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": true,
+        "sheet": "sheets/run_W.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/run_W.gif",
+        "status": "draft_review_required",
+        "source_row": 6
+      },
+      "NW": {
+        "frames": [
+          "frames/run/NW/run_NW_01.png",
+          "frames/run/NW/run_NW_02.png",
+          "frames/run/NW/run_NW_03.png",
+          "frames/run/NW/run_NW_04.png",
+          "frames/run/NW/run_NW_05.png",
+          "frames/run/NW/run_NW_06.png"
+        ],
+        "frame_count": 6,
+        "target_frame_count": 8,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": true,
+        "sheet": "sheets/run_NW.png",
+        "columns": 4,
+        "rows": 2,
+        "preview": "previews/run_NW.gif",
+        "status": "draft_review_required",
+        "source_row": 7
+      }
+    },
+    "attack": {
+      "N": {
+        "frames": [
+          "frames/attack/N/attack_N_01.png",
+          "frames/attack/N/attack_N_02.png",
+          "frames/attack/N/attack_N_03.png",
+          "frames/attack/N/attack_N_04.png",
+          "frames/attack/N/attack_N_05.png",
+          "frames/attack/N/attack_N_06.png",
+          "frames/attack/N/attack_N_07.png",
+          "frames/attack/N/attack_N_08.png",
+          "frames/attack/N/attack_N_09.png"
+        ],
+        "frame_count": 9,
+        "target_frame_count": 10,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": false,
+        "sheet": "sheets/attack_N.png",
+        "columns": 4,
+        "rows": 3,
+        "preview": "previews/attack_N.gif",
+        "status": "draft_review_required",
+        "source_row": 1
+      },
+      "NE": {
+        "frames": [
+          "frames/attack/NE/attack_NE_01.png",
+          "frames/attack/NE/attack_NE_02.png",
+          "frames/attack/NE/attack_NE_03.png",
+          "frames/attack/NE/attack_NE_04.png",
+          "frames/attack/NE/attack_NE_05.png",
+          "frames/attack/NE/attack_NE_06.png",
+          "frames/attack/NE/attack_NE_07.png",
+          "frames/attack/NE/attack_NE_08.png",
+          "frames/attack/NE/attack_NE_09.png"
+        ],
+        "frame_count": 9,
+        "target_frame_count": 10,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": false,
+        "sheet": "sheets/attack_NE.png",
+        "columns": 4,
+        "rows": 3,
+        "preview": "previews/attack_NE.gif",
+        "status": "draft_review_required",
+        "source_row": 2
+      },
+      "E": {
+        "frames": [
+          "frames/attack/E/attack_E_01.png",
+          "frames/attack/E/attack_E_02.png",
+          "frames/attack/E/attack_E_03.png",
+          "frames/attack/E/attack_E_04.png",
+          "frames/attack/E/attack_E_05.png",
+          "frames/attack/E/attack_E_06.png",
+          "frames/attack/E/attack_E_07.png",
+          "frames/attack/E/attack_E_08.png",
+          "frames/attack/E/attack_E_09.png"
+        ],
+        "frame_count": 9,
+        "target_frame_count": 10,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": false,
+        "sheet": "sheets/attack_E.png",
+        "columns": 4,
+        "rows": 3,
+        "preview": "previews/attack_E.gif",
+        "status": "draft_review_required",
+        "source_row": 3
+      },
+      "S": {
+        "frames": [
+          "frames/attack/S/attack_S_01.png",
+          "frames/attack/S/attack_S_02.png",
+          "frames/attack/S/attack_S_03.png",
+          "frames/attack/S/attack_S_04.png",
+          "frames/attack/S/attack_S_05.png",
+          "frames/attack/S/attack_S_06.png",
+          "frames/attack/S/attack_S_07.png",
+          "frames/attack/S/attack_S_08.png",
+          "frames/attack/S/attack_S_09.png"
+        ],
+        "frame_count": 9,
+        "target_frame_count": 10,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": false,
+        "sheet": "sheets/attack_S.png",
+        "columns": 4,
+        "rows": 3,
+        "preview": "previews/attack_S.gif",
+        "status": "draft_review_required",
+        "source_row": 4
+      },
+      "SW": {
+        "frames": [
+          "frames/attack/SW/attack_SW_01.png",
+          "frames/attack/SW/attack_SW_02.png",
+          "frames/attack/SW/attack_SW_03.png",
+          "frames/attack/SW/attack_SW_04.png",
+          "frames/attack/SW/attack_SW_05.png",
+          "frames/attack/SW/attack_SW_06.png",
+          "frames/attack/SW/attack_SW_07.png",
+          "frames/attack/SW/attack_SW_08.png",
+          "frames/attack/SW/attack_SW_09.png"
+        ],
+        "frame_count": 9,
+        "target_frame_count": 10,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": false,
+        "sheet": "sheets/attack_SW.png",
+        "columns": 4,
+        "rows": 3,
+        "preview": "previews/attack_SW.gif",
+        "status": "draft_review_required",
+        "source_row": 5
+      },
+      "W": {
+        "frames": [
+          "frames/attack/W/attack_W_01.png",
+          "frames/attack/W/attack_W_02.png",
+          "frames/attack/W/attack_W_03.png",
+          "frames/attack/W/attack_W_04.png",
+          "frames/attack/W/attack_W_05.png",
+          "frames/attack/W/attack_W_06.png",
+          "frames/attack/W/attack_W_07.png",
+          "frames/attack/W/attack_W_08.png",
+          "frames/attack/W/attack_W_09.png"
+        ],
+        "frame_count": 9,
+        "target_frame_count": 10,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": false,
+        "sheet": "sheets/attack_W.png",
+        "columns": 4,
+        "rows": 3,
+        "preview": "previews/attack_W.gif",
+        "status": "draft_review_required",
+        "source_row": 6
+      },
+      "NW": {
+        "frames": [
+          "frames/attack/NW/attack_NW_01.png",
+          "frames/attack/NW/attack_NW_02.png",
+          "frames/attack/NW/attack_NW_03.png",
+          "frames/attack/NW/attack_NW_04.png",
+          "frames/attack/NW/attack_NW_05.png",
+          "frames/attack/NW/attack_NW_06.png",
+          "frames/attack/NW/attack_NW_07.png",
+          "frames/attack/NW/attack_NW_08.png",
+          "frames/attack/NW/attack_NW_09.png"
+        ],
+        "frame_count": 9,
+        "target_frame_count": 10,
+        "frame_duration_ms": 90,
+        "fps": 11.11111111111111,
+        "loop": false,
+        "sheet": "sheets/attack_NW.png",
+        "columns": 4,
+        "rows": 3,
+        "preview": "previews/attack_NW.gif",
+        "status": "draft_review_required",
+        "source_row": 7
+      }
+    },
+    "hit": {
+      "N": {
+        "frames": [
+          "frames/hit/N/hit_N_01.png",
+          "frames/hit/N/hit_N_02.png",
+          "frames/hit/N/hit_N_03.png",
+          "frames/hit/N/hit_N_04.png"
+        ],
+        "frame_count": 4,
+        "target_frame_count": 4,
+        "frame_duration_ms": 100,
+        "fps": 10.0,
+        "loop": false,
+        "sheet": "sheets/hit_N.png",
+        "columns": 4,
+        "rows": 1,
+        "preview": "previews/hit_N.gif",
+        "status": "draft_review_required",
+        "source_row": 1
+      },
+      "NE": {
+        "frames": [
+          "frames/hit/NE/hit_NE_01.png",
+          "frames/hit/NE/hit_NE_02.png",
+          "frames/hit/NE/hit_NE_03.png",
+          "frames/hit/NE/hit_NE_04.png"
+        ],
+        "frame_count": 4,
+        "target_frame_count": 4,
+        "frame_duration_ms": 100,
+        "fps": 10.0,
+        "loop": false,
+        "sheet": "sheets/hit_NE.png",
+        "columns": 4,
+        "rows": 1,
+        "preview": "previews/hit_NE.gif",
+        "status": "draft_review_required",
+        "source_row": 2
+      },
+      "E": {
+        "frames": [
+          "frames/hit/E/hit_E_01.png",
+          "frames/hit/E/hit_E_02.png",
+          "frames/hit/E/hit_E_03.png",
+          "frames/hit/E/hit_E_04.png"
+        ],
+        "frame_count": 4,
+        "target_frame_count": 4,
+        "frame_duration_ms": 100,
+        "fps": 10.0,
+        "loop": false,
+        "sheet": "sheets/hit_E.png",
+        "columns": 4,
+        "rows": 1,
+        "preview": "previews/hit_E.gif",
+        "status": "draft_review_required",
+        "source_row": 3
+      },
+      "S": {
+        "frames": [
+          "frames/hit/S/hit_S_01.png",
+          "frames/hit/S/hit_S_02.png",
+          "frames/hit/S/hit_S_03.png",
+          "frames/hit/S/hit_S_04.png"
+        ],
+        "frame_count": 4,
+        "target_frame_count": 4,
+        "frame_duration_ms": 100,
+        "fps": 10.0,
+        "loop": false,
+        "sheet": "sheets/hit_S.png",
+        "columns": 4,
+        "rows": 1,
+        "preview": "previews/hit_S.gif",
+        "status": "draft_review_required",
+        "source_row": 4
+      },
+      "SW": {
+        "frames": [
+          "frames/hit/SW/hit_SW_01.png",
+          "frames/hit/SW/hit_SW_02.png",
+          "frames/hit/SW/hit_SW_03.png",
+          "frames/hit/SW/hit_SW_04.png"
+        ],
+        "frame_count": 4,
+        "target_frame_count": 4,
+        "frame_duration_ms": 100,
+        "fps": 10.0,
+        "loop": false,
+        "sheet": "sheets/hit_SW.png",
+        "columns": 4,
+        "rows": 1,
+        "preview": "previews/hit_SW.gif",
+        "status": "draft_review_required",
+        "source_row": 5
+      },
+      "W": {
+        "frames": [
+          "frames/hit/W/hit_W_01.png",
+          "frames/hit/W/hit_W_02.png",
+          "frames/hit/W/hit_W_03.png",
+          "frames/hit/W/hit_W_04.png"
+        ],
+        "frame_count": 4,
+        "target_frame_count": 4,
+        "frame_duration_ms": 100,
+        "fps": 10.0,
+        "loop": false,
+        "sheet": "sheets/hit_W.png",
+        "columns": 4,
+        "rows": 1,
+        "preview": "previews/hit_W.gif",
+        "status": "draft_review_required",
+        "source_row": 6
+      },
+      "NW": {
+        "frames": [
+          "frames/hit/NW/hit_NW_01.png",
+          "frames/hit/NW/hit_NW_02.png",
+          "frames/hit/NW/hit_NW_03.png",
+          "frames/hit/NW/hit_NW_04.png"
+        ],
+        "frame_count": 4,
+        "target_frame_count": 4,
+        "frame_duration_ms": 100,
+        "fps": 10.0,
+        "loop": false,
+        "sheet": "sheets/hit_NW.png",
+        "columns": 4,
+        "rows": 1,
+        "preview": "previews/hit_NW.gif",
+        "status": "draft_review_required",
+        "source_row": 7
+      }
+    }
+  },
+  "death": {
+    "status": "source_only_overlap_and_missing_direction",
+    "source": "source/male_novice_death_fall_sprite_sheet.png",
+    "observed_rows": 6,
+    "observed_columns": 9,
+    "target_frames": 70
+  },
+  "notes": [
+    "No generated duplicate frames or mirroring.",
+    "Draft crops; visual fidelity, handedness, pivot, and frame timing require manual review.",
+    "Do not automatically replace existing validated assets."
+  ],
+  "counts": {
+    "target_additional": 322,
+    "draft_extracted": 224,
+    "unextracted_death_target": 70,
+    "missing_from_other_actions": 28,
+    "total_not_delivered_as_individual_frames": 98
+  }
+}

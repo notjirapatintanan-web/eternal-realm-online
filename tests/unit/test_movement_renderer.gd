@@ -27,8 +27,18 @@ func test_walk_speed_matches_config() -> void:
 
 
 func test_renderer_resolves_missing_without_mirroring() -> void:
+	# Real set (2026-12-12): walk / run delivered in every direction.
+	var full := CharacterRenderer.new()
+	full.setup(CharacterManifest.load_from_file("res://assets/characters/novice_male/manifest.json"), GameData.animation_states)
+	for d in Direction8.ALL:
+		var w := full.resolve("walk", d)
+		check(not w.missing and w.anim == "walk" and w.dir == d, "walk %s: own frames, never SE: %s" % [d, str(w)])
+		var rn := full.resolve("run", d)
+		check(not rn.missing and rn.anim == "run" and rn.dir == d, "run %s: own frames" % d)
+	full.free()
+	# Missing-direction rules, on a manifest with those directions removed.
 	var r := CharacterRenderer.new()
-	r.setup(CharacterManifest.load_from_file("res://assets/characters/novice_male/manifest.json"), GameData.animation_states)
+	r.setup(novice_manifest_without({"walk": [], "run": [], "idle": [], "attack_normal": [], "hit": []}), GameData.animation_states)
 	var a := r.resolve("walk", "SE")
 	check(not a.missing, "walk SE delivered")
 	var b := r.resolve("walk", "NW")
@@ -53,11 +63,13 @@ func test_renderer_resolves_missing_without_mirroring() -> void:
 func test_pivot_applied_per_animation() -> void:
 	var r := CharacterRenderer.new()
 	r.setup(CharacterManifest.load_from_file("res://assets/characters/novice_male/manifest.json"), GameData.animation_states)
+	# sprite.offset is in texture pixels; the runtime copies are 384 px for a
+	# 512 px master (tex_ratio 4/3), so offset * tex_ratio is the manifest pivot.
 	r.play("idle", "SE")
-	eq(r.sprite.offset, -Vector2(256, 490), "idle offset")
+	eq(r.sprite.offset * r.tex_ratio, -Vector2(256, 490), "idle offset")
 	eq(r.sprite.sprite_frames.get_frame_count("idle_SE"), 6, "idle frames in SpriteFrames")
 	r.play("walk", "SE")
-	eq(r.sprite.offset, -Vector2(266, 488), "walk offset")
+	eq(r.sprite.offset * r.tex_ratio, -Vector2(266, 488), "walk offset")
 	eq(r.frame_count(), 8, "walk frames")
 	eq(r.position, Vector2.ZERO, "node origin unchanged by animation switch")
 	r.set_fps_override(20.0)
@@ -65,5 +77,8 @@ func test_pivot_applied_per_animation() -> void:
 	r.set_fps_override(0.0)
 	near(r.effective_fps(), 9.0909, 0.01, "manifest fps")
 	r.character_scale = 0.5
-	eq(r.sprite.scale, Vector2(0.5, 0.5), "uniform scale, no stretching")
+	eq(r.sprite.scale / r.tex_ratio, Vector2(0.5, 0.5), "uniform scale, no stretching")
+	r.play("walk", "N")
+	eq(r.sprite.offset * r.tex_ratio, -Vector2(256, 490), "walk N pivot (V2 pack 256,490)")
+	near(r.sprite.scale.x / r.tex_ratio, 0.5 * r.manifest.scale_correction("walk", "N"), 0.0001, "walk N scale correction applied")
 	r.free()

@@ -17,26 +17,34 @@ Directions are screen directions; **each must be drawn** — no mirroring (asymm
 | Death SE, redraw | Upscaled/blurry, ~8 % larger, pose jump 5→6, sword continuity (AP5) | 10 |
 
 ## B. Male Novice — core animation set (master spec section 08)
-Delivered: ✅ idle SE (6), ✅ walk SE (8), ✅ run SE (8), ✅ attack SE (10), ✅ hit SE (4), ✅ death SE (10) → **46 / 368** (all prototype quality, see section A)
+Updated 2026-12-12 after the **7-direction draft pack** (idle/run/attack/hit) and **Walk V2** (walk). In the game every direction now plays its own frames; **draft** = owner pack marked "review required" (upscaled ~130–150 px sources, KNOWN_ISSUES D8–D11) — usable for development, **not final art**.
 
-| Animation | Frames/dir | N | NE | E | SE | S | SW | W | NW | Missing frames |
-|---|---:|---|---|---|---|---|---|---|---|---:|
-| idle | 6 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 42 |
-| walk | 8 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 56 |
-| run | 8 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 56 |
-| attack (normal) | 10 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 70 |
-| hit | 4 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 28 |
-| death | 10 | ✗ | ✗ | ✗ | ✅ | ✗ | ✗ | ✗ | ✗ | 70 |
-| **Total** | | | | | | | | | | **322** |
+| Animation | Target/dir | N | NE | E | SE | S | SW | W | NW | Frames in game | Still missing for target |
+|---|---:|---|---|---|---|---|---|---|---|---:|---:|
+| idle | 6 | d6 | d6 | d6 | ✅6 | d6 | d6 | d6 | d6 | 48 | 0 |
+| walk | 8 | d8 | d8 | d8 | ✅8 | d8 | d8 | d8 | d8 | 64 | 0 |
+| run | 8 | d6 | d6 | d6 | ✅8 | d6 | d6 | d6 | d6 | 50 | 14 (2 × 7) |
+| attack (normal) | 10 | d9 | d9 | d9 | ✅10 | d9 | d9 | d9 | d9 | 73 | 7 (1 × 7) |
+| hit | 4 | d4 | d4 | d4 | ✅4 | d4 | d4 | d4 | d4 | 32 | 0 |
+| death | 10 | ✗ | ✗ | ✗ | ✅10 | ✗ | ✗ | ✗ | ✗ | 10 | **70** |
+| **Total** | 46 | | | | | | | | | **277 / 368** | **91** |
 
-**This is why the Novice faces the same way in game (checked 2026-12-12, owner report).** The code already turns him in all 8 directions (tests `test_player_facing_8dir`); only SE frames exist, so every direction shows the SE frames with a gold ground arrow and a HUD notice (never mirrored). **Delivery = drop-in, no code change:** put frames at `assets/characters/novice_male/<anim>/novice_male_<anim>_<dir>_<NNN>.png` (dir lower-case: `n ne e s sw w nw`, anim folders `idle walk run attack hit death`; attack's manifest key is `attack_normal`), 512×512 transparent PNG, ground pivot between the feet, and add the direction under `animations.<anim>.directions.<DIR>` in `manifest.json` (same fields as SE: `pivot`, `frames`, optional `frame_offsets`/`scale`). I can do the manifest step when the files arrive. **Until then (owner approval 2026-12-12)** each missing direction shows a labelled still cut from the 8-direction draft (`assets/characters/novice_male/still/`, regenerate with `python3 -I tools/assets/make_direction_stills.py`): the character faces the right way but does not animate in those directions. Delivered animated frames replace the still automatically. Screen meaning: N = walking up the monitor = back to the camera; S = facing the camera; E/W = profile right/left.
+`✅` prototype set (SE, section A issues apply) · `dN` draft with N real frames (never padded) · `✗` missing.
+
+**Missing, to produce (priority order):**
+1. **Death N, NE, E, S, SW, W, NW** — 10 frames each (70). The draft pack only has an unsliced source sheet (`_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/source/male_novice_death_fall_sprite_sheet.png`: overlapping rows, one direction missing) — it cannot be cut cleanly. Until then SE death is shown in every direction (HUD notice).
+2. **Run** 2 more frames per direction (6 → 8) and **attack** 1 more (9 → 10) for the 7 non-SE directions, or confirm 6/9 as final (the engine plays any count).
+3. **Final-quality pass of all 7 non-SE directions** at native 512 px with one model sheet: same face/hair as idle, pauldron on the LEFT shoulder in every direction (Walk V2 **E** shows it on the near/right shoulder), sword in the RIGHT hand, same scale as SE (the V1 drafts are 12–16 % smaller; corrected in the manifest for now).
+4. The SE issues in section A (idle 1-bit alpha, proportions, run airborne frames).
+
+**Delivery = drop-in:** frames at `assets/characters/novice_male/<anim>/novice_male_<anim>_<dir>_<NNN>.png` (or a pack with a manifest like the two received); `python3 -I tools/assets/import_novice_direction_pack.py <pack> --anims <list>` copies them, measures pivots/scale and updates `manifest.json`; then `python3 -I tools/assets/trim_runtime_frames.py`. The placeholder stills (`still/`, 0.7.2) stay only as a fallback for a direction removed from the manifest. Screen meaning: N = walking up the monitor = back to the camera; S = facing the camera; E/W = profile right/left.
 
 Suggested order (most visible first): idle+walk **S, E, SW** → **N, NE, NW, W** → attack (every target direction) → run → hit → death. Please deliver every animation of a direction in **one consistent style and scale** (same proportions, pauldron side and sword hand as the chosen reference) and native 512 px (no upscaled crops).
 For each attack also state the **impact frame** (for the hit event) and for walk/run the **foot-contact frames**.
 
 **Stride per direction (so feet do not slide).** The character moves at the same ground speed in every direction, which on the 2:1 iso screen is: SE/NW/NE/SW **135 px/s**, E/W **170 px/s**, N/S **85 px/s** (at render scale 0.36, walk at 9.09 fps). In 512 px master pixels per frame, the planted foot should travel about: diagonals **41 px along the 2:1 diagonal** (≈37 px across, 18 px up/down), E/W **52 px horizontally**, N/S **26 px vertically**. Run (270 px/s at the delivered 11.1 fps): diagonals ≈ 68 px per frame, E/W ≈ 85 px, N/S ≈ 43 px. The current walk SE travels 37 px across but 0 px vertically (A5).
 
-**Delivery format (browser build).** Keep delivering 512×512 masters; the project will generate 256 px trimmed atlases for the game (browser memory budget, WEB_PLATFORM_PLAN §2). No special export needed from the artist.
+**Delivery format (browser build).** Keep delivering 512×512 masters; the project generates trimmed 384 px runtime copies for the game (`tools/assets/trim_runtime_frames.py`, browser memory budget). No special export needed from the artist.
 
 ## C. Male Novice — later states (Phase 04+, frame counts are targets in data/animation/animation_states.json)
 attack_heavy 12, attack_skill 12, casting 6, dodge 6, respawn 8, sit 4, emote 8 — × 8 directions.

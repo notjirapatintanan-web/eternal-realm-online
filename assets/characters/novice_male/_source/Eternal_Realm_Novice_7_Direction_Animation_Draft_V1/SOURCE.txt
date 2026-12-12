@@ -1,0 +1,5 @@
+Owner pack (draft, review required) imported 2026-12-12 by tools/assets/import_novice_direction_pack.py (anims: idle, walk, run, attack, hit).
+Not stored here (size / duplicates): the zip itself, sheets/ (same pixels
+as frames/), frames/ (copied byte-for-byte into ../../<anim>/novice_male_<anim>_<dir>_NNN.png),
+reference/ (copies of the SE packs already in _source/ and the turnaround).
+zip: Eternal_Realm_Novice_7_Direction_Animation_Draft_V1.zip  size 108697630 bytes  sha256 15e6553515c48d411f9aaf136ea800bae291e929073a44a9582e0c17e7c918b5
