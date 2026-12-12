@@ -2,7 +2,7 @@
 
 **Platform:** browser-based MMORPG (owner directive 2026-12-11) — see WEB_PLATFORM_PLAN.md.
 **Current milestone:** **Phase 03 — Multiplayer foundation** — built and tested 2026-12-12, **waiting for owner review.**
-**Approved:** Phase 01 + W0, Phase 02, Greenwood G01–G05, Phase 03 start (owner, 2026-12-12). Repository stays private (no GitHub Pages, option ค).
+**Approved:** Phase 01 + W0, Phase 02, Greenwood G01–G05, Phase 03 start (owner, 2026-12-12). Repository made public by the owner on 2026-12-12; GitHub Pages deploy succeeded (https://notjirapatintanan-web.github.io/eternal-realm-online/). Online play from Pages still needs a reachable wss game server (KNOWN_ISSUES MP2).
 **Next (NOT started):** Phase 04 — RPG & Class system (stats, job level, class change, Swordsman/Mage/Archer, skills). Needs owner approval.
 Last updated: 2026-12-12 · version 0.7.0-phase03. Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
 

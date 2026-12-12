@@ -3,7 +3,7 @@
 Browser-based classic fantasy 2.5D isometric MMORPG (hand-drawn dark fantasy, 8-direction sprites, real-time combat, Thai/English). Plays in a web browser (Godot Web export, WebGL 2) — architecture: [docs/WEB_PLATFORM_PLAN.md](docs/WEB_PLATFORM_PLAN.md).
 **Current state (v0.7.0, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)):** **Phase 03 multiplayer foundation** — Supabase accounts, 3 character slots, an authoritative Godot zone server over WebSocket, several players on the same map with chat and server-side saves (see "Online" below). Before that: Phase 02 local prototype + **Greenwood Village G01–G05** (G05 = World Builder Studio, a local owner map editor) — the 48×48 starting town built from the owner's hand-painted pack (NPCs with shops/heal/teleport, Training Ground with Corrupted Slimes, river and bridge, lantern/window light, smoke, leaves, mist, Day/Dusk/Night preview). Real-time combat, EXP/levels, loot, inventory/equipment, local save. Offline single-player mode is still available. NPC figures and the Outskirts field are still labelled placeholders.
 
-**Repository:** https://github.com/notjirapatintanan-web/eternal-realm-online (private, branch `main`).
+**Repository:** https://github.com/notjirapatintanan-web/eternal-realm-online (public since 2026-12-12, branch `main`) · **Play in the browser:** https://notjirapatintanan-web.github.io/eternal-realm-online/ (deployed by GitHub Actions on every push to `main`).
 
 ![Greenwood Village at night](docs/screenshots/greenwood_g04_night.jpg)
 
