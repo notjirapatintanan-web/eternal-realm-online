@@ -35,7 +35,7 @@ Runtime copies: the game loads 384 px trimmed copies of the 512 px masters (`dat
 | Anim | fps (ms/frame) | Loop | End | Pivot (SE) | Corrections in manifest |
 |---|---|---|---|---|---|
 | idle | 7.14 (140) | ✓ | — | 256,490 | — |
-| walk | 9.09 (110) | ✓ | — | 266,488 | — |
+| walk (V14) | 25 (40) | ✓ | — | 192,472 (cell 384×512) | footstep 0, 14 |
 | run | 11.11 (90) | ✓ | — | 265,489 | x aligned to idle body centre |
 | attack_normal | 11.11 (90) | ✗ | → locomotion | 277,479 | scale ×1.12; x ramp 0→48 px (art drifts left); feet planted per frame; `attack_impact` on frame 5 (0-based) |
 | hit | 10 (100) | ✗ | → locomotion | 263,487 | feet planted per frame (knock-back drift kept) |
@@ -54,7 +54,7 @@ Runtime copies: the game loads 384 px trimmed copies of the 512 px masters (`dat
 - A state whose frames are missing entirely is ended by time; real one-shot frames end on the last frame.
 
 ## Speed sync
-Walk authored at 9.09 fps matches 135 px/s screen speed at scale 0.36 (measured from planted-foot travel ~37 src px/frame). Playback scales with real speed (clamped 0.6–1.6×). Remaining vertical foot slide on the diagonal is an art issue (KNOWN_ISSUES A5).
+**Walk V14 (0.7.4):** 8 directions × 28 frames from the pack sheets (`res://NoviceWalkV14/sheets/walk_<DIR>.png`, 7×4 cells of 384×512, row-major), manifest `sheet {path, columns, rows, count}` + `frame_size` per direction. Plays at 25 fps (1.12 s) at normal walk speed in every direction; playback still follows real ground speed (clamped 0.6–1.6×) while accelerating. Turning inside the same looping animation keeps frame and progress (`CharacterRenderer.play`). Switch / roll back: `tools/assets/switch_walk_set.py`. Foot slide vs game speed: KNOWN_ISSUES W1.
 
 ## Transitions
 No blending (frame-by-frame art). Every switch restarts the new animation at frame 0 with a constant ground pivot. Continuity between animations depends on the art: the corrections above remove ground/scale jumps, but pose and proportion differences between packs (idle is drawn in a different style) still pop — see KNOWN_ISSUES AP-series.

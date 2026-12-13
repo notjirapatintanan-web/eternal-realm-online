@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.4] - 2026-12-13
+### Changed — Walk V14 installed (owner approved)
+- **Walk V14** (`Eternal_Realm_Walk_V14.zip`, pack folder copied unchanged to `res://NoviceWalkV14/`, all 8 sheet and 224 cell hashes verified against its manifest) replaces the walk in **all 8 directions, SE included**: 28 frames per direction (00–27), 25 fps (40 ms), loop 1.12 s, cell 384×512, pivot (192, 472) from the pack, scale 1.0. The game uses the pack's PNG sheets through the existing manifest renderer (sheet slicing); the pack's demo `project.godot` was not used and `walk_v14.tres` / `walk_v14.gd` / `walk_only.tscn` are kept unmodified but are not used at runtime.
+- Only `animations.walk` in `assets/characters/novice_male/manifest.json` changed (checked key by key); idle / run / attack / hit / death, speeds, collision, shadow, combat and network are untouched. `data/animation/animation_states.json`: walk `target_frames` 8 → 28 (one number).
+- **Rollback kept:** the previous walk (SE prototype + Walk V2) is saved in `assets/characters/novice_male/walk_sets/pre_v14.json`; its frame files are still on disk. `tools/assets/switch_walk_set.py pre_v14|v14|--list` switches sets.
+- **Turning keeps the walk cycle:** a change of direction inside the same looping animation keeps the frame and its progress (`set_frame_and_progress`), instead of restarting at frame 0. A new walk after idle starts at frame 0.
+- Runtime copies: each sheet is scaled once, uniformly, to 0.75 (2016×1536, cells 288×384; no per-frame crop, no flip) by `tools/assets/trim_runtime_frames.py`, which now also removes stale runtime files. The 512/384 px masters stay out of the web export (`NoviceWalkV14/*` excluded).
+- Manifest support for sheet-only directions with their own cell size (`frame_size_for`, `sheet_path`, `frame_count` from the sheet); Character Preview Studio validates the delivered sheet size per direction.
+### Added
+- `tests/unit/test_walk_v14.gd` (9 tests): every frame equals the pack pixels (rgba sha256), 28 distinct frames, timing / loop / pivot, runtime copy keeps each silhouette (≤ 3 px), pivot and scale restored on every animation switch, turning keeps frame + progress, keyboard (move actions) in 8 directions at 25 fps then idle of that direction, continuous turning without restarts, click-to-move ends on the idle of the last direction, other animations untouched.
+- In-game recorder `tests/capture/capture_walk_v14.tscn` (`--fixed-fps 50`, real Greenwood map) and `tools/assets/make_walk_v14_gifs.py` (MP4 + GIF, normal speed and 0.5× for N / SE / SW).
+### Measured
+- `index.pck` 47.2 → 58.3 MB. Greenwood texture memory (llvmpipe) 155 → **251 MB** (8 sheets × 28 frames). Web smoke test 6/6, 0 console errors.
+
 ## [0.7.3] - 2026-12-12
 ### Added — Male Novice in 8 directions (owner packs, draft status)
 - **7-direction draft pack** (`Eternal_Realm_Novice_7_Direction_Animation_Draft_V1`): idle 6, run 6, attack 9, hit 4 frames for N, NE, E, S, SW, W, NW (real delivered counts, no frame duplicated). Imported byte-for-byte by `tools/assets/import_novice_direction_pack.py` as manifest status `draft`; per-direction pivot (median torso axis + ground line) and `scale_correction` (the drafts are drawn 12–16 % smaller than SE; matched to the tallest SE frame of the same animation, clamped ±6 % of the animation median). Death is **not** in the pack as frames (source sheet only) → SE death for every direction, still listed as missing.

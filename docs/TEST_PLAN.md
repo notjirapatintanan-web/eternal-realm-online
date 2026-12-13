@@ -198,3 +198,19 @@ Owner checklist: walk in all 8 directions → the Novice faces the way he walks 
 5. Press **G**: the panel on the left shows state / facing / animation / frame / art status. Press G again to hide it.
 6. Look for: size jumps when stopping or attacking, feet sliding, sword or pauldron switching sides (known: Walk E pauldron, D11), the softer look of the draft frames when zoomed in (D10).
 7. Let a slime kill you facing N: SE death is shown (death in other directions is still missing — D9).
+
+## Walk V14 (0.7.4, 2026-12-13)
+**Run in this container (results are real):**
+- Full suite **148 tests / 4775 checks / 0 failed**; strict GDScript lint passed; secret check passed.
+- `test_walk_v14` (9 tests): 224 cells equal the pack pixels (rgba sha256), 28 distinct frames per direction, 8-bit alpha; 25 fps, loop, 1.12 s, pivot (192,472), cell 384×512; runtime 0.75 copy keeps each silhouette within 3 px (no flip/warp/crop); walk → attack → walk → idle → walk → run → hit → walk → idle restores each animation's pivot and scale (N, SE, SW, E); turning in 8 steps keeps frame + progress, repeated play() never restarts, walk after idle starts at 0; keyboard move actions in 8 directions → walk_<DIR> at 25.0 fps, release → idle_<DIR> with the idle pivot; continuous turning through 8 directions without a restart; click-to-move ends on idle of the last direction; idle/run/attack/hit/death untouched.
+- Updated tests for 28 frames / new pivot: manifest, renderer, scene acceptance (every one of the 28 SE frames shown on the SE route, pivot constant), Studio (437 frames, step back wraps at 28), 8-direction report.
+- **Real game recording** (`tests/capture/capture_walk_v14.tscn`, Greenwood, `--fixed-fps 50`, zoom 1.3 / 2.0 for the slow clips): every direction shows its own walk_<DIR>; 0.5× N / SE / SW show all 28 frames in order — sword always in the right hand, never missing or doubled, elbows / wrists / pauldron stay attached; ground line equal for idle and walk (no vertical jump). Videos: `tools/assets/make_walk_v14_gifs.py`.
+- Web export + Chromium smoke **6/6 PASS, 0 console errors**; `index.pck` 58.3 MB; only the runtime sheets are packed.
+- Perf (Xvfb llvmpipe, **not representative**): Greenwood texture memory 251 MB (was 155).
+- **Not tested:** a person on real hardware (FPS, feel); foot slide judged by numbers only (KNOWN_ISSUES W1).
+
+**Owner checklist:**
+1. WASD in all 8 directions, then let go: walk of that direction, then idle of that direction.
+2. Change direction while walking (e.g. W → W+D → D): the legs keep going, no restart.
+3. Click-to-move around a building; Shift to run; attack a slime and walk away.
+4. Watch the feet on the ground in N/S and E/W (W1) and the size when stopping (W2).

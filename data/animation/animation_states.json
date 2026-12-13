@@ -5,7 +5,7 @@
   "direction_still_animation": "still",
   "states": {
     "idle":          { "use_direction_still": true, "priority": 0,  "loop": true,  "interruptible": true,  "target_frames": 6,  "fallback": null },
-    "walk":          { "use_direction_still": true, "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 8,  "fallback": "idle" },
+    "walk":          { "use_direction_still": true, "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 28,  "fallback": "idle" },
     "run":           { "use_direction_still": true, "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 8,  "fallback": "walk" },
     "sit":           { "use_direction_still": true, "priority": 1,  "loop": true,  "interruptible": true,  "target_frames": 4,  "fallback": "idle" },
     "emote":         { "use_direction_still": true, "priority": 2,  "loop": false, "interruptible": true,  "target_frames": 8,  "fallback": "idle", "next": "idle" },

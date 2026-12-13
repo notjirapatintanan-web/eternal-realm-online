@@ -111,6 +111,13 @@ Measured with `tools/asset_audit` and frame analysis; seen in the game captures 
 | E7 | Shadow is a static soft ellipse; no dynamic light yet | Lighting in Phase 02/06 |
 | E8 | UI uses flat styled boxes, not final leather/metal art | UI art request in ASSET_REQUIREMENTS.md |
 
+## Walk V14 (installed 2026-12-13, owner approved)
+- **W1 Foot slide (art vs game speed).** The character moves faster on screen than the planted foot travels in the art. At normal walk speed and zoom 1 (art scale 0.36): screen speed N/S 85, diagonals 108, E/W 171 px/s; planted-foot speed measured in the frames ≈ 26–27 (N/S), 51–66 (diagonals), 60–90 (E/W) px/s → the body moves **≈1.6–2.1× (diagonals), 1.9–2.8× (E/W), 3.1–3.3× (N/S)** faster than the feet. Fix needs an owner decision: longer strides in the art, a slower walk speed (gameplay change), or a faster playback than the specified 25 fps. Nothing was changed.
+- **W2 Idle ↔ walk size.** V14 walk is 3.5–7.8 % shorter on screen than the draft idle (most in N, E, S: ≈13 px at zoom 1); the ground line matches (no vertical jump), sideways torso shift ≤ 5 px (largest SE). Idle was not changed (owner rule). Possible fix without editing pixels: per-direction walk `scale_correction` (owner approval) or a new idle drawn at the V14 scale.
+- **W3 Pauldron side.** V14 draws the pauldron on the character's **right** shoulder in all 8 directions — consistent with the idle / run / attack sets, but the reference sheet and CLAUDE.md say left. Owner to confirm which is canonical.
+- **W4 Memory.** Greenwood texture memory 155 → 251 MB; `index.pck` +11 MB. Options: smaller runtime scale (0.6 → softer at high zoom), lossy VRAM compression, or loading a direction only when first shown.
+- **W5 Footstep events** at frames 0 and 14 are approximate (half-cycle contacts read from the frames); no footstep sounds exist yet.
+
 ## Phase 02 (core gameplay prototype)
 | ID | Issue | Plan |
 |---|---|---|

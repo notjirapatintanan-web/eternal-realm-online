@@ -1,0 +1,2656 @@
+{
+  "character": "novice_male",
+  "game": "Eternal Realm Online",
+  "pack_version": "14",
+  "scope": "walk only",
+  "path_base": "directory of this manifest",
+  "frame_size": [
+    384,
+    512
+  ],
+  "source_frame_size": [
+    512,
+    512
+  ],
+  "pivot": [
+    192,
+    472
+  ],
+  "origin": "top-left, pixels, x right, y down",
+  "columns": 7,
+  "rows": 4,
+  "order": "row-major, zero-based",
+  "duration_ms": 1120,
+  "frame_ms": 40,
+  "mode": "in_place",
+  "sheet_size": [
+    2688,
+    2048
+  ],
+  "directions": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+  ],
+  "reference_only": {
+    "stride_at_art_scale": 280,
+    "depth_scale": 0.29
+  },
+  "animations": {
+    "walk": {
+      "N": {
+        "name": "walk_N",
+        "sheet": "sheets/walk_N.png",
+        "sheet_sha256": "eb3bc70f1e9605e92267659b74c98d9ec83f79ab90724559a65ba179ab55607a",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          254,
+          472
+        ],
+        "crop_origin": [
+          62,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "43ecefa688e99a7703fd3b1c969a66439dca8ba0fa2fa05cd92af2f7dfddfc9f",
+            "source_rgba_sha256": "09a49385b295f3e16442ea8f560e8ac9003ffaefd4f0ecd40c4d78187f2d7bb2"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "b6fdbb8e5e10a5598f6961ebddeb01b89a3cab9cf680f383369f83242af794e3",
+            "source_rgba_sha256": "37571648e828dc35ca5f328681f02816119d7587cc1a22eb68836c581583eba5"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "f097b620251ac26e69076797ea87db2a6f7cbaa2695a91db8c32c01d07a288b3",
+            "source_rgba_sha256": "59bf75328c4bd74ffbcf6cfab81c29c562ca05422cb6f8b562093366d07e296c"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "a4d160cdbc34ef2c13b1266eaa7201471d9b40d071d521212e7661cb64bd11e7",
+            "source_rgba_sha256": "cc341ef29cc39931a19185c3ddf2dadc80d8c608238f76f0e68f2184e3dfe536"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "31581442a92e5aa69e4964e995a6648fdc59db5e9f298ae5f86dd2bbeef54b47",
+            "source_rgba_sha256": "345aea415002d0a8f41f1f20598061b74ec93dd9326fd91c6fc60c1531fcd30a"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "592825ae3b59c7e11bfc9fdb98b0a34c35c2439b4f25450697980109270e1f6e",
+            "source_rgba_sha256": "aaa6f9d4a464c42a47535f37d4f23df9895c818572ca5e2c54ed8497c8e4e8da"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "948def1327867d96ab39f36ff95ab8ee2db1d040d97388239a7978a92265ce45",
+            "source_rgba_sha256": "c12fb1e8e6da906d78e2ff6733e24a1afe546c992203fe7bc965ffdd8d35ad3b"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "6a5ec3b6210c2cde8d51137d7fe0e7bd5afe769c6e4d1b085154142603661b51",
+            "source_rgba_sha256": "70d0e38971702efd27f88d8fcee506e932b8a2348bc57789e5db1e8b1842b9b6"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "ecd8d13193857a6e3a186c8f88b074b5ed4d1e93ddaf49b82fe4bb09af8f0baf",
+            "source_rgba_sha256": "fc3405203b30f7111b8fd046cfadb1884c864389611cb27f35254720a05f8b6f"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "d012d81cae111ae70824a9cc75d4d8b3c0256cc399c0ea5c7b05fe668134812d",
+            "source_rgba_sha256": "2505561ef36b894248b0b9a9549ffbd23d2916d60a0dec4d92e2c7bc90d83e5e"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "114106d8a4a38188e70129ad4b7b98817e4d6d9c47704c354e066335c7c23d86",
+            "source_rgba_sha256": "6746b11b342ede0b9b1a7d71499d9373be0f72b9e32441e180838bdb1999c6a3"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "c32689d221eb99eeb66296caf400e6c3a6bd30e5e41f582becf28ac13054722a",
+            "source_rgba_sha256": "28fdccb51aad2e4575ae0a8fe0d9ffacc97ec8140a2db10c842f54ee65ce61ec"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "332811d886dd6031d67406b5ea90ff1f8fb6693979fddd8462f8406c8c6d7d38",
+            "source_rgba_sha256": "d1431b8707d5938e6505dc13095967d947fc7b8f3f2fd99196009cda980f7c69"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "0f21e3b13504a8dc2d8482ef0221dd0ee2a6bb7517820045f97fcb04da85e927",
+            "source_rgba_sha256": "eaf096961475a062d77663a7c017713a1c00f218052bc13d2c12ea14dcdc16bb"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "0065f6b470e1791d817acd17441e85fe8ecf73f4c1acbf17885aa6393be47a85",
+            "source_rgba_sha256": "3a9a936909162c94a167c495bd683dd99bdab0089e80e881f12fb4be079e4430"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "8e13d8396aa97c0bcd1fad62822b6f2e0342fb02f15d42967e6cb7e084d2a34c",
+            "source_rgba_sha256": "8512070de1484aa78ab4a6256b253bd20981d4c41cd2efe7d56ad5dda0b82366"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "6b773a873eed6cc51586b6cb77bed54bd30ba75a54b0c66df5faceadd0ca172c",
+            "source_rgba_sha256": "cf33844ed64e09bc9097c0c6b79b57c79efd9e0d392ac9b9687f1012a16c6fe9"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "b794336e5aa382252377e0086a19b0a7f7d333c536f39b9a6e167ff0138ffe41",
+            "source_rgba_sha256": "6a8bd7af831ae396a4279aeffca96b6a42f76e0382b4a1961739340737f74153"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "18dee6fa53d77639c574beb9ae8c8822359d0fe59a61784753fb0112be2f3840",
+            "source_rgba_sha256": "4a52bd8113deadb34a10d4e6403d49c7ef639753460166fbed3c4b065d0630d7"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "c9e694409081e7cbbddad824859fe7f69d018f3dd62431d171c8ecf2d4084aec",
+            "source_rgba_sha256": "4d3f654f3879645f0e1f7274fda43071fda720cf6b21a715ce8b98afdb4a896c"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "c3f8436b96e99f38af993c344c5b42f3ba0404f0a997e61bdb329d34c8c341c5",
+            "source_rgba_sha256": "25d0e0609350000e73852500fb14a58bf61683ff0176dd2d6122a547c8aa15c9"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "8abc60e396b4b02041419842e72c5b9e242799bddf6a1828ac176ee9cd00d4f4",
+            "source_rgba_sha256": "4c3abfc3e7214478b4fdf6f8dc13b9a582bd1f8daaaa112f6b7fd95b742fc72e"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "da98be0671421f9f1f5d674fae461e596fa10d4318cbf419881e1d0cc7b6d46b",
+            "source_rgba_sha256": "c677c527edbe15edeec5ca065b1854bcd44613ab3697b97a077127345387bdf3"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "64512e8efc9146b34ce9335157a163e736931e18bb1f946084d67323bad36d3e",
+            "source_rgba_sha256": "24df0e569fb994ada8faf3adb43cb881cdb8ef0f3788c0f73d65273da82948e3"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "a6efb4230a180e20f7abac3f1d0dfae9bac704d51aa88e753dc31ceffac3a60a",
+            "source_rgba_sha256": "365f8feb4a6b875e9074738cd980d0c82914b08a1b87b961c31870995ee840c2"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "a6a4cfe70fbfd807f9b6e4d455de2aab0f029caabd22a704d1a62b616a0f52d1",
+            "source_rgba_sha256": "34b105ed30039ed8faab8797954c4c6319199a6a8bc158a8933373276cf69345"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "279e4272f64e3c47108ed0c694090997a918f39143990b6dbc8ed2a13aaaecca",
+            "source_rgba_sha256": "75e313a21b21dc1bfeb0e00f671b03acaea47093dc61430d120a168b3e386116"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "380641b32c1cd2feda3fbc042c6433947f41e4ba9218c39a03ece0b359d50807",
+            "source_rgba_sha256": "7137ce7716cfefd719d5bdfc56b7c1926cf71a3d0c3f600f73d4bc46365e9167"
+          }
+        ]
+      },
+      "NE": {
+        "name": "walk_NE",
+        "sheet": "sheets/walk_NE.png",
+        "sheet_sha256": "53c599e15868d0d89d0eb3c4acb42a52e9a3830ebd6cc3cafc3eefcca7d925b0",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          247,
+          472
+        ],
+        "crop_origin": [
+          55,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "33a45123d4bc264c52c7f4734b9d599830eed283f763b4cc067898a2968a539d",
+            "source_rgba_sha256": "21ed6f60ab1a4b33e5ac106bf583cf31d0252ab5f9b73ce526f1e38808c98810"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "ef71a9a1fd0056ee3c640b92a8f1b6003cc81cc4328f009192f64b82a22c2332",
+            "source_rgba_sha256": "6b1691fc961f4a9388688949090d1a947a38d0e60b6f4cb2dea044951b25ca5e"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "8333d4d5bef3f17945da2352a9f1ee7ec9d32e6773c2aa0acb3c3c50679fdeb8",
+            "source_rgba_sha256": "2130cb1fe841455d272ee2cfd457936639e60595748b87b99949d63b3e3060fd"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "aa12e4b7cbac35f0e6aba5ab065b7f0d35e5c5fafd10be08f43a721c5569ebb7",
+            "source_rgba_sha256": "ca1e222c609c417e536c7f1a3ddbc81f6506b7520677da41fcfe72541f5bebe7"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "dcb0fb0e6a3896b0225683efcec874b78180b8fc62684479dc2b571d7a02d0c8",
+            "source_rgba_sha256": "02558928b7ba003f98722894105003ecd7753bf7e778440c80ba2289fd423553"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "a45c86da81ee73670f19814a3c962164999760d11e4829a9ae470ed8eefe59f3",
+            "source_rgba_sha256": "cfdac89b75a1ff43fac748467620fd464364f96d051bee1aa93f56c45289a983"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "3da03bebfd55dcf04af1f000a33cf749290835e6432c26c46382fdd31a8eea04",
+            "source_rgba_sha256": "b2574f3bb39b01f284d818f9e58af22c1a1965014e2dd07b24313cb3d190263d"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "5ef02e209c6e0160866c7887d8dcd0959f4721481a6108e040293c259f686e69",
+            "source_rgba_sha256": "0fd2e7965aa44915f69f712b435fee6a3d2469010f94a1b361e6904536d6b625"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "a28a033f2dd8a0197bd37cf0a393dab36b0c20b1e15c71e718e85532150da049",
+            "source_rgba_sha256": "1d57611c80ef7bd73e351ff2c934dd29fa9e168362c0d06725b03086026afcac"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "176a6e794f4690597429ff8ee324da9fe9fbe03b27be0d9135db3670a467466b",
+            "source_rgba_sha256": "901fb1f673128d0b33f61c89ebb50576f3f20cd13145ee983570eb73b9cfb8c7"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "f9d20ba31c11bacfb156006815b6853f8f4c5af2d538317c1c3a46f9674d7a60",
+            "source_rgba_sha256": "1ee1c96e8c3b9d81b95d95d9eb204a045fb0b6f2a218b87cb0ea03ef0a9fa584"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "52a5c98819b9358fef1c74946aefbf5f7092132fdfea77f7586682c465504990",
+            "source_rgba_sha256": "a1e2dfa73bb5b7508656df14309eadac191ff6771ae3960e909681980478e778"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "dcdef44394ff99ad0099d57ec0895d19b095cfddec0e5c538f7c449db9cc3373",
+            "source_rgba_sha256": "62d4226f83f86472b9f4ff42494412e312d934b8751b396e11fc633b6f74500d"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "adfd291e98797ede278ae8a22826b4fdbad1b2403a0f8db35018a392cc207574",
+            "source_rgba_sha256": "74345c8a3ae0c1fe8ea9b0831277bd9b4183db3b22fc2710bc689263ee068917"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "17f6bb4d5e0692607d9ae019734447179d7a24d8a4298132ce3c1a9a8b8fabfc",
+            "source_rgba_sha256": "b837c4ca13d08a7f7e78c19a9ea2cebd6d6fd6c40156a64a64d0ae75e81e3691"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "d2917623dceca822ac1f4c2e98a14f886008f486dc05133c8cf16848f951c9e2",
+            "source_rgba_sha256": "e7c68c5cd15ce145deba1a84ad2758272334d82647523be6d01a5e676c62b0e9"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "dac5750d159e97d26fd8ffecee7e0387564639ba52e5d26f667064767363830b",
+            "source_rgba_sha256": "d7b2a3112f36ff1ef89b3bdc3553055e65fbc74ea142afa1bf2691584d6963e8"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "6e1ca925a554d6106f19d7200ff808d01b9c9b907f8ee6dc03aaa043e1c8b271",
+            "source_rgba_sha256": "9cb3639c8b11d735615ce764822398238f2e3d70bf35ba58a034f6b8c725a18d"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "0d9ccc33a1119a88f8944ba393b7a5123edb7f715504cfcb562b44a39cf5c26c",
+            "source_rgba_sha256": "c2ab2c9ef8cbf5d16c41b7de3baf43fdd80139949d6acc18f08a4d4ee3b73780"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "0a3f00c4fe2ca30e5caf5085139ac65623cd38a1fc4ee63f3dc6e3b2b83d8dc4",
+            "source_rgba_sha256": "59c5de5c851a94db46c04cd0eea3f77ef7c1837b4c707639c49873e0fb70add4"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "a0fb2c0e36ee04279ceeccfeffda88e4bc4be5118d0e6fa692e12bdff644d5f8",
+            "source_rgba_sha256": "180c19b6f7e753465318389a40d33cbfdc9d8b4b0081133fc08b19060bba2201"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "c490e6b2d6d19a8d28d80b78f0f746cba2cc52dfdc5dfeec1a99b9f8eea521aa",
+            "source_rgba_sha256": "1db9ee42dee51cf9760d0bc75039ab6c9c200f9d189d8047733f32ccef31b5d7"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "5331a0ee4be31dcbf33b98c234fd7a11bac01148e1109f3df045616a61edf036",
+            "source_rgba_sha256": "5ac679c5c9645b38a0d20f16f5cc59e1ac09aae9fd920a9d94343aae3f73fe6c"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "fae6397a21f885c672007dcc2e7367580c52e6228015bc33378f59b915b4d313",
+            "source_rgba_sha256": "6332cc7b26de969f9697d8d9a7468a97c18e0b9a90ff405d922d235d4a5a4524"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "ea8917caf23a51ad43cf156b0c67f867339e00be38410525cf96494c3abaf4f2",
+            "source_rgba_sha256": "c07b656832006f147285cc4ed1519ea94ccd605d748d0703cc6cd59f899fb852"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "cab55972257386277593d2db936598caf71f63c689e0e53a01457605400b3b67",
+            "source_rgba_sha256": "fc9eb082b69d1e18d86d2625fb0648ae07c6545cf5eeb7195284a519bd97470b"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "c498465f4a2786dfb15af461869064dd58f36b09260a8ae8b871928f8010a247",
+            "source_rgba_sha256": "159799a744b48f5744f3495df7d40411b21035b151e932741ddb773030a56ffc"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "da78c89c5586eb2375a25d49d0930ceef1ff5ba86dd30046c406c7fa9bd64b2e",
+            "source_rgba_sha256": "75a7eea7e0cc425d26a4b17e87dc53c0aae75047f7a9fd4cf7c21aa0741b61d2"
+          }
+        ]
+      },
+      "E": {
+        "name": "walk_E",
+        "sheet": "sheets/walk_E.png",
+        "sheet_sha256": "bbde956865d293466e90e31420b0e260a461ce875b0223f5e0e6af4c8b9f0379",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          244,
+          472
+        ],
+        "crop_origin": [
+          52,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "905c4ca8f2af0b4e765e0d29462da153acd906053f30246f461fc54d96b7d6e4",
+            "source_rgba_sha256": "10931dea95750595cec05316bb41349baee607468a2f2ba0b6a03349caecdbe8"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "cb5fec512b33489d412262b7f884919beacfcaf1bb90863a86bd5b5a452539e3",
+            "source_rgba_sha256": "b43998ada3615f55b3c0602fc85bad9c4a2f576567edc05f1943bd45289b488f"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "72d0a3113c3ea223a007d75a5b708d312028fe5453328fb75b305c675b3547f9",
+            "source_rgba_sha256": "c1a3e14a32df8df925e978e6861c1508654400750e8b093cc7947fcaf89d34cf"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "4d9270ce56afcf0fb91a9a1111fb36e8f5cdc8d03978f40f0a9b73d066fe1603",
+            "source_rgba_sha256": "405b3f66f222194722be1d41cc319c996440d9134bc93712c8ee7def1074bf9a"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "9e86af5915be8025dfcf3131c362e722b81f1701c89ac8a5ecb25c5441b0b80f",
+            "source_rgba_sha256": "ddee50346abbe590226659ca5a948afe892e43a126b9f4d6edf5dffcf0fcc049"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "734e6fb18e17aaa768ae6e1da2e845b69dbc7ba883d4d816d6b23e2e3c0b017e",
+            "source_rgba_sha256": "5d71cee958973bbfcf9d61778a76aacc8ae4b6d7ad8feff3ce31ec0411d851bc"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "e0ddca6e5362c08033205981c9d6afc67d60b49ce52cf8e6cbe9a27bb809d4fb",
+            "source_rgba_sha256": "703fef68211b9e4849a190d45fea36d1bd09b876ef175b1c7442d0c2b8e1ab34"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "44445ccdd5a38b15af39cc96fdfd81d31d586c722d5105de669eac2fcffb2761",
+            "source_rgba_sha256": "8787942411451ba91562ba886a45fec9f5a8e2fc0fe3fb003d47369a6b228e29"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "38692f5ab4aad98e3a9e14440db6afe2acf07667a2f3004da8a6b3f5fc9d5762",
+            "source_rgba_sha256": "1784edb55faf0fab7272f366421bb0c8ca5ed574d93721496210dc5179343315"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "2d6dd7c23c123133ab105e8d9dbdf5746ec8a0669f6554c28f0fe0937f11afbb",
+            "source_rgba_sha256": "3e730b89724ad1af06706c48452c557f0b170918fb149f8a7316097f98279dea"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "be39074452c28dbf9d0d89fcfc50091618719e9ea4f1dc3e1bba41325383b03e",
+            "source_rgba_sha256": "7831780c8801a6954625c55fb3134994e7f60a628ef519ede36fc0f93b86f9f8"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "e6597191d32c40de1845a98c36bef2e313f15a0692ed197cde1f29bddbca6c2a",
+            "source_rgba_sha256": "2a73cffb686f8ffad72b0c48b5c5596641516f177908711a33feb11b98341826"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "d1ea7870c1cfb1783738bee909ef6620a47790b886fb5493bfd78a80f13e87c0",
+            "source_rgba_sha256": "3e8d214a58d6f45f350e6636abe98fff94ebf560f9e35dd04580a033991fe414"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "f10801dca9be02920148069228e1bdf83d17993e4fdb5d9d47c71705fe0a5e90",
+            "source_rgba_sha256": "c82206917238dc7ad7ca66ec33f29fd65cf1e5cdfbb2e73a543f5fe3389668c5"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "d2708d216ab04039ece1d327706e105ae2cc996353f4624ca2533ea8d8d8987b",
+            "source_rgba_sha256": "2622c6a9e44e5f44eb9f63323ddb3a94bc874bc668e8256e881b3db8f1a06802"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "e14e8aacd1480d6c173043576282f793679b25e9d29f350f998be620ea48dbd5",
+            "source_rgba_sha256": "0dd590f9724b0a2b0160182fb2a88a677890d77225d7479e36796b744e70afc3"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "4c69c3966c032443d7efe6dfef10aa39b235e5adfbf92934c70c8be3235371d2",
+            "source_rgba_sha256": "97d1aea939cecd471f43dd72ef273778193b73ad9b041590c697cd293131fb9b"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "fcefb1e33411d527073b4b253327d2ce9252e9af9d440f8e1db24e514cd2838e",
+            "source_rgba_sha256": "a8f01dae06158c6d50381ce829e0acff358b5619aa48eaf5cdb0acaf1ace3a94"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "2b0fc3046aeef69f021e30e6217e19bb5e2ce79d90148d1bc5f28ea6819f4cf0",
+            "source_rgba_sha256": "e906e2bc00711a8d43251945079d48e76932c2ebdd0d8b548661d1f93296ab32"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "dbe35512997b17a6feefbc7c72f7c944c6ac780db2eaf9bae27ce81ca0918318",
+            "source_rgba_sha256": "4cd70768d5af4a928de668ff8c02d96d858034dd19f2d7fc27e2348c5247b051"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "3bf60133c715db1fb6c72a119151ad44191eb26e08e91c42ab877462f6952bd8",
+            "source_rgba_sha256": "6e520cf212e812d58a3fa806093e065ff2f101ca0ef92572537f9e36a394cecc"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "418d6bd2c67c56f93889089c9e3830c4d4cd0ff678cd88c0c314080170e4dc94",
+            "source_rgba_sha256": "337d392bf0910146adc89fc791f44c01b4d2184019ef0cd127cc972155436359"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "bd1722a73fa5e620c1116ac1f8586faf786bbfff1fcf646b6f82166a89cbbd5c",
+            "source_rgba_sha256": "243bcf40fb57423d4bed0e96aaaa77f9564b3c5bb9b646e48f8af943a0e91c6e"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "30ffe4633dc7b982ec1901bc9d20fc4bee437ab52b14ff918fadb55e1dceb4f2",
+            "source_rgba_sha256": "b2eba42caa2ed9013f048d34347da7b7e8fcd942815b70beff33f7a284276995"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "dfc899e30c878a095255b20a14f6adecd621796f5bd4e4467794604d0f9b3d95",
+            "source_rgba_sha256": "7227aaa114f95248c43473c5d1cedbeafe32066aa91ccaea59c4beceaf0367d7"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "a2cb7c178fcec4d86f280e59cc387c6e0a4a409102fc1da5dd690e5aae30c8c6",
+            "source_rgba_sha256": "7bff1175554decf08acded3816f339f671ba81d10d24142e67b378ba40333179"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "2e8493f690e4d552214e61b46f1622591e604e181b65568dfdc605b43c3b5443",
+            "source_rgba_sha256": "f3bf41c679cf93cf8517f451dff3c09ee93517b0347f7c6d4ee9a1e856add7a4"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "5ca8f0d65e91bb157a3e2f18bd998f10a19e508f70635921c8190f478d84676b",
+            "source_rgba_sha256": "e07fce365ab30008a23725702a270888c13534874ba24beb48517f1a11642282"
+          }
+        ]
+      },
+      "SE": {
+        "name": "walk_SE",
+        "sheet": "sheets/walk_SE.png",
+        "sheet_sha256": "9ffb3012dd8c21e2e68d1afbe604d99405292c6ce80f9995192605668b2bca8c",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          247,
+          472
+        ],
+        "crop_origin": [
+          55,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "daeb7370c80f01cefb8e8f21484a7fd27228c31cfa02ccc040b602899482533e",
+            "source_rgba_sha256": "143463d4b7f1f02a38f7454f8dc998fc96ec53bcb904a153785b37a7e11a8f8b"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "be874b94c36d969732b3d247c2cbdfb83686367134bb1d293a1d0ff33ef4e42b",
+            "source_rgba_sha256": "78cd65defabc6f1cfbe08c6ea10d26765035246f1ccc75994ecbbc16c711fc2f"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "a8f91f3e1456cc1e04289ac56acd320b1bdf0c0ba5c7fa776eddacd3420b42d4",
+            "source_rgba_sha256": "5218a025f7299911a0fcabac65e003ad6bba90329bdc9298990b897cb70f61d4"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "1287c88aa113fcce34e8316f56fa4321bbf1374e6d74b09305ea5b1af16a12ae",
+            "source_rgba_sha256": "a70360fe4784bef5fe7ce99e497d6e6bf49690aaf89579efa5d5f0e116213bd2"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "c7a6c164ff852212d2b9ae79696c96de780d3f50f26d755acf67b47f3a3bbd18",
+            "source_rgba_sha256": "54256b503958a8123f7b2c6c339e52a48eef0d7503da2dea86dde78ef2d105ee"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "fd0b71a430cc9a2cbd0130663d64b4bf591d1d251c0471a71408cf5ec9fd95f3",
+            "source_rgba_sha256": "8ad5ae55ffcaafa2fd641d9d4cd8d093cc58c63c58c2485543e2ef3178b1ee14"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "5078becc03514636656da54c0989871951d902b7fa846d22bb5a6d0b622c7ff9",
+            "source_rgba_sha256": "838913235c4fbe28fda51fa8361cbe3b8ce8e019668a2914a089e7b2cc7dc939"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "46ddaf645ea81d6ea84f0c01915f06a014e58dc3263abc996f681b7689d7f724",
+            "source_rgba_sha256": "3ab5ce44f6aae50cc6c82fc0246fed2b630bf8e2a739e763648c88731ad600ec"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "66a1ad83fb5f71407e93045dbb82c68c3101ca7dbcdaeb4b59d049776bd4be8c",
+            "source_rgba_sha256": "f9243a9a81b95c415ce96b4de36c2c0fe19f889c254c81b0b1cbc88bbce1275c"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "cb595b251723d1587c982d15d0f9f2e1d4a9a6f56c54271fbecf16bd93487760",
+            "source_rgba_sha256": "a842ce8caf129fd1a60658334868fc5db3eacc87502f42000259354f5b241833"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "f8b6e90803e896dc17f462e08bfe0bece844075bcf8004c46c1a68b28d9cb44b",
+            "source_rgba_sha256": "d9a9a8205ad4bd75901ee752c3605be04e270771489364a22e85075ebf9ab207"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "bff6b8f8b615bfa163ca3c3cf50cf484c222682f7d178e6c1ea18af14eef63d6",
+            "source_rgba_sha256": "5df23399281fb4cffd0ac70b7a210f68f3ed9aab094fefa87b1d89cf7b22ab7f"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "8673a3ff736a5740dad5967f40d73235a823b61408fd5a117dc030dd1f8c645f",
+            "source_rgba_sha256": "10753dc732229a0bb4af0f9094af779a0468281718aa8aa1a7a2e822137bbd6d"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "f62684299b3123c8a0f32b748dc325dea70b533b5abbc488363ec4586c72712c",
+            "source_rgba_sha256": "6c62b3a5539b0ed2689f6b54a6a3e31d9a9565d88acb8ea43c3538dc775e898b"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "71ee9758599896c3d2124871fe3ff5a9ee49046d6de4feb1ea32cb18ecf65e50",
+            "source_rgba_sha256": "22a18526b3ab4a561ba9277739b9a90338b3425a3f55244d195bf4b9f7663c8b"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "509cdcb9441c06278504aa30f60e3b3c7afee2e088845ddc092240df986c0825",
+            "source_rgba_sha256": "f8205da12aa595d731ce44e7af04ab777e4ab15ee41257096f59e9509d427344"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "44e820542fdd4c5140f691abaef990980fa6b816b6266df26753150afc842325",
+            "source_rgba_sha256": "e0975838a66be0a3d1f4477f0790232ef590c1482839602000bd66dfc8c433eb"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "66c068d8a22df39cf8e7d0fd07538d2f73c3bf110740bc6052ecefe62b3af2b1",
+            "source_rgba_sha256": "850f49cde6cfd276a3f5ce94781bd10c92ae05ddebecb4f3eb3a41c4bf7c3786"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "1b0ecd5401f42ce59c78cf023100a60f9065449bb0076501ea1578aad9e1b7e7",
+            "source_rgba_sha256": "1ad5a6355c3ef570913aecb26311a7dd04a5adfad7de58ccaaec1606d03bb55e"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "152c0706ed0722237452c3756075ae44de719af1aee507ed35e8e65b7b34ef0b",
+            "source_rgba_sha256": "c2de44d48e3276981a129664eaed732626499751bf1922ad0769919815ef6769"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "36826311a72f3bd16c76385ecef3cad01203e3c126412c65f9ebfd536e9b0c1e",
+            "source_rgba_sha256": "6d07d146d3d7f81aeb9ef931942df55a25aaf694da3820e1c7ddd8e7f42b0e02"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "824d32427415726c4818a89fe1f90ae1b414251a1df96f85db960e692a98581d",
+            "source_rgba_sha256": "86d747e1b5b08d344ab4ac671bee772c4c6c894cf1e5ea8bce9afab44371e2a3"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "1c062e2650e1db770fbbd1bc9df7669844f1b0b0e1a2b56148dce89c6aaeda81",
+            "source_rgba_sha256": "7e1d9be8c98a6f8e8127d9a30ae74d131f58b1fdce60fc51f26dce348c40f65c"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "1caa56b9741a4dc733341cec8f9aa00a3c7e99b5f49d3920bff95d11380a7fe8",
+            "source_rgba_sha256": "4295f8229bcd4a7d560c822975798b7e85ce5c446aa88ee6e548e7c7a9e6cc46"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "8521c1ab721421a8d228d3d70d99ee02cdf86e8527eef79d1f9566bc2029effd",
+            "source_rgba_sha256": "12bbb5a1d3274b35c37ad37cc03cc60b4e1855a0c376917e567b72d3fdfda506"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "a23745a067c94d0e8e7e99d9d69084670ed46b1b564d04643c56ef1661296449",
+            "source_rgba_sha256": "d579a45bef2d810d32bccc088dd2042b97baf334a17d1d5cdac8fbbefb05a8dd"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "55a4da213c473348fc82eb99ee93570fe8d397fd29d29b412ec3edec978f24f9",
+            "source_rgba_sha256": "61ca0043d23bcf08647fb9f5dc6d7782ceb55f46fb9346854c53b9e4c3131a3f"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "30cf640b1053751882b0cb381dfc77fabfd883ccfc91190b9f20ac23b514df44",
+            "source_rgba_sha256": "ea57a8947dc6a2e4e8867f621594bcd6ab3c174252b6340716c0e2e69ec61ab9"
+          }
+        ]
+      },
+      "S": {
+        "name": "walk_S",
+        "sheet": "sheets/walk_S.png",
+        "sheet_sha256": "fc0e26c2f6a31f80bb52b3390a4293deaea8182ef2a3f84e0b1ed736a8c3351e",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          254,
+          472
+        ],
+        "crop_origin": [
+          62,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "f748b4ff134c7a7bc08de38c67f14ac82fdbe60ad730a751492b121b6c159a9e",
+            "source_rgba_sha256": "29446070dcf14625fa2f6bbffbf134b4286bf09750ec298ccaf486aa14ec7e03"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "ce46be4b9f4b2e3b4007e00536101d2f90a304e0f5e42880f399b3c33531eefe",
+            "source_rgba_sha256": "cf60127dda82f2ff6b90c5a9537827fc94d4d4ab70fde45623252eb687fae1e4"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "bbec329d4f84779cf13dcf5255c35533724b8a99da675e9119819dbf1ae3489e",
+            "source_rgba_sha256": "3f4cccbfec7a8d705a1e106fddad556c2e1d3fc2b3fabaeb47280ec64315522a"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "2968d843c781471758a0cfbe0acfd6d7ef235116f99c8b620d2fb9dafc2210d0",
+            "source_rgba_sha256": "dfe333962e91141eff843bfe5d2bf481f5289be6f96aafb545c158028cfbd882"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "2b548da7ab2e9fe4bca8bdc4c971397582849ad64ab99f7ed239082c4e862d43",
+            "source_rgba_sha256": "98ae334ce126313af4ad30e0884870bc67de51227a9c555e5f2de7f58f6fbcee"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "65f8cc9eceff9cbcea9ccd9f1cf75264463a7e0791626abf4bf21eaf04e9183b",
+            "source_rgba_sha256": "4b3b62492cf38188b89997171a1da8cedd46b5ff0484db1a5b137c10ac7a677e"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "69fafb6c5704fa99235f2e77413e79bf39674fc457eba3741947d1d3f6b6d3ea",
+            "source_rgba_sha256": "35c7f17681ede59ed09ac555177e232090c0caad20facabd7ba6eae51c309657"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "63006b40eae656e468f4860d0eb79bc60ae5e2166a4ec05fe75dee3368bfe915",
+            "source_rgba_sha256": "07596bc2a6057364a53a15debe652608ce3d8cd0af3a4a4371b05e6c414084df"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "fe2752d60657c8fce1197549d17aa82eab4ead655879609b8b552f274524eab7",
+            "source_rgba_sha256": "3d4f9c66013589bf79b6d8d4063dd4b01552d3e84be4353c24bbf7cd469af937"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "1c9d9af5848a9acfc935f7041125cd9170c4b17d8d2a6a6c234b7e81854baf48",
+            "source_rgba_sha256": "ac1950961789b9d67a71d245b25c8daa0b8f7ab38853632365af91f53ca8915a"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "573057aaf3af5bbac62d554634636de01159e4aaaa35f9d196deaa3add8dc831",
+            "source_rgba_sha256": "62b813ce08f9d730aaa2c021f637653a3fe0c43ce26f55c254fbca5394c81770"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "d0e109be55e082438670d3203282d5375f3c18be2fd6332c76f198b80af9aecb",
+            "source_rgba_sha256": "113efe66d79626c7c3f5de01afba6b9b8e852cc2f004a8f955897a5031041fc0"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "d7872afaa60e1aa018dd9e0bf40dcdf3468e874e7132917dff2fd91ad7afdfb7",
+            "source_rgba_sha256": "68b55e01f16f0222b93fada2bf2b951d1b9575137f9523dcd06d7fb88b267cc8"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "cd66a2373dbd6b14dcd9b4807ebaeff607aea294f500258f6551b33f75eb7456",
+            "source_rgba_sha256": "438b7da7b6e66a73734ec73e4bbebef33d457009586e4c946123116dac74b3be"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "b7f3e5f2b600a018700bb808172c2f551a844b09b619bc0e52c8fd8a9216b4b9",
+            "source_rgba_sha256": "0da2b3e589923333fd0421f50cdfb9bcc8d3422b96019fd8ca14bf33e6788177"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "0c1d9c559b361f789758b26f1daacdc9db005e43d739f2f2dda8a151c8462c5c",
+            "source_rgba_sha256": "b68921bca764d0e640c6fdf76d4d1619838a92cf5a810cc024048a2effd7c8a8"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "a95ffc61ac3613459f82c4b0df78fe6036862533b7b0443041e8dc776140546c",
+            "source_rgba_sha256": "80723bb88d39fe6df1bd75814d8e6cc8366915c34476d6a45a38aab94170cc2c"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "944e93e4b8102c7c099f98b1585a0cb2b1f6ccc41636169d8ae48e070eccc652",
+            "source_rgba_sha256": "086b61c28fbb45f541a88ddda3bcac90470302a444d7af3ebc41d2f09ec44965"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "c869cb221a7ddb9b9aa75064b3c078b9a24f5d7b92f6586b86457d729c4aa891",
+            "source_rgba_sha256": "ab1b51db1f53138bb4fd0fdbb8bf2cb8eb63a6ae5b940882ab3bf4f1f01ef6ef"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "fbf647694a5487eaf474761e099fccd060e55e9b9f6d72390e2b079d4865a4e5",
+            "source_rgba_sha256": "7060f95be0d599a28710745023cecccfa29bbd1e51ac4cdc19be4c3b46b23d1b"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "524db0a4550b1c75c34e8c04b4c313d8998fb855ad27d6b0ddd2cde841645819",
+            "source_rgba_sha256": "2e9c66f5023286c3fe3c71b9bea8cf70df096cce2a5f6d55b1d63927c69262bb"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "5cff45b8cde3f1b25d1145da3402fcc689dfe67399f44c81e615ff559b17d99b",
+            "source_rgba_sha256": "6e25e3cf9b1b4604daed01b16f018f73a3d01cca541960efe59d652b01512a53"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "b7641719428b0bd018e24724fb2fe9d84dd16c5d504f84ef65bae8a8d9c2fd51",
+            "source_rgba_sha256": "24708081680652fef5ef84bf6af32dc5655597d8a3f4337dc026343678cb917a"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "9b568f6e848283ba37893c2957583e28552f8b3ef2570f79e47d36cffc871e61",
+            "source_rgba_sha256": "0729fc1e21c3719cfad49133f7ea4e17b120566b12e888f80acb73a64916efc3"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "6533fc2ebaa3968254a97ec3ba71d4faa5e9f9e4a6b0fadee8a47d9b58f276c9",
+            "source_rgba_sha256": "3d293110bbac19fd8a13fe9068d427fc07e6585d397f2073011fb23f51d85fa4"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "0361331f2ddd14882ae3952c96b123525aeb9ba475cb8894564e6f8a1413cfd3",
+            "source_rgba_sha256": "ebe44a448c5485908982c67a3b9c8103d89796b5dc490cd7e8b8f7d261113f94"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "562d4f78582d5cc89eae2350aa4d10f11b75eb853efaeb9f66e58724966c14fa",
+            "source_rgba_sha256": "ad613d5494cb7627996ee31f29ee6c0080db7133bd4e7798b0ab7abdab50c646"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "c6dbdfb7df67a25075e230beee0d18d4e40aa6107eb85befd12542d9f9830af0",
+            "source_rgba_sha256": "7f7d5d671b56291bbc2b55c402255f3ab53fc5259898a0d775229e3da42a3ae3"
+          }
+        ]
+      },
+      "SW": {
+        "name": "walk_SW",
+        "sheet": "sheets/walk_SW.png",
+        "sheet_sha256": "06354f9c45909facd5e3d7426cda744da459dca25e17b66483229950411b78dd",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          261,
+          472
+        ],
+        "crop_origin": [
+          69,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "c3558f37c98c302f082f8cf919912df2acd2ea013c5105dbd98aee36ccb761ab",
+            "source_rgba_sha256": "684dad1b34e85a4053a32160eb0e8ed7ab1e38bb9486287b8b4afc22dddb2871"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "37cfe794bd5e92f837a0518933d61121e792b092d89e2af5247c227c7167f7ce",
+            "source_rgba_sha256": "dfca690603d2cfcb475621416fb5eac209eb50bd1a54ef4b55d186d895151deb"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "5d3ba702f50f29baf048574ca4e0eb3e51aef3a66f6cb24ff4da8e192a67a056",
+            "source_rgba_sha256": "20b00033f15833bb2b2bc6be9df7e7ec84eb965327dcffc514323523b2e6f70c"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "8d6ae5a4a2c85beffbe2b8b83bb93b86f4e103e10c3c630bc690ef34c6963065",
+            "source_rgba_sha256": "6beae9feb2ebf7306c70da61d60493d7fd024a612bb9f449c9df9ff8a494d25d"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "0d6eebf54d9924c6b7d78ee106d8960a026752654ca58571116195f03ead1acf",
+            "source_rgba_sha256": "850913951248d43630c336ac5a2c2cc9baaf581e51e3b3360f8c18e1e27ff2f9"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "72119cacb79da3993250a4121bd3e859f1103d843bd4ed31364924cd7b666794",
+            "source_rgba_sha256": "0a40c6264bd6f324795519f19fb4293749378545ca4c189057d028fa3bd43d6c"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "74db059270eaafb296b8e5dc89e2f2351e5e70158090e79ad8a5e611036500e4",
+            "source_rgba_sha256": "60a09d58fe081f7a6a0f2dcbedeec208b7625da860231ede6f7e733b6cb64d31"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "28e45731cd5c85cd409bb0d646b6ad5d2eb07da7b50ba0210697bb98e1462ba5",
+            "source_rgba_sha256": "f0ddbc6c8da2427e73e818dfd63aa1be374b07ba7daeb50824d2a7a37738717f"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "042fcd0121b14821b381e115a1fd8db97b759eb9c64d0d978e9f7f1eab249fd3",
+            "source_rgba_sha256": "0d37f52c2dc3c5ab5c90d8897e1c48aff34ac1a548c96ae3a3557edb4426199f"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "2a072b31c714958ffbd83547711f10f438f22cf0f37da62b4a58ea34671c911c",
+            "source_rgba_sha256": "4c977db415750e2925d056b096fe1b7b497c35ea04083a16a601b0092b3d7e23"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "b5ce9bbad7b267f62a8215b4ca4831d0be62f3883126883b7ae5a3a07155b9b3",
+            "source_rgba_sha256": "5397019041c4733e1212f9da6aab81c7b8955c7bfcd7a3bdfdeb39826601736d"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "0d40d6f9098046a1e3aba2ec71fc1a8af74de7a94d030ccd39e5018c58454403",
+            "source_rgba_sha256": "f667a4b01c8791232e961ddca6cda34f899210a6b33e1cb7b4dbc6320f24d3f5"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "77923a6751acf5c19e49b2ddccbc53f623a986ad763a54e1e3b200556a33aee5",
+            "source_rgba_sha256": "c4f2b1e185cf67d3b82ca7966792adb7616ab8fbedc163349c177a5db313eb9d"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "faf28ce05fe1930f7b96332494f98677251ed6e61fedd2aecab384e664668be9",
+            "source_rgba_sha256": "6f61c17427697f394a2abec420724c6dc1fd155c5191e8c594f09787bc87692d"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "0582783c140ef9dec770ed7e900694f603657a8a218086376238a028b38656cd",
+            "source_rgba_sha256": "5806f312479c4c69f6306a102da23e20640bf0c9909ef87720eef8cc6a202b19"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "554c899623f3a79f376e21d21c37079f48f5868a095d30e76dc835ed4a2ee376",
+            "source_rgba_sha256": "0e7928536ac3b93ac5539a66a4c01e17320d8e1da3c96bb35660f1b5ac6417ce"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "4b9fdfe977c4c74e974f4b485e1990f961f1be0344bd08e6e9b5cfe408815972",
+            "source_rgba_sha256": "d0eafb0cd8fa9ab4be794c32619b7e76d2bc327a9968f1c1ec2273e5b9d55759"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "a6ed2c964d9d99f466b901951e37b78849ad48104b5faa9c98b732f2b8ec9a3a",
+            "source_rgba_sha256": "c5f38de738ebf46e38fd629a41015e9d2daf27955e2155df0f8cd868839e5260"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "b4b3fe780e1833d054e5b2849aa147ff4e8b5e234952bd0bff81c01ab2ff1e52",
+            "source_rgba_sha256": "e347006ff86acd222a97d875cfd088594ae0e817d4be05eec0a0ceb45ce4dfdd"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "e99e85a6d719194ac30948fca5995b3b09f2e819cbf4f4156bc7149e7419a591",
+            "source_rgba_sha256": "5e70a2808201b2362a7e6c40dc6283f19b2c274036de135fd8d4049c9d9f4b6c"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "52d01c517be505628012580b6982d4b1950ba6197b39dbffadbfdbbb55ccb41f",
+            "source_rgba_sha256": "6b025b20470fe239e0fd339334b10ee2e515fbd89d13ab07277c5372b21a812c"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "df561226aea49d4ca9218c81d2405593d704df06f21584945b7386cc67729f87",
+            "source_rgba_sha256": "81b84b74522ba02e868a1c09d7b343504130d674248572a9ae59aca1192fac52"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "92d61bd87cea5d04df7f1d6d24e8d2e1084065849ddee138bc1d7a4beb043ebf",
+            "source_rgba_sha256": "f932954acdbef2b44ff6b6ad1ae6c8e8bd81160e2251b588a3bd30fce736c303"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "753d6c2c3d2813f482390a956b85e0f4e2d2120e372f371291286f9cbd0c49d2",
+            "source_rgba_sha256": "714b71645cbe2c9069550537b73573c0df6e4a2058e77e3694734b48dfc6e848"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "37beb08667927582e4effa9fc18c8d90c562845bb00546a1f3ad4a2c71102ba2",
+            "source_rgba_sha256": "5b9816d333e679c815d7e623ec90db4e58647b12b96f19bb28f14fb4eebfa5f6"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "bbf8f2df14ca6f6079f13552649d0aa3fc93ceb6160d6395c1795094455fe8b5",
+            "source_rgba_sha256": "e62ebb613bd545d2a634ea65c41762fcb7a1a460a00616dc55f45cc54a2516cf"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "f54d68c88ee24135fb36e4018c32fae7679ebedece680b5df5c65f6dfa7fce23",
+            "source_rgba_sha256": "df2cc6cd811837af8d7a6d29e47b21edea453d6b4e40a0e2114e46df004bef8b"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "0c43211f0e0e583cf8a76cb431f869255801be924c984eccaec745272cdae033",
+            "source_rgba_sha256": "21577ba3321dd4acdfc3cd5404ef1e8674a5e73b3873b241804655eefe0e6147"
+          }
+        ]
+      },
+      "W": {
+        "name": "walk_W",
+        "sheet": "sheets/walk_W.png",
+        "sheet_sha256": "21b471673f93c3e7c7a4becb28afc876ced76a2a52db8119d1f2a4c95d245f9b",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          264,
+          472
+        ],
+        "crop_origin": [
+          72,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "af8b623d56247316225e6c9bc1a5ce3275b4444252339de817fa5c5b9b30b029",
+            "source_rgba_sha256": "c3b081121d8c19dbe8b40075241e21264a010408d688a959d190f40eb688da39"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "5b9968d2de6e16c7727315bb3a9ba713129f52a83680d4725356ab4dc45748d5",
+            "source_rgba_sha256": "7cb116aea565e0fcb33f4bba39b9e94ded830cf99e15149a857a344a2fb06da4"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "1e610bf95ab63995689d31d18419dcd8e268cef47f55ff8a29d3b2aa5cc46845",
+            "source_rgba_sha256": "b97ae56d36734f6c8a89c36a3205f287f2fdb67fe518dadd8573a1ad4c7c29a9"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "b0154e176c7695d03ce20bb970d8ae6558c8197c140972f4420444fea41ab0b5",
+            "source_rgba_sha256": "0afec1651db35f1b33b19b3b74a67aa99efd7e055273aed59f7f784cb3f0a302"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "1d70d2292f33f4481a015f026d48e185ce72a5a2475217757dbfa16e1c1186fe",
+            "source_rgba_sha256": "472daaf31dabb3265506074458b7a22421384de3f559c24eebd877d1fadee8c7"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "8dd96e094fe5a0adc16a66d1a90391e07fe90f37bad5a167eba625b1150d357b",
+            "source_rgba_sha256": "7cd956fdd6050f688923d5bb7f4ba4882c68ccb01b900fff2e142dd4ebb59469"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "11ccfbb471b3e682b700b28b2bca7535670964b0305465dd6d2a88676ba5dccd",
+            "source_rgba_sha256": "4be7d5bc45795fdeee3fa9ae5a54d8b4db275b2dae881d6dbcd7b108bc29cd8d"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "adecaa2e2c4376082f2ab5b01ca3a3f01b2b9bc2e0fab4d8b34eecb491cc5577",
+            "source_rgba_sha256": "be1a0febe45d0b8463ed381d543ef7b3fb1b43971342f85597fc7756a0f3b39a"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "888d15fd4c9be6f384b864f3b98a1c7193104a98902e26303e9aa9ea06ed025c",
+            "source_rgba_sha256": "81ecee95e93eb7d7ab9889a976ff6526ac89e90513e62c8786b2f365d6ce71a2"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "d50b586cea7a727519e10d5e516b68d55a3bb4564e570f7c48add9f4c518613f",
+            "source_rgba_sha256": "1d9a9df1b6a85431e65926b7f00012e2a53b4c5a20ff3283d899a6948199b2eb"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "97c82d23358fb7d16d167886e9b83f3fe96971fa7dfd0f63f12bd8155bad1f80",
+            "source_rgba_sha256": "928037b8c8e34564669d7a3e403f444a5ea3d5038266cdb6d6d0e7ee9cf54cb4"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "e464fa8db8a0a306f89ebd25ae36f81ee1a66aad405d445fa68361e2c298d5e4",
+            "source_rgba_sha256": "51c5a9194566af4883f46039edd929ee0bdb8d266dbfc9e987e9d8e342d95034"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "5b494a3fbb0f544ef4ff71b31224785959718abe7047a9d08b70b525ff9e5683",
+            "source_rgba_sha256": "e91dea26701a368d3d0545053f5960daa81fe26367b8f9194226f776d7a9e193"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "a34f33a087caca96cb902204dd4c63e320f3178e7f4971d45bd2d8434609c419",
+            "source_rgba_sha256": "bcfe56c10d81e0e91ed4fc7a7a907d2d1d5fd21d498fa5b45f9c72c2a8517c54"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "184661dbc885168c9cbf55ad82e8c909ac24ac43193f9640d285b11bb0d9ef48",
+            "source_rgba_sha256": "41836c7f86af20f1edee76c7698666ca56f736fbf97bc7e0fcff1b5ad0f01423"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "de047e1d1a3c1d1fcc31aaaa86d27a21a47aa077bda3eaf504dc2151106dfd5c",
+            "source_rgba_sha256": "9323e785e44845b82e96e27c5f24d3db6b8e1e43fadff6edcc346ee3b7e20388"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "408a25a46fad2f14262e7f9fc7f73ebf865342691018b94559a3cf6330a9cbb2",
+            "source_rgba_sha256": "0bb933e8ec594791b2ef500b2ce16373fe42b53049956552a8b963c40ed00909"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "8d8443f6616268405faf66a88cf59e7c28f1c8d489ce5e66280d1d828722008a",
+            "source_rgba_sha256": "bf4af18d0f4daefc4c05949cc11ba4f19718ea839b159b8c98d78492d96d9dcc"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "3b8dba2b8f74bcec889d7be4bd81e5ef5b030d3ae4905aa56b9f464e208dd1f7",
+            "source_rgba_sha256": "3ff2092d0ffaa02759984046bad0c895172c00af43c49c5c48b1152b228a0acc"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "a15b0bffdf91c344f791ae6b57e658dbe520d6ec8a1d2f821bcb2ad47c5866a8",
+            "source_rgba_sha256": "9c2c57ca69c67a9876513b3a3eadb820f0ebe637c36ade97c13b6eef476eda93"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "7186c1fed9af094a4e3e598b5fc6ab3764032c0fafbe0d34ed8123f2ed8ed5d6",
+            "source_rgba_sha256": "5f952026f3d3b93fd3401ce7ca795f9ca0ae170aec704cd3b7585494390e1665"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "60a1d73c70ff6d20e966b50120190dd606f711cb8c0ae05a281d17a8749e4b04",
+            "source_rgba_sha256": "3492c76a51f237a6781100a7cd962ed876d35a043d630cdacf23513a93ad7571"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "821feff0d8fb2e8934825867528ebef09e048cccb33fddcc91137275fcf76b96",
+            "source_rgba_sha256": "0138b34ef5fb09c5d025dd8561b8c06459e174df02745c686d89fc3ccbec10af"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "e414f906a3d261cb4088f9091e93cb3f6c1ae6004690ad41cdfed5a6dde987ac",
+            "source_rgba_sha256": "6e1403a3fa0e5163fcd43f2f315328cd9cbd1a3993983ff39ca730b030e67ea4"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "6051ac9aed0fbf0e71e354c7ac79973c5a3523c6da47c968703bb73971f863d9",
+            "source_rgba_sha256": "5652025cadd062036407c5367d72d68c9f21af280871206367b24a42610b127f"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "9c5a54f39b9bf4730e99817da53d62e1b2c1dc55634e7234fd6ef6ca34b26e53",
+            "source_rgba_sha256": "9bea2a2bf5ee0fcaae72ba12d6830da4dccb9ee42efc7f3fca1a46a71a669b7b"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "9f335b00eb1f8ef654273e0f5707f9ba1cf5843de8a84ceb1464acbe997f4013",
+            "source_rgba_sha256": "24c412f628a0a4d3a169ab9a985803dc020bf63a1922981c6041177e83c9f708"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "0da589532aabc10422f6ff0f4cd88149ca217de94d46ef5fe6a72fb8b3f00618",
+            "source_rgba_sha256": "a19eab5cccff8640dfa782fecf3a729418cd1861fcdff477802b2c64415d6bf8"
+          }
+        ]
+      },
+      "NW": {
+        "name": "walk_NW",
+        "sheet": "sheets/walk_NW.png",
+        "sheet_sha256": "d1b6352bb5901aeb89b4848b19af6d9c10dd3e9b664ecc7f35128e83d856debf",
+        "frame_count": 28,
+        "fps": 25,
+        "loop": true,
+        "source_pivot": [
+          261,
+          472
+        ],
+        "crop_origin": [
+          69,
+          0
+        ],
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              0,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "39c4876b8e2540f670c98fceb49fdd1ff0a0b0996b3b005272242d647963761b",
+            "source_rgba_sha256": "027b8485266530996c414789890a86c0b32bfad65abe9eb2646d78fd5566cd5f"
+          },
+          {
+            "index": 1,
+            "rect": [
+              384,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "c0bb4fbc07c87c51f1c0801631686dd5c00fc47864ba65cf98cd4d07c14d70d0",
+            "source_rgba_sha256": "dd0aa6001749859efb46a7d7ec5577cf9d672abc7ed6f58d68719fedd520a6b3"
+          },
+          {
+            "index": 2,
+            "rect": [
+              768,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "2eaff401dbd9145025e4f438fda51a4901bc4fe8fd6d5717b52ce9b8e0abaf24",
+            "source_rgba_sha256": "ad9cd8e6759c23c5e76dc0cf59c509b718ea8f6d1d92534d8ce0337511819d5f"
+          },
+          {
+            "index": 3,
+            "rect": [
+              1152,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "dd3461424e82131af728853b13f4a8668bc3348ee097b2dacc14b7563219bb22",
+            "source_rgba_sha256": "217f6f36fd0f0858651d816257a44272a61264c7a6831306947c737ce93178cc"
+          },
+          {
+            "index": 4,
+            "rect": [
+              1536,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "ad3d3f5aeb8de5fe0ef4170b0a407bacafcdeb578c53d3bbcce631fb8e1f3201",
+            "source_rgba_sha256": "a62f9d26a67a6cab0ed468e2c68f2a7fcff5551e7a4de86d3f7e875d589c3271"
+          },
+          {
+            "index": 5,
+            "rect": [
+              1920,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "deeea7f7b7d9046532ca7b0127850e9781060ed52e02adfc22eda7d6c9e2e867",
+            "source_rgba_sha256": "3e29d87c4affaae86d8ade4231e05d65e0bf7bac691599927003a00aea3e3de4"
+          },
+          {
+            "index": 6,
+            "rect": [
+              2304,
+              0,
+              384,
+              512
+            ],
+            "rgba_sha256": "e7ac0f65ed5017b38659943b53aa777d3ee70feafeab3ea0016addfc335adcb8",
+            "source_rgba_sha256": "5ba392aec2940df66921d6b0dcba32c5773fb01507e2e9bb7661f82bdd6c389c"
+          },
+          {
+            "index": 7,
+            "rect": [
+              0,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "54d1c3dab805215c5bab7a77965e2dc2340fc2abc3e99ebf2a011ab83ae435ac",
+            "source_rgba_sha256": "5a2277aa674acb881e3287216a915a63ff1806240f4d6c90765554bf4a6ef661"
+          },
+          {
+            "index": 8,
+            "rect": [
+              384,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "4151916ccaedbdf2dabbc6979addb214e4b08d44de36259af13448cf54974625",
+            "source_rgba_sha256": "54dfe1e0bdf58d2ad09ce1ca7d03291a2bff2ebc21b896f3fccd1fd8d83bc047"
+          },
+          {
+            "index": 9,
+            "rect": [
+              768,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "c0007f97797dcca9ff03e84652cf87c1bda562fcf6bd5a275f9c34ea2c6cb229",
+            "source_rgba_sha256": "72a065b7f73e3c1f34550f92b0a8dc31f2790efaa0b50f0718e08d04e2796131"
+          },
+          {
+            "index": 10,
+            "rect": [
+              1152,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "0776adbe0309df2512041c8b78c0f04dced38ed62f16fb31071e47c75beb1aef",
+            "source_rgba_sha256": "46e2ac3e2251a9a9048bcb9077432ecb2eeb73b235926fea8b8b0fe6fcba102d"
+          },
+          {
+            "index": 11,
+            "rect": [
+              1536,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "511c9534657733abe6a43e6955dc435eea2821dc42aa2b57564192136df0375c",
+            "source_rgba_sha256": "eae516751959efb288775b9a871cf531cd020d6ec58bab0b0e2290d6ee9a4cef"
+          },
+          {
+            "index": 12,
+            "rect": [
+              1920,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "9b1c9baad1feff60a06beaff08f0276994f63b5815975273ddebae6c6407bf62",
+            "source_rgba_sha256": "3cbb93e43c86cb85119fb0f9854184c5c1074c92327e27a4bb0d9e01f5db7cd4"
+          },
+          {
+            "index": 13,
+            "rect": [
+              2304,
+              512,
+              384,
+              512
+            ],
+            "rgba_sha256": "cf3f0ced2fd026e5320c10092e9c3b285ad55175ee806c475e79a99f6e2a2b35",
+            "source_rgba_sha256": "8b62e8717512ff1c234e365606970c669a6713b31946da8b3f68b80feebd1c98"
+          },
+          {
+            "index": 14,
+            "rect": [
+              0,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "27de29899a9905a5a8d62d7a00437f19c7a4f5a292b67b0b7d044f122d935076",
+            "source_rgba_sha256": "f3533129e661417129fa15aa36b95974c256dde9ebdce1385532583b570c4ecb"
+          },
+          {
+            "index": 15,
+            "rect": [
+              384,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "433a494fd1decf814c17b87fbe86b1d02040c67437c020ba78a306e40ddf6e96",
+            "source_rgba_sha256": "7d033f12173f31a35a0fe2ee3bb944b1431b423c6977023bd7f68cc085518fb9"
+          },
+          {
+            "index": 16,
+            "rect": [
+              768,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "a12c4859388ee051ed48b679370f5d2864d118ec2f212f4589d8c0756b10a726",
+            "source_rgba_sha256": "ba85737f74f2111a523f594491136967ae1f4d4bd0ab4229219f875c48dc4a67"
+          },
+          {
+            "index": 17,
+            "rect": [
+              1152,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "1829252f59c7ed0c6d08ed14a2c40beabf8866cf8800ddfda79672cfc3c2ce6a",
+            "source_rgba_sha256": "2f8a78b5fb48f0908f9565eb60fddbfb892780ce569af9e66c4d9d6ad315cc36"
+          },
+          {
+            "index": 18,
+            "rect": [
+              1536,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "6f18405ff7022fffed18067ad226a40e8acafde2f4817e046b16b09dd671ebe7",
+            "source_rgba_sha256": "73bc9dc674f285939d3674d9adf45fcb03aebcf31b2b9f55134e0b02c40a5452"
+          },
+          {
+            "index": 19,
+            "rect": [
+              1920,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "c4b6016c8d886fe36b5f6f984c87e09872ba6296bb416fa5e95283a3ece26d62",
+            "source_rgba_sha256": "ef23487536905d397be71993ebc588a44ea0ee17685b17fa1b14c63dc9a91b8e"
+          },
+          {
+            "index": 20,
+            "rect": [
+              2304,
+              1024,
+              384,
+              512
+            ],
+            "rgba_sha256": "5dc494fb123ac8501b6ce415a0f63e42470f77db6ad3a42babadecc4501afdd5",
+            "source_rgba_sha256": "bad4cb0f7b2294fed09be98c3d17edf5d8ab30d668f0d2dc4357c23ee676600e"
+          },
+          {
+            "index": 21,
+            "rect": [
+              0,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "58a81fde992ffbcf8266b6d27a5dd17b246917fc07bac98bb00e428035ef2892",
+            "source_rgba_sha256": "affd1192e55a3897e0bb0a51452c7656ca5258927570baa3c98f583b556bf59e"
+          },
+          {
+            "index": 22,
+            "rect": [
+              384,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "648981098dd4eab19f204be5cb327eae826c4152b269bd879069173c177f745d",
+            "source_rgba_sha256": "296daad1b2dc39e951b3eab095a7e5d960173f9038a0950c025fe1da480f0d5a"
+          },
+          {
+            "index": 23,
+            "rect": [
+              768,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "ece1ae397d2120a027f8f8f9f74e023190b214c7353dda55391fdb6ec5ef45ff",
+            "source_rgba_sha256": "4db72eeacbeb5b2a158eeee7927dd7f1f907ee008ecaac85e3b1b31a872273ff"
+          },
+          {
+            "index": 24,
+            "rect": [
+              1152,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "cc1069f0c6ec9c97d5761c1450ec49a621d68e7f089529b97a2ce6b2d65d6e37",
+            "source_rgba_sha256": "ad406a56d270dfd20297a73c769597b8de728f13517bdc0aec034f112b7f3f51"
+          },
+          {
+            "index": 25,
+            "rect": [
+              1536,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "974efe9d8007dabdd73a608d3ab39e946ddb00fece65ffa0c9583f8e8c3b4470",
+            "source_rgba_sha256": "5ad9d752a74409e6078413cb1be6c8a8636bae2e4f8d095ae4b5319d9d8c1ba3"
+          },
+          {
+            "index": 26,
+            "rect": [
+              1920,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "60572a6c43fa29b3e6a8fdad12a606cd15ceee812369e415f26dca79f990cdc7",
+            "source_rgba_sha256": "a8cc9d0c8058a90b2273c23071712266cf11b895d0e3456999c5895172e96f96"
+          },
+          {
+            "index": 27,
+            "rect": [
+              2304,
+              1536,
+              384,
+              512
+            ],
+            "rgba_sha256": "1300b3c96956ac521f63466a583941b2f5024318975268307b2b636760494141",
+            "source_rgba_sha256": "1530f0399d17efd6a568ab87a04660cf17697af7e55ff8f62003b355a1917d72"
+          }
+        ]
+      }
+    }
+  }
+}

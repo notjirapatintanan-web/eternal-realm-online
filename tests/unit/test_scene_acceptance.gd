@@ -70,7 +70,7 @@ func test_se_route_walk_and_return_to_idle() -> void:
 			if last >= 0 and f < last:
 				wraps += 1
 			last = f
-			offsets_ok = offsets_ok and (r.sprite.offset * r.tex_ratio).is_equal_approx(-Vector2(266, 488))
+			offsets_ok = offsets_ok and (r.sprite.offset * r.tex_ratio).is_equal_approx(-r.manifest.pivot("walk", "SE"))
 			if s.player.mover.velocity.length() > s.player.mover.walk_speed * 0.98:
 				speeds.append(s.player.velocity.length())
 		max_dev = maxf(max_dev, absf(_world(s).y - start.y))
@@ -78,7 +78,7 @@ func test_se_route_walk_and_return_to_idle() -> void:
 			break
 	var end := _world(s)
 	check(states.has("walk") and states.back() == "idle", "idle -> walk -> idle transitions: %s" % str(states))
-	eq(seen.size(), 8, "all 8 walk frames shown")
+	eq(seen.size(), r.manifest.frame_count("walk", "SE"), "every walk frame shown (%d)" % r.manifest.frame_count("walk", "SE"))
 	check(wraps >= 1, "walk loop wrapped (wraps=%d)" % wraps)
 	check(offsets_ok, "walk pivot offset constant on every frame")
 	eq(s.player.fsm.facing, "SE", "facing SE")

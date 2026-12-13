@@ -13,7 +13,7 @@ func _manifest() -> CharacterManifest:
 func test_manifest_has_all_six_animations() -> void:
 	var m := _manifest()
 	check(m.is_valid(), "manifest valid: %s" % str(m.errors))
-	var expect := {"idle": [6, true], "walk": [8, true], "run": [8, true], "attack_normal": [10, false], "hit": [4, false], "death": [10, false]}
+	var expect := {"idle": [6, true], "walk": [28, true], "run": [8, true], "attack_normal": [10, false], "hit": [4, false], "death": [10, false]}
 	for anim: String in expect:
 		eq(m.frame_count(anim, "SE"), int(expect[anim][0]), "%s SE frame count" % anim)
 		eq(m.loops(anim), bool(expect[anim][1]), "%s loop flag" % anim)
@@ -23,9 +23,9 @@ func test_manifest_has_all_six_animations() -> void:
 	near(m.fps("death"), 1000.0 / 120.0, 0.01, "death 120 ms/frame")
 	check(m.holds_last_frame("death"), "death holds its last frame")
 	eq(m.event_frame("attack_normal", "attack_impact"), 5, "impact on zero-based frame 5 (pack suggestion)")
-	# Idle/walk were not touched by the merge.
+	# Idle was not touched by the merge; walk is the owner-approved V14 set (pivot from that pack).
 	eq(m.pivot("idle", "SE"), Vector2(256, 490), "idle pivot unchanged")
-	eq(m.pivot("walk", "SE"), Vector2(266, 488), "walk pivot unchanged")
+	eq(m.pivot("walk", "SE"), Vector2(192, 472), "walk V14 pivot")
 	eq(m.frame_paths("idle", "SE")[0], "res://assets/characters/novice_male/idle/novice_male_idle_se_001.png", "idle frames unchanged")
 
 

@@ -10,14 +10,17 @@ func test_novice_manifest_loads() -> void:
 	eq(m.character_id(), "novice_male")
 	eq(m.frame_size(), Vector2i(512, 512), "frame size")
 	eq(m.frame_count("idle", "SE"), 6, "idle SE frames")
-	eq(m.frame_count("walk", "SE"), 8, "walk SE frames")
+	eq(m.frame_count("walk", "SE"), 28, "walk SE frames (Walk V14)")
 	check(m.loops("idle") and m.loops("walk"), "idle/walk loop")
-	# 2026-12-12: 7-direction draft pack (idle/run/attack/hit) + Walk V2 -> 8 directions; death SE only.
+	# 2026-12-12: 7-direction draft pack (idle/run/attack/hit) -> 8 directions; death SE only.
+	# 2026-12-13: Walk V14 (owner approved) replaces every walk direction, SE included.
 	for a in ["idle", "walk", "run", "attack_normal", "hit"]:
 		eq(m.directions_for(a).size(), 8, a + " delivered in 8 directions")
 	eq(m.directions_for("death"), ["SE"] as Array[String], "death: SE only (7 directions missing)")
 	for d in Direction8.ALL:
-		eq(m.frame_count("walk", d), 8, "walk %s: 8 frames (V2)" % d)
+		eq(m.frame_count("walk", d), 28, "walk %s: 28 frames (V14)" % d)
+		eq(m.sheet_path("walk", d), "res://NoviceWalkV14/sheets/walk_%s.png" % d, "walk %s uses the V14 sheet" % d)
+		check(FileAccess.file_exists(m.sheet_path("walk", d)), "V14 sheet exists " + d)
 	for a in m.animations():
 		for d in m.directions_for(a):
 			for p in m.frame_paths(a, d):
@@ -42,7 +45,7 @@ func test_alpha_quality_detected() -> void:
 	var m := CharacterManifest.load_from_file(NOVICE)
 	# Known asset issue: idle frames came from an indexed GIF (1-bit alpha).
 	eq(FrameLoader.alpha_mode(m.frame_paths("idle", "SE")[0]), Image.ALPHA_BIT, "idle is 1-bit alpha")
-	eq(FrameLoader.alpha_mode(m.frame_paths("walk", "SE")[0]), Image.ALPHA_BLEND, "walk has 8-bit alpha")
+	eq(FrameLoader.alpha_mode(m.sheet_path("walk", "SE")), Image.ALPHA_BLEND, "walk (V14 sheet) has 8-bit alpha")
 
 
 func test_legacy_pack_manifest_converts() -> void:

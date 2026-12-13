@@ -37,9 +37,11 @@ func test_fps_scale_zoom_backgrounds_toggles() -> void:
 	s.renderer.set_paused(true)
 	var f0: int = r.sprite.frame
 	s.renderer.step_frame(1)
-	eq(r.sprite.frame, (f0 + 1) % 8, "step forward")
+	var wn: int = s.renderer.frame_count()
+	eq(wn, 28, "walk has 28 frames (V14)")
+	eq(r.sprite.frame, (f0 + 1) % wn, "step forward")
 	s.renderer.step_frame(-2)
-	eq(r.sprite.frame, posmod(f0 - 1, 8), "step back wraps")
+	eq(r.sprite.frame, posmod(f0 - 1, wn), "step back wraps")
 	s.free()
 
 

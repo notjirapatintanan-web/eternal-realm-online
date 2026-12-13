@@ -149,7 +149,14 @@ func test_trimmed_slime_frames_keep_canvas_and_pivot() -> void:
 		if path.contains("/corrupted_slime/"):
 			frames[path] = all_frames[path]
 	eq(frames.size(), 288, "all 288 slime frames trimmed")
-	check(int(reg.pixels_after) < int(reg.pixels_before) / 2, "trimmed area below half (memory)")
+	# Slime-only area (the registry total also holds untrimmed whole sheets, e.g. Walk V14).
+	var kept := 0
+	var canvas := 0
+	for path: String in frames:
+		var e: Dictionary = frames[path]
+		kept += int(e.size[0]) * int(e.size[1])
+		canvas += int(e.canvas[0]) * int(e.canvas[1])
+	check(kept < canvas / 2, "trimmed slime area below half of its canvases (memory)")
 	var n := 0
 	for path: String in frames:
 		n += 1

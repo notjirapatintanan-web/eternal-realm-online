@@ -1,0 +1,177 @@
+{
+  "fps": 25.0,
+  "loop": true,
+  "source": "NoviceWalkV14 v14 (Eternal_Realm_Walk_V14.zip), owner approved 2026-12-13. Sheets used as delivered (7x4 cells of 384x512, row-major, 28 frames, 40 ms); pivot (192,472) from the pack.",
+  "events": [
+    {
+      "frame": 0,
+      "type": "footstep",
+      "data": {
+        "foot": "front",
+        "note": "approximate, half-cycle"
+      }
+    },
+    {
+      "frame": 14,
+      "type": "footstep",
+      "data": {
+        "foot": "back",
+        "note": "approximate, half-cycle"
+      }
+    }
+  ],
+  "directions": {
+    "N": {
+      "status": "approved",
+      "pack_clip": "walk_N",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_N.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "eb3bc70f1e9605e92267659b74c98d9ec83f79ab90724559a65ba179ab55607a"
+    },
+    "NE": {
+      "status": "approved",
+      "pack_clip": "walk_NE",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_NE.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "53c599e15868d0d89d0eb3c4acb42a52e9a3830ebd6cc3cafc3eefcca7d925b0"
+    },
+    "E": {
+      "status": "approved",
+      "pack_clip": "walk_E",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_E.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "bbde956865d293466e90e31420b0e260a461ce875b0223f5e0e6af4c8b9f0379"
+    },
+    "SE": {
+      "status": "approved",
+      "pack_clip": "walk_SE",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_SE.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "9ffb3012dd8c21e2e68d1afbe604d99405292c6ce80f9995192605668b2bca8c"
+    },
+    "S": {
+      "status": "approved",
+      "pack_clip": "walk_S",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_S.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "fc0e26c2f6a31f80bb52b3390a4293deaea8182ef2a3f84e0b1ed736a8c3351e"
+    },
+    "SW": {
+      "status": "approved",
+      "pack_clip": "walk_SW",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_SW.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "06354f9c45909facd5e3d7426cda744da459dca25e17b66483229950411b78dd"
+    },
+    "W": {
+      "status": "approved",
+      "pack_clip": "walk_W",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_W.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "21b471673f93c3e7c7a4becb28afc876ced76a2a52db8119d1f2a4c95d245f9b"
+    },
+    "NW": {
+      "status": "approved",
+      "pack_clip": "walk_NW",
+      "sheet": {
+        "path": "res://NoviceWalkV14/sheets/walk_NW.png",
+        "columns": 7,
+        "rows": 4,
+        "count": 28
+      },
+      "frame_size": [
+        384,
+        512
+      ],
+      "pivot": [
+        192,
+        472
+      ],
+      "sheet_sha256": "d1b6352bb5901aeb89b4848b19af6d9c10dd3e9b664ecc7f35128e83d856debf"
+    }
+  }
+}

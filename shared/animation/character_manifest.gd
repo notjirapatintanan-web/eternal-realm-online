@@ -92,7 +92,7 @@ func _validate_structure() -> void:
 		for d in a.get("directions", {}).keys():
 			if not Direction8.is_valid(str(d)):
 				errors.append("%s: unknown direction '%s'" % [anim_name, d])
-			elif (a["directions"][d].get("frames", []) as Array).is_empty():
+			elif (a["directions"][d].get("frames", []) as Array).is_empty() and not (a["directions"][d] as Dictionary).has("sheet"):
 				errors.append("%s/%s: no frames" % [anim_name, d])
 
 
@@ -110,6 +110,15 @@ func display_name() -> String:
 
 func frame_size() -> Vector2i:
 	return Vector2i(int(data.get("frame_width", 0)), int(data.get("frame_height", 0)))
+
+
+## Cell size of one direction (e.g. Walk V14 sheets: 384x512); defaults to the
+## character's frame size. Pivots and frame_offsets are in these pixels.
+func frame_size_for(anim: String, dir: String) -> Vector2i:
+	var fs: Array = direction_data(anim, dir).get("frame_size", [])
+	if fs.size() == 2:
+		return Vector2i(int(fs[0]), int(fs[1]))
+	return frame_size()
 
 
 func default_scale() -> float:
@@ -170,7 +179,12 @@ func events(anim: String) -> Array:
 
 
 func frame_count(anim: String, dir: String) -> int:
-	return (direction_data(anim, dir).get("frames", []) as Array).size()
+	var dd := direction_data(anim, dir)
+	var n := (dd.get("frames", []) as Array).size()
+	if n == 0 and dd.has("sheet"):
+		var sh: Dictionary = dd["sheet"]
+		n = int(sh.get("count", int(sh.get("columns", 0)) * int(sh.get("rows", 0))))
+	return n
 
 
 ## Pivot in source-frame pixels (ground-level centre between the feet).
@@ -208,6 +222,14 @@ func resolve_path(rel: String) -> String:
 	if rel.begins_with("res://") or rel.begins_with("user://") or rel.is_absolute_path():
 		return rel
 	return base_dir.path_join(rel)
+
+
+## Resolved sprite-sheet path of a sheet-only direction ("" when it lists frames).
+func sheet_path(anim: String, dir: String) -> String:
+	var dd := direction_data(anim, dir)
+	if not (dd.get("frames", []) as Array).is_empty() or not dd.has("sheet"):
+		return ""
+	return resolve_path(str((dd["sheet"] as Dictionary).get("path", "")))
 
 
 func frame_paths(anim: String, dir: String) -> PackedStringArray:

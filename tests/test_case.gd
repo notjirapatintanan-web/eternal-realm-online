@@ -55,3 +55,21 @@ static func novice_manifest_without(drop: Dictionary) -> CharacterManifest:
 		for d: String in gone:
 			dirs.erase(d)
 	return CharacterManifest.from_dict(raw, NOVICE_MANIFEST.get_base_dir())
+
+
+## The delivered master pixels of every frame of one direction, as Images:
+## listed frame files, or the cells cut from a sheet-only direction (Walk V14).
+static func master_frames(m: CharacterManifest, anim: String, dir: String) -> Array[Image]:
+	var out: Array[Image] = []
+	var sp := m.sheet_path(anim, dir)
+	if sp.is_empty():
+		for p in m.frame_paths(anim, dir):
+			out.append(FrameLoader.master_image(p))
+		return out
+	var sheet := FrameLoader.master_image(sp)
+	var fs := m.frame_size_for(anim, dir)
+	var sh: Dictionary = m.direction_data(anim, dir)["sheet"]
+	var cols := int(sh.columns)
+	for i in m.frame_count(anim, dir):
+		out.append(sheet.get_region(Rect2i((i % cols) * fs.x, floori(float(i) / cols) * fs.y, fs.x, fs.y)))
+	return out

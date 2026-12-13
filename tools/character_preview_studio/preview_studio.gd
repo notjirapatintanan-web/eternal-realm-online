@@ -497,7 +497,6 @@ func _refresh_playback_label() -> void:
 ## Runtime validation of the selected manifest. Returns {lines, errors, warnings, delivered, frames}.
 func validate(m: CharacterManifest) -> Dictionary:
 	var out := {"errors": [], "warnings": [], "delivered": 0, "combos": 0, "frames": 0, "target_frames": 0, "cells": {}}
-	var fsize := m.frame_size()
 	for a in _all_anim_names():
 		if m.is_placeholder(a):
 			continue   # placeholder stills are previewable but never count as delivered art
@@ -526,20 +525,28 @@ func validate(m: CharacterManifest) -> Dictionary:
 						cell.state = "error"
 						continue
 					var src_size := FrameLoader.source_size(p)   # the delivered master, not the trimmed runtime copy
-					if src_size != fsize:
-						out.errors.append("%s/%s: %s is %dx%d, manifest says %dx%d" % [a, d, p.get_file(), src_size.x, src_size.y, fsize.x, fsize.y])
+					var fs_d := m.frame_size_for(a, d)
+					if src_size != fs_d:
+						out.errors.append("%s/%s: %s is %dx%d, manifest says %dx%d" % [a, d, p.get_file(), src_size.x, src_size.y, fs_d.x, fs_d.y])
 						cell.state = "error"
 					if FrameLoader.alpha_mode(p) == Image.ALPHA_BIT:
 						bit += 1
-				for t in tex_list:
-					if Vector2i(t.get_size()) != fsize:
-						out.warnings.append("%s/%s: sheet cell %dx%d differs from frame size %dx%d" % [a, d, t.get_width(), t.get_height(), fsize.x, fsize.y])
-						break
+				var dsize := m.frame_size_for(a, d)   # a pack may use its own cell size (Walk V14: 384x512)
+				if not tex_list.is_empty():
+					# Check the delivered sheet (not the scaled runtime copy): columns x rows cells of the frame size.
+					var sp := m.sheet_path(a, d)
+					var ssize := FrameLoader.source_size(sp)
+					var want := Vector2i(dsize.x * int(dd.sheet.columns), dsize.y * int(dd.sheet.rows))
+					if ssize != want:
+						out.errors.append("%s/%s: sheet %s is %dx%d, expected %dx%d (%dx%d cells of %dx%d)" % [a, d, sp.get_file(), ssize.x, ssize.y, want.x, want.y, int(dd.sheet.columns), int(dd.sheet.rows), dsize.x, dsize.y])
+						cell.state = "error"
+					if FrameLoader.alpha_mode(sp) == Image.ALPHA_BIT:
+						bit = n
 				if bit > 0:
 					out.warnings.append("%s/%s: %d/%d frames have 1-bit alpha (jagged edges) — request 8-bit alpha PNG" % [a, d, bit, n])
 				var pv := m.pivot(a, d)
-				if pv.x < 0 or pv.y < 0 or pv.x > fsize.x or pv.y > fsize.y:
-					out.errors.append("%s/%s: pivot %s outside the %dx%d canvas" % [a, d, pv, fsize.x, fsize.y])
+				if pv.x < 0 or pv.y < 0 or pv.x > dsize.x or pv.y > dsize.y:
+					out.errors.append("%s/%s: pivot %s outside the %dx%d canvas" % [a, d, pv, dsize.x, dsize.y])
 					cell.state = "error"
 				if target > 0 and n != target and cell.state == "ok":
 					cell.state = "count"

@@ -208,189 +208,181 @@
       "events": []
     },
     "walk": {
-      "fps": 9.090909,
+      "fps": 25.0,
       "loop": true,
-      "directions": {
-        "SE": {
-          "status": "prototype",
-          "pivot": [
-            266,
-            488
-          ],
-          "frames": [
-            "walk/novice_male_walk_se_001.png",
-            "walk/novice_male_walk_se_002.png",
-            "walk/novice_male_walk_se_003.png",
-            "walk/novice_male_walk_se_004.png",
-            "walk/novice_male_walk_se_005.png",
-            "walk/novice_male_walk_se_006.png",
-            "walk/novice_male_walk_se_007.png",
-            "walk/novice_male_walk_se_008.png"
-          ],
-          "sheet": {
-            "path": "sprites/novice_male_walk_se_sheet.png",
-            "columns": 4,
-            "rows": 2
-          },
-          "pivot_note": "x shifted +10 so the body axis matches idle (audit head-x delta +10.2); y = walk ground line 488"
-        },
-        "N": {
-          "status": "draft",
-          "pivot": [
-            256,
-            490
-          ],
-          "scale_correction": 0.998,
-          "frames": [
-            "walk/novice_male_walk_n_001.png",
-            "walk/novice_male_walk_n_002.png",
-            "walk/novice_male_walk_n_003.png",
-            "walk/novice_male_walk_n_004.png",
-            "walk/novice_male_walk_n_005.png",
-            "walk/novice_male_walk_n_006.png",
-            "walk/novice_male_walk_n_007.png",
-            "walk/novice_male_walk_n_008.png"
-          ],
-          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/N",
-          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,493 within 6 px); x = median torso centre, y = ground line (feet 489-492); scale: tallest frame 478 px -> SE reference 477 px (raw 0.998, clamped to median 0.986 +-6 %)"
-        },
-        "NE": {
-          "status": "draft",
-          "pivot": [
-            256,
-            490
-          ],
-          "scale_correction": 0.984,
-          "frames": [
-            "walk/novice_male_walk_ne_001.png",
-            "walk/novice_male_walk_ne_002.png",
-            "walk/novice_male_walk_ne_003.png",
-            "walk/novice_male_walk_ne_004.png",
-            "walk/novice_male_walk_ne_005.png",
-            "walk/novice_male_walk_ne_006.png",
-            "walk/novice_male_walk_ne_007.png",
-            "walk/novice_male_walk_ne_008.png"
-          ],
-          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/NE",
-          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 256,492 within 6 px); x = median torso centre, y = ground line (feet 489-491); scale: tallest frame 485 px -> SE reference 477 px (raw 0.984, clamped to median 0.986 +-6 %)"
-        },
-        "E": {
-          "status": "draft",
-          "pivot": [
-            256,
-            490
-          ],
-          "scale_correction": 1.0,
-          "frames": [
-            "walk/novice_male_walk_e_001.png",
-            "walk/novice_male_walk_e_002.png",
-            "walk/novice_male_walk_e_003.png",
-            "walk/novice_male_walk_e_004.png",
-            "walk/novice_male_walk_e_005.png",
-            "walk/novice_male_walk_e_006.png",
-            "walk/novice_male_walk_e_007.png",
-            "walk/novice_male_walk_e_008.png"
-          ],
-          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/E",
-          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 255,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 477 px -> SE reference 477 px (raw 1.000, clamped to median 0.986 +-6 %)"
-        },
-        "S": {
-          "status": "draft",
-          "pivot": [
-            256,
-            490
-          ],
-          "scale_correction": 0.973,
-          "frames": [
-            "walk/novice_male_walk_s_001.png",
-            "walk/novice_male_walk_s_002.png",
-            "walk/novice_male_walk_s_003.png",
-            "walk/novice_male_walk_s_004.png",
-            "walk/novice_male_walk_s_005.png",
-            "walk/novice_male_walk_s_006.png",
-            "walk/novice_male_walk_s_007.png",
-            "walk/novice_male_walk_s_008.png"
-          ],
-          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/S",
-          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 256,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 490 px -> SE reference 477 px (raw 0.973, clamped to median 0.986 +-6 %)"
-        },
-        "SW": {
-          "status": "draft",
-          "pivot": [
-            256,
-            490
-          ],
-          "scale_correction": 0.968,
-          "frames": [
-            "walk/novice_male_walk_sw_001.png",
-            "walk/novice_male_walk_sw_002.png",
-            "walk/novice_male_walk_sw_003.png",
-            "walk/novice_male_walk_sw_004.png",
-            "walk/novice_male_walk_sw_005.png",
-            "walk/novice_male_walk_sw_006.png",
-            "walk/novice_male_walk_sw_007.png",
-            "walk/novice_male_walk_sw_008.png"
-          ],
-          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/SW",
-          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 493 px -> SE reference 477 px (raw 0.968, clamped to median 0.986 +-6 %)"
-        },
-        "W": {
-          "status": "draft",
-          "pivot": [
-            256,
-            490
-          ],
-          "scale_correction": 0.998,
-          "frames": [
-            "walk/novice_male_walk_w_001.png",
-            "walk/novice_male_walk_w_002.png",
-            "walk/novice_male_walk_w_003.png",
-            "walk/novice_male_walk_w_004.png",
-            "walk/novice_male_walk_w_005.png",
-            "walk/novice_male_walk_w_006.png",
-            "walk/novice_male_walk_w_007.png",
-            "walk/novice_male_walk_w_008.png"
-          ],
-          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/W",
-          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 259,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 478 px -> SE reference 477 px (raw 0.998, clamped to median 0.986 +-6 %)"
-        },
-        "NW": {
-          "status": "draft",
-          "pivot": [
-            256,
-            490
-          ],
-          "scale_correction": 0.986,
-          "frames": [
-            "walk/novice_male_walk_nw_001.png",
-            "walk/novice_male_walk_nw_002.png",
-            "walk/novice_male_walk_nw_003.png",
-            "walk/novice_male_walk_nw_004.png",
-            "walk/novice_male_walk_nw_005.png",
-            "walk/novice_male_walk_nw_006.png",
-            "walk/novice_male_walk_nw_007.png",
-            "walk/novice_male_walk_nw_008.png"
-          ],
-          "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/NW",
-          "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,493 within 6 px); x = median torso centre, y = ground line (feet 489-492); scale: tallest frame 484 px -> SE reference 477 px (raw 0.986, clamped to median 0.986 +-6 %)"
-        }
-      },
+      "source": "NoviceWalkV14 v14 (Eternal_Realm_Walk_V14.zip), owner approved 2026-12-13. Sheets used as delivered (7x4 cells of 384x512, row-major, 28 frames, 40 ms); pivot (192,472) from the pack.",
       "events": [
         {
           "frame": 0,
           "type": "footstep",
           "data": {
-            "foot": "front"
+            "foot": "front",
+            "note": "approximate, half-cycle"
           }
         },
         {
-          "frame": 4,
+          "frame": 14,
           "type": "footstep",
           "data": {
-            "foot": "back"
+            "foot": "back",
+            "note": "approximate, half-cycle"
           }
         }
-      ]
+      ],
+      "directions": {
+        "N": {
+          "status": "approved",
+          "pack_clip": "walk_N",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_N.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "eb3bc70f1e9605e92267659b74c98d9ec83f79ab90724559a65ba179ab55607a"
+        },
+        "NE": {
+          "status": "approved",
+          "pack_clip": "walk_NE",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_NE.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "53c599e15868d0d89d0eb3c4acb42a52e9a3830ebd6cc3cafc3eefcca7d925b0"
+        },
+        "E": {
+          "status": "approved",
+          "pack_clip": "walk_E",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_E.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "bbde956865d293466e90e31420b0e260a461ce875b0223f5e0e6af4c8b9f0379"
+        },
+        "SE": {
+          "status": "approved",
+          "pack_clip": "walk_SE",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_SE.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "9ffb3012dd8c21e2e68d1afbe604d99405292c6ce80f9995192605668b2bca8c"
+        },
+        "S": {
+          "status": "approved",
+          "pack_clip": "walk_S",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_S.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "fc0e26c2f6a31f80bb52b3390a4293deaea8182ef2a3f84e0b1ed736a8c3351e"
+        },
+        "SW": {
+          "status": "approved",
+          "pack_clip": "walk_SW",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_SW.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "06354f9c45909facd5e3d7426cda744da459dca25e17b66483229950411b78dd"
+        },
+        "W": {
+          "status": "approved",
+          "pack_clip": "walk_W",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_W.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "21b471673f93c3e7c7a4becb28afc876ced76a2a52db8119d1f2a4c95d245f9b"
+        },
+        "NW": {
+          "status": "approved",
+          "pack_clip": "walk_NW",
+          "sheet": {
+            "path": "res://NoviceWalkV14/sheets/walk_NW.png",
+            "columns": 7,
+            "rows": 4,
+            "count": 28
+          },
+          "frame_size": [
+            384,
+            512
+          ],
+          "pivot": [
+            192,
+            472
+          ],
+          "sheet_sha256": "d1b6352bb5901aeb89b4848b19af6d9c10dd3e9b664ecc7f35128e83d856debf"
+        }
+      }
     },
     "run": {
       "fps": 11.111111,

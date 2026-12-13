@@ -187,10 +187,19 @@ func play(state: String, dir: String, force_restart: bool = false) -> void:
 	if not sprite.sprite_frames or not sprite.sprite_frames.has_animation(key):
 		return
 	if changed or force_restart:
+		# Turning inside the same looping animation (e.g. walk_N -> walk_NE) keeps
+		# the frame and the progress inside it, so the gait never restarts.
+		var keep: bool = not force_restart and r.anim == shown_anim and manifest.loops(r.anim) \
+			and sprite.sprite_frames.get_frame_count(key) == frame_count() and frame_count() > 0
+		var keep_frame := sprite.frame
+		var keep_progress := sprite.frame_progress
 		shown_anim = r.anim
 		shown_dir = r.dir
 		sprite.play(key)
-		sprite.frame = 0
+		if keep:
+			sprite.set_frame_and_progress(keep_frame, keep_progress)
+		else:
+			sprite.frame = 0
 		tex_ratio = _texture_ratio(key)
 		_apply_scale()
 	_apply_speed()
@@ -275,9 +284,10 @@ func _texture_ratio(key: String) -> float:
 	if manifest == null or sprite.sprite_frames == null or sprite.sprite_frames.get_frame_count(key) == 0:
 		return 1.0
 	var t := sprite.sprite_frames.get_frame_texture(key, 0)
-	if t == null or t.get_width() <= 0 or manifest.frame_size().x <= 0:
+	var fs := manifest.frame_size_for(shown_anim, shown_dir)
+	if t == null or t.get_width() <= 0 or fs.x <= 0:
 		return 1.0
-	return float(manifest.frame_size().x) / float(t.get_width())
+	return float(fs.x) / float(t.get_width())
 
 
 func _scale_correction() -> float:

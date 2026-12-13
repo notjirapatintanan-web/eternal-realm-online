@@ -1,0 +1,185 @@
+{
+  "fps": 9.090909,
+  "loop": true,
+  "directions": {
+    "SE": {
+      "status": "prototype",
+      "pivot": [
+        266,
+        488
+      ],
+      "frames": [
+        "walk/novice_male_walk_se_001.png",
+        "walk/novice_male_walk_se_002.png",
+        "walk/novice_male_walk_se_003.png",
+        "walk/novice_male_walk_se_004.png",
+        "walk/novice_male_walk_se_005.png",
+        "walk/novice_male_walk_se_006.png",
+        "walk/novice_male_walk_se_007.png",
+        "walk/novice_male_walk_se_008.png"
+      ],
+      "sheet": {
+        "path": "sprites/novice_male_walk_se_sheet.png",
+        "columns": 4,
+        "rows": 2
+      },
+      "pivot_note": "x shifted +10 so the body axis matches idle (audit head-x delta +10.2); y = walk ground line 488"
+    },
+    "N": {
+      "status": "draft",
+      "pivot": [
+        256,
+        490
+      ],
+      "scale_correction": 0.998,
+      "frames": [
+        "walk/novice_male_walk_n_001.png",
+        "walk/novice_male_walk_n_002.png",
+        "walk/novice_male_walk_n_003.png",
+        "walk/novice_male_walk_n_004.png",
+        "walk/novice_male_walk_n_005.png",
+        "walk/novice_male_walk_n_006.png",
+        "walk/novice_male_walk_n_007.png",
+        "walk/novice_male_walk_n_008.png"
+      ],
+      "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/N",
+      "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,493 within 6 px); x = median torso centre, y = ground line (feet 489-492); scale: tallest frame 478 px -> SE reference 477 px (raw 0.998, clamped to median 0.986 +-6 %)"
+    },
+    "NE": {
+      "status": "draft",
+      "pivot": [
+        256,
+        490
+      ],
+      "scale_correction": 0.984,
+      "frames": [
+        "walk/novice_male_walk_ne_001.png",
+        "walk/novice_male_walk_ne_002.png",
+        "walk/novice_male_walk_ne_003.png",
+        "walk/novice_male_walk_ne_004.png",
+        "walk/novice_male_walk_ne_005.png",
+        "walk/novice_male_walk_ne_006.png",
+        "walk/novice_male_walk_ne_007.png",
+        "walk/novice_male_walk_ne_008.png"
+      ],
+      "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/NE",
+      "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 256,492 within 6 px); x = median torso centre, y = ground line (feet 489-491); scale: tallest frame 485 px -> SE reference 477 px (raw 0.984, clamped to median 0.986 +-6 %)"
+    },
+    "E": {
+      "status": "draft",
+      "pivot": [
+        256,
+        490
+      ],
+      "scale_correction": 1.0,
+      "frames": [
+        "walk/novice_male_walk_e_001.png",
+        "walk/novice_male_walk_e_002.png",
+        "walk/novice_male_walk_e_003.png",
+        "walk/novice_male_walk_e_004.png",
+        "walk/novice_male_walk_e_005.png",
+        "walk/novice_male_walk_e_006.png",
+        "walk/novice_male_walk_e_007.png",
+        "walk/novice_male_walk_e_008.png"
+      ],
+      "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/E",
+      "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 255,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 477 px -> SE reference 477 px (raw 1.000, clamped to median 0.986 +-6 %)"
+    },
+    "S": {
+      "status": "draft",
+      "pivot": [
+        256,
+        490
+      ],
+      "scale_correction": 0.973,
+      "frames": [
+        "walk/novice_male_walk_s_001.png",
+        "walk/novice_male_walk_s_002.png",
+        "walk/novice_male_walk_s_003.png",
+        "walk/novice_male_walk_s_004.png",
+        "walk/novice_male_walk_s_005.png",
+        "walk/novice_male_walk_s_006.png",
+        "walk/novice_male_walk_s_007.png",
+        "walk/novice_male_walk_s_008.png"
+      ],
+      "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/S",
+      "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 256,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 490 px -> SE reference 477 px (raw 0.973, clamped to median 0.986 +-6 %)"
+    },
+    "SW": {
+      "status": "draft",
+      "pivot": [
+        256,
+        490
+      ],
+      "scale_correction": 0.968,
+      "frames": [
+        "walk/novice_male_walk_sw_001.png",
+        "walk/novice_male_walk_sw_002.png",
+        "walk/novice_male_walk_sw_003.png",
+        "walk/novice_male_walk_sw_004.png",
+        "walk/novice_male_walk_sw_005.png",
+        "walk/novice_male_walk_sw_006.png",
+        "walk/novice_male_walk_sw_007.png",
+        "walk/novice_male_walk_sw_008.png"
+      ],
+      "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/SW",
+      "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 493 px -> SE reference 477 px (raw 0.968, clamped to median 0.986 +-6 %)"
+    },
+    "W": {
+      "status": "draft",
+      "pivot": [
+        256,
+        490
+      ],
+      "scale_correction": 0.998,
+      "frames": [
+        "walk/novice_male_walk_w_001.png",
+        "walk/novice_male_walk_w_002.png",
+        "walk/novice_male_walk_w_003.png",
+        "walk/novice_male_walk_w_004.png",
+        "walk/novice_male_walk_w_005.png",
+        "walk/novice_male_walk_w_006.png",
+        "walk/novice_male_walk_w_007.png",
+        "walk/novice_male_walk_w_008.png"
+      ],
+      "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/W",
+      "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 259,494 within 6 px); x = median torso centre, y = ground line (feet 489-493); scale: tallest frame 478 px -> SE reference 477 px (raw 0.998, clamped to median 0.986 +-6 %)"
+    },
+    "NW": {
+      "status": "draft",
+      "pivot": [
+        256,
+        490
+      ],
+      "scale_correction": 0.986,
+      "frames": [
+        "walk/novice_male_walk_nw_001.png",
+        "walk/novice_male_walk_nw_002.png",
+        "walk/novice_male_walk_nw_003.png",
+        "walk/novice_male_walk_nw_004.png",
+        "walk/novice_male_walk_nw_005.png",
+        "walk/novice_male_walk_nw_006.png",
+        "walk/novice_male_walk_nw_007.png",
+        "walk/novice_male_walk_nw_008.png"
+      ],
+      "source": "_source/Eternal_Realm_Male_Novice_Walk_7_Directions_V2/ frames/walk/NW",
+      "pivot_note": "draft pack (prototype_review_required); pivot pack [256, 490] (measured 258,493 within 6 px); x = median torso centre, y = ground line (feet 489-492); scale: tallest frame 484 px -> SE reference 477 px (raw 0.986, clamped to median 0.986 +-6 %)"
+    }
+  },
+  "events": [
+    {
+      "frame": 0,
+      "type": "footstep",
+      "data": {
+        "foot": "front"
+      }
+    },
+    {
+      "frame": 4,
+      "type": "footstep",
+      "data": {
+        "foot": "back"
+      }
+    }
+  ]
+}

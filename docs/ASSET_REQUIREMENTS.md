@@ -17,19 +17,19 @@ Directions are screen directions; **each must be drawn** — no mirroring (asymm
 | Death SE, redraw | Upscaled/blurry, ~8 % larger, pose jump 5→6, sword continuity (AP5) | 10 |
 
 ## B. Male Novice — core animation set (master spec section 08)
-Updated 2026-12-12 after the **7-direction draft pack** (idle/run/attack/hit) and **Walk V2** (walk). In the game every direction now plays its own frames; **draft** = owner pack marked "review required" (upscaled ~130–150 px sources, KNOWN_ISSUES D8–D11) — usable for development, **not final art**.
+Updated 2026-12-13: **walk = Walk V14, owner approved, all 8 directions × 28 frames** (replaces the SE prototype walk and Walk V2; rollback in `walk_sets/pre_v14.json`). Idle/run/attack/hit = SE + **7-direction draft pack** (2026-12-12). In the game every direction now plays its own frames; **draft** = owner pack marked "review required" (upscaled ~130–150 px sources, KNOWN_ISSUES D8–D11) — usable for development, **not final art**.
 
 | Animation | Target/dir | N | NE | E | SE | S | SW | W | NW | Frames in game | Still missing for target |
 |---|---:|---|---|---|---|---|---|---|---|---:|---:|
 | idle | 6 | d6 | d6 | d6 | ✅6 | d6 | d6 | d6 | d6 | 48 | 0 |
-| walk | 8 | d8 | d8 | d8 | ✅8 | d8 | d8 | d8 | d8 | 64 | 0 |
+| walk (V14) | 28 | ✔28 | ✔28 | ✔28 | ✔28 | ✔28 | ✔28 | ✔28 | ✔28 | 224 | 0 |
 | run | 8 | d6 | d6 | d6 | ✅8 | d6 | d6 | d6 | d6 | 50 | 14 (2 × 7) |
 | attack (normal) | 10 | d9 | d9 | d9 | ✅10 | d9 | d9 | d9 | d9 | 73 | 7 (1 × 7) |
 | hit | 4 | d4 | d4 | d4 | ✅4 | d4 | d4 | d4 | d4 | 32 | 0 |
 | death | 10 | ✗ | ✗ | ✗ | ✅10 | ✗ | ✗ | ✗ | ✗ | 10 | **70** |
-| **Total** | 46 | | | | | | | | | **277 / 368** | **91** |
+| **Total** | 66 | | | | | | | | | **437 / 528** | **91** |
 
-`✅` prototype set (SE, section A issues apply) · `dN` draft with N real frames (never padded) · `✗` missing.
+`✔` owner-approved final (Walk V14) · `✅` prototype set (SE, section A issues apply) · `dN` draft with N real frames (never padded) · `✗` missing.
 
 **Missing, to produce (priority order):**
 1. **Death N, NE, E, S, SW, W, NW** — 10 frames each (70). The draft pack only has an unsliced source sheet (`_source/Eternal_Realm_Novice_7_Direction_Animation_Draft_V1/source/male_novice_death_fall_sprite_sheet.png`: overlapping rows, one direction missing) — it cannot be cut cleanly. Until then SE death is shown in every direction (HUD notice).
@@ -42,7 +42,7 @@ Updated 2026-12-12 after the **7-direction draft pack** (idle/run/attack/hit) an
 Suggested order (most visible first): idle+walk **S, E, SW** → **N, NE, NW, W** → attack (every target direction) → run → hit → death. Please deliver every animation of a direction in **one consistent style and scale** (same proportions, pauldron side and sword hand as the chosen reference) and native 512 px (no upscaled crops).
 For each attack also state the **impact frame** (for the hit event) and for walk/run the **foot-contact frames**.
 
-**Stride per direction (so feet do not slide).** The character moves at the same ground speed in every direction, which on the 2:1 iso screen is: SE/NW/NE/SW **135 px/s**, E/W **170 px/s**, N/S **85 px/s** (at render scale 0.36, walk at 9.09 fps). In 512 px master pixels per frame, the planted foot should travel about: diagonals **41 px along the 2:1 diagonal** (≈37 px across, 18 px up/down), E/W **52 px horizontally**, N/S **26 px vertically**. Run (270 px/s at the delivered 11.1 fps): diagonals ≈ 68 px per frame, E/W ≈ 85 px, N/S ≈ 43 px. The current walk SE travels 37 px across but 0 px vertically (A5).
+**Stride per direction (so feet do not slide) — Walk V14 at 25 fps.** Measured in the game at normal walk speed and zoom 1 (art scale 0.36): screen speed N/S **85 px/s**, diagonals **108 px/s**, E/W **171 px/s**. For the planted foot to stay on the ground at 25 fps it must travel per frame, in 384×512 cell pixels: N/S **≈9.4 px**, diagonals **≈12 px**, E/W **≈19 px** (per 28-frame cycle ≈ 264 / 336 / 532 px). V14 travels about a third to a half of that (KNOWN_ISSUES W1) — the owner decides between longer strides in the art, a slower walk speed, or a faster playback.
 
 **Delivery format (browser build).** Keep delivering 512×512 masters; the project generates trimmed 384 px runtime copies for the game (`tools/assets/trim_runtime_frames.py`, browser memory budget). No special export needed from the artist.
 

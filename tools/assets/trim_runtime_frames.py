@@ -43,6 +43,20 @@ def frames_of(manifest: dict) -> list[str]:
     return sorted(set(out))
 
 
+def sheets_of(manifest: dict) -> list[tuple[str, dict]]:
+    """Sheet-only directions (e.g. Walk V14): (sheet path, direction data)."""
+    out = []
+    for anim in manifest["animations"].values():
+        for d in anim.get("directions", {}).values():
+            if not d.get("frames") and "sheet" in d:
+                out.append((d["sheet"]["path"], d))
+    return out
+
+
+def res_to_fs(path: str, base: Path) -> Path:
+    return ROOT / path[len("res://"):] if path.startswith("res://") else base / path
+
+
 def runtime_image(src: Path, size: int) -> Image.Image:
     im = Image.open(src).convert("RGBA")
     if im.width != size:
@@ -87,8 +101,42 @@ def main() -> int:
                 "source_size": [master.width, master.height],
                 "source_alpha": source_alpha,
             }
-    registry["pixels_before"] = total_before
-    registry["pixels_after"] = total_after
+        # Sheets: the WHOLE sheet is scaled uniformly (same factor as the frames,
+        # e.g. 384/512) and never trimmed per frame - cells stay aligned, the
+        # pack's pivot and frame order are unchanged. The pack original is untouched.
+        frame_w = int(manifest.get("frame_width", 512))
+        for sheet_path, d in sheets_of(manifest):
+            src = res_to_fs(sheet_path, base)
+            master = Image.open(src).convert("RGBA")
+            cols, rows = int(d["sheet"]["columns"]), int(d["sheet"]["rows"])
+            factor = size / frame_w
+            cw, ch = round(master.width / cols * factor), round(master.height / rows * factor)
+            out = master.convert("RGBa").resize((cw * cols, ch * rows), Image.LANCZOS).convert("RGBA")
+            alpha = master.getchannel("A")
+            source_alpha = "blend" if any(alpha.histogram()[1:255]) else ("bit" if alpha.getextrema()[0] == 0 else "none")
+            dst = base / "_runtime" / "sheets" / src.name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            out.save(dst, optimize=True)
+            res_path = sheet_path if sheet_path.startswith("res://") else f"res://{rel_dir}/{sheet_path}"
+            total_before += master.width * master.height * factor * factor
+            total_after += out.width * out.height
+            registry["frames"][res_path] = {
+                "file": f"res://{rel_dir}/_runtime/sheets/{src.name}",
+                "canvas": [out.width, out.height], "offset": [0, 0], "size": [out.width, out.height],
+                "source_size": [master.width, master.height], "source_alpha": source_alpha,
+                "uniform_sheet_scale": round(factor, 6),
+            }
+        # remove runtime copies no longer listed (e.g. the previous walk set)
+        listed = {e["file"] for e in registry["frames"].values()}
+        for f in (base / "_runtime").rglob("*.png"):
+            res = f"res://{f.relative_to(ROOT).as_posix()}"
+            if res not in listed:
+                f.unlink()
+                imp = f.with_name(f.name + ".import")
+                if imp.exists():
+                    imp.unlink()
+    registry["pixels_before"] = int(total_before)
+    registry["pixels_after"] = int(total_after)
     REGISTRY.write_text(json.dumps(registry, indent=1) + "\n")
     print(f"{len(registry['frames'])} frames trimmed: {total_before} -> {total_after} px "
           f"({100.0 * total_after / max(1, total_before):.1f} %)")

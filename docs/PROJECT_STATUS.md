@@ -4,9 +4,22 @@
 **Current milestone:** **Phase 03 — Multiplayer foundation** — built and tested 2026-12-12, **waiting for owner review.**
 **Approved:** Phase 01 + W0, Phase 02, Greenwood G01–G05, Phase 03 start (owner, 2026-12-12). Repository made public by the owner on 2026-12-12; GitHub Pages deploy succeeded (https://notjirapatintanan-web.github.io/eternal-realm-online/). Online play from Pages still needs a reachable wss game server (KNOWN_ISSUES MP2).
 **Next (NOT started):** Phase 04 — RPG & Class system (stats, job level, class change, Swordsman/Mage/Archer, skills). Needs owner approval.
-Last updated: 2026-12-12 · version 0.7.3 (Novice 8 directions: draft pack + Walk V2). Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
+Last updated: 2026-12-13 · version 0.7.4 (Walk V14 installed, owner approved). Repository: https://github.com/notjirapatintanan-web/eternal-realm-online
 
-## Male Novice 8 directions (0.7.3, 2026-12-12) — waiting for owner review
+
+## Walk V14 (0.7.4, 2026-12-13) — installed, waiting for owner review
+Owner-approved **Walk V14** is the walk in **all 8 directions (SE included)**: 28 frames each (224), 25 fps, 1.12 s loop, pivot (192, 472), pixels exactly as delivered (all 224 cell hashes verified). Only `animations.walk` changed; idle / run / attack / hit / death, speeds, collision, shadow, combat and network untouched. Turning keeps the walk frame and its progress; stopping shows the idle of the last direction.
+Tests: **148 / 4775 / 0 failed** (new `test_walk_v14`, 9 tests), strict lint, secret check, web smoke 6/6 (0 console errors), real-game recording in Greenwood at fixed 50 fps → review videos (8 directions, 0.5× N / SE / SW, turning, walk-stop-idle, walk-run-attack).
+**Open (owner decision):** feet slide ≈1.6–3.3× depending on direction (KNOWN_ISSUES W1); walk 3.5–7.8 % shorter than the draft idle (W2); pauldron on the right shoulder in V14 vs left in the reference (W3); texture memory 155 → 251 MB (W4).
+**Rollback to the previous walk:**
+```
+python3 tools/assets/switch_walk_set.py pre_v14
+python3 -I tools/assets/trim_runtime_frames.py
+godot --headless --path . --import
+```
+(`python3 tools/assets/switch_walk_set.py v14` re-installs V14. The V14 tests expect V14 and will fail while the old set is installed.)
+
+## Male Novice 8 directions (0.7.3, 2026-12-12)
 Two owner packs imported (both "review required" drafts): **7-direction draft V1** (idle 6, run 6, attack 9, hit 4 per direction) and **Walk V2** (8 per direction, replaces the draft walk). The Novice now **turns and animates in all 8 directions** for idle, walk, run, attack and hit; death is SE only. SE frames untouched. No frame mirrored, rotated, redrawn or duplicated; per-direction pivot and size corrections live in `manifest.json` (tool: `tools/assets/import_novice_direction_pack.py`). New: animation debug panel (G). Fixed: attack/hit playback length now uses the direction shown.
 Tests: 139 / 4387 / 0 failed, strict lint, secret check, web smoke 6/6 (0 console errors), real-game capture of 8 directions × idle/walk/run/attack (TEST_PLAN "Male Novice 8 directions").
 **Missing art:** death × 7 directions (70 frames), run 2 and attack 1 more frame per non-SE direction (21), final-quality pass of all non-SE directions (drafts are 3× upscales; Walk E pauldron on the wrong shoulder; V1/V2 face style differs) — ASSET_REQUIREMENTS B, KNOWN_ISSUES D7–D12. **Not production ready.**

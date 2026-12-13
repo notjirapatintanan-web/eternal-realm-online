@@ -136,17 +136,20 @@ func test_new_direction_in_manifest_is_used_without_code_change() -> void:
 	await wait_frames(1)
 
 
-## What exists (2026-12-12): idle/run/attack/hit = SE + 7-direction draft pack,
-## walk = SE + Walk V2 (8 frames each), death = SE only. Real counts, no padding.
+## What exists: idle/run/attack/hit = SE + 7-direction draft pack (2026-12-12),
+## walk = Walk V14 in all 8 directions (28 frames, owner approved 2026-12-13),
+## death = SE only. Real counts, no padding.
 func test_delivered_directions_report() -> void:
 	var m := CharacterManifest.load_from_file(NOVICE_MANIFEST)
-	var expect := {"idle": [6, 6], "walk": [8, 8], "run": [8, 6], "attack_normal": [10, 9], "hit": [4, 4]}
+	var expect := {"idle": [6, 6], "walk": [28, 28], "run": [8, 6], "attack_normal": [10, 9], "hit": [4, 4]}
 	for a: String in expect:
 		eq(m.directions_for(a).size(), 8, "%s: 8 directions" % a)
 		for d: String in Direction8.ALL:
 			var want: int = expect[a][0] if d == "SE" else expect[a][1]
 			eq(m.frame_count(a, d), want, "%s %s frame count" % [a, d])
-			if d != "SE":
+			if a == "walk":
+				eq(str(m.direction_data(a, d).get("status", "")), "approved", "walk %s is the approved V14 set" % d)
+			elif d != "SE":
 				eq(str(m.direction_data(a, d).get("status", "")), "draft", "%s %s is marked draft" % [a, d])
 			# no frame file listed twice (frames are never duplicated to reach a count)
 			var seen := {}
@@ -154,11 +157,13 @@ func test_delivered_directions_report() -> void:
 				check(not seen.has(p), "%s %s: %s listed once" % [a, d, p.get_file()])
 				seen[p] = true
 	eq(m.directions_for("death"), ["SE"] as Array[String], "death: SE only (7 directions missing)")
-	eq(str(m.direction_data("walk", "SE").get("status", "")), "prototype", "walk SE kept (the original set)")
-	eq(m.frame_paths("walk", "SE")[0].get_file(), "novice_male_walk_se_001.png", "walk SE frames untouched")
+	# The old SE prototype walk is not part of the new set, but its files stay on disk for rollback.
+	eq(m.sheet_path("walk", "SE"), "res://NoviceWalkV14/sheets/walk_SE.png", "walk SE is V14 (old SE walk not mixed in)")
+	check(FileAccess.file_exists("res://assets/characters/novice_male/walk/novice_male_walk_se_001.png"), "old SE walk frames kept on disk")
+	check(FileAccess.file_exists("res://assets/characters/novice_male/walk_sets/pre_v14.json"), "previous walk set saved for rollback")
 
 
-## Every direction walks with its own frames (Walk V2), stops on the idle of
+## Every direction walks with its own frames (Walk V14), stops on the idle of
 ## the last direction, and the animation is not restarted every frame.
 func test_every_direction_walks_with_its_own_frames_in_game() -> void:
 	var g := await _open()
@@ -174,12 +179,14 @@ func test_every_direction_walks_with_its_own_frames_in_game() -> void:
 		var frames := {}
 		var restarts := 0
 		var last := -1
-		var until := Time.get_ticks_msec() + 900   # ~8 frames at 9.09 fps
+		var until := Time.get_ticks_msec() + 900   # ~22 frames at 25 fps
+		var n: int = g.player_view.renderer.frame_count()
 		while Time.get_ticks_msec() < until:
 			await tree().process_frame
 			g.sim.player.pos = Vector2(24.5, 34.5)   # keep walking in place, away from obstacles
 			var f: int = g.player_view.renderer.sprite.frame
-			if f < last and not (last == g.player_view.renderer.frame_count() - 1 and f == 0):
+			# going backwards is a restart, unless it is the loop wrapping (27 -> 0/1)
+			if f < last and not (last >= n - 3 and f <= 2):
 				restarts += 1
 			frames[f] = true
 			last = f
@@ -300,15 +307,16 @@ func test_every_direction_matches_se_size() -> void:
 				continue
 			var h := _tallest(m, a, d)
 			near(h / ref, 1.0, 0.07, "%s %s tallest frame on screen vs SE" % [a, d])
-			var bottom := 0
-			var img := FrameLoader.master_image(m.frame_paths(a, d)[0])
-			bottom = img.get_used_rect().end.y
-			near(float(bottom), m.pivot(a, d).y, 6.0, "%s %s feet on the pivot line" % [a, d])
+			var img: Image = master_frames(m, a, d)[0]
+			var bottom := img.get_used_rect().end.y
+			# Walk V14 frame 0 is a contact pose: the near (front) foot is drawn up to ~18 px
+			# below the pack pivot (iso depth); other sets put frame 0's feet on the line.
+			var tol := 20.0 if a == "walk" else 6.0
+			near(float(bottom), m.pivot(a, d).y, tol, "%s %s feet on the pivot line" % [a, d])
 
 
 func _tallest(m: CharacterManifest, a: String, d: String) -> float:
 	var best := 0.0
-	for p in m.frame_paths(a, d):
-		var img := FrameLoader.master_image(p)
+	for img in master_frames(m, a, d):
 		best = maxf(best, float(img.get_used_rect().size.y))
 	return best * m.scale_correction(a, d)

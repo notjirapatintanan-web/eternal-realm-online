@@ -10163,1287 +10163,175 @@
    ],
    "source_alpha": "blend"
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_001.png",
+  "res://NoviceWalkV14/sheets/walk_N.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_N.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    80,
-    8
-   ],
-   "size": [
-    275,
-    364
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_002.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    87,
-    12
-   ],
-   "size": [
-    252,
-    360
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_003.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    94,
-    23
-   ],
-   "size": [
-    238,
-    350
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    80,
-    10
-   ],
-   "size": [
-    244,
-    365
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_005.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    98,
-    7
-   ],
-   "size": [
-    237,
-    367
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_006.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    87,
-    23
-   ],
-   "size": [
-    236,
-    350
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_007.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    98,
-    20
-   ],
-   "size": [
-    225,
-    352
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_e_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_e_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    91,
-    12
-   ],
-   "size": [
-    190,
-    360
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_001.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    100,
-    10
-   ],
-   "size": [
-    211,
-    364
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_002.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    106,
-    9
-   ],
-   "size": [
-    178,
-    364
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_003.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    112,
-    9
-   ],
-   "size": [
-    164,
-    366
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    108,
-    4
-   ],
-   "size": [
-    173,
-    368
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_005.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    102,
-    18
-   ],
-   "size": [
-    206,
-    354
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_006.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    108,
-    16
-   ],
-   "size": [
-    169,
-    358
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_007.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    111,
-    14
-   ],
-   "size": [
-    165,
-    358
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_n_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_n_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    114,
-    12
-   ],
-   "size": [
-    166,
-    362
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_001.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    97,
-    13
-   ],
-   "size": [
-    227,
-    361
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_002.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    94,
-    20
-   ],
-   "size": [
-    230,
-    352
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_003.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    100,
-    16
-   ],
-   "size": [
-    212,
-    357
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    94,
-    10
-   ],
-   "size": [
-    203,
-    362
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_005.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    85,
-    5
-   ],
-   "size": [
-    236,
-    367
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_006.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    95,
+    0,
     0
    ],
    "size": [
-    223,
-    372
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_007.png",
+  "res://NoviceWalkV14/sheets/walk_NE.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_NE.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    97,
-    15
-   ],
-   "size": [
-    206,
-    357
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_ne_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_ne_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    94,
-    5
-   ],
-   "size": [
-    208,
-    367
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_001.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    55,
-    9
-   ],
-   "size": [
-    247,
-    363
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_002.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    72,
-    9
-   ],
-   "size": [
-    225,
-    363
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_003.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    81,
-    12
-   ],
-   "size": [
-    218,
-    360
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    77,
+    0,
     0
    ],
    "size": [
-    223,
-    372
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_005.png",
+  "res://NoviceWalkV14/sheets/walk_E.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_E.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    66,
-    9
-   ],
-   "size": [
-    241,
-    363
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_006.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    74,
-    24
-   ],
-   "size": [
-    245,
-    348
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_007.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    81,
-    24
-   ],
-   "size": [
-    228,
-    350
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_nw_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_nw_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    77,
-    21
-   ],
-   "size": [
-    220,
-    352
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_001.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    57,
-    1
-   ],
-   "size": [
-    234,
-    371
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_002.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    93,
-    16
-   ],
-   "size": [
-    198,
-    356
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_003.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    99,
-    13
-   ],
-   "size": [
-    189,
-    359
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    88,
-    13
-   ],
-   "size": [
-    200,
-    359
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_005.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    66,
+    0,
     0
    ],
    "size": [
-    218,
-    375
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_006.png",
+  "res://NoviceWalkV14/sheets/walk_SE.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_SE.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    94,
-    12
-   ],
-   "size": [
-    189,
-    360
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_007.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    94,
-    12
-   ],
-   "size": [
-    189,
-    360
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_s_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_s_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    84,
-    10
-   ],
-   "size": [
-    197,
-    365
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_001.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    77,
-    6
-   ],
-   "size": [
-    211,
-    365
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_002.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    81,
-    6
-   ],
-   "size": [
-    208,
-    366
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_003.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    79,
-    6
-   ],
-   "size": [
-    209,
-    350
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    68,
-    6
-   ],
-   "size": [
-    224,
-    364
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_005.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    67,
-    6
-   ],
-   "size": [
-    219,
-    366
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_006.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    74,
-    6
-   ],
-   "size": [
-    197,
-    365
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_007.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    81,
-    6
-   ],
-   "size": [
-    175,
-    365
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_se_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_se_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    68,
-    6
-   ],
-   "size": [
-    235,
-    363
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_001.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    32,
+    0,
     0
    ],
    "size": [
-    252,
-    375
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_002.png",
+  "res://NoviceWalkV14/sheets/walk_S.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_S.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    46,
-    18
-   ],
-   "size": [
-    242,
-    354
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_003.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    53,
-    14
-   ],
-   "size": [
-    229,
-    358
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    57,
-    14
-   ],
-   "size": [
-    231,
-    358
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_005.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    42,
-    7
-   ],
-   "size": [
-    245,
-    365
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_006.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    57,
-    4
-   ],
-   "size": [
-    242,
-    371
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_007.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    57,
-    18
-   ],
-   "size": [
-    246,
-    354
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_sw_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_sw_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    69,
+    0,
     0
    ],
    "size": [
-    231,
-    372
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_001.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_001.png",
+  "res://NoviceWalkV14/sheets/walk_SW.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_SW.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    24,
-    12
+    0,
+    0
    ],
    "size": [
-    271,
-    360
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_002.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_002.png",
+  "res://NoviceWalkV14/sheets/walk_W.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_W.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    35,
-    9
+    0,
+    0
    ],
    "size": [
-    278,
-    363
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_003.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_003.png",
+  "res://NoviceWalkV14/sheets/walk_NW.png": {
+   "file": "res://assets/characters/novice_male/_runtime/sheets/walk_NW.png",
    "canvas": [
-    384,
-    384
+    2016,
+    1536
    ],
    "offset": [
-    42,
-    14
+    0,
+    0
    ],
    "size": [
-    261,
-    358
+    2016,
+    1536
    ],
    "source_size": [
-    512,
-    512
+    2688,
+    2048
    ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_004.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_004.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    42,
-    21
-   ],
-   "size": [
-    253,
-    351
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_005.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_005.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    35,
-    7
-   ],
-   "size": [
-    276,
-    368
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_006.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_006.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    42,
-    12
-   ],
-   "size": [
-    263,
-    363
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_007.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_007.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    43,
-    18
-   ],
-   "size": [
-    272,
-    354
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
-  },
-  "res://assets/characters/novice_male/walk/novice_male_walk_w_008.png": {
-   "file": "res://assets/characters/novice_male/_runtime/walk/novice_male_walk_w_008.png",
-   "canvas": [
-    384,
-    384
-   ],
-   "offset": [
-    42,
-    7
-   ],
-   "size": [
-    249,
-    368
-   ],
-   "source_size": [
-    512,
-    512
-   ],
-   "source_alpha": "blend"
+   "source_alpha": "blend",
+   "uniform_sheet_scale": 0.75
   }
  },
- "pixels_before": 60751872,
- "pixels_after": 25373966
+ "pixels_before": 76087296,
+ "pixels_after": 44995566
 }
